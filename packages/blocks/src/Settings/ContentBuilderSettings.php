@@ -38,7 +38,7 @@ final class ContentBuilderSettings
             __('Content Builder', 'zavyn-blocks'),
             static function (): void {
                 echo '<p class="description">'
-                    . esc_html__('Control Content Builder availability per post type.', 'zavyn-blocks')
+                    . esc_html__('Control panel for blocks availability customizable per post type.', 'zavyn-blocks')
                     . '</p>';
             },
             self::PAGE_SLUG

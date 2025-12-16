@@ -55,8 +55,8 @@ final class Menu
 
         echo '<div class="z-wrap">';
         echo '<div class="z-wrap-header">';
-        echo '<h1 class="z-title"><i class="wp-menu-image dashicons-before dashicons-admin-generic"></i>' . esc_html__('Zavyn', 'zavyn-core') . '</h1>';
-        echo '<p class="z-settings-description">' . esc_html__('Settings hub.', 'zavyn-core') . '</p>';
+        echo '<h1 class="z-title"><i class="z-icon z-icon-zavyn"></i><span>' . esc_html__('Zavyn', 'zavyn-core') . '</span></h1>';
+        echo '<p class="z-settings-description">' . esc_html__('Zavyn &mdash; Settings hub', 'zavyn-core') . '</p>';
         echo '</div>';
         do_action('zavyn/admin/settings/panels');
         echo '</div>';

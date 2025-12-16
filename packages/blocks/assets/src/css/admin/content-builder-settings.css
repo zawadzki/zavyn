@@ -102,6 +102,14 @@
     line-height: 1;
 }
 
+.z-title span {
+  display: none;
+}
+
+.z-title .z-icon {
+  font-size: 38px;
+}
+
 .z-settings-description {
     padding: 0;
     font-size: 16px;

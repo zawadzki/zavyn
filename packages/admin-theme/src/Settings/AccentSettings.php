@@ -40,7 +40,7 @@ final class AccentSettings
             __('Admin Theme', 'zavyn'),
             static function (): void {
                 echo '<p class="description">'
-                    . esc_html__('Color picker for admin theme main color accent.', 'zavyn-admin-theme')
+                    . esc_html__('WP Admin changes for styles and other variables. ', 'zavyn-admin-theme')
                     . '</p>';
             },
             self::PAGE_SLUG

@@ -1007,3 +1007,15 @@ a#remove-post-thumbnail,
 .ai1wm-modal-container section .ai1wm-button-green:hover p em {
     color: var(--latte-base) !important;
 }
+
+
+#adminmenu .toplevel_page_zavyn .dashicons-admin-generic::before {
+  font-family: 'zavyn' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  content: var(--icon-zavyn);
+}
