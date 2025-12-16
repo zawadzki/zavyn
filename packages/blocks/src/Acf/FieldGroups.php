@@ -2,63 +2,32 @@
 declare(strict_types=1);
 
 namespace Zavyn\Blocks\Acf;
+use Zavyn\Blocks\Settings\ContentBuilderSettings;
 
 final class FieldGroups
 {
     private const FLEX_FIELD_NAME = 'content_builder';
+    private const GROUP_KEY = 'group_5ee6ab4ba9c70';
 
     public static function register(): void
     {
-        add_filter('acf/load_field_group', [self::class, 'extendGroupLocation']);
+        add_filter('acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999);
+        add_filter('acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
         add_filter('acf/load_field/name=' . self::FLEX_FIELD_NAME, [self::class, 'filterFlexibleLayouts']);
-    }
-
-    public static function extendGroupLocation(array $group): array
-    {
-        if (($group['key'] ?? '') !== 'group_5ee6ab4ba9c70') {
-            return $group;
-        }
-
-        $location = $group['location'] ?? [];
-        if (!is_array($location)) {
-            $location = [];
-        }
-
-        // Already has post_type == news anywhere? then do nothing
-        foreach ($location as $andGroup) {
-            if (!is_array($andGroup)) continue;
-
-            foreach ($andGroup as $rule) {
-                if (!is_array($rule)) continue;
-
-                if (
-                    ($rule['param'] ?? null) === 'post_type' &&
-                    ($rule['operator'] ?? null) === '==' &&
-                    ($rule['value'] ?? null) === 'news'
-                ) {
-                    $group['location'] = $location;
-                    return $group;
-                }
-            }
-        }
-
-        $location[] = [
-            [
-                'param'    => 'post_type',
-                'operator' => '==',
-                'value'    => 'news',
-            ],
-        ];
-
-        $group['location'] = $location;
-        return $group;
     }
 
     public static function filterFlexibleLayouts(array $field): array
     {
-        $enabled = self::getEnabledLayouts();
+        $postType = self::currentPostTypeForAcf();
+        if (!$postType) {
+            return $field;
+        }
 
+        $enabled = \Zavyn\Blocks\Settings\ContentBuilderSettings::getEnabledLayoutsForPostType($postType);
+
+        // if empty => hide all layouts (or return $field to show all; your choice)
         if (empty($enabled)) {
+            $field['layouts'] = [];
             return $field;
         }
 
@@ -70,6 +39,29 @@ final class FieldGroups
         return $field;
     }
 
+    private static function currentPostTypeForAcf(): ?string
+    {
+        // common ACF context
+        $screen = function_exists('acf_get_form_data') ? acf_get_form_data('screen') : null;
+        if (is_array($screen) && !empty($screen['post_type'])) {
+            return (string) $screen['post_type'];
+        }
+
+        // WP admin context fallback
+        if (is_admin()) {
+            $pt = $_GET['post_type'] ?? '';
+            if (is_string($pt) && $pt !== '') return sanitize_key($pt);
+
+            $postId = isset($_GET['post']) ? (int) $_GET['post'] : 0;
+            if ($postId > 0) {
+                $pt = get_post_type($postId);
+                if ($pt) return (string) $pt;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * Used by renderer too so disabled blocks
      * won't output even if saved earlier
@@ -77,7 +69,7 @@ final class FieldGroups
     public static function getEnabledLayouts(): array
     {
         $opt = get_option(\Zavyn\Blocks\Settings\ContentBuilderSettings::OPTION, []);
-        $enabled = is_array($opt) ? ($opt['cb_enabled_layouts'] ?? []) : [];
+        $enabled = is_array($opt) ? ($opt['cb_layouts_by_post_type'] ?? []) : [];
 
         if (!is_array($enabled)) {
             $enabled = [];
@@ -99,6 +91,36 @@ final class FieldGroups
         }
 
         return $enabled;
+    }
+
+    public static function applyContentBuilderLocation(array $group): array
+    {
+        $targetKey = 'group_5ee6ab4ba9c70';
+
+        if (($group['key'] ?? '') !== $targetKey) {
+            return $group;
+        }
+
+        $enabled = ContentBuilderSettings::getEnabledPostTypes();
+
+        // If none selected fallback to news
+        if (empty($enabled)) {
+            $enabled = ['news'];
+        }
+
+        // location = OR groups, each group is AND rules
+        $group['location'] = array_map(
+            static fn(string $pt) => [
+                [
+                    'param' => 'post_type',
+                    'operator' => '==',
+                    'value' => $pt,
+                ],
+            ],
+            $enabled
+        );
+
+        return $group;
     }
 
     /**
@@ -152,6 +174,30 @@ final class FieldGroups
 
         $cache = $choices;
         return $cache;
+    }
+
+    public static function ruleMatchPostType(bool $match, array $rule, array $screen, array $fieldGroup): bool
+    {
+        // Only affect our CB field group
+        if (($fieldGroup['key'] ?? '') !== self::GROUP_KEY) {
+            return $match;
+        }
+
+        // Determine current screen post type
+        $postType = $screen['post_type'] ?? null;
+
+        if (!$postType && !empty($screen['post']) && is_object($screen['post'])) {
+            $postType = get_post_type($screen['post']) ?: null;
+        }
+
+        if (!$postType) {
+            return $match;
+        }
+
+        $enabled = ContentBuilderSettings::getEnabledPostTypes();
+
+        // Only show the group on enabled post types
+        return in_array((string) $postType, $enabled, true);
     }
 
     /**

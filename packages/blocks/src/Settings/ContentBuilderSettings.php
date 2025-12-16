@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Zavyn\Blocks\Settings;
 
 use Zavyn\Blocks\Acf\FieldGroups;
-use Zavyn\Core\Admin\Menu;
 
 final class ContentBuilderSettings
 {
@@ -27,10 +26,9 @@ final class ContentBuilderSettings
                 'type' => 'array',
                 'sanitize_callback' => [self::class, 'sanitize'],
                 'default' => [
-                    'cb_enabled_layouts' => [],
-                    'cb_enabled_fields'  => [
-                        'content__lead' => 1
-                    ],
+                    'cb_enabled_post_types' => ['news','post','page'],
+                    'cb_layouts_by_post_type' => [],
+                    'cb_fields_by_post_type' => [],
                 ],
             ],
         );
@@ -40,24 +38,24 @@ final class ContentBuilderSettings
             __('Content Builder', 'zavyn-blocks'),
             static function (): void {
                 echo '<p class="description">'
-                    . esc_html__('Enable/disable layouts available in the Content Builder UI.', 'zavyn-blocks')
+                    . esc_html__('Control Content Builder availability per post type.', 'zavyn-blocks')
                     . '</p>';
             },
             self::PAGE_SLUG
         );
 
         add_settings_field(
-            'zavyn_cb_enabled_fields',
-            __('Enabled fields', 'zavyn-blocks'),
-            [self::class, 'renderEnabledFieldsField'],
+            'zavyn_cb_enabled_post_types',
+            __('Enabled post types', 'zavyn-blocks'),
+            [self::class, 'renderEnabledPostTypesField'],
             self::PAGE_SLUG,
             'zavyn_blocks_content_builder'
         );
 
         add_settings_field(
-            'zavyn_cb_enabled_layouts',
-            __('Enabled layouts', 'zavyn-blocks'),
-            [self::class, 'renderEnabledLayoutsField'],
+            'zavyn_cb_per_post_type',
+            __('Per post type', 'zavyn-blocks'),
+            [self::class, 'renderPerPostTypeToggles'],
             self::PAGE_SLUG,
             'zavyn_blocks_content_builder'
         );
@@ -84,77 +82,195 @@ final class ContentBuilderSettings
     {
         $input = is_array($input) ? $input : [];
 
-        $enabled = $input['cb_enabled_layouts'] ?? [];
-        if (!is_array($enabled)) {
-            $enabled = [];
+        // Enabled post types
+        $post_types = $input['cb_enabled_post_types'] ?? [];
+        $post_types = is_array($post_types) ? $post_types : [];
+        $post_types = array_values(array_filter(array_map('sanitize_key', $post_types)));
+
+        $available = get_post_types(['public' => true, 'show_ui' => true], 'names');
+        unset($available['attachment']);
+
+        $post_types = array_values(array_filter(
+            $post_types,
+            static fn(string $pt): bool => isset($available[$pt])
+        ));
+
+        // Per-post-type layouts
+        $layouts_map = $input['cb_layouts_by_post_type'] ?? [];
+        $layouts_map = is_array($layouts_map) ? $layouts_map : [];
+
+        $choices = FieldGroups::getLayoutChoicesFromJson(); // [name => label]
+
+        $layouts_out = [];
+        foreach ($post_types as $pt) {
+            $enabled = $layouts_map[$pt] ?? [];
+            $enabled = is_array($enabled) ? $enabled : [];
+            $enabled = array_values(array_filter($enabled, 'is_string'));
+            $enabled = array_values(array_unique($enabled));
+
+            if (!empty($choices)) {
+                $enabled = array_values(array_filter(
+                    $enabled,
+                    static fn(string $name): bool => array_key_exists($name, $choices)
+                ));
+            }
+
+            $layouts_out[$pt] = $enabled;
         }
 
-        $enabled = array_values(array_filter($enabled, 'is_string'));
-        $enabled = array_values(array_unique($enabled));
+        // Per-post-type fields
+        $fields_map = $input['cb_fields_by_post_type'] ?? [];
+        $fields_map = is_array($fields_map) ? $fields_map : [];
 
-        // Keep only layouts that exist in JSON
-        $choices = FieldGroups::getLayoutChoicesFromJson(); // name => label
-        if (!empty($choices)) {
-            $enabled = array_values(array_filter(
-                $enabled,
-                static fn(string $name): bool => array_key_exists($name, $choices)
-            ));
-        }
-
-        $fields = $input['cb_enabled_fields'] ?? [];
-        $fields = is_array($fields) ? $fields : [];
-
-        $allowed_fields = [
-            'content__lead',
-        ];
+        $allowed_fields = ['content__lead'];
 
         $fields_out = [];
-        foreach ($allowed_fields as $k) {
-            $fields_out[$k] = !empty($fields[$k]) ? 1 : 0;
+        foreach ($post_types as $pt) {
+            $fields = $fields_map[$pt] ?? [];
+            $fields = is_array($fields) ? $fields : [];
+
+            $pt_out = [];
+            foreach ($allowed_fields as $k) {
+                $pt_out[$k] = !empty($fields[$k]) ? 1 : 0;
+            }
+
+            $fields_out[$pt] = $pt_out;
         }
 
         return [
-            'cb_enabled_layouts' => $enabled,
-            'cb_enabled_fields'  => $fields_out,
+            'cb_enabled_post_types'     => $post_types,
+            'cb_layouts_by_post_type'   => $layouts_out,
+            'cb_fields_by_post_type'    => $fields_out,
         ];
     }
 
-    public static function renderEnabledLayoutsField(): void
+    public static function renderPerPostTypeToggles(): void
     {
-        $opt = get_option(self::OPTION, []);
-        $enabled = $opt['cb_enabled_layouts'] ?? [];
-        $enabled = is_array($enabled) ? $enabled : [];
+        $enabledPts = self::getEnabledPostTypes();
+        if (empty($enabledPts)) {
+            echo '<p class="description">' . esc_html__('Enable at least one post type above.', 'zavyn-blocks') . '</p>';
+            return;
+        }
 
         $choices = FieldGroups::getLayoutChoicesFromJson();
-
         if (empty($choices)) {
             echo '<p class="description">' . esc_html__('No layouts found in ACF JSON.', 'zavyn-blocks') . '</p>';
             return;
         }
 
-        echo '<div class="z-cb-enabled-layouts" data-z-cb-enabled-layouts="1">';
+        $postTypeObjs = get_post_types(['public' => true, 'show_ui' => true], 'objects');
+
+        echo '<div class="z-cb-by-post-type" data-z-cb-by-post-type="1">';
+
+        foreach ($enabledPts as $pt) {
+            $label = isset($postTypeObjs[$pt]) ? $postTypeObjs[$pt]->labels->singular_name : $pt;
+
+            $fieldsEnabled = self::getEnabledFieldsForPostType($pt);
+            $layoutsEnabled = self::getEnabledLayoutsForPostType($pt);
+
+            echo '<div class="z-cb-group">';
+            echo '<div class="z-cb-group__header"><h3 class="z-cb-group__title">'
+                . esc_html($label) . ' <code>(' . esc_html($pt) . ')</code>'
+                . '</h3></div>';
+
+            printf(
+                '<input type="hidden" name="%s[cb_fields_by_post_type][%s][content__lead]" value="0" />',
+                esc_attr(self::OPTION),
+                esc_attr($pt)
+            );
+
+            $checked = !empty($fieldsEnabled['content__lead']) ? 'checked' : '';
+            printf(
+                '<div class="z-cb-enabled-layouts__item">
+                <span>%s</span>
+                <input type="checkbox" name="%s[cb_fields_by_post_type][%s][content__lead]" id="cb_%s_content__lead" value="1" %s />
+                <label for="cb_%s_content__lead"></label>
+             </div>',
+                esc_html__('Content Lead', 'zavyn-blocks'),
+                esc_attr(self::OPTION),
+                esc_attr($pt),
+                esc_attr($pt),
+                $checked,
+                esc_attr($pt)
+            );
+
+            printf(
+                '<input type="hidden" name="%s[cb_layouts_by_post_type][%s]" value="" />',
+                esc_attr(self::OPTION),
+                esc_attr($pt)
+            );
+
+            echo '<div class="z-cb-enabled-layouts__list" style="margin-top:10px;">';
+
+            foreach ($choices as $name => $layoutLabel) {
+                $checked = in_array((string) $name, $layoutsEnabled, true) ? 'checked' : '';
+                printf(
+                    '<div class="z-cb-enabled-layouts__item">
+                    <span>%s</span>
+                    <input type="checkbox"
+                           name="%s[cb_layouts_by_post_type][%s][]"
+                           id="cb_%s_layout_%s"
+                           value="%s" %s />
+                    <label for="cb_%s_layout_%s"></label>
+                 </div>',
+                    esc_html((string) $layoutLabel),
+                    esc_attr(self::OPTION),
+                    esc_attr($pt),
+                    esc_attr($pt),
+                    esc_attr((string) $name),
+                    esc_attr((string) $name),
+                    $checked,
+                    esc_attr($pt),
+                    esc_attr((string) $name),
+                );
+            }
+
+            echo '</div>';
+            echo '</div>';
+        }
+
+        echo '</div>';
+    }
+
+    public static function renderEnabledPostTypesField(): void
+    {
+        $enabled = self::getEnabledPostTypes();
+
+        $postTypes = get_post_types(
+            [
+                'public' => true,
+                'show_ui' => true,
+            ],
+            'objects'
+        );
+
+        unset($postTypes['attachment']);
+
+        echo '<div class="z-cb-enabled-post-types" data-z-cb-enabled-post-types="1">';
 
         printf(
-            '<input type="hidden" name="%s[cb_enabled_layouts]" value="" />',
+            '<input type="hidden" name="%s[cb_enabled_post_types]" value="" />',
             esc_attr(self::OPTION)
         );
 
         echo '<div class="z-cb-enabled-layouts__list">';
 
-        foreach ($choices as $name => $label) {
-            $checked = in_array((string) $name, $enabled, true) ? 'checked' : '';
+        foreach ($postTypes as $pt => $obj) {
+            $checked = in_array((string) $pt, $enabled, true) ? 'checked' : '';
+
             printf(
                 '<div class="z-cb-enabled-layouts__item">
-                <span>%s</span>
-                <input type="checkbox" name="%s[cb_enabled_layouts][]" id="%s" value="%s" %s />
-                <label for="%s"></label>
+                <span>%s <code>(%s)</code></span>
+                <input type="checkbox" name="%s[cb_enabled_post_types][]" id="zavyn_cb_pt_%s" value="%s" %s />
+                <label for="zavyn_cb_pt_%s"></label>
             </div>',
-                esc_html((string) $label),
+                esc_html((string) $obj->labels->singular_name),
+                esc_html((string) $pt),
                 esc_attr(self::OPTION),
-                esc_attr((string) $name),
-                esc_attr((string) $name),
+                esc_attr((string) $pt),
+                esc_attr((string) $pt),
                 $checked,
-                esc_attr((string) $name),
+                esc_attr((string) $pt),
             );
         }
 
@@ -162,39 +278,52 @@ final class ContentBuilderSettings
         echo '</div>';
     }
 
-    public static function renderEnabledFieldsField(): void
+    public static function getEnabledPostTypes(): array
     {
         $opt = get_option(self::OPTION, []);
-        $fields = $opt['cb_enabled_fields'] ?? [];
+        $pts = $opt['cb_enabled_post_types'] ?? [];
+        $pts = is_array($pts) ? $pts : [];
+        return array_values(array_filter(array_map('sanitize_key', $pts)));
+    }
+
+    public static function getEnabledLayoutsForPostType(string $postType): array
+    {
+        $opt = get_option(self::OPTION, []);
+        $map = is_array($opt) ? ($opt['cb_layouts_by_post_type'] ?? []) : [];
+        $map = is_array($map) ? $map : [];
+
+        $enabled = $map[$postType] ?? [];
+        $enabled = is_array($enabled) ? $enabled : [];
+        $enabled = array_values(array_filter($enabled, 'is_string'));
+
+        // keep only layouts that still exist
+        $choices = FieldGroups::getLayoutChoicesFromJson();
+        if (!empty($choices)) {
+            $enabled = array_values(array_filter(
+                $enabled,
+                static fn(string $name): bool => array_key_exists($name, $choices)
+            ));
+        }
+
+        return $enabled;
+    }
+
+    public static function getEnabledFieldsForPostType(string $postType): array
+    {
+        $opt = get_option(self::OPTION, []);
+        $map = is_array($opt) ? ($opt['cb_fields_by_post_type'] ?? []) : [];
+        $map = is_array($map) ? $map : [];
+
+        $fields = $map[$postType] ?? [];
         $fields = is_array($fields) ? $fields : [];
 
-        echo '<div class="z-cb-enabled-fields" data-z-cb-enabled-fields="1">';
+        return [
+            'content__lead' => !empty($fields['content__lead']) ? 1 : 0,
+        ];
+    }
 
-        printf(
-            '<input type="hidden" name="%s[cb_enabled_fields][content__lead]" value="0" />',
-            esc_attr(self::OPTION)
-        );
-
-        echo '<div class="z-cb-enabled-layouts__list content-lead">';
-
-        printf('<div class="z-cb-group__header"><h3 class="z-cb-group__title">Content Lead</h3></div>');
-
-        $checked = !empty($fields['content__lead']) ? 'checked' : '';
-        printf(
-            '<div class="z-cb-enabled-layouts__item">
-        <span>%s</span>
-        <input type="checkbox"
-               name="%s[cb_enabled_fields][content__lead]"
-               id="content__lead"
-               value="1" %s />
-        <label for="content__lead"></label>
-    </div>',
-            esc_html__('Lead', 'zavyn-blocks'),
-            esc_attr(self::OPTION),
-            $checked
-        );
-
-        echo '</div>';
-        echo '</div>';
+    public static function isEnabledForPostType(string $postType): bool
+    {
+        return in_array($postType, self::getEnabledPostTypes(), true);
     }
 }

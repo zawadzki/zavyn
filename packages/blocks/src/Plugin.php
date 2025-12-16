@@ -137,9 +137,14 @@ final class Plugin
         $allowed = ['post.php', 'post-new.php'];
         if (!in_array($hook, $allowed, true)) return;
 
-        $opt = get_option(ContentBuilderSettings::OPTION, []);
-        $fields = $opt['cb_enabled_fields'] ?? [];
-        $fields = is_array($fields) ? $fields : [];
+        $postType = '';
+        if (!empty($_GET['post_type'])) {
+            $postType = sanitize_key((string) $_GET['post_type']);
+        } elseif (!empty($_GET['post'])) {
+            $postType = get_post_type((int) $_GET['post']) ?: '';
+        }
+
+        $fields = $postType ? ContentBuilderSettings::getEnabledFieldsForPostType($postType) : [];
 
         wp_enqueue_script(
             'zavyn-blocks-cb-editor',
@@ -150,7 +155,8 @@ final class Plugin
         );
 
         wp_localize_script('zavyn-blocks-cb-editor', 'ZavynBlocksCB', [
-            'enabledFields' => $fields,
+            'postType'       => $postType,
+            'enabledFields'  => $fields,
         ]);
     }
 

@@ -25,10 +25,18 @@ final class ContentBuilderShortcode
             return '';
         }
 
+        $pt = get_post_type($id) ?: '';
+        if ($pt && !\Zavyn\Blocks\Settings\ContentBuilderSettings::isEnabledForPostType($pt)) {
+            return '';
+        }
+
+        $settings = get_option(\Zavyn\Blocks\Settings\ContentBuilderSettings::OPTION, []);
+        $settingsHash = md5(wp_json_encode($settings) ?: '');
+
         // Cache key
         $modified = (string) get_post_modified_time('U', true, $id);
         $attsHash = md5(wp_json_encode($atts) ?: '');
-        $cacheKey = "zavyn_blocks:content_builder:{$id}:{$modified}:{$attsHash}";
+        $cacheKey = "zavyn_blocks:content_builder:{$id}:{$modified}:{$attsHash}:{$pt}:{$settingsHash}";
         $cacheGrp = 'zavyn_blocks';
 
         $cached = wp_cache_get($cacheKey, $cacheGrp);
