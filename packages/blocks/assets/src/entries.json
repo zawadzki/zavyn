@@ -1,0 +1,5 @@
+{
+  "dist/js/content-builder-settings.js": "js/admin/content-builder-settings.ts",
+  "dist/css/content-builder-settings.css": "css/admin/content-builder-settings.css",
+  "dist/js/content-builder-editor.js": "js/admin/content-builder-editor.ts"
+}

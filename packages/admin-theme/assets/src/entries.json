@@ -1,0 +1,11 @@
+{
+  "dist/js/accent-settings.js": "js/settings/accent-settings.ts",
+  "dist/css/base.css": "css/base.css",
+  "dist/css/wp-admin.css": "css/wp-admin.css",
+  "dist/css/wp-login.css": "css/wp-login.css",
+  "dist/css/wp-editor.css": "css/wp-editor.css",
+  "dist/css/wp-tinymce.css": "css/wp-tinymce.css",
+  "dist/css/wp-modal.css": "css/wp-modal.css",
+  "dist/css/wp-admin-bar.css": "css/wp-admin-bar.css",
+  "dist/css/acf-theme.css": "css/acf-theme.css"
+}

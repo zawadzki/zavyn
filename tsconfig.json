@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    /* Language level */
+    "target": "ES2017",
+    "lib": ["DOM", "ES2015", "ES2017"],
+
+    /* Module system (bundler handles output) */
+    "module": "ESNext",
+    "moduleResolution": "Node",
+
+    /* Quality of life */
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Editor friendliness */
+    "noEmit": true
+  },
+  "include": [
+    "packages/**/*",
+    "assets/**/*"
+  ]
+}

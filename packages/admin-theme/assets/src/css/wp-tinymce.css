@@ -1,0 +1,176 @@
+@charset "UTF-8";
+
+/* TinyMCE Base Styles */
+#tinymce {
+    max-width: 100%;
+    position: relative;
+    color: var(--latte-text);
+    margin: 0;
+    padding: 0 10px !important;
+    background: transparent;
+    font-size: 20px;
+}
+
+/* Text Selection */
+textarea.wp-editor-area ::selection,
+#tinymce ::selection {
+    color: var(--latte-base);
+    background-color: var(--latte-text);
+}
+
+/* Blockquotes */
+#tinymce blockquote {
+    margin: 0;
+    width: 100%;
+    padding: 30px 0;
+    border-radius: 0;
+    position: relative;
+    z-index: 1;
+}
+
+#tinymce blockquote p {
+    border: 1px solid var(--latte-surface1);
+    background-color: var(--latte-base);
+    padding: 25px 35px 25px 80px;
+    color: var(--latte-text);
+    position: relative;
+    line-height: 30px;
+    border-radius: 0;
+    width: auto;
+    opacity: 1;
+}
+
+#tinymce blockquote p:before {
+    content: '"';
+    display: block;
+    font-size: 100px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--latte-text);
+    line-height: 1;
+    font-variant: normal;
+    text-transform: none;
+}
+
+#tinymce blockquote p em {
+    font-size: 80%;
+    display: block;
+    margin-top: 15px;
+    text-align: right;
+    color: var(--latte-text);
+    font-weight: 400;
+}
+
+/* Lists */
+#tinymce ol,
+#tinymce ul {
+    padding: 20px 0 20px 20px;
+    list-style-position: outside;
+    color: var(--latte-text);
+    font-weight: 400;
+    line-height: 30px;
+    position: relative;
+    font-size: 20px;
+    z-index: 1;
+    margin: 0;
+}
+
+#tinymce ol li,
+#tinymce ul li {
+    line-height: 30px;
+}
+
+/* Headings */
+#tinymce h1,
+#tinymce h2,
+#tinymce h3,
+#tinymce h4,
+#tinymce h5,
+#tinymce h6 {
+    width: 100%;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--latte-text);
+    position: relative;
+    z-index: 1;
+    margin-block-start: 1.5em;
+    margin-block-end: 1.5em;
+}
+
+/* H1 Warning Style */
+#tinymce h1 {
+    color: var(--latte-red);
+    position: relative;
+}
+
+#tinymce h1:after {
+    color: #e33147;
+    content: "Na stronie może znajdywać się tylko jeden nagłówek H1, proszę wybrać coś z przedziału H2-H6";
+    font-weight: 400;
+    font-size: 11px;
+    background-color: color-mix(in oklab, var(--latte-red) 20%, white);
+    border: 1px solid var(--latte-red);
+    display: inline-block;
+    position: absolute;
+    padding: 5px 10px;
+    bottom: 0;
+    left: 0;
+}
+
+#tinymce h1::selection,
+#tinymce h1[data-mce-selected] {
+    color: var(--latte-base);
+    background-color: color-mix(in oklab, var(--latte-red) 20%, white);
+}
+
+/* Heading Sizes */
+#tinymce h2 {
+    font-size: 30px;
+}
+
+#tinymce h3 {
+    font-size: 26px;
+}
+
+#tinymce h4 {
+    font-size: 24px;
+}
+
+#tinymce h5 {
+    font-size: 22px;
+}
+
+#tinymce h6 {
+    font-size: 20px;
+}
+
+/* Paragraphs */
+#tinymce p {
+    margin: 0;
+    width: 100%;
+    font-size: 18px;
+    padding: 20px 0;
+    line-height: 1.35;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+}
+
+/* Links */
+#tinymce a {
+    color: var(--latte-text);
+}
+
+#tinymce a[data-mce-selected] {
+    background-color: var(--latte-base);
+    box-shadow: 0 0 0 1px var(--latte-accent);
+}
+
+/* Editor Switch Focus */
+.wp-switch-editor:focus {
+    box-shadow: 0 0 0 2px var(--latte-accent) !important;
+    color: var(--latte-text) !important;
+}

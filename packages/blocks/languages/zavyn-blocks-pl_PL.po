@@ -1,0 +1,221 @@
+# Copyright (C) 2025 Zawdam
+# This file is distributed under the same license as the Zavyn Blocks plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Zavyn Blocks 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blocks\n"
+"POT-Creation-Date: 2025-12-16T00:56:15+00:00\n"
+"PO-Revision-Date: 2025-12-16 02:26+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.8\n"
+"X-Domain: zavyn-blocks\n"
+
+#. Plugin Name of the plugin
+#: zavyn-blocks.php
+msgid "Zavyn Blocks"
+msgstr "Zavyn Blocks"
+
+#. Description of the plugin
+#: zavyn-blocks.php
+msgid "ACF-powered content builder module for Zavyn."
+msgstr "Moduł do tworzenia treści dla Zavyn oparty na technologii ACF."
+
+#. Author of the plugin
+#: zavyn-blocks.php
+msgid "Zawdam"
+msgstr "Zawdam"
+
+#: src/Cpt/NewsPostType.php:28
+msgctxt "Post type general name"
+msgid "News"
+msgstr "News"
+
+#: src/Cpt/NewsPostType.php:29
+msgctxt "Post type singular name"
+msgid "News item"
+msgstr "News"
+
+#: src/Cpt/NewsPostType.php:30
+msgctxt "Admin Menu text"
+msgid "News"
+msgstr "News"
+
+#: src/Cpt/NewsPostType.php:31
+msgctxt "Add New on Toolbar"
+msgid "News item"
+msgstr "News"
+
+#: src/Cpt/NewsPostType.php:32 src/Cpt/NewsPostType.php:33
+msgid "Add news"
+msgstr "Dodaj post"
+
+#: src/Cpt/NewsPostType.php:34
+msgid "New news"
+msgstr "Nowy post"
+
+#: src/Cpt/NewsPostType.php:35
+msgid "Edit news"
+msgstr "Edytuj post"
+
+#: src/Cpt/NewsPostType.php:36
+msgid "View news"
+msgstr "Zobacz post"
+
+#: src/Cpt/NewsPostType.php:37
+msgid "All news"
+msgstr "Wszystkie posty"
+
+#: src/Cpt/NewsPostType.php:85
+msgid "News Archive"
+msgstr "Zbiorcza newsów"
+
+#: src/Cpt/NewsPostType.php:86
+msgid "Archive settings"
+msgstr "Strona zbiorcza"
+
+#: src/I18n/Strings.php:15
+msgid "Content Builder"
+msgstr "Content Builder"
+
+#: src/I18n/Strings.php:16
+msgid "Add block"
+msgstr "Dodaj blok"
+
+#: src/I18n/Strings.php:18
+msgid "Heading"
+msgstr "Nagłówek"
+
+#: src/I18n/Strings.php:19
+msgid "Text"
+msgstr "Treść"
+
+#: src/I18n/Strings.php:20
+msgid "Quote"
+msgstr "Cytat"
+
+#: src/I18n/Strings.php:21
+msgid "Links"
+msgstr "Linki"
+
+#: src/I18n/Strings.php:22
+msgid "Files"
+msgstr "Pliki"
+
+#: src/I18n/Strings.php:23
+msgid "Photos"
+msgstr "Fotografie"
+
+#: src/I18n/Strings.php:24
+msgid "Gallery"
+msgstr "Galeria"
+
+#: src/I18n/Strings.php:25
+msgid "Slider"
+msgstr "Slajder"
+
+#: src/I18n/Strings.php:26
+msgid "Logos"
+msgstr "Logotypy"
+
+#: src/I18n/Strings.php:27
+msgid "YouTube"
+msgstr "YouTube"
+
+#: src/I18n/Strings.php:28
+msgid "Separator"
+msgstr "Separator"
+
+#: src/I18n/Strings.php:29
+msgid "Accordion"
+msgstr "Akordeon"
+
+#: src/I18n/Strings.php:31
+msgid "Layout used to display rich text blocks."
+msgstr "Układ wykorzystywany do wyświetlania złożonych bloków tekstowych."
+
+#: src/I18n/Strings.php:32
+msgid "Used as a subtitle for the <strong>Text</strong> block."
+msgstr "Układ wykorzystywany jako podtytuł dla <strong>Treść</strong>."
+
+#: src/I18n/Strings.php:33
+msgid "Layout used for internal or external links."
+msgstr "Układ wykorzystywany jako odnośniki wewnętrzne lub zewnętrzne."
+
+#: src/I18n/Strings.php:34
+msgid "Add link"
+msgstr "Dodaj link"
+
+#: src/I18n/Strings.php:35
+msgid "Layout used to attach downloadable files (.pdf, .doc, etc.)."
+msgstr "Układ wykorzystywany do załączania plików z możliwością pobrania (.pdf, .doc itp.)."
+
+#: src/I18n/Strings.php:36
+msgid "Add file"
+msgstr "Dodaj plik"
+
+#: src/I18n/Strings.php:37
+msgid ""
+"Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
+msgstr "Układ wykorzystywany do wyświetlania 1-2 zdjęć, powyżej zaleca się korzystać z <strong>Galeria</strong>."
+
+#: src/I18n/Strings.php:38
+msgid "Add photo"
+msgstr "Dodaj fotografię"
+
+#: src/I18n/Strings.php:39
+msgid ""
+"Layout used to display more than 2 photos (best with an <strong>even</"
+"strong> number of photos)."
+msgstr ""
+"Układ wykorzystywany do wyświetlania więcej niż 2 zdjęć. (Na"
+"jlepiej prezentuje się <strong>parzysta</strong> liczba zdjęć)."
+
+#: src/I18n/Strings.php:40
+msgid "Show navigation arrows"
+msgstr "Wyświetlaj strzałki do nawigacji"
+
+#: src/I18n/Strings.php:41
+msgid "Show navigation dots"
+msgstr "Wyświetlaj kropki do nawigacji"
+
+#: src/I18n/Strings.php:42
+msgid ""
+"Layout used to display YouTube videos. Provide the video <strong>ID</strong> "
+"(e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
+msgstr ""
+"Układ wykorzystywany do wyświetlania filmów zamieszczonych w se"
+"rwisie YouTube, należy podać <strong>ID</strong> filmu (np. "
+"https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
+
+#: src/I18n/Strings.php:43
+msgid "Helps separate blocks to improve content readability."
+msgstr "Pomaga oddzielić bloki, poprawiając czytelność treści."
+
+#: src/I18n/Strings.php:44
+msgid "Add another item"
+msgstr "Dodaj kolejny element"
+
+#: src/I18n/Strings.php:45
+msgid "Lead"
+msgstr "Zajawka"
+
+#: src/I18n/Strings.php:46
+msgid ""
+"A short text encouraging the user to visit the <strong>Post</strong>/"
+"<strong>Page</strong>."
+msgstr ""
+"Krótki tekst zachęcający do odwiedzenia <strong>Wpisu</strong>/"
+"<strong>Strony</strong>."
+
+#: src/Plugin.php:101
+msgid "Zavyn Blocks requires Advanced Custom Fields or Secure Custom Fields."
+msgstr "Zavyn Blocks wymaga Advanced Custom Fields lub Secure Custom Fields."
+
+#: zavyn-blocks.php:22
+msgid "Zavyn Blocks requires Zavyn Core to be active."
+msgstr "Zavyn Blocks wymaga Zavyn Core."

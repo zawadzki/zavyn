@@ -1,0 +1,16 @@
+{
+  "name": "zavyn/admin-theme",
+  "type": "wordpress-muplugin",
+  "autoload": {
+    "psr-4": {
+      "Zavyn\\AdminTheme\\": "src/"
+    }
+  },
+  "extra": {
+    "installer-name": "zavyn-admin-theme"
+  },
+  "require": {
+    "php": ">=8.1",
+    "zavyn/core": "*"
+  }
+}

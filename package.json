@@ -1,0 +1,14 @@
+{
+  "name": "zavyn",
+  "private": true,
+  "packageManager": "pnpm@9",
+  "scripts": {
+    "build": "node packages/core/build/esbuild.mjs",
+    "watch": "node packages/core/build/esbuild.mjs --watch"
+  },
+  "devDependencies": {
+    "chokidar": "^5.0.0",
+    "esbuild": "^0.27.1",
+    "typescript": "^5.9.3"
+  }
+}

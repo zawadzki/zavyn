@@ -1,0 +1,95 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "0dbae8abcc86346f7e1381e0d08f0643",
+    "packages": [
+        {
+            "name": "zavyn/admin-theme",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/admin-theme",
+                "reference": "b4349b316f871686f6ce6a2094b58a0fcb497c72"
+            },
+            "require": {
+                "php": ">=8.1",
+                "zavyn/core": "*"
+            },
+            "type": "wordpress-muplugin",
+            "extra": {
+                "installer-name": "zavyn-admin-theme"
+            },
+            "autoload": {
+                "psr-4": {
+                    "Zavyn\\AdminTheme\\": "src/"
+                }
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "zavyn/blocks",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/blocks",
+                "reference": "d05bf2973aa431793060e17e36c3b7ad1b2d9a1e"
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "type": "wordpress-plugin",
+            "extra": {
+                "installer-name": "zavyn-blocks"
+            },
+            "autoload": {
+                "psr-4": {
+                    "Zavyn\\Blocks\\": "src/"
+                }
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "zavyn/core",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/core",
+                "reference": "322aa4cb92b542981470a689603800fd02e94a41"
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "type": "wordpress-muplugin",
+            "extra": {
+                "installer-name": "zavyn-core"
+            },
+            "autoload": {
+                "psr-4": {
+                    "Zavyn\\Core\\": "src/"
+                }
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "dev",
+    "stability-flags": {},
+    "prefer-stable": true,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
+}
