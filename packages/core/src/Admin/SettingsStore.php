@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin;
 
-final class Settings
+final class SettingsStore
 {
     public static function register(): void
     {

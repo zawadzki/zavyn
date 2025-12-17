@@ -387,3 +387,44 @@
 .z-user-chip:nth-child(2n+2) {
   background-color: var(--latte-crust);
 }
+
+.z-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--latte-surface1);
+  background: var(--latte-mantle);
+  width: calc(100% - 3px);
+  margin-left: -1px;
+  padding-left: 5px;
+}
+
+.z-tab {
+  appearance: none;
+  color: var(--latte-subtext0);
+  background: var(--latte-surface0);
+  padding: 10px;
+  border: 1px solid var(--latte-surface1);
+  cursor: pointer;
+  margin-top: 5px;
+  position: relative;
+  top: 1px;
+  backface-visibility: hidden;
+}
+
+.z-tab:not(:last-child) {
+  margin-right: 5px;
+}
+
+.z-tab.is-active {
+  color: var(--latte-text);
+  background: var(--latte-base);
+  border-bottom-color: transparent;
+}
+
+.z-tab:hover:not(.is-active) {
+  background: var(--latte-mantle);
+  border-color: var(--latte-surface1);
+}
+
+.z-panel[hidden] {
+  display: none !important;
+}

@@ -19,13 +19,21 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+use Zavyn\Core\App;
+
 // -----------------------------------------------------------------------------
 // Constants
 // -----------------------------------------------------------------------------
-define('ZAVYN_CORE_VERSION', '0.1.0');
-define('ZAVYN_CORE_FILE', __FILE__);
-define('ZAVYN_CORE_DIR', plugin_dir_path(__FILE__));
-define('ZAVYN_CORE_URL', content_url('mu-plugins/zavyn-core/'));
+const ZAVYN_CORE_VERSION = '0.1.0';
+const ZAVYN_CORE_FILE = __FILE__;
+
+if (!defined('ZAVYN_CORE_DIR')) {
+    define('ZAVYN_CORE_DIR', __DIR__);
+}
+
+if (!defined('ZAVYN_CORE_URL')) {
+    define('ZAVYN_CORE_URL', content_url('mu-plugins/zavyn-core/'));
+}
 
 // -----------------------------------------------------------------------------
 // Composer autoload
@@ -56,7 +64,7 @@ if (is_readable($autoload)) {
 // Minimal compatibility checks
 // -----------------------------------------------------------------------------
 add_action('plugins_loaded', static function () {
-    // PHP requirement check (plugin header is advisory; enforce here too)
+    // PHP requirement check
     if (version_compare(PHP_VERSION, '8.1.0', '<')) {
         add_action('admin_notices', static function () {
             echo '<div class="notice notice-error"><p>';
@@ -71,8 +79,8 @@ add_action('plugins_loaded', static function () {
     load_plugin_textdomain('zavyn-core', false, dirname(plugin_basename(ZAVYN_CORE_FILE)).'/languages');
 
     // Boot the framework
-    if (class_exists(\Zavyn\Core\App::class)) {
-        \Zavyn\Core\App::boot();
+    if (class_exists(App::class)) {
+        App::boot();
 
         return;
     }

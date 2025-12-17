@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\Core;
 
-use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\Asset;
 
 final class Setup
@@ -28,6 +27,14 @@ final class Setup
         wp_enqueue_script(
             'zavyn-core-security-settings',
             self::asset('assets/dist/js/security-settings.js'),
+            [],
+            defined('ZAVYN_CORE_VERSION') ? ZAVYN_CORE_VERSION : null,
+            true
+        );
+
+        wp_enqueue_script(
+            'zavyn-core-settings-hub',
+            self::asset('assets/dist/js/settings-hub.js'),
             [],
             defined('ZAVYN_CORE_VERSION') ? ZAVYN_CORE_VERSION : null,
             true

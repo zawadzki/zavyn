@@ -14,6 +14,7 @@ final class ContentBuilderSettings
     public static function register(): void
     {
         add_action('admin_init', [self::class, 'registerSettings']);
+        add_filter('zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
         add_action('zavyn/admin/settings/panels', [self::class, 'renderPanel'], 20);
     }
 
@@ -61,9 +62,18 @@ final class ContentBuilderSettings
         );
     }
 
+    public static function registerTab(array $tabs): array
+    {
+        $tabs['content-builder'] = [
+            'label' => esc_html__('Content Builder', 'zavyn-blocks'),
+            'panel' => 'zavyn-panel-blocks',
+        ];
+        return $tabs;
+    }
+
     public static function renderPanel(): void
     {
-        echo '<section id="zavyn-panel-blocks" class="z-settings-panel">';
+        echo '<section id="zavyn-panel-blocks" class="z-settings-panel" role="tabpanel" tabindex="0">';
         echo '<div class="z-settings-sections" id="zavyn-settings-sections--blocks">';
 
         echo '<form method="post" action="options.php">';

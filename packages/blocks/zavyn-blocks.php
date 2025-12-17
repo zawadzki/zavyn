@@ -20,8 +20,6 @@ if (!defined('ZAVYN_BLOCKS_FILE')) {
 
 if (!defined('ZAVYN_BLOCKS_DIR')) {
     define('ZAVYN_BLOCKS_DIR', plugin_dir_path(__FILE__));
-    add_filter('acf/settings/load_json', ['Zavyn\\Blocks\\Acf\\FieldGroups', 'addJsonLoadPaths']);
-    add_filter('acf/settings/save_json', ['Zavyn\\Blocks\\Acf\\FieldGroups', 'setJsonSavePath']);
 }
 
 if (!defined('ZAVYN_BLOCKS_VERSION')) {
@@ -35,7 +33,7 @@ if (!defined('ZAVYN_BLOCKS_URL')) {
 $defer = static function (): void {
     // If Core still isn't loaded, show notice
     if (!defined('ZAVYN_CORE_VERSION')) {
-        add_action('admin_notices', static function () {
+        add_action('admin_notices', static function (): void {
             echo '<div class="notice notice-error"><p>';
             echo esc_html__('Zavyn Blocks requires Zavyn Core to be active.', 'zavyn-blocks');
             echo '</p></div>';
@@ -43,15 +41,7 @@ $defer = static function (): void {
         return;
     }
 
-    add_action('plugins_loaded', static function () {
-        load_plugin_textdomain(
-            'zavyn-blocks',
-            false,
-            dirname(plugin_basename(ZAVYN_BLOCKS_FILE)) . '/languages'
-        );
-    }, 1);
-
-    add_action('zavyn/core/init', static function () {
+    add_action('zavyn/core/init', static function (): void {
         \Zavyn\Blocks\Plugin::boot();
     });
 };

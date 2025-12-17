@@ -5,7 +5,7 @@ namespace Zavyn\Core;
 
 use Zavyn\Core\Install\Defaults;
 use Zavyn\Core\Admin\Menu;
-use Zavyn\Core\Admin\Settings;
+use Zavyn\Core\Admin\SettingsStore;
 use Zavyn\Core\Admin\Ajax\UserSearch;
 use Zavyn\Core\Admin\Settings\SecuritySettings;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
@@ -42,7 +42,7 @@ final class App
         if (is_admin()) {
             add_action('zavyn/core/init', [UserSearch::class, 'register'], 1);
             add_action('zavyn/core/init', [Setup::class, 'register'], 1);
-            add_action('zavyn/core/init', [Settings::class, 'register'], 1);
+            add_action('zavyn/core/init', [SettingsStore::class, 'register'], 1);
             add_action('zavyn/core/init', [Menu::class, 'register'], 1);
             add_action('zavyn/core/init', [IntegrityNotices::class, 'register'], 1);
         }

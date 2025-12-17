@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace Zavyn\Blocks\Acf;
+
 use Zavyn\Blocks\Settings\ContentBuilderSettings;
 
 final class FieldGroups
@@ -11,8 +12,15 @@ final class FieldGroups
 
     public static function register(): void
     {
+        // ACF JSON paths
+        add_filter('acf/settings/load_json', [self::class, 'addJsonLoadPaths']);
+        add_filter('acf/settings/save_json', [self::class, 'setJsonSavePath']);
+
+        // Group location + rule matching
         add_filter('acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999);
         add_filter('acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
+
+        // Filter layouts shown inside the flexible field
         add_filter('acf/load_field/name=' . self::FLEX_FIELD_NAME, [self::class, 'filterFlexibleLayouts']);
     }
 
@@ -23,9 +31,9 @@ final class FieldGroups
             return $field;
         }
 
-        $enabled = \Zavyn\Blocks\Settings\ContentBuilderSettings::getEnabledLayoutsForPostType($postType);
+        $enabled = ContentBuilderSettings::getEnabledLayoutsForPostType($postType);
 
-        // if empty => hide all layouts (or return $field to show all; your choice)
+        // if empty => hide all layouts
         if (empty($enabled)) {
             $field['layouts'] = [];
             return $field;
@@ -63,12 +71,15 @@ final class FieldGroups
     }
 
     /**
-     * Used by renderer too so disabled blocks
-     * won't output even if saved earlier
+     * Intended for frontend renderer:
+     * prevents rendering disabled layouts
+     * even if they exist in saved content.
+     *
+     * @todo Wire into ContentBuilder renderer
      */
     public static function getEnabledLayouts(): array
     {
-        $opt = get_option(\Zavyn\Blocks\Settings\ContentBuilderSettings::OPTION, []);
+        $opt = get_option(ContentBuilderSettings::OPTION, []);
         $enabled = is_array($opt) ? ($opt['cb_layouts_by_post_type'] ?? []) : [];
 
         if (!is_array($enabled)) {
@@ -95,9 +106,7 @@ final class FieldGroups
 
     public static function applyContentBuilderLocation(array $group): array
     {
-        $targetKey = 'group_5ee6ab4ba9c70';
-
-        if (($group['key'] ?? '') !== $targetKey) {
+        if (($group['key'] ?? '') !== self::GROUP_KEY) {
             return $group;
         }
 
@@ -110,13 +119,11 @@ final class FieldGroups
 
         // location = OR groups, each group is AND rules
         $group['location'] = array_map(
-            static fn(string $pt) => [
-                [
-                    'param' => 'post_type',
-                    'operator' => '==',
-                    'value' => $pt,
-                ],
-            ],
+            static fn(string $pt) => [[
+                'param' => 'post_type',
+                'operator' => '==',
+                'value' => $pt,
+            ]],
             $enabled
         );
 

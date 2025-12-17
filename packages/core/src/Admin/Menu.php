@@ -9,18 +9,12 @@ final class Menu
 
     public static function register(): void
     {
-        // Needs to run in admin only
         add_action('admin_menu', [self::class, 'addParentMenu'], 9);
     }
 
     public static function addParentMenu(): void
     {
-        if (!is_admin()) {
-            return;
-        }
-
-        // Admins only
-        if (!current_user_can('administrator')) {
+        if (!is_admin() || !current_user_can('administrator')) {
             return;
         }
 
@@ -29,36 +23,21 @@ final class Menu
             __('Zavyn', 'zavyn-core'),
             'administrator',
             self::PARENT_SLUG,
-            [self::class, 'renderHub'],
+            [SettingsHub::class, 'render'],
             'dashicons-admin-generic',
             999
         );
 
         add_submenu_page(
             self::PARENT_SLUG,
-            __('Settings', 'zavyn-core'),
-            __('Settings', 'zavyn-core'),
+            __('SettingsStore', 'zavyn-core'),
+            __('SettingsStore', 'zavyn-core'),
             'administrator',
             self::PARENT_SLUG,
-            [self::class, 'renderHub'],
+            [SettingsHub::class, 'render'],
             0
         );
 
         do_action('zavyn/admin/menu', self::PARENT_SLUG);
-    }
-
-    public static function renderHub(): void
-    {
-        if (!current_user_can('administrator')) {
-            return;
-        }
-
-        echo '<div class="z-wrap">';
-        echo '<div class="z-wrap-header">';
-        echo '<h1 class="z-title"><i class="z-icon z-icon-zavyn"></i><span>' . esc_html__('Zavyn', 'zavyn-core') . '</span></h1>';
-        echo '<p class="z-settings-description">' . esc_html__('Zavyn &mdash; Settings hub', 'zavyn-core') . '</p>';
-        echo '</div>';
-        do_action('zavyn/admin/settings/panels');
-        echo '</div>';
     }
 }

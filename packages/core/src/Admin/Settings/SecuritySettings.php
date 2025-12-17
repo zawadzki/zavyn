@@ -145,7 +145,7 @@ final class SecuritySettings
 
     public static function renderPanel(): void
     {
-        echo '<section id="zavyn-panel-security" class="z-settings-panel">';
+        echo '<section id="zavyn-panel-security" class="z-settings-panel" role="tabpanel" tabindex="0">';
         echo '<div id="zavyn-settings-sections--security" class="z-settings-sections">';
         echo '<form method="post" action="options.php">';
 

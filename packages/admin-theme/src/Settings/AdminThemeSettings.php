@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\AdminTheme\Settings;
 
 use Zavyn\Core\Admin\Screen;
-use Zavyn\AdminTheme\Setup;
+use Zavyn\AdminTheme\Support\Assets;
 
 final class AdminThemeSettings
 {
@@ -26,6 +26,7 @@ final class AdminThemeSettings
     {
         add_action('admin_init', [self::class, 'registerSettings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20);
+        add_filter('zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
         add_action('zavyn/admin/settings/panels', [self::class, 'renderPanel'], 10);
     }
 
@@ -78,9 +79,18 @@ final class AdminThemeSettings
         );
     }
 
+    public static function registerTab(array $tabs): array
+    {
+        $tabs['admin-theme'] = [
+            'label' => esc_html__('Admin theme', self::TD),
+            'panel' => 'zavyn-panel-admin-theme',
+        ];
+        return $tabs;
+    }
+
     public static function renderPanel(): void
     {
-        echo '<section id="zavyn-panel-admin-theme" class="z-settings-panel">';
+        echo '<section id="zavyn-panel-admin-theme" class="z-panel z-settings-panel" role="tabpanel" tabindex="0">';
         echo '<div id="zavyn-settings-sections--admin-theme" class="z-settings-sections">';
         echo '<form method="post" action="options.php">';
 
@@ -232,18 +242,18 @@ final class AdminThemeSettings
 
         wp_enqueue_script(
             'zavyn-admin-theme-accent-settings',
-            Setup::assetPublic('assets/dist/js/accent-settings.js'),
+            Assets::url('assets/dist/js/accent-settings.js'),
             ['wp-color-picker', 'jquery'],
-            ZAVYN_ADMIN_THEME_VERSION,
+            null,
             true
         );
 
         wp_enqueue_media();
         wp_enqueue_script(
             'zavyn-admin-theme-media-settings',
-            Setup::assetPublic('assets/dist/js/media-settings.js'),
+            Assets::url('assets/dist/js/media-settings.js'),
             ['jquery', 'media-editor'],
-            ZAVYN_ADMIN_THEME_VERSION,
+            null,
             true
         );
     }
