@@ -21,7 +21,7 @@ body.login .language-switcher {
 #login h1 a,
 .login h1 a {
     margin-bottom: 0;
-    background: transparent url("../images/logo.svg") center no-repeat !important;
+    background: transparent var(--z-login-logo) center no-repeat !important;
     background-size: contain !important;
     border-radius: 0;
     height: 30px !important;

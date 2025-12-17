@@ -154,6 +154,10 @@ a:focus .plugin-icon,
     box-shadow: 0 0 0 1px var(--latte-base), 0 0 0 3px var(--latte-accent);
 }
 
+.wp-core-ui .button-link:focus {
+  box-shadow: 0 0 0 1px var(--latte-base), 0 0 0 3px var(--latte-accent);
+}
+
 .wrap .page-title-action:focus {
     border-color: var(--latte-accent);
     box-shadow: 0 0 0 1px var(--latte-accent);
@@ -1018,4 +1022,33 @@ a#remove-post-thumbnail,
   text-transform: none;
   line-height: 1;
   content: var(--icon-zavyn);
+}
+
+
+.z-media-field > div {
+  border-radius: 3px;
+  background-color: #fff;
+  border: 1px solid var(--latte-surface1);
+  color: var(--latte-text);
+  padding: 8px;
+
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.z-media-preview {
+  width: 100%;
+  min-height:32px;
+}
+
+.z-media-preview:empty {
+  display: none;
+}
+
+.z-media-preview img {
+  max-height:32px;
+  width:auto;
+  display:block;
 }

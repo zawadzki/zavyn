@@ -1,6 +1,9 @@
 {
   "dist/js/accent-settings.js": "js/settings/accent-settings.ts",
+  "dist/js/media-settings.js": "js/settings/media-settings.ts",
+  "dist/js/acf-wysiwyg-counter.js": "js/admin/acf-wysiwyg-counter.ts",
   "dist/css/base.css": "css/base.css",
+  "dist/css/wp-zavyn.css": "css/wp-zavyn.css",
   "dist/css/wp-admin.css": "css/wp-admin.css",
   "dist/css/wp-login.css": "css/wp-login.css",
   "dist/css/wp-editor.css": "css/wp-editor.css",

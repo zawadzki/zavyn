@@ -111,13 +111,6 @@ final class Plugin
         $page = $_GET['page'] ?? '';
         if ($page !== \Zavyn\Core\Admin\Menu::PARENT_SLUG) return; // 'zavyn'
 
-        wp_enqueue_style(
-            'zavyn-blocks-cb-settings',
-            trailingslashit(ZAVYN_BLOCKS_URL) . 'assets/dist/css/content-builder-settings.css',
-            [],
-            ZAVYN_BLOCKS_VERSION
-        );
-
         wp_enqueue_script(
             'zavyn-blocks-cb-settings',
             trailingslashit(ZAVYN_BLOCKS_URL) . 'assets/dist/js/content-builder-settings.js',
