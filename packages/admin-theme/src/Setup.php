@@ -45,6 +45,8 @@ final class Setup
 
         add_filter('tiny_mce_before_init', [self::class, 'tinyMceInit']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueueAcfWysiwygCounter'], 35);
+
+        add_action('admin_menu', [self::class, 'adminMenuCleanup']);
     }
 
     public static function loadTextdomain(): void
@@ -239,6 +241,16 @@ final class Setup
             $deps,
             ZAVYN_ADMIN_THEME_VERSION
         );
+    }
+
+    public static function adminMenuCleanup(): void
+    {
+        remove_submenu_page( 'themes.php', 'site-editor.php?p=/pattern');
+
+        remove_submenu_page( 'themes.php', 'site-editor.php?path=/patterns');
+        remove_submenu_page( 'themes.php', 'edit.php?post_type=wp_block');
+
+        remove_action('admin_color_scheme_picker', 'admin_color_scheme_picker');
     }
 
     public static function leftAdminFooter(?string $text): string

@@ -26,7 +26,7 @@
     if (list.dataset.zGrouped === "1") return;
     list.dataset.zGrouped = "1";
 
-    const items = Array.from(list.querySelectorAll<HTMLElement>(".z-cb-enabled-layouts__item"));
+    const items = Array.from(list.querySelectorAll<HTMLElement>(".z-checkbox__item"));
     if (!items.length) return;
 
     const groups = new Map<string, { title: string; items: HTMLElement[] }>();

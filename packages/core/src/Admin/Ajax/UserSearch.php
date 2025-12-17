@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\Core\Admin\Ajax;
+
+final class UserSearch
+{
+    private const ACTION = 'zavyn_user_search';
+    private const NONCE  = 'zavyn_user_search';
+
+    public static function register(): void
+    {
+        add_action('wp_ajax_' . self::ACTION, [self::class, 'handle']);
+    }
+
+    public static function handle(): void
+    {
+        if (!current_user_can('administrator')) {
+            wp_send_json_error(['message' => 'Forbidden'], 403);
+        }
+
+        check_ajax_referer(self::NONCE, 'nonce');
+
+        $term = isset($_GET['term']) ? sanitize_text_field((string) $_GET['term']) : '';
+        if ($term === '' || strlen($term) < 2) {
+            wp_send_json_success([]);
+        }
+
+        $users = get_users([
+            'search'         => '*' . $term . '*',
+            'search_columns' => ['user_login', 'user_nicename', 'user_email', 'display_name'],
+            'number'         => 20,
+            'fields'         => ['ID', 'display_name', 'user_login', 'user_email'],
+        ]);
+
+        $out = [];
+        foreach ($users as $u) {
+            $out[] = [
+                'id'   => (int) $u->ID,
+                'text' => sprintf('%s (%s, %s)', $u->display_name, $u->user_login, $u->user_email),
+            ];
+        }
+
+        wp_send_json_success($out);
+    }
+}

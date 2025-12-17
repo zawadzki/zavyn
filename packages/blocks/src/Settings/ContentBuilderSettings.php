@@ -181,7 +181,7 @@ final class ContentBuilderSettings
 
             $checked = !empty($fieldsEnabled['content__lead']) ? 'checked' : '';
             printf(
-                '<div class="z-cb-enabled-layouts__item">
+                '<div class="z-checkbox__item">
                 <span>%s</span>
                 <input type="checkbox" name="%s[cb_fields_by_post_type][%s][content__lead]" id="cb_%s_content__lead" value="1" %s />
                 <label for="cb_%s_content__lead"></label>
@@ -205,7 +205,7 @@ final class ContentBuilderSettings
             foreach ($choices as $name => $layoutLabel) {
                 $checked = in_array((string) $name, $layoutsEnabled, true) ? 'checked' : '';
                 printf(
-                    '<div class="z-cb-enabled-layouts__item">
+                    '<div class="z-checkbox__item">
                     <span>%s</span>
                     <input type="checkbox"
                            name="%s[cb_layouts_by_post_type][%s][]"
@@ -259,7 +259,7 @@ final class ContentBuilderSettings
             $checked = in_array((string) $pt, $enabled, true) ? 'checked' : '';
 
             printf(
-                '<div class="z-cb-enabled-layouts__item">
+                '<div class="z-checkbox__item">
                 <span>%s <code>(%s)</code></span>
                 <input type="checkbox" name="%s[cb_enabled_post_types][]" id="zavyn_cb_pt_%s" value="%s" %s />
                 <label for="zavyn_cb_pt_%s"></label>

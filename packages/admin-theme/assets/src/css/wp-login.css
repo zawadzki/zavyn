@@ -62,6 +62,14 @@ body.login .language-switcher {
     border: 1px solid var(--latte-surface1);
     border-radius: 6px;
     text-align: center;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+#login .notice.notice-error {
+  background: color-mix(in oklab,var(--latte-red) 30%,white);
+  border-color: color-mix(in oklab,var(--latte-red) 50%,white);
+  color: var(--latte-red);
 }
 
 /* Form Inputs */
