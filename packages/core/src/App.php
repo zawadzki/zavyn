@@ -3,14 +3,18 @@ declare(strict_types=1);
 
 namespace Zavyn\Core;
 
+use Zavyn\Core\Install\Defaults;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Settings;
 use Zavyn\Core\Admin\Ajax\UserSearch;
-use Zavyn\Core\Wp\Gutenberg;
 use Zavyn\Core\Admin\Settings\SecuritySettings;
+use Zavyn\Core\Admin\Notices\IntegrityNotices;
+use Zavyn\Core\Wp\Gutenberg;
+use Zavyn\Core\Wp\Security\Security;
 use Zavyn\Core\Wp\Security\SvgUploads;
 use Zavyn\Core\Wp\Security\AuthPolicy;
 use Zavyn\Core\Wp\Security\Hardening;
+use Zavyn\Core\Wp\Security\UploadMimes;
 
 final class App
 {
@@ -29,23 +33,31 @@ final class App
 
     public static function init(): void
     {
-        if(is_admin()) {
-            add_action('zavyn/core/init', [SecuritySettings::class, 'register'], 1);
+        Defaults::register();
+
+        // Security settings
+        add_action('zavyn/core/init', [SecuritySettings::class, 'register'], 1);
+
+        // Admin-only systems
+        if (is_admin()) {
             add_action('zavyn/core/init', [UserSearch::class, 'register'], 1);
             add_action('zavyn/core/init', [Setup::class, 'register'], 1);
             add_action('zavyn/core/init', [Settings::class, 'register'], 1);
             add_action('zavyn/core/init', [Menu::class, 'register'], 1);
+            add_action('zavyn/core/init', [IntegrityNotices::class, 'register'], 1);
         }
 
+        // Security modules — gated by settings
+        add_action('zavyn/core/init', [Security::class, 'boot'], 1);
+
+        // Always-on core hardening
+        add_action('zavyn/core/init', [UploadMimes::class, 'register'], 1);
         add_action('zavyn/core/init', [SvgUploads::class, 'register'], 1);
         add_action('zavyn/core/init', [AuthPolicy::class, 'register'], 1);
         add_action('zavyn/core/init', [Hardening::class, 'register'], 1);
         add_action('zavyn/core/init', [Gutenberg::class, 'register'], 1);
 
-        /**
-         * Modules can hook here:
-         * add_action('zavyn/core/init', fn() => ... );
-         */
+        // Final dispatch point
         do_action('zavyn/core/init');
     }
 }

@@ -1,0 +1,41 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\Core\Admin\Notices;
+
+final class IntegrityNotices
+{
+    public static function register(): void
+    {
+        add_action('admin_notices', [self::class, 'render']);
+    }
+
+    public static function render(): void
+    {
+        if (!current_user_can('update_core')) {
+            return;
+        }
+
+        // WP outdated
+        $updates = get_core_updates();
+        $hasUpdate = is_array($updates) && isset($updates[0]) && !empty($updates[0]->response) && $updates[0]->response === 'upgrade';
+
+        if ($hasUpdate) {
+            echo '<div class="notice notice-warning"><p>';
+            echo '<strong>' . esc_html__('Zavyn Core:', 'zavyn-core') . '</strong> ';
+            echo esc_html__('WordPress core update is available.', 'zavyn-core');
+            echo '</p></div>';
+        }
+
+        // Debug on in production (Bedrock commonly uses WP_ENV)
+        $env = defined('WP_ENV') ? (string) WP_ENV : '';
+        $dbg = defined('WP_DEBUG') && WP_DEBUG;
+
+        if ($env === 'production' && $dbg) {
+            echo '<div class="notice notice-error"><p>';
+            echo '<strong>' . esc_html__('Zavyn Core:', 'zavyn-core') . '</strong> ';
+            echo esc_html__('WP_DEBUG is enabled in production.', 'zavyn-core');
+            echo '</p></div>';
+        }
+    }
+}

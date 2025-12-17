@@ -16,12 +16,18 @@ final class SecuritySettings
         'svg_allowed_users'   => [],
         'disable_xmlrpc'      => 1,
         'disable_email_login' => 1,
+        'login_throttle'      => 1,
+        'headers'             => 1,
+        'csp_report'          => 1,
+        'user_enumeration'    => 1,
     ];
 
     public static function register(): void
     {
-        add_action('admin_init', [self::class, 'registerSettings']);
-        add_action('zavyn/admin/settings/panels', [self::class, 'renderPanel'], 1);
+        if (is_admin()) {
+            add_action('admin_init', [self::class, 'registerSettings']);
+            add_action('zavyn/admin/settings/panels', [self::class, 'renderPanel'], 1);
+        }
     }
 
     public static function registerSettings(): void
@@ -87,6 +93,54 @@ final class SecuritySettings
                 'desc' => __('Forces login by username only.', self::TD),
             ]
         );
+
+        add_settings_field(
+            'login_throttle',
+            esc_html__('Login throttle', self::TD),
+            [self::class, 'renderToggleField'],
+            self::PAGE_SLUG,
+            'zavyn_security_section',
+            [
+                'key'  => 'login_throttle',
+                'desc' => __('Rate-limits login attempts to slow brute-force attacks.', self::TD),
+            ]
+        );
+
+        add_settings_field(
+            'headers',
+            esc_html__('Security headers', self::TD),
+            [self::class, 'renderToggleField'],
+            self::PAGE_SLUG,
+            'zavyn_security_section',
+            [
+                'key'  => 'headers',
+                'desc' => __('Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.).', self::TD),
+            ]
+        );
+
+        add_settings_field(
+            'csp_report',
+            esc_html__('CSP report endpoint', self::TD),
+            [self::class, 'renderToggleField'],
+            self::PAGE_SLUG,
+            'zavyn_security_section',
+            [
+                'key'  => 'csp_report',
+                'desc' => __('Enables the REST endpoint that receives Content-Security-Policy violation reports.', self::TD),
+            ]
+        );
+
+        add_settings_field(
+            'user_enumeration',
+            esc_html__('User enumeration hardening', self::TD),
+            [self::class, 'renderToggleField'],
+            self::PAGE_SLUG,
+            'zavyn_security_section',
+            [
+                'key'  => 'user_enumeration',
+                'desc' => __('Blocks common user enumeration vectors (e.g. ?author=, REST users exposure).', self::TD),
+            ]
+        );
     }
 
     public static function renderPanel(): void
@@ -116,7 +170,7 @@ final class SecuritySettings
         $on  = !empty($opt['svg_enabled']);
         ?>
         <div class="z-checkbox__item">
-            <span><?php echo esc_html__('Enable SVG uploads.', self::TD); ?></span>
+            <span><?php echo esc_html__('Enabled', self::TD); ?></span>
             <input
                 type="checkbox"
                 id="svg_enabled"
@@ -220,6 +274,37 @@ final class SecuritySettings
     <?php endif;
     }
 
+    public static function enabled(string $key): bool
+    {
+        $opt = self::option();
+        return !empty($opt[$key]);
+    }
+
+    public static function value(string $key, mixed $default = null): mixed
+    {
+        $opt = self::option();
+        return array_key_exists($key, $opt) ? $opt[$key] : $default;
+    }
+
+    public static function svgAllowedForCurrentUser(): bool
+    {
+        if (!is_user_logged_in()) {
+            return false;
+        }
+
+        if (!self::enabled('svg_enabled')) {
+            return false;
+        }
+
+        $ids = self::value('svg_allowed_users', []);
+        if (!is_array($ids) || !$ids) {
+            return false;
+        }
+
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        return in_array((int) get_current_user_id(), $ids, true);
+    }
+
     public static function sanitize(mixed $input): array
     {
         $input = is_array($input) ? $input : [];
@@ -241,6 +326,10 @@ final class SecuritySettings
 
             'disable_xmlrpc'            => $toggle('disable_xmlrpc'),
             'disable_email_login'       => $toggle('disable_email_login'),
+            'login_throttle'            => $toggle('login_throttle'),
+            'headers'                   => $toggle('headers'),
+            'csp_report'                => $toggle('csp_report'),
+            'user_enumeration'          => $toggle('user_enumeration'),
         ];
     }
 }

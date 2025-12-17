@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Core\Wp\Security;
 
 use WP_Error;
+use Zavyn\Core\Admin\Settings\SecuritySettings;
 
 final class AuthPolicy
 {
@@ -15,7 +16,7 @@ final class AuthPolicy
 
     public static function maybeDisableEmailAuth(): void
     {
-        if (!Settings::enabled('disable_email_login', true)) {
+        if (!SecuritySettings::enabled('disable_email_login')) {
             return;
         }
         remove_filter('authenticate', 'wp_authenticate_email_password', 20);
@@ -23,7 +24,7 @@ final class AuthPolicy
 
     public static function maybeBlockEmailLogin($user, string $username, string $password)
     {
-        if (!Settings::enabled('disable_email_login', true)) {
+        if (!SecuritySettings::enabled('disable_email_login')) {
             return $user;
         }
 

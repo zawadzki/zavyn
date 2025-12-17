@@ -1,0 +1,121 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\Core\Wp\Security;
+
+use WP_Error;
+
+final class LoginThrottle
+{
+    private const WINDOW_SECONDS = 10 * MINUTE_IN_SECONDS;
+    private const MAX_ATTEMPTS   = 8;
+
+    private const BASE_LOCK      = 2 * MINUTE_IN_SECONDS;
+    private const MAX_LOCK       = 60 * MINUTE_IN_SECONDS;
+
+    public static function register(): void
+    {
+        add_filter('authenticate', [self::class, 'maybeBlock'], 1, 3);
+        add_action('wp_login_failed', [self::class, 'onLoginFailed'], 10, 1);
+        add_action('wp_login', [self::class, 'onLoginSuccess'], 10, 2);
+    }
+
+    public static function maybeBlock($user, string $username, string $password)
+    {
+        $username = trim($username);
+        if ($username === '') return $user;
+
+        $lockKey = self::lockKey($username);
+        $until   = (int) get_transient($lockKey);
+
+        if ($until > time()) {
+            $mins = (int) ceil(($until - time()) / 60);
+            return new WP_Error(
+                'zavyn_login_throttled',
+                sprintf(__('Too many login attempts. Try again in %d minute(s).', 'zavyn-core'), max(1, $mins))
+            );
+        }
+
+        return $user;
+    }
+
+    public static function onLoginFailed(string $username): void
+    {
+        $username = trim($username);
+        if ($username === '') return;
+
+        // Unknown usernames -> count per IP only; Known -> per IP+user
+        $scopeKey = self::scopeKey($username);
+
+        $cntKey = 'zavyn_login_cnt_' . $scopeKey;
+        $count  = (int) get_transient($cntKey);
+        $count++;
+
+        set_transient($cntKey, $count, self::WINDOW_SECONDS);
+
+        if ($count >= self::MAX_ATTEMPTS) {
+            $lockSeconds = self::computeBackoffLockSeconds();
+            set_transient('zavyn_login_lock_' . $scopeKey, time() + $lockSeconds, $lockSeconds);
+            delete_transient($cntKey);
+        }
+    }
+
+    public static function onLoginSuccess(string $user_login, $user): void
+    {
+        $scopeKey = self::scopeKey($user_login);
+
+        delete_transient('zavyn_login_cnt_' . $scopeKey);
+        delete_transient('zavyn_login_lock_' . $scopeKey);
+
+        // Reset IP backoff on success
+        delete_transient(self::ipStrikeKey());
+    }
+
+    private static function scopeKey(string $username): string
+    {
+        $ip = self::ip();
+        $exists = self::userExists($username);
+
+        // unknown: throttle per IP only
+        $raw = $exists
+            ? ('user|' . strtolower($username) . '|' . $ip)
+            : ('ip|' . $ip);
+
+        return substr(hash('sha256', $raw), 0, 32);
+    }
+
+    private static function userExists(string $username): bool
+    {
+        if (filter_var($username, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+        return (bool) get_user_by('login', $username);
+    }
+
+    private static function computeBackoffLockSeconds(): int
+    {
+        $k = self::ipStrikeKey();
+        $strikes = (int) get_transient($k);
+        $strikes = min($strikes + 1, 10);
+
+        set_transient($k, $strikes, DAY_IN_SECONDS);
+
+        $lock = self::BASE_LOCK * (2 ** max(0, $strikes - 1));
+        return (int) min(self::MAX_LOCK, $lock);
+    }
+
+    private static function ipStrikeKey(): string
+    {
+        return 'zavyn_login_strikes_' . substr(hash('sha256', self::ip()), 0, 16);
+    }
+
+    private static function lockKey(string $username): string
+    {
+        return 'zavyn_login_lock_' . self::scopeKey($username);
+    }
+
+    private static function ip(): string
+    {
+        return (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    }
+}

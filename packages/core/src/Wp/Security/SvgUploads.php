@@ -3,13 +3,12 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Wp\Security;
 
+use Zavyn\Core\Admin\Settings\SecuritySettings;
+
 final class SvgUploads
 {
-    private const OPTION = 'zavyn_security';
-
     public static function register(): void
     {
-        add_filter('upload_mimes', [self::class, 'uploadMimes']);
         add_filter('wp_check_filetype_and_ext', [self::class, 'filetypeAndExt'], 10, 5);
         add_filter('wp_handle_upload_prefilter', [self::class, 'sanitizeUpload']);
     }
@@ -72,18 +71,6 @@ final class SvgUploads
 
     private static function currentUserAllowed(): bool
     {
-        if (!is_user_logged_in()) return false;
-
-        $opt = get_option(self::OPTION, []);
-        $opt = is_array($opt) ? $opt : [];
-
-        if (empty($opt['svg_enabled'])) {
-            return false;
-        }
-
-        $ids = $opt['svg_allowed_users'] ?? [];
-        $ids = is_array($ids) ? array_map('intval', $ids) : [];
-
-        return in_array(get_current_user_id(), $ids, true);
+        return SecuritySettings::svgAllowedForCurrentUser();
     }
 }

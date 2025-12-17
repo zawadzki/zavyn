@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\Core\Wp\Security;
+
+use WP_REST_Request;
+
+final class CspReport
+{
+    public static function register(): void
+    {
+        add_action('rest_api_init', [self::class, 'routes']);
+    }
+
+    public static function routes(): void
+    {
+        register_rest_route('zavyn/v1', '/csp-report', [
+            'methods'             => 'POST',
+            'permission_callback' => '__return_true',
+            'callback'            => [self::class, 'handle'],
+        ]);
+    }
+
+    public static function handle(WP_REST_Request $request): \WP_Error|\WP_REST_Response|\WP_HTTP_Response
+    {
+        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        $key = 'zavyn_csp_rl_' . substr(hash('sha256', $ip), 0, 16);
+
+        if (get_transient($key)) {
+            return rest_ensure_response(['ok' => true]);
+        }
+
+        // Max 1 log per 5 seconds per IP
+        set_transient($key, 1, 5);
+
+        $payload = json_decode((string) $request->get_body(), true);
+        $rep = is_array($payload) ? ($payload['csp-report'] ?? $payload['report'] ?? null) : null;
+
+        if (defined('WP_DEBUG') && WP_DEBUG && is_array($rep)) {
+            $doc = (string) ($rep['document-uri'] ?? '');
+            $vio = (string) ($rep['violated-directive'] ?? $rep['effective-directive'] ?? '');
+            $blk = (string) ($rep['blocked-uri'] ?? '');
+
+            error_log(sprintf(
+                '[Zavyn CSP] %s | %s | %s',
+                $doc,
+                $vio,
+                $blk
+            ));
+        }
+
+        return rest_ensure_response(['ok' => true]);
+    }
+}
