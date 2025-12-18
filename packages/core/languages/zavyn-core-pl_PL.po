@@ -1,0 +1,77 @@
+# Copyright (C) 2025 Zawdam
+# This file is distributed under the same license as the Zavyn Core plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Zavyn Core 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
+"POT-Creation-Date: 2025-12-18T18:47:27+00:00\n"
+"PO-Revision-Date: 2025-12-18 19:50+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.8\n"
+
+#. Plugin Name of the plugin
+#: zavyn-core.php
+msgid "Zavyn Core"
+msgstr "Zavyn Core"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: zavyn-core.php
+msgid "https://zawdam.dev"
+msgstr "https://zawdam.dev"
+
+#. Description of the plugin
+#: zavyn-core.php
+msgid "Core framework for Zavyn suite."
+msgstr "Główny framework dla pakietu Zavyn."
+
+#. Author of the plugin
+#: zavyn-core.php
+msgid "Zawdam"
+msgstr "Zawdam"
+
+#: src/Admin/Header.php:23 src/Admin/Menu.php:25 src/Admin/Menu.php:26
+msgid "Zavyn"
+msgstr "Zavyn"
+
+#: src/Admin/Menu.php:36 src/Admin/Menu.php:37 src/Admin/SettingsHub.php:77
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: src/Admin/Notices/IntegrityNotices.php:28
+#: src/Admin/Notices/IntegrityNotices.php:39
+msgid "Zavyn Core:"
+msgstr "Zavyn Core:"
+
+#: src/Admin/Notices/IntegrityNotices.php:29
+msgid "WordPress core update is available."
+msgstr "Dostępna jest aktualizacja WordPressa."
+
+#: src/Admin/Notices/IntegrityNotices.php:40
+msgid "WP_DEBUG is enabled in production."
+msgstr "WP_DEBUG jest włączony w środowisku produkcyjnym."
+
+#: src/Admin/SettingsHub.php:81
+msgid "Zavyn settings"
+msgstr "Ustawienia Zavyn"
+
+#: zavyn-core.php:54
+msgid "Composer autoload not found."
+msgstr "Nie znaleziono autoloadera Composera."
+
+#: zavyn-core.php:69
+msgid "Zavyn Core requires PHP 8.1 or newer."
+msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
+
+#: zavyn-core.php:95
+msgid ""
+"Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\App). Run "
+"composer install."
+msgstr ""
+"Nie udało się uruchomić Zavyn Core (brak autoloadera lub "
+"Zavyn\\Core\\App). Uruchom composer install."

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Security\Wp;
 
 use WP_Error;
+use Zavyn\Security\Package;
 
 final class LoginThrottle
 {
@@ -32,7 +33,8 @@ final class LoginThrottle
             $mins = (int) ceil(($until - time()) / 60);
             return new WP_Error(
                 'zavyn_login_throttled',
-                sprintf(__('Too many login attempts. Try again in %d minute(s).', 'zavyn-core'), max(1, $mins))
+                /* translators: %d: number of minutes the user must wait before next login attempt */
+                sprintf(__('Too many login attempts. Try again in %d minute(s).', Package::TD), max(1, $mins))
             );
         }
 

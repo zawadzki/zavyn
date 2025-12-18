@@ -20,7 +20,7 @@ final class Header
 
         echo '<div class="z-header" role="region" aria-label="Zavyn bar">';
         echo '  <div class="z-header__inner">';
-        echo '    <div class="z-header__brand"><i class="z-icon z-icon-zavyn-brand"></i> <h1>' . esc_html__('Zavyn', Package::TD) . '</h1></div>';
+        echo '    <a href="https://zawdam.dev" target="_blank" rel="nofollow" class="z-header__brand"><i class="z-icon z-icon-zavyn-brand"></i> <h1>' . esc_html__('Zavyn', Package::TD) . '</h1></a>';
         echo '  </div>';
         echo '</div>';
     }

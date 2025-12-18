@@ -30,7 +30,7 @@ final class IntegrityNotices
             echo '</p></div>';
         }
 
-        // Debug on in production (Bedrock commonly uses WP_ENV)
+        // Debug on in production
         $env = defined('WP_ENV') ? (string) WP_ENV : '';
         $dbg = defined('WP_DEBUG') && WP_DEBUG;
 

@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Modules;
 
-use Zavyn\Core\Admin\Header;
-use Zavyn\Core\Contracts\ZavynModule;
-use Zavyn\Core\Admin\Menu;
-use Zavyn\Core\Admin\SettingsStore;
-use Zavyn\Core\Admin\Notices\IntegrityNotices;
 use Zavyn\Core\Setup;
+use Zavyn\Core\Admin\SettingsStore;
+use Zavyn\Core\Admin\Header;
+use Zavyn\Core\Admin\Menu;
+use Zavyn\Core\Admin\Notices\IntegrityNotices;
+use Zavyn\Core\Contracts\ZavynModule;
 
 final class CoreAdminModule implements ZavynModule
 {
