@@ -377,6 +377,10 @@ input[type="checkbox"]:checked::before {
     border-right-color: var(--latte-crust);
 }
 
+ul#adminmenu > li.current > a.current::after {
+  border-right-color: var(--latte-crust);
+}
+
 #adminmenu a:hover,
 #adminmenu li.menu-top:hover,
 #adminmenu li.opensub > a.menu-top,
