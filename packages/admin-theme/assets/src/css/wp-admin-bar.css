@@ -104,3 +104,14 @@
 #wp-admin-bar-user-info .avatar {
     border-radius: 50%;
 }
+
+/* Zavyn */
+#wpadminbar #wp-admin-bar-zavyn-debug > a {
+  display: flex !important;
+  align-content: center;
+}
+
+#wpadminbar #wp-admin-bar-zavyn-debug > a .ab-icon {
+  margin-top: auto;
+  margin-bottom: auto;
+}

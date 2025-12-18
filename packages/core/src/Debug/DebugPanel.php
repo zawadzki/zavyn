@@ -16,7 +16,7 @@ final class DebugPanel
 
         $bar->add_node([
             'id'    => 'zavyn-debug',
-            'title' => 'Zavyn',
+            'title' => '<span class="ab-icon dashicons dashicons-admin-tools"></span><span class="ab-label">Zavyn</span>',
             'href'  => admin_url('tools.php?page=zavyn-debug'),
         ]);
     }

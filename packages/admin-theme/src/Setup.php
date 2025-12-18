@@ -58,7 +58,7 @@ final class Setup
 
     private static function baseHandle(string $context): string
     {
-        return "z-admin-base-{$context}";
+        return "zavyn-admin-base-{$context}";
     }
 
     private static function enqueueBase(string $context): void
