@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
+use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\I18n;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
@@ -41,7 +42,7 @@ final class Setup
             return;
         }
 
-        if (!\Zavyn\Core\Admin\Screen::isZavynSettingsPage()) {
+        if (!Screen::isZavynSettingsPage()) {
             return;
         }
 

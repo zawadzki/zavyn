@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Settings;
 
+use Zavyn\Core\Services\Features;
 use Zavyn\Security\Package;
 use Zavyn\Core\Admin\Settings\SettingsRenderer;
 use Zavyn\Security\Support\SecurityOptions;
@@ -162,6 +163,9 @@ final class SecuritySettings
         $on  = !empty($opt['svg_uploads']);
         ?>
         <div class="z-checkbox__item">
+            <input type="hidden"
+                   name="<?php echo esc_attr(Package::OPTION); ?>[svg_uploads]"
+                   value="0" />
             <span><?php echo esc_html__('Enabled', Package::TD); ?></span>
             <input
                 type="checkbox"
@@ -251,6 +255,9 @@ final class SecuritySettings
         $on  = !empty($opt[$key]);
         ?>
         <div class="z-checkbox__item">
+            <input type="hidden"
+                   name="<?php echo esc_attr(Package::OPTION); ?>[<?php echo esc_attr($key); ?>]"
+                   value="0" />
             <span><?php echo esc_html__('Enabled', Package::TD); ?></span>
             <input
                 type="checkbox"
@@ -271,27 +278,28 @@ final class SecuritySettings
     {
         $input = is_array($input) ? $input : [];
 
-        $enabledSvg = !empty($input['svg_uploads']) ? 1 : 0;
+        $out = [];
+
+        // checkboxes: explicit false when missing
+        // checkboxes
+        $out['svg_uploads']         = ((string)($input['svg_uploads'] ?? '0')) === '1';
+        $out['disable_xmlrpc']      = ((string)($input['disable_xmlrpc'] ?? '0')) === '1';
+        $out['disable_email_login'] = ((string)($input['disable_email_login'] ?? '0')) === '1';
+        $out['login_throttle']      = ((string)($input['login_throttle'] ?? '0')) === '1';
+        $out['headers']             = ((string)($input['headers'] ?? '0')) === '1';
+        $out['csp_report']          = ((string)($input['csp_report'] ?? '0')) === '1';
+        $out['user_enumeration']    = ((string)($input['user_enumeration'] ?? '0')) === '1';
 
         $csv = (string) ($input['svg_allowed_users_csv'] ?? '');
-        $ids = preg_split('/[,\s]+/', $csv, -1, PREG_SPLIT_NO_EMPTY) ?: [];
-        $ids = array_values(array_unique(array_filter(array_map(
-            static fn($v) => absint(trim((string) $v)),
-            $ids
-        ))));
+        $ids = $csv !== '' ? preg_split('/\s*,\s*/', trim($csv), -1, PREG_SPLIT_NO_EMPTY) : [];
+        $ids = is_array($ids) ? $ids : [];
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
 
-        $toggle = static fn(string $k): int => !empty($input[$k]) ? 1 : 0;
+        $out['svg_allowed_users'] = $out['svg_uploads'] ? $ids : [];
 
-        return [
-            'svg_uploads'         => $enabledSvg,
-            'svg_allowed_users'   => $ids,
+        $existing = get_option(Package::OPTION, []);
+        $existing = is_array($existing) ? $existing : [];
 
-            'disable_xmlrpc'      => $toggle('disable_xmlrpc'),
-            'disable_email_login' => $toggle('disable_email_login'),
-            'login_throttle'      => $toggle('login_throttle'),
-            'headers'             => $toggle('headers'),
-            'csp_report'          => $toggle('csp_report'),
-            'user_enumeration'    => $toggle('user_enumeration'),
-        ];
+        return array_merge($existing, $out);
     }
 }

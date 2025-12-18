@@ -92,7 +92,7 @@ final class Setup
         self::enqueueBase($ctx);
 
         wp_enqueue_style(
-            'z-admin-theme',
+            'zavyn-admin-theme',
             Assets::url(self::STYLE_WP_ADMIN),
             [self::baseHandle($ctx), 'wp-admin'],
             null
@@ -100,9 +100,9 @@ final class Setup
 
         if (self::hasAcf()) {
             wp_enqueue_style(
-                'z-admin-acf-theme',
+                'zavyn-admin-acf-theme',
                 Assets::url(self::STYLE_ACF_THEME),
-                ['z-admin-theme'],
+                ['zavyn-admin-theme'],
                 null
             );
         }
@@ -114,7 +114,7 @@ final class Setup
         self::enqueueBase($ctx);
 
         wp_enqueue_style(
-            'z-admin-login',
+            'zavyn-admin-login',
             Assets::url(self::STYLE_WP_LOGIN),
             [self::baseHandle($ctx)],
             null
@@ -131,7 +131,7 @@ final class Setup
         self::enqueueBase($ctx);
 
         wp_enqueue_style(
-            'z-admin-bar',
+            'zavyn-admin-bar',
             Assets::url(self::STYLE_WP_ADMIN_BAR),
             [self::baseHandle($ctx)],
             null
@@ -140,12 +140,7 @@ final class Setup
 
     public static function enqueueZavynStyles(string $hook): void
     {
-        // Only load on Zavyn settings page
-        if ($hook !== 'toplevel_page_zavyn') {
-            return;
-        }
-
-        if (!Screen::isZavynSettingsPage()) {
+        if (!Screen::isAnyZavynPage()) {
             return;
         }
 
@@ -153,7 +148,7 @@ final class Setup
         self::enqueueBase($ctx);
 
         wp_enqueue_style(
-            'z-wp-theme',
+            'zavyn-wp-theme',
             Assets::url(self::STYLE_ZAVYN_THEME),
             [self::baseHandle($ctx), 'wp-admin'],
             null
@@ -198,7 +193,7 @@ final class Setup
         self::enqueueBase($ctx);
 
         wp_enqueue_style(
-            'z-wp-modal',
+            'zavyn-wp-modal',
             Assets::url(self::STYLE_WP_MODAL),
             ['media-views', self::baseHandle($ctx)],
             null
@@ -229,7 +224,7 @@ final class Setup
         }
 
         wp_enqueue_style(
-            'z-classic-editor-ui',
+            'zavyn-classic-editor-ui',
             Assets::url(self::STYLE_WP_EDITOR),
             $deps,
             null
@@ -282,7 +277,7 @@ final class Setup
         }
 
         wp_enqueue_script(
-            'z-admin-acf-wysiwyg-counter',
+            'zavyn-admin-acf-wysiwyg-counter',
             Assets::url('assets/dist/js/acf-wysiwyg-counter.js'),
             [],
             null,
@@ -290,7 +285,7 @@ final class Setup
         );
 
         wp_add_inline_script(
-            'z-admin-acf-wysiwyg-counter',
+            'zavyn-admin-acf-wysiwyg-counter',
             'window.ZAVYN_ADMIN_THEME = Object.assign({}, window.ZAVYN_ADMIN_THEME || {}, ' . wp_json_encode([
                 'i18n' => [
                     'word_count' => esc_html__('Word count:', Package::TD),

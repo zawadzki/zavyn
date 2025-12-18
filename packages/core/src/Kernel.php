@@ -34,6 +34,8 @@ final class Kernel
 
         do_action('zavyn/kernel/register_modules');
 
+        add_action('update_option_zavyn_features', [\Zavyn\Core\Services\Features::class, 'resetCache'], 10, 0);
+
         Modules::boot();
     }
 }

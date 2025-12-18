@@ -10,6 +10,9 @@ final class Modules
     /** @var array<class-string<ZavynModule>> */
     private static array $modules = [];
 
+    /** @var array<class-string<ZavynModule>> */
+    private static array $bootOrder = [];
+
     private static bool $booted = false;
 
     /** @param class-string<ZavynModule> $module */
@@ -40,9 +43,26 @@ final class Modules
         if (self::$booted) return;
         self::$booted = true;
 
-        foreach (self::$modules as $m) $m::register();
-        foreach (self::$modules as $m) $m::boot();
+        foreach (self::$modules as $m) {
+            $m::register();
+            self::$bootOrder[] = $m;
+        }
+
+        foreach (self::$modules as $m) {
+            $m::boot();
+        }
 
         do_action('zavyn/kernel/booted', self::$modules);
+    }
+
+    /** @return array<class-string<ZavynModule>> */
+    public static function bootOrder(): array
+    {
+        return self::$bootOrder;
+    }
+
+    public static function isBooted(): bool
+    {
+        return self::$booted;
     }
 }

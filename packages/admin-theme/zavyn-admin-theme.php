@@ -38,7 +38,7 @@ add_action('muplugins_loaded', static function (): void {
 
     // Define constants once Core is available
     if (!defined('ZAVYN_ADMIN_THEME_VERSION')) {
-        define('ZAVYN_ADMIN_THEME_VERSION', '0.1.1');
+        define('ZAVYN_ADMIN_THEME_VERSION', '0.1.2');
         define('ZAVYN_ADMIN_THEME_FILE', __FILE__);
         define('ZAVYN_ADMIN_THEME_DIR', plugin_dir_path(__FILE__));
         define('ZAVYN_ADMIN_THEME_URL', content_url('mu-plugins/zavyn-admin-theme/'));

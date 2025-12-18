@@ -127,6 +127,12 @@
   margin-left: 15px;
 }
 
+.z-wrap.z-wrap--full-width {
+  width: initial;
+  margin: 25px 15px 2px;
+  padding: 0 20px;
+}
+
 .z-wrap-header {
   border-bottom: 1px solid var(--latte-surface1);
   background-color: var(--latte-surface0);
@@ -469,4 +475,41 @@
 
 .z-panel[hidden] {
   display: none !important;
+}
+
+.zavyn-debug .is-true span {
+  background: color-mix(in oklab, var(--latte-green) 30%, white);
+  color: var(--latte-green);
+  padding: 1px 1px;
+  display: block;
+  max-width: 70px;
+  text-align: center;
+  line-height: 1;
+  font-weight: bold;
+  border: 1px solid color-mix(in oklab, var(--latte-green) 70%, white);
+  border-radius: 3px;
+}
+
+.zavyn-debug .is-false span {
+  background: color-mix(in oklab, var(--latte-red) 30%, white);
+  color: var(--latte-red);
+  padding: 1px 1px;
+  display: block;
+  max-width: 70px;
+  text-align: center;
+  line-height: 1;
+  font-weight: bold;
+  border: 1px solid color-mix(in oklab, var(--latte-red) 70%, white);
+  border-radius: 3px;
+}
+
+.zavyn-debug tr.is-mismatch td:first-child code {
+  background: color-mix(in oklab,var(--yellow) 99%,black);
+  border: 1px solid color-mix(in oklab,var(--latte-yellow) 40%,white);
+}
+
+.zavyn-debug tr.is-mismatch td {
+  background: color-mix(in oklab,var(--yellow) 50%,white);
+  border-top: 1px solid color-mix(in oklab,var(--latte-yellow) 40%,white);
+  border-bottom: 1px solid color-mix(in oklab,var(--latte-yellow) 40%,white);
 }

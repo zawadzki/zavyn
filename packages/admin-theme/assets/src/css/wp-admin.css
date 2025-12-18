@@ -634,8 +634,8 @@ div.updated {
 }
 
 .notice-warning.notice-alt {
-    background-color: color-mix(in oklab, var(--yelllow) 20%, white);
-    border-color: color-mix(in oklab, var(--yelllow) 95%, white);
+    background-color: color-mix(in oklab, var(--yellow) 20%, white);
+    border-color: color-mix(in oklab, var(--yellow) 95%, white);
 }
 
 /* ACF Specific */
@@ -986,7 +986,7 @@ a#remove-post-thumbnail,
 }
 
 #adminmenu .ai1wm-menu-premium {
-    color: var(--yelllow);
+    color: var(--yellow);
 }
 
 #adminmenu .wp-menu-open.toplevel_page_ai1wm_export, .wp-menu-open.toplevel_page_ai1wm_export > a {

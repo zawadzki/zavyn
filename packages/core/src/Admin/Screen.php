@@ -5,27 +5,57 @@ namespace Zavyn\Core\Admin;
 
 final class Screen
 {
+
     public static function isZavynSettingsPage(): bool
     {
-        if (!is_admin() || !function_exists('get_current_screen')) {
+        return self::match(
+            ids:  ['toplevel_page_zavyn'],
+            pages:['zavyn']
+        );
+    }
+
+    public static function isZavynDebugPage(): bool
+    {
+        return self::match(
+            ids:  ['tools_page_zavyn-debug'],
+            pages:['zavyn-debug']
+        );
+    }
+
+    public static function isAnyZavynPage(): bool
+    {
+        return self::isZavynSettingsPage() || self::isZavynDebugPage();
+    }
+
+    private static function match(array $ids = [], array $pages = []): bool
+    {
+        if (!is_admin()) {
             return false;
         }
 
-        $screen = get_current_screen();
-        if (!$screen) {
-            return false;
+        // Prefer current screen when available
+        if (function_exists('get_current_screen')) {
+            $screen = get_current_screen();
+            if ($screen) {
+                $id   = (string) ($screen->id ?? '');
+                $base = (string) ($screen->base ?? '');
+
+                foreach ($ids as $needle) {
+                    if ($id === $needle || $base === $needle) {
+                        return true;
+                    }
+                }
+            }
         }
 
-        $id   = (string) ($screen->id ?? '');
-        $base = (string) ($screen->base ?? '');
-
-        // id: 'toplevel_page_zavyn' (and base: 'toplevel_page_zavyn')
-        if ($id === 'toplevel_page_zavyn' || $base === 'toplevel_page_zavyn') {
-            return true;
+        // Fallback: ?page= param
+        if (!empty($pages)) {
+            $page = isset($_GET['page']) ? (string) $_GET['page'] : '';
+            if (in_array($page, $pages, true)) {
+                return true;
+            }
         }
 
-        // Fallback: page query arg
-        $page = isset($_GET['page']) ? (string) $_GET['page'] : '';
-        return $page === 'zavyn';
+        return false;
     }
 }
