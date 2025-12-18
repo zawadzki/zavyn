@@ -31,7 +31,6 @@ if (!defined('ZAVYN_BLOCKS_URL')) {
 }
 
 $defer = static function (): void {
-    // If Core still isn't loaded, show notice
     if (!defined('ZAVYN_CORE_VERSION')) {
         add_action('admin_notices', static function (): void {
             echo '<div class="notice notice-error"><p>';
@@ -41,9 +40,10 @@ $defer = static function (): void {
         return;
     }
 
-    add_action('zavyn/core/init', static function (): void {
-        \Zavyn\Blocks\Plugin::boot();
-    });
+    // Register into Zavyn Kernel
+    add_action('zavyn/kernel/register_modules', static function (): void {
+        \Zavyn\Core\Services\Modules::add(\Zavyn\Blocks\BlocksModule::class);
+    }, 10);
 };
 
 // If Core isn't ready yet, wait until MU plugins are done loading

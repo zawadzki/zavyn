@@ -3,13 +3,16 @@ declare(strict_types=1);
 
 namespace Zavyn\Blocks\Settings;
 
+use Zavyn\Core\Admin\Settings\SettingsRenderer;
+use Zavyn\Core\Services\Capabilities;
 use Zavyn\Blocks\Acf\FieldGroups;
 
 final class ContentBuilderSettings
 {
-    public const OPTION = 'zavyn_blocks';
+    public const OPTION     = 'zavyn_blocks';
     public const GROUP_SLUG = 'zavyn_blocks';
-    public const PAGE_SLUG  = 'zavyn_blocks';
+    public const PAGE_SLUG  = 'zavyn';
+    public const SECTION_ID = 'zavyn_blocks_content_builder';
 
     public static function register(): void
     {
@@ -35,7 +38,7 @@ final class ContentBuilderSettings
         );
 
         add_settings_section(
-            'zavyn_blocks_content_builder',
+            self::SECTION_ID,
             __('Content Builder', 'zavyn-blocks'),
             static function (): void {
                 echo '<p class="description">'
@@ -50,7 +53,7 @@ final class ContentBuilderSettings
             __('Enabled post types', 'zavyn-blocks'),
             [self::class, 'renderEnabledPostTypesField'],
             self::PAGE_SLUG,
-            'zavyn_blocks_content_builder'
+            self::SECTION_ID
         );
 
         add_settings_field(
@@ -58,7 +61,7 @@ final class ContentBuilderSettings
             __('Per post type', 'zavyn-blocks'),
             [self::class, 'renderPerPostTypeToggles'],
             self::PAGE_SLUG,
-            'zavyn_blocks_content_builder'
+            self::SECTION_ID
         );
     }
 
@@ -73,13 +76,17 @@ final class ContentBuilderSettings
 
     public static function renderPanel(): void
     {
+        if (!Capabilities::canManageZavyn()) {
+            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', self::TD) . '</p>';
+            return;
+        }
         echo '<section id="zavyn-panel-blocks" class="z-settings-panel" role="tabpanel" tabindex="0">';
         echo '<div class="z-settings-sections" id="zavyn-settings-sections--blocks">';
 
         echo '<form method="post" action="options.php">';
 
         settings_fields(self::GROUP_SLUG);
-        do_settings_sections(self::PAGE_SLUG);
+        SettingsRenderer::renderSection(self::PAGE_SLUG, self::SECTION_ID);
         submit_button();
 
         echo '</form>';

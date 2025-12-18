@@ -3,8 +3,10 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme\Settings;
 
-use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Admin\Settings\SettingsRenderer;
+use Zavyn\Core\Services\Capabilities;
 use Zavyn\AdminTheme\Support\Assets;
+use Zavyn\Core\Admin\Screen;
 
 final class AdminThemeSettings
 {
@@ -12,7 +14,8 @@ final class AdminThemeSettings
 
     public const OPTION     = 'zavyn_admin_theme';
     public const GROUP_SLUG = 'zavyn_admin_theme';
-    public const PAGE_SLUG  = 'zavyn_admin_theme';
+    public const PAGE_SLUG  = 'zavyn';
+    public const SECTION_ID = 'zavyn_admin_theme_section';
 
     public const DEFAULTS = [
         'accent'             => '#9999d7',
@@ -43,7 +46,7 @@ final class AdminThemeSettings
         );
 
         add_settings_section(
-            'zavyn_admin_theme_section',
+            self::SECTION_ID,
             esc_html__('Admin Theme', self::TD),
             static function (): void {
                 echo '<p class="description">' .
@@ -58,7 +61,7 @@ final class AdminThemeSettings
             esc_html__('For dark background', self::TD),
             [self::class, 'renderAccentField'],
             self::PAGE_SLUG,
-            'zavyn_admin_theme_section'
+            self::SECTION_ID
         );
 
         add_settings_field(
@@ -66,7 +69,7 @@ final class AdminThemeSettings
             esc_html__('For light background color', self::TD),
             [self::class, 'renderLatteAccentField'],
             self::PAGE_SLUG,
-            'zavyn_admin_theme_section'
+            self::SECTION_ID
         );
 
         add_settings_field(
@@ -74,7 +77,7 @@ final class AdminThemeSettings
             esc_html__('Admin screen logo', self::TD),
             [self::class, 'renderLoginLogoField'],
             self::PAGE_SLUG,
-            'zavyn_admin_theme_section',
+            self::SECTION_ID,
             ['label_for' => 'login_logo_id']
         );
     }
@@ -90,12 +93,16 @@ final class AdminThemeSettings
 
     public static function renderPanel(): void
     {
+        if (!Capabilities::canManageZavyn()) {
+            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', self::TD) . '</p>';
+            return;
+        }
         echo '<section id="zavyn-panel-admin-theme" class="z-panel z-settings-panel" role="tabpanel" tabindex="0">';
         echo '<div id="zavyn-settings-sections--admin-theme" class="z-settings-sections">';
         echo '<form method="post" action="options.php">';
 
         settings_fields(self::GROUP_SLUG);
-        do_settings_sections(self::PAGE_SLUG);
+        SettingsRenderer::renderSection(self::PAGE_SLUG, self::SECTION_ID);
         submit_button();
 
         echo '</form>';

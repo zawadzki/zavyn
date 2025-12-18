@@ -19,8 +19,6 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-use Zavyn\Core\App;
-
 // -----------------------------------------------------------------------------
 // Constants
 // -----------------------------------------------------------------------------
@@ -79,8 +77,10 @@ add_action('plugins_loaded', static function () {
     load_plugin_textdomain('zavyn-core', false, dirname(plugin_basename(ZAVYN_CORE_FILE)).'/languages');
 
     // Boot the framework
-    if (class_exists(App::class)) {
-        App::boot();
+    if (class_exists(\Zavyn\Core\Kernel::class)) {
+        add_action('zavyn/kernel/register_modules', [\Zavyn\Core\Modules\RegisterCoreModules::class, 'register'], 1);
+
+        \Zavyn\Core\Kernel::boot();
 
         return;
     }

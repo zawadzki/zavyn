@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Wp\Security;
 
-use Zavyn\Core\Admin\Settings\SecuritySettings;
+use Zavyn\Core\Services\Capabilities;
 
 final class SvgUploads
 {
@@ -13,22 +13,9 @@ final class SvgUploads
         add_filter('wp_handle_upload_prefilter', [self::class, 'sanitizeUpload']);
     }
 
-    public static function uploadMimes(array $mimes): array
-    {
-        if (!self::currentUserAllowed()) {
-            return $mimes;
-        }
-
-        $mimes['svg']  = 'image/svg+xml';
-        $mimes['svgz'] = 'image/svg+xml';
-        return $mimes;
-    }
-
     public static function filetypeAndExt($data, $file, $filename, $mimes, $real_mime)
     {
-        if (!self::currentUserAllowed()) {
-            return $data;
-        }
+        if (!Capabilities::currentUserAllowed('svg_uploads')) return $data;
 
         $ext = strtolower(pathinfo((string) $filename, PATHINFO_EXTENSION));
         if ($ext === 'svg' || $ext === 'svgz') {
@@ -41,9 +28,7 @@ final class SvgUploads
 
     public static function sanitizeUpload(array $file): array
     {
-        if (!self::currentUserAllowed()) {
-            return $file;
-        }
+        if (!Capabilities::currentUserAllowed('svg_uploads')) return $file;
 
         $name = (string) ($file['name'] ?? '');
         if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== 'svg') {
@@ -67,10 +52,5 @@ final class SvgUploads
         file_put_contents($tmp, $svg);
 
         return $file;
-    }
-
-    private static function currentUserAllowed(): bool
-    {
-        return SecuritySettings::svgAllowedForCurrentUser();
     }
 }

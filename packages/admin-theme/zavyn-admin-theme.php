@@ -45,8 +45,8 @@ add_action('muplugins_loaded', static function (): void {
     }
 
     // Boot only when Core signals it’s ready
-    add_action('zavyn/core/init', static function (): void {
-        \Zavyn\AdminTheme\Plugin::boot();
-    });
+    add_action('zavyn/kernel/register_modules', static function (): void {
+        \Zavyn\Core\Services\Modules::add(\Zavyn\AdminTheme\AdminThemeModule::class);
+    }, 10);
 }, 20);
 

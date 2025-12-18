@@ -24,6 +24,15 @@ final class Setup
 
     public static function enqueueSettingsAssets(string $hook): void
     {
+        // Only load on Zavyn settings page
+        if ($hook !== 'toplevel_page_zavyn') {
+            return;
+        }
+
+        if (!\Zavyn\Core\Admin\Screen::isZavynSettingsPage()) {
+            return;
+        }
+
         wp_enqueue_script(
             'zavyn-core-security-settings',
             self::asset('assets/dist/js/security-settings.js'),

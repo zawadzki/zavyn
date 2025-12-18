@@ -3,16 +3,18 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Settings;
 
+use Zavyn\Core\Services\Features;
+
 final class SecuritySettings
 {
     private const TD = 'zavyn-core';
-
-    public const OPTION     = 'zavyn_security';
-    public const GROUP_SLUG = 'zavyn_security';
-    public const PAGE_SLUG  = 'zavyn_security';
+    public const OPTION     = Features::OPTION;
+    public const GROUP_SLUG = 'zavyn_features';
+    public const PAGE_SLUG  = 'zavyn';
+    public const SECTION_ID = 'zavyn_security_section';
 
     public const DEFAULTS = [
-        'svg_enabled'         => 0,
+        'svg_uploads'         => 0,
         'svg_allowed_users'   => [],
         'disable_xmlrpc'      => 1,
         'disable_email_login' => 1,
@@ -32,6 +34,7 @@ final class SecuritySettings
 
     public static function registerSettings(): void
     {
+
         register_setting(
             self::GROUP_SLUG,
             self::OPTION,
@@ -43,7 +46,7 @@ final class SecuritySettings
         );
 
         add_settings_section(
-            'zavyn_security_section',
+            self::SECTION_ID,
             esc_html__('Security', self::TD),
             static function (): void {
                 echo '<p class="description">' .
@@ -54,12 +57,12 @@ final class SecuritySettings
         );
 
         add_settings_field(
-            'svg_enabled',
+            'svg_uploads',
             esc_html__('Allow SVG uploads', self::TD),
             [self::class, 'renderSvgEnabledField'],
             self::PAGE_SLUG,
-            'zavyn_security_section',
-            ['label_for' => 'svg_enabled']
+            self::SECTION_ID,
+            ['label_for' => 'svg_uploads']
         );
 
         add_settings_field(
@@ -67,7 +70,7 @@ final class SecuritySettings
             esc_html__('SVG allowed users', self::TD),
             [self::class, 'renderSvgAllowedUsersField'],
             self::PAGE_SLUG,
-            'zavyn_security_section'
+            self::SECTION_ID
         );
 
         add_settings_field(
@@ -75,7 +78,7 @@ final class SecuritySettings
             esc_html__('Disable XML-RPC', self::TD),
             [self::class, 'renderToggleField'],
             self::PAGE_SLUG,
-            'zavyn_security_section',
+            self::SECTION_ID,
             [
                 'key' => 'disable_xmlrpc',
                 'desc' => __('Disables XML-RPC endpoints (recommended unless you explicitly need it).', self::TD),
@@ -87,7 +90,7 @@ final class SecuritySettings
             esc_html__('Disable email login', self::TD),
             [self::class, 'renderToggleField'],
             self::PAGE_SLUG,
-            'zavyn_security_section',
+            self::SECTION_ID,
             [
                 'key' => 'disable_email_login',
                 'desc' => __('Forces login by username only.', self::TD),
@@ -99,7 +102,7 @@ final class SecuritySettings
             esc_html__('Login throttle', self::TD),
             [self::class, 'renderToggleField'],
             self::PAGE_SLUG,
-            'zavyn_security_section',
+            self::SECTION_ID,
             [
                 'key'  => 'login_throttle',
                 'desc' => __('Rate-limits login attempts to slow brute-force attacks.', self::TD),
@@ -111,7 +114,7 @@ final class SecuritySettings
             esc_html__('Security headers', self::TD),
             [self::class, 'renderToggleField'],
             self::PAGE_SLUG,
-            'zavyn_security_section',
+            self::SECTION_ID,
             [
                 'key'  => 'headers',
                 'desc' => __('Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.).', self::TD),
@@ -123,7 +126,7 @@ final class SecuritySettings
             esc_html__('CSP report endpoint', self::TD),
             [self::class, 'renderToggleField'],
             self::PAGE_SLUG,
-            'zavyn_security_section',
+            self::SECTION_ID,
             [
                 'key'  => 'csp_report',
                 'desc' => __('Enables the REST endpoint that receives Content-Security-Policy violation reports.', self::TD),
@@ -135,7 +138,7 @@ final class SecuritySettings
             esc_html__('User enumeration hardening', self::TD),
             [self::class, 'renderToggleField'],
             self::PAGE_SLUG,
-            'zavyn_security_section',
+            self::SECTION_ID,
             [
                 'key'  => 'user_enumeration',
                 'desc' => __('Blocks common user enumeration vectors (e.g. ?author=, REST users exposure).', self::TD),
@@ -150,7 +153,7 @@ final class SecuritySettings
         echo '<form method="post" action="options.php">';
 
         settings_fields(self::GROUP_SLUG);
-        do_settings_sections(self::PAGE_SLUG);
+        SettingsRenderer::renderSection(self::PAGE_SLUG, self::SECTION_ID);
         submit_button();
 
         echo '</form>';
@@ -158,6 +161,7 @@ final class SecuritySettings
         echo '</section>';
     }
 
+    /** @return array<string,mixed> */
     private static function option(): array
     {
         $opt = get_option(self::OPTION, []);
@@ -167,18 +171,18 @@ final class SecuritySettings
     public static function renderSvgEnabledField(): void
     {
         $opt = self::option();
-        $on  = !empty($opt['svg_enabled']);
+        $on  = !empty($opt['svg_uploads']);
         ?>
         <div class="z-checkbox__item">
             <span><?php echo esc_html__('Enabled', self::TD); ?></span>
             <input
                 type="checkbox"
-                id="svg_enabled"
-                name="<?php echo esc_attr(self::OPTION); ?>[svg_enabled]"
+                id="svg_uploads"
+                name="<?php echo esc_attr(self::OPTION); ?>[svg_uploads]"
                 value="1"
                 <?php checked($on); ?>
             />
-            <label for="svg_enabled"></label>
+            <label for="svg_uploads"></label>
         </div>
         <p class="description">
             <?php echo esc_html__('SVG is XML and can be unsafe. Only enable for trusted users.', self::TD); ?>
@@ -274,42 +278,12 @@ final class SecuritySettings
     <?php endif;
     }
 
-    public static function enabled(string $key): bool
-    {
-        $opt = self::option();
-        return !empty($opt[$key]);
-    }
-
-    public static function value(string $key, mixed $default = null): mixed
-    {
-        $opt = self::option();
-        return array_key_exists($key, $opt) ? $opt[$key] : $default;
-    }
-
-    public static function svgAllowedForCurrentUser(): bool
-    {
-        if (!is_user_logged_in()) {
-            return false;
-        }
-
-        if (!self::enabled('svg_enabled')) {
-            return false;
-        }
-
-        $ids = self::value('svg_allowed_users', []);
-        if (!is_array($ids) || !$ids) {
-            return false;
-        }
-
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
-        return in_array((int) get_current_user_id(), $ids, true);
-    }
-
+    /** @return array<string,mixed> */
     public static function sanitize(mixed $input): array
     {
         $input = is_array($input) ? $input : [];
 
-        $enabledSvg = !empty($input['svg_enabled']) ? 1 : 0;
+        $enabledSvg = !empty($input['svg_uploads']) ? 1 : 0;
 
         $csv = (string) ($input['svg_allowed_users_csv'] ?? '');
         $ids = preg_split('/[,\s]+/', $csv, -1, PREG_SPLIT_NO_EMPTY) ?: [];
@@ -321,15 +295,15 @@ final class SecuritySettings
         $toggle = static fn(string $k): int => !empty($input[$k]) ? 1 : 0;
 
         return [
-            'svg_enabled'               => $enabledSvg,
-            'svg_allowed_users'         => $ids,
+            'svg_uploads'         => $enabledSvg,
+            'svg_allowed_users'   => $ids,
 
-            'disable_xmlrpc'            => $toggle('disable_xmlrpc'),
-            'disable_email_login'       => $toggle('disable_email_login'),
-            'login_throttle'            => $toggle('login_throttle'),
-            'headers'                   => $toggle('headers'),
-            'csp_report'                => $toggle('csp_report'),
-            'user_enumeration'          => $toggle('user_enumeration'),
+            'disable_xmlrpc'      => $toggle('disable_xmlrpc'),
+            'disable_email_login' => $toggle('disable_email_login'),
+            'login_throttle'      => $toggle('login_throttle'),
+            'headers'             => $toggle('headers'),
+            'csp_report'          => $toggle('csp_report'),
+            'user_enumeration'    => $toggle('user_enumeration'),
         ];
     }
 }

@@ -7,7 +7,6 @@ use Zavyn\Blocks\Cpt\NewsPostType;
 use Zavyn\Blocks\Shortcode\ContentBuilderShortcode;
 use Zavyn\Blocks\Settings\ContentBuilderSettings;
 use Zavyn\Blocks\Support\Assets;
-use Zavyn\Core\Admin\Screen;
 
 final class Setup
 {
@@ -37,11 +36,12 @@ final class Setup
     // Assets for Zavyn Settings Hub (tabs/panels page)
     public static function enqueueSettingsHubAssets(string $hook): void
     {
-        if (!is_admin() || !current_user_can('administrator')) {
+        // Only load on Zavyn settings page
+        if ($hook !== 'toplevel_page_zavyn') {
             return;
         }
 
-        if (!Screen::isZavynSettingsPage()) {
+        if (!\Zavyn\Core\Admin\Screen::isZavynSettingsPage()) {
             return;
         }
 
@@ -51,10 +51,10 @@ final class Setup
         );
     }
 
-    // Assets for post editor (Classic + Block editor screens)
+    // Assets for post editor
     public static function enqueueEditorAssets(string $hook): void
     {
-        if (!is_admin() || !current_user_can('edit_posts')) {
+        if (!current_user_can('edit_posts')) {
             return;
         }
 

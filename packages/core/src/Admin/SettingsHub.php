@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin;
 
+use Zavyn\Core\Services\Capabilities;
 use Zavyn\Core\Support\Asset;
 
 final class SettingsHub
@@ -70,7 +71,7 @@ final class SettingsHub
 
     public static function render(): void
     {
-        if (!current_user_can('administrator')) {
+        if (!Capabilities::canManageZavyn()) {
             return;
         }
 

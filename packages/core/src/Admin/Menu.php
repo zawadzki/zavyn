@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin;
 
+use Zavyn\Core\Services\Capabilities;
+
 final class Menu
 {
     public const PARENT_SLUG = 'zavyn';
@@ -14,7 +16,7 @@ final class Menu
 
     public static function addParentMenu(): void
     {
-        if (!is_admin() || !current_user_can('administrator')) {
+        if (!is_admin() || !Capabilities::canManageZavyn()) {
             return;
         }
 

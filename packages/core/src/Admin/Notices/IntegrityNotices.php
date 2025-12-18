@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Notices;
 
+use Zavyn\Core\Services\Capabilities;
+
 final class IntegrityNotices
 {
     public static function register(): void
@@ -12,7 +14,7 @@ final class IntegrityNotices
 
     public static function render(): void
     {
-        if (!current_user_can('update_core')) {
+        if (!Capabilities::canManageZavyn()) {
             return;
         }
 

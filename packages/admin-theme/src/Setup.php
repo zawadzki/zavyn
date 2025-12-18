@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme;
 
-use Zavyn\AdminTheme\Support\AccentCssVars;
 use Zavyn\AdminTheme\Support\Assets;
 
 final class Setup
@@ -24,8 +23,6 @@ final class Setup
     {
         add_action('init', [self::class, 'loadTextdomain']);
 
-        AccentCssVars::register();
-
         add_action('admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100);
         add_action('login_enqueue_scripts', [self::class, 'enqueueLoginAssets']);
 
@@ -40,7 +37,7 @@ final class Setup
         add_action('admin_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20);
         add_action('wp_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20);
 
-        add_action('zavyn/core/init', [self::class, 'enqueueZavynStyles'], 30);
+        add_action('admin_enqueue_scripts', [self::class, 'enqueueZavynStyles'], 30);
         add_action('admin_enqueue_scripts', [self::class, 'enqueueClassicEditorUiAssets'], 30);
 
         add_filter('tiny_mce_before_init', [self::class, 'tinyMceInit']);
@@ -136,8 +133,17 @@ final class Setup
         );
     }
 
-    public static function enqueueZavynStyles(): void
+    public static function enqueueZavynStyles(string $hook): void
     {
+        // Only load on Zavyn settings page
+        if ($hook !== 'toplevel_page_zavyn') {
+            return;
+        }
+
+        if (!\Zavyn\Core\Admin\Screen::isZavynSettingsPage()) {
+            return;
+        }
+
         $ctx = 'zavyn-theme';
         self::enqueueBase($ctx);
 

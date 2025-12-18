@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Ajax;
 
+use Zavyn\Core\Services\Capabilities;
+
 final class UserSearch
 {
     private const ACTION = 'zavyn_user_search';
@@ -15,7 +17,7 @@ final class UserSearch
 
     public static function handle(): void
     {
-        if (!current_user_can('administrator')) {
+        if (!Capabilities::canManageZavyn()) {
             wp_send_json_error(['message' => 'Forbidden'], 403);
         }
 

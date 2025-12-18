@@ -8,60 +8,43 @@ use Zavyn\Blocks\I18n\AcfTranslations;
 
 final class Plugin
 {
-    private static bool $booted = false;
     private static bool $inited = false;
 
-    public static function boot(): void
+    // ACF JSON filters can be registered immediately
+    public static function registerAcfJson(): void
     {
-        if (self::$booted) {
-            return;
-        }
-        self::$booted = true;
-
-        // register ACF JSON filters early
         FieldGroups::register();
-
-        add_action('plugins_loaded', [self::class, 'maybeInit'], 20);
-        if (did_action('plugins_loaded') > 0) {
-            self::maybeInit();
-        }
     }
 
-    public static function maybeInit(): void
+    // Attach hooks that will initialize Blocks when ACF becomes available
+    public static function maybeInitHooks(): void
     {
-        if (self::$inited) {
-            return;
-        }
-
+        // If ACF already loaded, init immediately
         if (self::hasAcfOrScf()) {
-            self::$inited = true;
-            self::init();
+            self::initOnce();
             return;
         }
 
-        // Wait for ACF init (works for both ACF and SCF in practice)
+        // Wait for ACF init
         add_action('acf/init', static function (): void {
-            static $noticeHooked = false;
-
             if (Plugin::$inited) {
                 return;
             }
 
             if (!Plugin::hasAcfOrScf()) {
-                if (!$noticeHooked) {
-                    $noticeHooked = true;
-                    add_action('admin_notices', [Plugin::class, 'noticeMissingAcf']);
-                }
+                add_action('admin_notices', [Plugin::class, 'noticeMissingAcf']);
                 return;
             }
 
-            Plugin::$inited = true;
-            Plugin::init();
+            Plugin::initOnce();
         }, 20);
     }
 
-    private static function init(): void
+    private static function initOnce(): void
     {
+        if (self::$inited) return;
+        self::$inited = true;
+
         Setup::register();
         AcfTranslations::boot();
     }
@@ -72,7 +55,7 @@ final class Plugin
             return true;
         }
 
-        return class_exists('ACF') || class_exists('SCF') || class_exists('\SCF\SCF');
+        return class_exists('ACF') || class_exists('SCF') || class_exists('\\SCF\\SCF');
     }
 
     public static function noticeMissingAcf(): void
