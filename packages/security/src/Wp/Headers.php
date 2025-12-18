@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Core\Wp\Security;
+namespace Zavyn\Security\Wp;
 
 final class Headers
 {

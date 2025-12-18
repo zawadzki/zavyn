@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Core\Wp\Security;
+namespace Zavyn\Security\Wp;
 
-use Zavyn\Core\Services\Capabilities;
+use Zavyn\Security\Support\SecurityOptions;
 
 final class SvgUploads
 {
@@ -15,7 +15,7 @@ final class SvgUploads
 
     public static function filetypeAndExt($data, $file, $filename, $mimes, $real_mime)
     {
-        if (!Capabilities::currentUserAllowed('svg_uploads')) return $data;
+        if (!SecurityOptions::currentUserCanSvg()) return $data;
 
         $ext = strtolower(pathinfo((string) $filename, PATHINFO_EXTENSION));
         if ($ext === 'svg' || $ext === 'svgz') {
@@ -28,7 +28,7 @@ final class SvgUploads
 
     public static function sanitizeUpload(array $file): array
     {
-        if (!Capabilities::currentUserAllowed('svg_uploads')) return $file;
+        if (!SecurityOptions::currentUserCanSvg()) return $file;
 
         $name = (string) ($file['name'] ?? '');
         if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== 'svg') {

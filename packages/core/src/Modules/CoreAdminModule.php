@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Zavyn\Core\Modules;
 
 use Zavyn\Core\Contracts\ZavynModule;
-use Zavyn\Core\Admin\Ajax\UserSearch;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\SettingsStore;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
@@ -16,7 +15,6 @@ final class CoreAdminModule implements ZavynModule
     {
         if (!is_admin()) return;
 
-        UserSearch::register();
         Setup::register();
         SettingsStore::register();
         Menu::register();

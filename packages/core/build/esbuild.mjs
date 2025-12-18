@@ -11,7 +11,7 @@ const WATCH = process.argv.includes("--watch");
 const ROOT_DIR = path.resolve(__dirname, "..", "..", "..");
 const PACKAGES_DIR = path.join(ROOT_DIR, "packages");
 
-const MODULES = ["admin-theme", "content-builder", "core"];
+const MODULES = ["core", "security", "admin-theme", "content-builder"];
 
 function exists(p) {
     try {

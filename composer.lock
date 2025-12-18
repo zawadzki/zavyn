@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "37fdd874a39dd4c293df70d7e4c23b67",
+    "content-hash": "1ac1613634300edc0779ae0c1356d3f8",
     "packages": [
         {
             "name": "zavyn/admin-theme",
@@ -56,12 +56,40 @@
                 "symlink": true,
                 "relative": true
             }
+        },
+        {
+            "name": "zavyn/security",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/security",
+                "reference": "6b0609863631b2d280e84a2ef6d857a5db6353dd"
+            },
+            "require": {
+                "php": ">=8.1",
+                "zavyn/core": "*"
+            },
+            "type": "wordpress-muplugin",
+            "extra": {
+                "installer-name": "zavyn-security"
+            },
+            "autoload": {
+                "psr-4": {
+                    "Zavyn\\Security\\": "src/"
+                }
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         }
     ],
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {},
+    "stability-flags": {
+        "zavyn/security": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {},

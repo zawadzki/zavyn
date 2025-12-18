@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Zavyn\Core;
@@ -18,7 +19,7 @@ final class Setup
             ZAVYN_CORE_URL,
             ZAVYN_CORE_DIR,
             $relative,
-            (string) ZAVYN_CORE_VERSION
+            (string)ZAVYN_CORE_VERSION
         );
     }
 
@@ -32,14 +33,6 @@ final class Setup
         if (!\Zavyn\Core\Admin\Screen::isZavynSettingsPage()) {
             return;
         }
-
-        wp_enqueue_script(
-            'zavyn-core-security-settings',
-            self::asset('assets/dist/js/security-settings.js'),
-            [],
-            defined('ZAVYN_CORE_VERSION') ? ZAVYN_CORE_VERSION : null,
-            true
-        );
 
         wp_enqueue_script(
             'zavyn-core-settings-hub',

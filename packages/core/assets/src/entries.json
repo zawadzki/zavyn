@@ -1,4 +1,3 @@
 {
-  "dist/js/security-settings.js": "js/settings/security-settings.ts",
   "dist/js/settings-hub.js": "js/settings/settings-hub.ts"
 }

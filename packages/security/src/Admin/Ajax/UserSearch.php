@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Core\Admin\Ajax;
+namespace Zavyn\Security\Admin\Ajax;
 
 use Zavyn\Core\Services\Capabilities;
 

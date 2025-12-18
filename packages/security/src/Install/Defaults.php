@@ -1,25 +1,21 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Core\Install;
+namespace Zavyn\Security\Install;
 
-use Zavyn\Core\Services\Features;
-use Zavyn\Core\Admin\Settings\SecuritySettings;
+use Zavyn\Security\Package;
 
 final class Defaults
 {
     public static function register(): void
     {
-        // Fresh single-site install
         add_action('wp_install_defaults', [self::class, 'ensureDefaults']);
-
-        // Fresh multisite
         add_action('wpmu_new_blog', [self::class, 'ensureDefaultsForNewBlog'], 10, 6);
     }
 
     public static function ensureDefaults(): void
     {
-        self::ensureOption(Features::OPTION, SecuritySettings::DEFAULTS);
+        self::ensureOption(Package::OPTION, Package::DEFAULTS);
     }
 
     public static function ensureDefaultsForNewBlog(int $blog_id): void
@@ -35,7 +31,6 @@ final class Defaults
 
     private static function ensureOption(string $option, array $defaults): void
     {
-        // Only set on truly fresh installs / missing option; never overwrite user choices.
         if (get_option($option, null) !== null) {
             return;
         }

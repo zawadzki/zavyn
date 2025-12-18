@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Core\Wp\Security;
+namespace Zavyn\Security\Wp;
 
-use Zavyn\Core\Services\Capabilities;
+use Zavyn\Security\Support\SecurityOptions;
 
 final class UploadMimes
 {
@@ -25,7 +25,7 @@ final class UploadMimes
         unset($mimes['svg'], $mimes['svgz']);
 
         // Re-allow SVG ONLY for whitelisted users when toggle enabled
-        if (Capabilities::currentUserAllowed('svg_uploads')) {
+        if (SecurityOptions::currentUserCanSvg()) {
             $mimes['svg']  = 'image/svg+xml';
             $mimes['svgz'] = 'image/svg+xml';
         }

@@ -1,5 +1,5 @@
 <?php
-namespace Zavyn\Core\Wp;
+namespace Zavyn\Security\Wp;
 
 final class Gutenberg {
     // Prevent Gutenberg assets from loading

@@ -22,7 +22,6 @@ final class Setup
     public static function register(): void
     {
         add_action('admin_init', [self::class, 'loadTextdomain'], 0);
-        add_action('login_init', [self::class, 'loadTextdomain'], 0);
         add_action('change_locale', [self::class, 'loadTextdomain'], 0);
 
         add_action('admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100);

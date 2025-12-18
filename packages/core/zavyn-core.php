@@ -74,13 +74,17 @@ add_action('plugins_loaded', static function () {
     }
 
     // Load translations
-    load_plugin_textdomain('zavyn-core', false, dirname(plugin_basename(ZAVYN_CORE_FILE)).'/languages');
+    \Zavyn\Core\Support\I18n::loadMuPluginTextdomain('zavyn-core', (string) ZAVYN_CORE_DIR);
 
     // Boot the framework
     if (class_exists(\Zavyn\Core\Kernel::class)) {
         add_action('zavyn/kernel/register_modules', [\Zavyn\Core\Modules\RegisterCoreModules::class, 'register'], 1);
 
         \Zavyn\Core\Kernel::boot();
+
+        if (!did_action('zavyn/core/init')) {
+            do_action('zavyn/core/init');
+        }
 
         return;
     }
