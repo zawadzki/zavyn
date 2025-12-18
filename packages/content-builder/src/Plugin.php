@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
+use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\I18n\AcfTranslations;
 
@@ -65,7 +66,7 @@ final class Plugin
         }
 
         echo '<div class="notice notice-warning"><p>';
-        echo esc_html__('Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields.', 'zavyn-content-builder');
+        echo esc_html__('Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields.', Package::TD);
         echo '</p></div>';
     }
 }

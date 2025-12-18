@@ -3,16 +3,13 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Settings;
 
+use Zavyn\ContentBuilder\Package;
 use Zavyn\Core\Admin\Settings\SettingsRenderer;
 use Zavyn\Core\Services\Capabilities;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
 
 final class ContentBuilderSettings
 {
-    public const OPTION     = 'zavyn_content_builder';
-    public const GROUP_SLUG = 'zavyn_content_builder';
-    public const PAGE_SLUG  = 'zavyn';
-    public const SECTION_ID = 'zavyn_content_builder';
 
     public static function register(): void
     {
@@ -24,8 +21,8 @@ final class ContentBuilderSettings
     public static function registerSettings(): void
     {
         register_setting(
-            self::GROUP_SLUG,
-            self::OPTION,
+            Package::GROUP_SLUG,
+            Package::OPTION,
             [
                 'type' => 'array',
                 'sanitize_callback' => [self::class, 'sanitize'],
@@ -38,37 +35,37 @@ final class ContentBuilderSettings
         );
 
         add_settings_section(
-            self::SECTION_ID,
-            __('Content Builder', 'zavyn-content-builder'),
+            Package::SECTION_ID,
+            __('Content Builder', Package::TD),
             static function (): void {
                 echo '<p class="description">'
-                    . esc_html__('Control panel for blocks availability customizable per post type.', 'zavyn-content-builder')
+                    . esc_html__('Control panel for blocks availability customizable per post type.', Package::TD)
                     . '</p>';
             },
-            self::PAGE_SLUG
+            Package::PAGE_SLUG
         );
 
         add_settings_field(
             'zavyn_cb_enabled_post_types',
-            __('Enabled post types', 'zavyn-content-builder'),
+            __('Enabled post types', Package::TD),
             [self::class, 'renderEnabledPostTypesField'],
-            self::PAGE_SLUG,
-            self::SECTION_ID
+            Package::PAGE_SLUG,
+            Package::SECTION_ID
         );
 
         add_settings_field(
             'zavyn_cb_per_post_type',
-            __('Per post type', 'zavyn-content-builder'),
+            __('Per post type', Package::TD),
             [self::class, 'renderPerPostTypeToggles'],
-            self::PAGE_SLUG,
-            self::SECTION_ID
+            Package::PAGE_SLUG,
+            Package::SECTION_ID
         );
     }
 
     public static function registerTab(array $tabs): array
     {
         $tabs['content-builder'] = [
-            'label' => esc_html__('Content Builder', 'zavyn-content-builder'),
+            'label' => esc_html__('Content Builder', Package::TD),
             'panel' => 'zavyn-panel-content-builder',
         ];
         return $tabs;
@@ -77,7 +74,7 @@ final class ContentBuilderSettings
     public static function renderPanel(): void
     {
         if (!Capabilities::canManageZavyn()) {
-            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', 'zavyn-content-builder') . '</p>';
+            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', Package::TD) . '</p>';
             return;
         }
         echo '<section id="zavyn-panel-content-builder" class="z-settings-panel" role="tabpanel" tabindex="0">';
@@ -85,8 +82,8 @@ final class ContentBuilderSettings
 
         echo '<form method="post" action="options.php">';
 
-        settings_fields(self::GROUP_SLUG);
-        SettingsRenderer::renderSection(self::PAGE_SLUG, self::SECTION_ID);
+        settings_fields(Package::GROUP_SLUG);
+        SettingsRenderer::renderSection(Package::PAGE_SLUG, Package::SECTION_ID);
         submit_button();
 
         echo '</form>';
@@ -165,13 +162,13 @@ final class ContentBuilderSettings
     {
         $enabledPts = self::getEnabledPostTypes();
         if (empty($enabledPts)) {
-            echo '<p class="description">' . esc_html__('Enable at least one post type above.', 'zavyn-content-builder') . '</p>';
+            echo '<p class="description">' . esc_html__('Enable at least one post type above.', Package::TD) . '</p>';
             return;
         }
 
         $choices = FieldGroups::getLayoutChoicesFromJson();
         if (empty($choices)) {
-            echo '<p class="description">' . esc_html__('No layouts found in ACF JSON.', 'zavyn-content-builder') . '</p>';
+            echo '<p class="description">' . esc_html__('No layouts found in ACF JSON.', Package::TD) . '</p>';
             return;
         }
 
@@ -192,7 +189,7 @@ final class ContentBuilderSettings
 
             printf(
                 '<input type="hidden" name="%s[cb_fields_by_post_type][%s][content__lead]" value="0" />',
-                esc_attr(self::OPTION),
+                esc_attr(Package::OPTION),
                 esc_attr($pt)
             );
 
@@ -203,8 +200,8 @@ final class ContentBuilderSettings
                 <input type="checkbox" name="%s[cb_fields_by_post_type][%s][content__lead]" id="cb_%s_content__lead" value="1" %s />
                 <label for="cb_%s_content__lead"></label>
              </div>',
-                esc_html__('Content Lead', 'zavyn-content-builder'),
-                esc_attr(self::OPTION),
+                esc_html__('Content Lead', Package::TD),
+                esc_attr(Package::OPTION),
                 esc_attr($pt),
                 esc_attr($pt),
                 $checked,
@@ -213,7 +210,7 @@ final class ContentBuilderSettings
 
             printf(
                 '<input type="hidden" name="%s[cb_layouts_by_post_type][%s]" value="" />',
-                esc_attr(self::OPTION),
+                esc_attr(Package::OPTION),
                 esc_attr($pt)
             );
 
@@ -230,8 +227,8 @@ final class ContentBuilderSettings
                            value="%s" %s />
                     <label for="cb_%s_layout_%s"></label>
                  </div>',
-                    esc_html( __( (string) $layoutLabel, 'zavyn-content-builder' ) ),
-                    esc_attr(self::OPTION),
+                    esc_html( __( (string) $layoutLabel, Package::TD ) ),
+                    esc_attr(Package::OPTION),
                     esc_attr($pt),
                     esc_attr($pt),
                     esc_attr((string) $name),
@@ -267,7 +264,7 @@ final class ContentBuilderSettings
 
         printf(
             '<input type="hidden" name="%s[cb_enabled_post_types]" value="" />',
-            esc_attr(self::OPTION)
+            esc_attr(Package::OPTION)
         );
 
         echo '<div class="z-cb-enabled-layouts__list">';
@@ -283,7 +280,7 @@ final class ContentBuilderSettings
             </div>',
                 esc_html((string) $obj->labels->singular_name),
                 esc_html((string) $pt),
-                esc_attr(self::OPTION),
+                esc_attr(Package::OPTION),
                 esc_attr((string) $pt),
                 esc_attr((string) $pt),
                 $checked,
@@ -297,7 +294,7 @@ final class ContentBuilderSettings
 
     public static function getEnabledPostTypes(): array
     {
-        $opt = get_option(self::OPTION, []);
+        $opt = get_option(Package::OPTION, []);
         $pts = $opt['cb_enabled_post_types'] ?? [];
         $pts = is_array($pts) ? $pts : [];
         return array_values(array_filter(array_map('sanitize_key', $pts)));
@@ -305,7 +302,7 @@ final class ContentBuilderSettings
 
     public static function getEnabledLayoutsForPostType(string $postType): array
     {
-        $opt = get_option(self::OPTION, []);
+        $opt = get_option(Package::OPTION, []);
         $map = is_array($opt) ? ($opt['cb_layouts_by_post_type'] ?? []) : [];
         $map = is_array($map) ? $map : [];
 
@@ -327,7 +324,7 @@ final class ContentBuilderSettings
 
     public static function getEnabledFieldsForPostType(string $postType): array
     {
-        $opt = get_option(self::OPTION, []);
+        $opt = get_option(Package::OPTION, []);
         $map = is_array($opt) ? ($opt['cb_fields_by_post_type'] ?? []) : [];
         $map = is_array($map) ? $map : [];
 

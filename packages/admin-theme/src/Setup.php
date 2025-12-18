@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme;
 
+use Zavyn\Core\Support\I18n;
 use Zavyn\AdminTheme\Support\Assets;
 
 final class Setup
@@ -21,7 +22,9 @@ final class Setup
 
     public static function register(): void
     {
-        add_action('init', [self::class, 'loadTextdomain']);
+        add_action('init', static function () {
+            I18n::loadMuPluginTextdomain(self::TD, (string) ZAVYN_ADMIN_THEME_DIR);
+        });
 
         add_action('admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100);
         add_action('login_enqueue_scripts', [self::class, 'enqueueLoginAssets']);

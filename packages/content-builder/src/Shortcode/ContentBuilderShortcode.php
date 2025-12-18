@@ -3,7 +3,9 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Shortcode;
 
+use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Admin\Views;
+use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
 
 final class ContentBuilderShortcode
 {
@@ -26,11 +28,11 @@ final class ContentBuilderShortcode
         }
 
         $pt = get_post_type($id) ?: '';
-        if ($pt && !\Zavyn\ContentBuilder\Settings\ContentBuilderSettings::isEnabledForPostType($pt)) {
+        if ($pt && !ContentBuilderSettings::isEnabledForPostType($pt)) {
             return '';
         }
 
-        $settings = get_option(\Zavyn\ContentBuilder\Settings\ContentBuilderSettings::OPTION, []);
+        $settings = get_option(Package::OPTION, []);
         $settingsHash = md5(wp_json_encode($settings) ?: '');
 
         // Cache key

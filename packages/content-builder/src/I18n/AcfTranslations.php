@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\I18n;
 
+use Zavyn\ContentBuilder\Package;
+
 final class AcfTranslations
 {
     private const MAP = [
@@ -189,7 +191,7 @@ final class AcfTranslations
 
             // Layout label translation by layout key
             if (!empty($layout['key']) && isset(self::MAP[$layout['key']]['label'])) {
-                $field['layouts'][$layoutIndex]['label'] = __(self::MAP[$layout['key']]['label'], 'zavyn-content-builder');
+                $field['layouts'][$layoutIndex]['label'] = __(self::MAP[$layout['key']]['label'], Package::TD);
             }
 
             // Translate any fields inside the layout recursively
@@ -213,7 +215,7 @@ final class AcfTranslations
 
             foreach (['label', 'instructions', 'button_label', 'message'] as $prop) {
                 if (isset($t[$prop]) && is_string($t[$prop]) && $t[$prop] !== '') {
-                    $field[$prop] = __($t[$prop], 'zavyn-content-builder');
+                    $field[$prop] = __($t[$prop], Package::TD);
                 }
             }
         }

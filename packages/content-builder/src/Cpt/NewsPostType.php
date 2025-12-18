@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Cpt;
 
+use Zavyn\ContentBuilder\Package;
+
 final class NewsPostType
 {
     public static function register(): void
@@ -25,16 +27,16 @@ final class NewsPostType
         }
 
         $labels = [
-            'name'           => _x('News', 'Post type general name', 'zavyn-content-builder'),
-            'singular_name'  => _x('News item', 'Post type singular name', 'zavyn-content-builder'),
-            'menu_name'      => _x('News', 'Admin Menu text', 'zavyn-content-builder'),
-            'name_admin_bar' => _x('News item', 'Add New on Toolbar', 'zavyn-content-builder'),
-            'add_new'        => __('Add news', 'zavyn-content-builder'),
-            'add_new_item'   => __('Add news', 'zavyn-content-builder'),
-            'new_item'       => __('New news', 'zavyn-content-builder'),
-            'edit_item'      => __('Edit news', 'zavyn-content-builder'),
-            'view_item'      => __('View news', 'zavyn-content-builder'),
-            'all_items'      => __('All news', 'zavyn-content-builder'),
+            'name'           => _x('News', 'Post type general name', Package::TD),
+            'singular_name'  => _x('News item', 'Post type singular name', Package::TD),
+            'menu_name'      => _x('News', 'Admin Menu text', Package::TD),
+            'name_admin_bar' => _x('News item', 'Add New on Toolbar', Package::TD),
+            'add_new'        => __('Add news', Package::TD),
+            'add_new_item'   => __('Add news', Package::TD),
+            'new_item'       => __('New news', Package::TD),
+            'edit_item'      => __('Edit news', Package::TD),
+            'view_item'      => __('View news', Package::TD),
+            'all_items'      => __('All news', Package::TD),
         ];
 
         $args = [
@@ -80,8 +82,8 @@ final class NewsPostType
         }
 
         acf_add_options_page([
-            'page_title'  => __('News Archive', 'zavyn-content-builder'),
-            'menu_title'  => __('Archive settings', 'zavyn-content-builder'),
+            'page_title'  => __('News Archive', Package::TD),
+            'menu_title'  => __('Archive settings', Package::TD),
             'menu_slug'   => 'news-archive',
             'capability'  => 'manage_options',
             'redirect'    => false,

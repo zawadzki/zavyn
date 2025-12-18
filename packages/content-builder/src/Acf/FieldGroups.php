@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Acf;
 
+use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
 
 final class FieldGroups
@@ -79,7 +80,7 @@ final class FieldGroups
      */
     public static function getEnabledLayouts(): array
     {
-        $opt = get_option(ContentBuilderSettings::OPTION, []);
+        $opt = get_option(Package::OPTION, []);
         $enabled = is_array($opt) ? ($opt['cb_layouts_by_post_type'] ?? []) : [];
 
         if (!is_array($enabled)) {

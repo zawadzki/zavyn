@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
+use Zavyn\ContentBuilder\Package;
+use Zavyn\Core\Support\I18n;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
@@ -10,11 +12,10 @@ use Zavyn\ContentBuilder\Support\Assets;
 
 final class Setup
 {
-    private const TD = 'zavyn-content-builder';
 
     public static function register(): void
     {
-        self::loadTextdomain();
+        I18n::loadPluginTextdomain(Package::TD, (string) ZAVYN_CONTENT_BUILDER_FILE);
 
         NewsPostType::register();
         ContentBuilderShortcode::register();
@@ -55,11 +56,11 @@ final class Setup
             'ZavynContentBuilderI18n',
             [
                 'groups' => [
-                    'content' => __('Content', 'zavyn-content-builder'),
-                    'media'   => __('Media', 'zavyn-content-builder'),
-                    'ui'      => __('UI', 'zavyn-content-builder'),
-                    'files'   => __('Files', 'zavyn-content-builder'),
-                    'other'   => __('Other', 'zavyn-content-builder'),
+                    'content' => __('Content', Package::TD),
+                    'media'   => __('Media', Package::TD),
+                    'ui'      => __('UI', Package::TD),
+                    'files'   => __('Files', Package::TD),
+                    'other'   => __('Other', Package::TD),
                 ],
             ]
         );

@@ -3,63 +3,65 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\I18n;
 
+use Zavyn\ContentBuilder\Package;
+
 final class Strings
 {
     public static function register(): void
     {
-        // ACF group title (optional, only if you show it somewhere)
-        __('content builder', 'zavyn-content-builder');
+        // ACF group title
+        __('content builder', Package::TD);
 
-        // Field labels / UI
-        __('Lead', 'zavyn-content-builder');
-        __('Content Builder', 'zavyn-content-builder');
-        __('Add block', 'zavyn-content-builder');
+        // Field labels
+        __('Lead', Package::TD);
+        __('Content Builder', Package::TD);
+        __('Add block', Package::TD);
 
-        __('Heading', 'zavyn-content-builder');
-        __('Text', 'zavyn-content-builder');
-        __('Quote', 'zavyn-content-builder');
-        __('Links', 'zavyn-content-builder');
-        __('Link', 'zavyn-content-builder');
-        __('Files', 'zavyn-content-builder');
-        __('File', 'zavyn-content-builder');
-        __('Photos', 'zavyn-content-builder');
-        __('Photo', 'zavyn-content-builder');
-        __('Gallery', 'zavyn-content-builder');
-        __('Slider', 'zavyn-content-builder');
-        __('Arrows', 'zavyn-content-builder');
-        __('Dots', 'zavyn-content-builder');
-        __('YouTube', 'zavyn-content-builder');
-        __('YouTube ID', 'zavyn-content-builder');
-        __('Separator', 'zavyn-content-builder');
-        __('Logos', 'zavyn-content-builder');
-        __('Accordion', 'zavyn-content-builder');
-        __('Title', 'zavyn-content-builder');
-        __('Signature', 'zavyn-content-builder');
+        __('Heading', Package::TD);
+        __('Text', Package::TD);
+        __('Quote', Package::TD);
+        __('Links', Package::TD);
+        __('Link', Package::TD);
+        __('Files', Package::TD);
+        __('File', Package::TD);
+        __('Photos', Package::TD);
+        __('Photo', Package::TD);
+        __('Gallery', Package::TD);
+        __('Slider', Package::TD);
+        __('Arrows', Package::TD);
+        __('Dots', Package::TD);
+        __('YouTube', Package::TD);
+        __('YouTube ID', Package::TD);
+        __('Separator', Package::TD);
+        __('Logos', Package::TD);
+        __('Accordion', Package::TD);
+        __('Title', Package::TD);
+        __('Signature', Package::TD);
 
         // Repeater / button labels
-        __('Add link', 'zavyn-content-builder');
-        __('Add file', 'zavyn-content-builder');
-        __('Add photo', 'zavyn-content-builder');
-        __('Add another item', 'zavyn-content-builder');
+        __('Add link', Package::TD);
+        __('Add file', Package::TD);
+        __('Add photo', Package::TD);
+        __('Add another item', Package::TD);
 
-        // Instructions / messages (keep HTML exactly as in ACF)
-        __('A short text encouraging the user to visit the <strong>Post</strong>/<strong>Page</strong>.', 'zavyn-content-builder');
-        __('Used as a subtitle for the <strong>Text</strong> block.', 'zavyn-content-builder');
-        __('Layout used to display rich text blocks.', 'zavyn-content-builder');
-        __('Layout used for internal or external links.', 'zavyn-content-builder');
-        __('Layout used to attach downloadable files (.pdf, .doc, etc.).', 'zavyn-content-builder');
-        __('Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>.', 'zavyn-content-builder');
-        __('Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos).', 'zavyn-content-builder');
-        __('Show navigation arrows', 'zavyn-content-builder');
-        __('Show navigation dots', 'zavyn-content-builder');
-        __('Layout used to display YouTube videos. Provide the video <strong>ID</strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>).', 'zavyn-content-builder');
-        __('Helps separate blocks to improve content readability.', 'zavyn-content-builder');
+        // Instructions
+        __('A short text encouraging the user to visit the <strong>Post</strong>/<strong>Page</strong>.', Package::TD);
+        __('Used as a subtitle for the <strong>Text</strong> block.', Package::TD);
+        __('Layout used to display rich text blocks.', Package::TD);
+        __('Layout used for internal or external links.', Package::TD);
+        __('Layout used to attach downloadable files (.pdf, .doc, etc.).', Package::TD);
+        __('Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>.', Package::TD);
+        __('Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos).', Package::TD);
+        __('Show navigation arrows', Package::TD);
+        __('Show navigation dots', Package::TD);
+        __('Layout used to display YouTube videos. Provide the video <strong>ID</strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>).', Package::TD);
+        __('Helps separate blocks to improve content readability.', Package::TD);
 
         // JS
-        __('Content', 'zavyn-content-builder');
-        __('Media', 'zavyn-content-builder');
-        __('UI', 'zavyn-content-builder');
-        __('Files', 'zavyn-content-builder');
-        __('Other', 'zavyn-content-builder');
+        __('Content', Package::TD);
+        __('Media', Package::TD);
+        __('UI', Package::TD);
+        __('Files', Package::TD);
+        __('Other', Package::TD);
     }
 }
