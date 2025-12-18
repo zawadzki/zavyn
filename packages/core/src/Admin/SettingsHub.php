@@ -3,25 +3,19 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin;
 
+use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
 use Zavyn\Core\Support\Asset;
 
 final class SettingsHub
 {
-    private const TD = 'zavyn-core';
-
     /**
      * Canonical tab keys -> panel IDs
      * Modules can add more via the filter.
      */
     public static function tabs(): array
     {
-        $tabs = [
-            'security' => [
-                'label' => __('Security', self::TD),
-                'panel' => 'zavyn-panel-security',
-            ],
-        ];
+        $tabs = [];
 
         /**
          * @param array $tabs
@@ -80,12 +74,11 @@ final class SettingsHub
         echo '<div class="z-wrap" data-zavyn-tabs="1">';
 
         echo '<div class="z-wrap-header">';
-        echo '<h1 class="z-title"><i class="z-icon z-icon-zavyn"></i><span>' . esc_html__('Zavyn', self::TD) . '</span></h1>';
-        echo '<p class="z-settings-description">' . esc_html__('Zavyn — Settings hub', self::TD) . '</p>';
+        echo '<h2 class="z-title">' . esc_html__('Settings', Package::TD) . '</h2>';
         echo '</div>';
 
         // Tabs (core-owned)
-        echo '<nav class="z-tabs" role="tablist" aria-label="' . esc_attr__('Zavyn settings', self::TD) . '">';
+        echo '<nav class="z-tabs" role="tablist" aria-label="' . esc_attr__('Zavyn settings', Package::TD) . '">';
         $first = true;
         foreach ($tabs as $key => $def) {
             $panelId = $def['panel'];

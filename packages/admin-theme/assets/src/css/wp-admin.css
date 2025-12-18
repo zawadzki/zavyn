@@ -1029,5 +1029,5 @@ a#remove-post-thumbnail,
   font-variant: normal;
   text-transform: none;
   line-height: 1;
-  content: var(--icon-zavyn);
+  content: var(--icon-zavyn-small);
 }

@@ -117,7 +117,8 @@
   --icon-instagram: "\e920";
   --icon-linkedin: "\e921";
   --icon-youtube: "\e922";
-  --icon-zavyn: "\e923";
+  --icon-zavyn-small: "\e923";
+  --icon-zavyn-brand: "\e924";
 }
 
 .z-icon-chevron-up::before       { content: var(--icon-chevron-up); }
@@ -162,4 +163,5 @@
 .z-icon-instagram::before        { content: var(--icon-instagram); }
 .z-icon-linkedin::before         { content: var(--icon-linkedin); }
 .z-icon-youtube::before          { content: var(--icon-youtube); }
-.z-icon-zavyn::before          { content: var(--icon-zavyn); }
+.z-icon-zavyn-small::before      { content: var(--icon-zavyn-small); }
+.z-icon-zavyn-brand::before      { content: var(--icon-zavyn-brand); }

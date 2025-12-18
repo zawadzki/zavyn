@@ -1,3 +1,42 @@
+.z-header {
+  box-sizing: border-box;
+  margin-left: -20px;
+  padding: 20px 30px;
+  background: var(--base);
+  color: var(--text);
+  margin-bottom: 20px;
+  border-top: 1px solid var(--crust);
+  border-bottom: 1px solid var(--crust);
+}
+
+.z-header__inner {
+  display: flex;
+}
+
+.z-header__brand {
+  display: flex;
+}
+
+.z-header__brand .z-icon {
+  display: flex;
+  font-size: 3em;
+  margin-right: 1.25rem;
+  color: var(--latte-accent);
+  text-shadow: 0 2px 3px var(--crust);
+}
+
+.z-header__brand h1 {
+  margin: auto 0;
+  line-height: 1;
+  text-transform: lowercase;
+  color: var(--text);
+  font-size: 2.25em;
+  letter-spacing: -1px;
+  font-weight: 700;
+  text-shadow: 0 2px 3px var(--mantle);
+}
+
+
 .z-cb-enabled-layouts__list {
   display: flex;
   flex-direction: column;
@@ -84,6 +123,7 @@
   margin-top: 25px;
   width: 35%;
   min-width: 800px;
+  margin-left: 15px;
 }
 
 .z-wrap-header {
@@ -101,6 +141,7 @@
   margin: 0;
   line-height: 1;
   display: flex;
+  font-size: 2em;
 }
 
 .z-title span {
