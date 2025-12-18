@@ -1,0 +1,99 @@
+# Copyright (C) 2025 Zawdam
+# This file is distributed under the same license as the Zavyn Admin Theme plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Zavyn Admin Theme 0.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-theme\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-12-18T12:13:35+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: zavyn-admin-theme.php
+msgid "Zavyn Admin Theme"
+msgstr ""
+
+#. Description of the plugin
+#: zavyn-admin-theme.php
+msgid "Styling layer for WordPress + ACF + Classic Editor."
+msgstr ""
+
+#. Author of the plugin
+#: zavyn-admin-theme.php
+msgid "Zawdam"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:36
+msgid "Admin Theme"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:39
+msgid "WP Admin changes for styles and other variables."
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:47
+msgid "For dark background"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:55
+msgid "For light background color"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:63
+msgid "Admin screen logo"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:74
+msgid "Admin theme"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:83
+msgid "You do not have permission to manage Zavyn settings."
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:127
+msgid "Upload logo"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:131
+msgid "Remove"
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:136
+msgid "Logo that appears during login screen."
+msgstr ""
+
+#: src/Settings/AdminThemeSettings.php:161
+#: src/Settings/AdminThemeSettings.php:184
+msgid "CSS vars:"
+msgstr ""
+
+#: src/Setup.php:253
+msgid "FCG APPS"
+msgstr ""
+
+#: src/Setup.php:261
+#, php-format
+msgid "Theme version %s"
+msgstr ""
+
+#: src/Setup.php:293
+msgid "Word count:"
+msgstr ""
+
+#: src/Setup.php:294
+msgid "Characters:"
+msgstr ""
+
+#: zavyn-admin-theme.php:26
+msgid "Zavyn Admin Theme:"
+msgstr ""
+
+#: zavyn-admin-theme.php:30
+msgid "Zavyn Core is required."
+msgstr ""

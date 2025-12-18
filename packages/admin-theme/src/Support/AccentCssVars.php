@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme\Support;
 
-use Zavyn\AdminTheme\Settings\AdminThemeSettings;
+use Zavyn\AdminTheme\Package;
 
 final class AccentCssVars
 {
@@ -73,13 +73,12 @@ final class AccentCssVars
      */
     private static function option(): array
     {
-        $opt = get_option(AdminThemeSettings::OPTION, []);
+        $opt = get_option(Package::OPTION, []);
         $opt = is_array($opt) ? $opt : [];
 
         // If you applied the AdminThemeSettings refactor, use its DEFAULTS.
-        if (defined(AdminThemeSettings::class . '::DEFAULTS')) {
-            /** @phpstan-ignore-next-line */
-            return wp_parse_args($opt, AdminThemeSettings::DEFAULTS);
+        if (defined(Package::class . '::DEFAULTS')) {
+            return wp_parse_args($opt, Package::DEFAULTS);
         }
 
         // Fallback (if DEFAULTS isn't present yet).

@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
-use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\I18n\AcfTranslations;
 

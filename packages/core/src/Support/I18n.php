@@ -16,9 +16,33 @@ final class I18n
 
     public static function loadMuPluginTextdomain(string $domain, string $pluginDir): void
     {
-        load_muplugin_textdomain(
-            $domain,
-            basename($pluginDir) . '/languages'
-        );
+        $locale = determine_locale();
+
+        // 1) Prefer languages shipped with the package dir
+        $mofile = trailingslashit($pluginDir) . 'languages/' . $domain . '-' . $locale . '.mo';
+        if (is_readable($mofile)) {
+            load_textdomain($domain, $mofile);
+            return;
+        }
+
+        // 2) Fallback: look inside actual mu-plugins directories
+        $pattern = trailingslashit((string) WPMU_PLUGIN_DIR) . '*/languages/' . $domain . '-' . $locale . '.mo';
+        $hits = glob($pattern) ?: [];
+
+        foreach ($hits as $hit) {
+            if (is_readable($hit)) {
+                load_textdomain($domain, $hit);
+                return;
+            }
+        }
+
+        // 3) Last fallback (rare): try standard MU relative loading if plugin is under mu-plugins
+        $dir = wp_normalize_path($pluginDir);
+        $mu  = wp_normalize_path((string) WPMU_PLUGIN_DIR);
+        $rel = trim(str_replace($mu, '', $dir), '/');
+
+        if ($rel !== '' && !str_starts_with($rel, '..')) {
+            load_muplugin_textdomain($domain, $rel . '/languages');
+        }
     }
 }

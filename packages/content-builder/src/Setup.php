@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
-use Zavyn\ContentBuilder\Package;
 use Zavyn\Core\Support\I18n;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
@@ -28,7 +27,7 @@ final class Setup
     private static function loadTextdomain(): void
     {
         load_plugin_textdomain(
-            self::TD,
+            Package::TD,
             false,
             dirname(plugin_basename((string) ZAVYN_CONTENT_BUILDER_FILE)) . '/languages'
         );

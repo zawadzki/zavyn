@@ -3,13 +3,12 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme;
 
+use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\I18n;
 use Zavyn\AdminTheme\Support\Assets;
 
 final class Setup
 {
-    private const TD = 'zavyn-admin-theme';
-
     private const STYLE_BASE         = 'assets/dist/css/base.css';
     private const STYLE_WP_ADMIN     = 'assets/dist/css/wp-admin.css';
     private const STYLE_WP_LOGIN     = 'assets/dist/css/wp-login.css';
@@ -22,9 +21,9 @@ final class Setup
 
     public static function register(): void
     {
-        add_action('init', static function () {
-            I18n::loadMuPluginTextdomain(self::TD, (string) ZAVYN_ADMIN_THEME_DIR);
-        });
+        add_action('admin_init', [self::class, 'loadTextdomain'], 0);
+        add_action('login_init', [self::class, 'loadTextdomain'], 0);
+        add_action('change_locale', [self::class, 'loadTextdomain'], 0);
 
         add_action('admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100);
         add_action('login_enqueue_scripts', [self::class, 'enqueueLoginAssets']);
@@ -51,7 +50,11 @@ final class Setup
 
     public static function loadTextdomain(): void
     {
-        load_muplugin_textdomain(self::TD, basename((string) ZAVYN_ADMIN_THEME_DIR) . '/languages');
+        static $done = false;
+        if ($done) return;
+        $done = true;
+
+        I18n::loadMuPluginTextdomain(Package::TD, (string) ZAVYN_ADMIN_THEME_DIR);
     }
 
     private static function baseHandle(string $context): string
@@ -143,7 +146,7 @@ final class Setup
             return;
         }
 
-        if (!\Zavyn\Core\Admin\Screen::isZavynSettingsPage()) {
+        if (!Screen::isZavynSettingsPage()) {
             return;
         }
 
@@ -251,7 +254,7 @@ final class Setup
     {
         return sprintf(
             '%s &copy; %s',
-            esc_html__('FCG APPS', self::TD),
+            esc_html__('FCG APPS', Package::TD),
             esc_html(wp_date('Y'))
         );
     }
@@ -259,7 +262,7 @@ final class Setup
     public static function rightAdminFooter(?string $text): string
     {
         return sprintf(
-            esc_html__('Theme version %s', self::TD),
+            esc_html__('Theme version %s', Package::TD),
             esc_html((string) ZAVYN_ADMIN_THEME_VERSION)
         );
     }
@@ -291,8 +294,8 @@ final class Setup
             'z-admin-acf-wysiwyg-counter',
             'window.ZAVYN_ADMIN_THEME = Object.assign({}, window.ZAVYN_ADMIN_THEME || {}, ' . wp_json_encode([
                 'i18n' => [
-                    'word_count' => esc_html__('Word count:', self::TD),
-                    'characters' => esc_html__('Characters:', self::TD),
+                    'word_count' => esc_html__('Word count:', Package::TD),
+                    'characters' => esc_html__('Characters:', Package::TD),
                 ],
             ]) . ');',
             'before'

@@ -5,26 +5,12 @@ namespace Zavyn\AdminTheme\Settings;
 
 use Zavyn\Core\Admin\Settings\SettingsRenderer;
 use Zavyn\Core\Services\Capabilities;
-use Zavyn\AdminTheme\Support\Assets;
 use Zavyn\Core\Admin\Screen;
+use Zavyn\AdminTheme\Package;
+use Zavyn\AdminTheme\Support\Assets;
 
 final class AdminThemeSettings
 {
-    private const TD = 'zavyn-admin-theme';
-
-    public const OPTION     = 'zavyn_admin_theme';
-    public const GROUP_SLUG = 'zavyn_admin_theme';
-    public const PAGE_SLUG  = 'zavyn';
-    public const SECTION_ID = 'zavyn_admin_theme_section';
-
-    public const DEFAULTS = [
-        'accent'             => '#9999d7',
-        'accent_filter'      => 'brightness(0) saturate(100%) invert(69%) sepia(24%) saturate(544%) hue-rotate(202deg) brightness(86%) contrast(96%)',
-        'latte_accent'       => '#8b8bce',
-        'latte_accent_filter'=> 'brightness(0) saturate(100%) invert(68%) sepia(7%) saturate(2242%) hue-rotate(201deg) brightness(83%) contrast(95%)',
-        'login_logo_id'      => 0,
-    ];
-
     public static function register(): void
     {
         add_action('admin_init', [self::class, 'registerSettings']);
@@ -36,48 +22,48 @@ final class AdminThemeSettings
     public static function registerSettings(): void
     {
         register_setting(
-            self::GROUP_SLUG,
-            self::OPTION,
+            Package::GROUP_SLUG,
+            Package::OPTION,
             [
                 'type'              => 'array',
                 'sanitize_callback' => [self::class, 'sanitize'],
-                'default'           => self::DEFAULTS,
+                'default'           => Package::DEFAULTS,
             ]
         );
 
         add_settings_section(
-            self::SECTION_ID,
-            esc_html__('Admin Theme', self::TD),
+            Package::SECTION_ID,
+            esc_html__('Admin Theme', Package::TD),
             static function (): void {
                 echo '<p class="description">' .
-                    esc_html__('WP Admin changes for styles and other variables.', self::TD) .
+                    esc_html__('WP Admin changes for styles and other variables.', Package::TD) .
                     '</p>';
             },
-            self::PAGE_SLUG
+            Package::PAGE_SLUG
         );
 
         add_settings_field(
             'zavyn_admin_theme_accent',
-            esc_html__('For dark background', self::TD),
+            esc_html__('For dark background', Package::TD),
             [self::class, 'renderAccentField'],
-            self::PAGE_SLUG,
-            self::SECTION_ID
+            Package::PAGE_SLUG,
+            Package::SECTION_ID
         );
 
         add_settings_field(
             'zavyn_admin_theme_latte_accent',
-            esc_html__('For light background color', self::TD),
+            esc_html__('For light background color', Package::TD),
             [self::class, 'renderLatteAccentField'],
-            self::PAGE_SLUG,
-            self::SECTION_ID
+            Package::PAGE_SLUG,
+            Package::SECTION_ID
         );
 
         add_settings_field(
             'login_logo_id',
-            esc_html__('Admin screen logo', self::TD),
+            esc_html__('Admin screen logo', Package::TD),
             [self::class, 'renderLoginLogoField'],
-            self::PAGE_SLUG,
-            self::SECTION_ID,
+            Package::PAGE_SLUG,
+            Package::SECTION_ID,
             ['label_for' => 'login_logo_id']
         );
     }
@@ -85,7 +71,7 @@ final class AdminThemeSettings
     public static function registerTab(array $tabs): array
     {
         $tabs['admin-theme'] = [
-            'label' => esc_html__('Admin theme', self::TD),
+            'label' => esc_html__('Admin theme', Package::TD),
             'panel' => 'zavyn-panel-admin-theme',
         ];
         return $tabs;
@@ -94,15 +80,15 @@ final class AdminThemeSettings
     public static function renderPanel(): void
     {
         if (!Capabilities::canManageZavyn()) {
-            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', self::TD) . '</p>';
+            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', Package::TD) . '</p>';
             return;
         }
         echo '<section id="zavyn-panel-admin-theme" class="z-panel z-settings-panel" role="tabpanel" tabindex="0">';
         echo '<div id="zavyn-settings-sections--admin-theme" class="z-settings-sections">';
         echo '<form method="post" action="options.php">';
 
-        settings_fields(self::GROUP_SLUG);
-        SettingsRenderer::renderSection(self::PAGE_SLUG, self::SECTION_ID);
+        settings_fields(Package::GROUP_SLUG);
+        SettingsRenderer::renderSection(Package::PAGE_SLUG, Package::SECTION_ID);
         submit_button();
 
         echo '</form>';
@@ -112,8 +98,8 @@ final class AdminThemeSettings
 
     private static function option(): array
     {
-        $opt = get_option(self::OPTION, []);
-        return wp_parse_args(is_array($opt) ? $opt : [], self::DEFAULTS);
+        $opt = get_option(Package::OPTION, []);
+        return wp_parse_args(is_array($opt) ? $opt : [], Package::DEFAULTS);
     }
 
     public static function renderLoginLogoField(): void
@@ -126,7 +112,7 @@ final class AdminThemeSettings
             <input
                 type="hidden"
                 id="login_logo_id"
-                name="<?php echo esc_attr(self::OPTION); ?>[login_logo_id]"
+                name="<?php echo esc_attr(Package::OPTION); ?>[login_logo_id]"
                 value="<?php echo esc_attr((string) $id); ?>"
             />
 
@@ -138,16 +124,16 @@ final class AdminThemeSettings
                     ?></div>
 
                 <button type="button" class="button z-media-pick">
-                    <?php echo esc_html__('Upload logo', self::TD); ?>
+                    <?php echo esc_html__('Upload logo', Package::TD); ?>
                 </button>
 
                 <button type="button" class="button-link delete-attachment z-media-remove" <?php disabled(!$id); ?>>
-                    <?php echo esc_html__('Remove', self::TD); ?>
+                    <?php echo esc_html__('Remove', Package::TD); ?>
                 </button>
             </div>
 
             <p class="description">
-                <?php echo esc_html__('Logo that appears during login screen.', self::TD); ?>
+                <?php echo esc_html__('Logo that appears during login screen.', Package::TD); ?>
             </p>
         </div>
         <?php
@@ -161,18 +147,18 @@ final class AdminThemeSettings
 
         printf(
             '<input type="text" class="zavyn-color" data-filter-target="#zavyn-accent-filter" name="%s[accent]" value="%s" />',
-            esc_attr(self::OPTION),
+            esc_attr(Package::OPTION),
             esc_attr($accent)
         );
 
         printf(
             '<input type="hidden" id="zavyn-accent-filter" name="%s[accent_filter]" value="%s" />',
-            esc_attr(self::OPTION),
+            esc_attr(Package::OPTION),
             esc_attr($filter)
         );
 
         echo '<p class="description">' .
-            esc_html__('CSS vars:', self::TD) .
+            esc_html__('CSS vars:', Package::TD) .
             ' <code>--accent</code>, <code>--accent-filter</code></p>';
     }
 
@@ -184,18 +170,18 @@ final class AdminThemeSettings
 
         printf(
             '<input type="text" class="zavyn-color" data-filter-target="#zavyn-latte-accent-filter" name="%s[latte_accent]" value="%s" />',
-            esc_attr(self::OPTION),
+            esc_attr(Package::OPTION),
             esc_attr($accent)
         );
 
         printf(
             '<input type="hidden" id="zavyn-latte-accent-filter" name="%s[latte_accent_filter]" value="%s" />',
-            esc_attr(self::OPTION),
+            esc_attr(Package::OPTION),
             esc_attr($filter)
         );
 
         echo '<p class="description">' .
-            esc_html__('CSS vars:', self::TD) .
+            esc_html__('CSS vars:', Package::TD) .
             ' <code>--latte-accent</code>, <code>--latte-accent-filter</code></p>';
     }
 
@@ -203,20 +189,20 @@ final class AdminThemeSettings
     {
         $input = is_array($input) ? $input : [];
 
-        $accent = self::sanitizeHex((string) ($input['accent'] ?? self::DEFAULTS['accent']));
-        $latte  = self::sanitizeHex((string) ($input['latte_accent'] ?? self::DEFAULTS['latte_accent']));
+        $accent = self::sanitizeHex((string) ($input['accent'] ?? Package::DEFAULTS['accent']));
+        $latte  = self::sanitizeHex((string) ($input['latte_accent'] ?? Package::DEFAULTS['latte_accent']));
         $logo   = isset($input['login_logo_id']) ? absint($input['login_logo_id']) : 0;
 
         return [
             'accent'              => $accent,
             'accent_filter'       => isset($input['accent_filter'])
                 ? sanitize_text_field((string) $input['accent_filter'])
-                : self::DEFAULTS['accent_filter'],
+                : Package::DEFAULTS['accent_filter'],
 
             'latte_accent'        => $latte,
             'latte_accent_filter' => isset($input['latte_accent_filter'])
                 ? sanitize_text_field((string) $input['latte_accent_filter'])
-                : self::DEFAULTS['latte_accent_filter'],
+                : Package::DEFAULTS['latte_accent_filter'],
 
             'login_logo_id'       => $logo,
         ];
@@ -235,7 +221,7 @@ final class AdminThemeSettings
             return strtolower($hex);
         }
 
-        return self::DEFAULTS['accent'];
+        return Package::DEFAULTS['accent'];
     }
 
     public static function enqueueSettingsAssets(string $hook): void
