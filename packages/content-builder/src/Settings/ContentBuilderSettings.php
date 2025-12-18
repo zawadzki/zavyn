@@ -77,7 +77,7 @@ final class ContentBuilderSettings
     public static function renderPanel(): void
     {
         if (!Capabilities::canManageZavyn()) {
-            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', self::TD) . '</p>';
+            echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', 'zavyn-content-builder') . '</p>';
             return;
         }
         echo '<section id="zavyn-panel-content-builder" class="z-settings-panel" role="tabpanel" tabindex="0">';
@@ -217,7 +217,7 @@ final class ContentBuilderSettings
                 esc_attr($pt)
             );
 
-            echo '<div class="z-cb-enabled-layouts__list" style="margin-top:10px;">';
+            echo '<div class="z-cb-enabled-layouts__list">';
 
             foreach ($choices as $name => $layoutLabel) {
                 $checked = in_array((string) $name, $layoutsEnabled, true) ? 'checked' : '';
@@ -230,7 +230,7 @@ final class ContentBuilderSettings
                            value="%s" %s />
                     <label for="cb_%s_layout_%s"></label>
                  </div>',
-                    esc_html((string) $layoutLabel),
+                    esc_html( __( (string) $layoutLabel, 'zavyn-content-builder' ) ),
                     esc_attr(self::OPTION),
                     esc_attr($pt),
                     esc_attr($pt),

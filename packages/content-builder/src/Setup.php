@@ -46,8 +46,22 @@ final class Setup
         }
 
         Assets::enqueueScript(
-            'zavyn-content-builder-cb-settings',
+            'zavyn-content-builder-settings',
             'assets/dist/js/content-builder-settings.js'
+        );
+
+        wp_localize_script(
+            'zavyn-content-builder-settings',
+            'ZavynContentBuilderI18n',
+            [
+                'groups' => [
+                    'content' => __('Content', 'zavyn-content-builder'),
+                    'media'   => __('Media', 'zavyn-content-builder'),
+                    'ui'      => __('UI', 'zavyn-content-builder'),
+                    'files'   => __('Files', 'zavyn-content-builder'),
+                    'other'   => __('Other', 'zavyn-content-builder'),
+                ],
+            ]
         );
     }
 

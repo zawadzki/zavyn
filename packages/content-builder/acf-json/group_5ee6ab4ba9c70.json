@@ -112,7 +112,7 @@
                             "name": "content__quote__text",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Treść",
+                            "instructions": "Text",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -133,7 +133,7 @@
                             "name": "content__quote__sign",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Podpis",
+                            "instructions": "Signature",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -444,7 +444,7 @@
                     "sub_fields": [
                         {
                             "key": "field_611f5debb0167",
-                            "label": "Logotypy",
+                            "label": "Logos",
                             "name": "media__logos",
                             "aria-label": "",
                             "type": "gallery",

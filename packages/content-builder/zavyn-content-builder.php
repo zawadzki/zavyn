@@ -34,7 +34,7 @@ $defer = static function (): void {
     if (!defined('ZAVYN_CORE_VERSION')) {
         add_action('admin_notices', static function (): void {
             echo '<div class="notice notice-error"><p>';
-            echo esc_html__('Zavyn ContentBuilder requires Zavyn Core to be active.', 'zavyn-content-builder');
+            echo esc_html__('Zavyn Content Builder requires Zavyn Core to be active.', 'zavyn-content-builder');
             echo '</p></div>';
         });
         return;

@@ -9,6 +9,11 @@
       .replace(/[_-]+/g, " ")
       .replace(/\b\w/g, (m) => m.toUpperCase());
 
+  const I18N: Record<string, string> =
+    (window as any).ZavynContentBuilderI18n?.groups || {};
+
+  const t = (key: string) => I18N[key] || titleCase(key);
+
   function sortKeys(keys: string[], order: string[]) {
     return keys.sort((a, b) => {
       const ia = order.indexOf(a);
@@ -46,7 +51,7 @@
       item.dataset.zGroup = groupKey;
 
       if (!groups.has(groupKey)) {
-        groups.set(groupKey, { title: titleCase(groupKey), items: [] });
+        groups.set(groupKey, { title: t(groupKey), items: [] });
       }
       groups.get(groupKey)!.items.push(item);
     }

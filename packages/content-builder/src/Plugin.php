@@ -65,7 +65,7 @@ final class Plugin
         }
 
         echo '<div class="notice notice-warning"><p>';
-        echo esc_html__('Zavyn ContentBuilder requires Advanced Custom Fields or Secure Custom Fields.', 'zavyn-content-builder');
+        echo esc_html__('Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields.', 'zavyn-content-builder');
         echo '</p></div>';
     }
 }

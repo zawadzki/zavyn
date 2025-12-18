@@ -22,7 +22,7 @@ foreach ($content_builder as $block) {
 
     if (!\Zavyn\ContentBuilder\Admin\Views::locate($view)) {
         if (defined('WP_DEBUG') && WP_DEBUG) {
-            echo '<!-- Zavyn ContentBuilder: missing view ' . esc_html($view) . ' -->';
+            echo '<!-- Zavyn Content Builder: missing view ' . esc_html($view) . ' -->';
         }
         continue;
     }

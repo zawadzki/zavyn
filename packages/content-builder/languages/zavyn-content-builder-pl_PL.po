@@ -1,0 +1,311 @@
+# Copyright (C) 2025 Zawdam
+# This file is distributed under the same license as the Zavyn Content Builder plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Zavyn Content Builder 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-12-18T10:58:39+00:00\n"
+"PO-Revision-Date: 2025-12-18 12:02+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.8\n"
+"X-Domain: zavyn-content-builder\n"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:28
+msgctxt "Post type general name"
+msgid "News"
+msgstr "Aktualności"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:29
+msgctxt "Post type singular name"
+msgid "News item"
+msgstr "Aktualność"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:30
+msgctxt "Admin Menu text"
+msgid "News"
+msgstr "Aktualności"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:31
+msgctxt "Add New on Toolbar"
+msgid "News item"
+msgstr "Aktualność"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:32
+#: packages/content-builder/src/Cpt/NewsPostType.php:33
+msgid "Add news"
+msgstr "Dodaj aktualność"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:34
+msgid "New news"
+msgstr "Nowa aktualność"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:35
+msgid "Edit news"
+msgstr "Edytuj aktualność"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:36
+msgid "View news"
+msgstr "Zobacz aktualność"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:37
+msgid "All news"
+msgstr "Wszystkie aktualności"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:83
+msgid "News Archive"
+msgstr "Archiwum aktualności"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:84
+msgid "Archive settings"
+msgstr "Ustawienia archiwum"
+
+#: packages/content-builder/src/I18n/Strings.php:11
+msgid "content builder"
+msgstr "kreator treści"
+
+#: packages/content-builder/src/I18n/Strings.php:14
+msgid "Lead"
+msgstr "Lead"
+
+#: packages/content-builder/src/I18n/Strings.php:15
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:42
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:71
+msgid "Content Builder"
+msgstr "Kreator treści"
+
+#: packages/content-builder/src/I18n/Strings.php:16
+msgid "Add block"
+msgstr "Dodaj blok"
+
+#: packages/content-builder/src/I18n/Strings.php:18
+msgid "Heading"
+msgstr "Nagłówek"
+
+#: packages/content-builder/src/I18n/Strings.php:19
+msgid "Text"
+msgstr "Tekst"
+
+#: packages/content-builder/src/I18n/Strings.php:20
+msgid "Quote"
+msgstr "Cytat"
+
+#: packages/content-builder/src/I18n/Strings.php:21
+msgid "Links"
+msgstr "Linki"
+
+#: packages/content-builder/src/I18n/Strings.php:22
+msgid "Link"
+msgstr "Link"
+
+#: packages/content-builder/src/I18n/Strings.php:23
+#: packages/content-builder/src/I18n/Strings.php:62
+#: packages/content-builder/src/Setup.php:61
+msgid "Files"
+msgstr "Pliki"
+
+#: packages/content-builder/src/I18n/Strings.php:24
+msgid "File"
+msgstr "Plik"
+
+#: packages/content-builder/src/I18n/Strings.php:25
+msgid "Photos"
+msgstr "Zdjęcia"
+
+#: packages/content-builder/src/I18n/Strings.php:26
+msgid "Photo"
+msgstr "Zdjęcie"
+
+#: packages/content-builder/src/I18n/Strings.php:27
+msgid "Gallery"
+msgstr "Galeria"
+
+#: packages/content-builder/src/I18n/Strings.php:28
+msgid "Slider"
+msgstr "Slider"
+
+#: packages/content-builder/src/I18n/Strings.php:29
+msgid "Arrows"
+msgstr "Strzałki"
+
+#: packages/content-builder/src/I18n/Strings.php:30
+msgid "Dots"
+msgstr "Kropki"
+
+#: packages/content-builder/src/I18n/Strings.php:31
+msgid "YouTube"
+msgstr "YouTube"
+
+#: packages/content-builder/src/I18n/Strings.php:32
+msgid "YouTube ID"
+msgstr "YouTube ID"
+
+#: packages/content-builder/src/I18n/Strings.php:33
+msgid "Separator"
+msgstr "Separator"
+
+#: packages/content-builder/src/I18n/Strings.php:34
+msgid "Logos"
+msgstr "Logotypy"
+
+#: packages/content-builder/src/I18n/Strings.php:35
+msgid "Accordion"
+msgstr "Akordeon"
+
+#: packages/content-builder/src/I18n/Strings.php:36
+msgid "Title"
+msgstr "Tytuł"
+
+#: packages/content-builder/src/I18n/Strings.php:37
+msgid "Signature"
+msgstr "Podpis"
+
+#: packages/content-builder/src/I18n/Strings.php:40
+msgid "Add link"
+msgstr "Dodaj link"
+
+#: packages/content-builder/src/I18n/Strings.php:41
+msgid "Add file"
+msgstr "Dodaj plik"
+
+#: packages/content-builder/src/I18n/Strings.php:42
+msgid "Add photo"
+msgstr "Dodaj zdjęcie"
+
+#: packages/content-builder/src/I18n/Strings.php:43
+msgid "Add another item"
+msgstr "Dodaj kolejny element"
+
+#: packages/content-builder/src/I18n/Strings.php:46
+msgid ""
+"A short text encouraging the user to visit the <strong>Post</strong>/"
+"<strong>Page</strong>."
+msgstr ""
+"Krótki tekst zachęcający użytkownika do odwiedzenia <strong>wpisu</strong> "
+"lub <strong>strony</strong>."
+
+#: packages/content-builder/src/I18n/Strings.php:47
+msgid "Used as a subtitle for the <strong>Text</strong> block."
+msgstr "Używane jako podtytuł dla bloku <strong>Tekst</strong>."
+
+#: packages/content-builder/src/I18n/Strings.php:48
+msgid "Layout used to display rich text blocks."
+msgstr "Układ służący do wyświetlania bloków tekstu sformatowanego."
+
+#: packages/content-builder/src/I18n/Strings.php:49
+msgid "Layout used for internal or external links."
+msgstr "Układ służący do wyświetlania linków wewnętrznych lub zewnętrznych."
+
+#: packages/content-builder/src/I18n/Strings.php:50
+msgid "Layout used to attach downloadable files (.pdf, .doc, etc.)."
+msgstr "Układ służący do dołączania plików do pobrania (.pdf, .doc itp.)."
+
+#: packages/content-builder/src/I18n/Strings.php:51
+msgid ""
+"Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
+msgstr ""
+"Układ do wyświetlania 1–2 zdjęć. Dla większej liczby użyj <strong>Galerii</"
+"strong>."
+
+#: packages/content-builder/src/I18n/Strings.php:52
+msgid ""
+"Layout used to display more than 2 photos (best with an <strong>even</"
+"strong> number of photos)."
+msgstr ""
+"Układ do wyświetlania więcej niż 2 zdjęć (najlepiej przy <strong>parzystej</"
+"strong> liczbie)."
+
+#: packages/content-builder/src/I18n/Strings.php:53
+msgid "Show navigation arrows"
+msgstr "Pokaż strzałki nawigacji"
+
+#: packages/content-builder/src/I18n/Strings.php:54
+msgid "Show navigation dots"
+msgstr "Pokaż kropki nawigacji"
+
+#: packages/content-builder/src/I18n/Strings.php:55
+msgid ""
+"Layout used to display YouTube videos. Provide the video <strong>ID</strong> "
+"(e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
+msgstr ""
+"Układ do wyświetlania filmów YouTube. Podaj <strong>ID</strong> filmu (np. "
+"https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
+
+#: packages/content-builder/src/I18n/Strings.php:56
+msgid "Helps separate blocks to improve content readability."
+msgstr "Pomaga oddzielać bloki i poprawia czytelność treści."
+
+#: packages/content-builder/src/I18n/Strings.php:59
+#: packages/content-builder/src/Setup.php:58
+msgid "Content"
+msgstr "Treść"
+
+#: packages/content-builder/src/I18n/Strings.php:60
+#: packages/content-builder/src/Setup.php:59
+msgid "Media"
+msgstr "Media"
+
+#: packages/content-builder/src/I18n/Strings.php:61
+#: packages/content-builder/src/Setup.php:60
+msgid "UI"
+msgstr "UI"
+
+#: packages/content-builder/src/I18n/Strings.php:63
+#: packages/content-builder/src/Setup.php:62
+msgid "Other"
+msgstr "Pozostałe"
+
+#: packages/content-builder/src/Plugin.php:68
+msgid ""
+"Zavyn Content Builder requires Advanced Custom Fields or Secure Custom "
+"Fields."
+msgstr ""
+"Zavyn Content Builder wymaga wtyczki Advanced Custom Fields lub Secure "
+"Custom Fields."
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:45
+msgid "Control panel for blocks availability customizable per post type."
+msgstr ""
+"Panel sterowania dostępnością bloków konfigurowaną osobno dla każdego typu "
+"treści."
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:53
+msgid "Enabled post types"
+msgstr "Włączone typy treści"
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:61
+msgid "Per post type"
+msgstr "Dla każdego typu treści"
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:80
+msgid "You do not have permission to manage Zavyn settings."
+msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:168
+msgid "Enable at least one post type above."
+msgstr "Włącz przynajmniej jeden typ treści powyżej."
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:174
+msgid "No layouts found in ACF JSON."
+msgstr "Nie znaleziono szablonu w ACF JSON."
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:206
+msgid "Content Lead"
+msgstr "Lead treści"
+
+#: packages/content-builder/zavyn-content-builder.php:37
+msgid "Zavyn Content Builder requires Zavyn Core to be active."
+msgstr "Zavyn Content Builder wymaga aktywnego Zavyn Core."
+
+#~ msgid "Zavyn Content Builder"
+#~ msgstr "Zavyn – Kreator Treści"
+
+#~ msgid "ACF-powered content builder module for Zavyn."
+#~ msgstr "Moduł kreatora treści oparty o ACF dla Zavyn."
+
+#~ msgid "Zawdam"
+#~ msgstr "Zawdam"

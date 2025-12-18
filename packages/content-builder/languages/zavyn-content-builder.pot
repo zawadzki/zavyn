@@ -1,0 +1,278 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-12-18T10:58:39+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: zavyn-content-builder\n"
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:28
+msgctxt "Post type general name"
+msgid "News"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:29
+msgctxt "Post type singular name"
+msgid "News item"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:30
+msgctxt "Admin Menu text"
+msgid "News"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:31
+msgctxt "Add New on Toolbar"
+msgid "News item"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:32
+#: packages/content-builder/src/Cpt/NewsPostType.php:33
+msgid "Add news"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:34
+msgid "New news"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:35
+msgid "Edit news"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:36
+msgid "View news"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:37
+msgid "All news"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:83
+msgid "News Archive"
+msgstr ""
+
+#: packages/content-builder/src/Cpt/NewsPostType.php:84
+msgid "Archive settings"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:11
+msgid "content builder"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:14
+msgid "Lead"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:15
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:42
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:71
+msgid "Content Builder"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:16
+msgid "Add block"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:18
+msgid "Heading"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:19
+msgid "Text"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:20
+msgid "Quote"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:21
+msgid "Links"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:22
+msgid "Link"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:23
+#: packages/content-builder/src/I18n/Strings.php:62
+#: packages/content-builder/src/Setup.php:61
+msgid "Files"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:24
+msgid "File"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:25
+msgid "Photos"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:26
+msgid "Photo"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:27
+msgid "Gallery"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:28
+msgid "Slider"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:29
+msgid "Arrows"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:30
+msgid "Dots"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:31
+msgid "YouTube"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:32
+msgid "YouTube ID"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:33
+msgid "Separator"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:34
+msgid "Logos"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:35
+msgid "Accordion"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:36
+msgid "Title"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:37
+msgid "Signature"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:40
+msgid "Add link"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:41
+msgid "Add file"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:42
+msgid "Add photo"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:43
+msgid "Add another item"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:46
+msgid "A short text encouraging the user to visit the <strong>Post</strong>/<strong>Page</strong>."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:47
+msgid "Used as a subtitle for the <strong>Text</strong> block."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:48
+msgid "Layout used to display rich text blocks."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:49
+msgid "Layout used for internal or external links."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:50
+msgid "Layout used to attach downloadable files (.pdf, .doc, etc.)."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:51
+msgid "Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:52
+msgid "Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos)."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:53
+msgid "Show navigation arrows"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:54
+msgid "Show navigation dots"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:55
+msgid "Layout used to display YouTube videos. Provide the video <strong>ID</strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:56
+msgid "Helps separate blocks to improve content readability."
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:59
+#: packages/content-builder/src/Setup.php:58
+msgid "Content"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:60
+#: packages/content-builder/src/Setup.php:59
+msgid "Media"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:61
+#: packages/content-builder/src/Setup.php:60
+msgid "UI"
+msgstr ""
+
+#: packages/content-builder/src/I18n/Strings.php:63
+#: packages/content-builder/src/Setup.php:62
+msgid "Other"
+msgstr ""
+
+#: packages/content-builder/src/Plugin.php:68
+msgid "Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields."
+msgstr ""
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:45
+msgid "Control panel for blocks availability customizable per post type."
+msgstr ""
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:53
+msgid "Enabled post types"
+msgstr ""
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:61
+msgid "Per post type"
+msgstr ""
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:80
+msgid "You do not have permission to manage Zavyn settings."
+msgstr ""
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:168
+msgid "Enable at least one post type above."
+msgstr ""
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:174
+msgid "No layouts found in ACF JSON."
+msgstr ""
+
+#: packages/content-builder/src/Settings/ContentBuilderSettings.php:206
+msgid "Content Lead"
+msgstr ""
+
+#: packages/content-builder/zavyn-content-builder.php:37
+msgid "Zavyn Content Builder requires Zavyn Core to be active."
+msgstr ""
