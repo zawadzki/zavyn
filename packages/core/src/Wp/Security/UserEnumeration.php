@@ -50,7 +50,7 @@ final class UserEnumeration
 
         $route = (string) $request->get_route();
 
-        // Blocks:
+        // ContentBuilder:
         // /wp/v2/users
         // /wp/v2/users/<id>
         // /wp/v2/users/me

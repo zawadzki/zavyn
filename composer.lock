@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0dbae8abcc86346f7e1381e0d08f0643",
+    "content-hash": "37fdd874a39dd4c293df70d7e4c23b67",
     "packages": [
         {
             "name": "zavyn/admin-theme",
@@ -25,31 +25,6 @@
             "autoload": {
                 "psr-4": {
                     "Zavyn\\AdminTheme\\": "src/"
-                }
-            },
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
-        },
-        {
-            "name": "zavyn/blocks",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "packages/blocks",
-                "reference": "d05bf2973aa431793060e17e36c3b7ad1b2d9a1e"
-            },
-            "require": {
-                "php": ">=8.1"
-            },
-            "type": "wordpress-plugin",
-            "extra": {
-                "installer-name": "zavyn-blocks"
-            },
-            "autoload": {
-                "psr-4": {
-                    "Zavyn\\Blocks\\": "src/"
                 }
             },
             "transport-options": {

@@ -198,11 +198,11 @@
   height: 325px;
 }
 
-#zavyn-settings-sections--blocks .form-table th[scope="row"] {
+#zavyn-settings-sections--content-builder .form-table th[scope="row"] {
   display: none;
 }
 
-#zavyn-settings-sections--blocks .form-table td {
+#zavyn-settings-sections--content-builder .form-table td {
   padding-left: 0;
   padding-right: 0;
 }

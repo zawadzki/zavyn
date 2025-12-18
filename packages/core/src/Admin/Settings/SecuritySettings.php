@@ -141,7 +141,7 @@ final class SecuritySettings
             self::SECTION_ID,
             [
                 'key'  => 'user_enumeration',
-                'desc' => __('Blocks common user enumeration vectors (e.g. ?author=, REST users exposure).', self::TD),
+                'desc' => __('ContentBuilder common user enumeration vectors (e.g. ?author=, REST users exposure).', self::TD),
             ]
         );
     }
