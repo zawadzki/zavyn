@@ -23,11 +23,7 @@ final class Snapshot
             'script_debug' => defined('SCRIPT_DEBUG') && SCRIPT_DEBUG,
         ];
 
-        $modules = [
-            'registered' => Modules::all(),
-            'boot_order' => Modules::bootOrder(),
-            'booted'     => Modules::isBooted(),
-        ];
+        $kernel = KernelSnapshot::collect();
 
         $settings = SettingsCollector::collect();
         $flags    = FlagsCollector::collect();
@@ -47,10 +43,7 @@ final class Snapshot
 
         $assets = AssetsCollector::collect();
 
-        // Map: feature flag key => [module, module_option_key]
-        // Used to compute "effective" behavior + highlight mismatches.
         $behaviorMap = [
-            // security
             'svg_uploads'         => ['security', 'svg_uploads'],
             'disable_xmlrpc'      => ['security', 'disable_xmlrpc'],
             'disable_email_login' => ['security', 'disable_email_login'],
@@ -64,7 +57,9 @@ final class Snapshot
 
         return [
             'environment' => $environment,
-            'modules'     => $modules,
+
+            'kernel'      => $kernel['kernel'] ?? $kernel,
+
             'settings'    => $settings,
             'flags'       => $flags,
             'options'     => $options,

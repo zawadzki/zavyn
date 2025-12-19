@@ -235,7 +235,11 @@ final class FieldGroups
 
     private static function jsonDir(): string
     {
-        return trailingslashit(ZAVYN_CONTENT_BUILDER_DIR) . 'acf-json';
+        $root = defined('\ZAVYN_CONTENT_BUILDER_DIR')
+            ? \ZAVYN_CONTENT_BUILDER_DIR
+            : dirname(__DIR__, 3);
+
+        return $root . '/acf-json';
     }
 
     public static function addJsonLoadPaths(array $paths): array

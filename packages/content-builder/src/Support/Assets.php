@@ -9,11 +9,11 @@ final class Assets
 {
     public static function url(string $relative, ?string $fallbackVersion = null): string
     {
-        $fallbackVersion = $fallbackVersion ?? (string) ZAVYN_CONTENT_BUILDER_VERSION;
+        $fallbackVersion = $fallbackVersion ?? (string) \ZAVYN_CONTENT_BUILDER_VERSION;
 
         return Asset::url(
-            (string) ZAVYN_CONTENT_BUILDER_URL,
-            (string) ZAVYN_CONTENT_BUILDER_DIR,
+            (string) \ZAVYN_CONTENT_BUILDER_URL,
+            (string) \ZAVYN_CONTENT_BUILDER_DIR,
             $relative,
             $fallbackVersion
         );
@@ -22,7 +22,7 @@ final class Assets
     public static function exists(string $relative): bool
     {
         $relative = ltrim($relative, '/');
-        $path = rtrim((string) ZAVYN_CONTENT_BUILDER_DIR, '/') . '/' . $relative;
+        $path = rtrim((string) \ZAVYN_CONTENT_BUILDER_DIR, '/') . '/' . $relative;
         return is_file($path);
     }
 

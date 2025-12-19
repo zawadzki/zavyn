@@ -68,7 +68,7 @@ final class DebugPanel
             '<span class="z-cell">' . $html . '</span>';
 
         $pre = static function ($data): void {
-            echo '<pre style="max-height:420px; overflow:auto; background:#111; color:#eee; padding:12px; border-radius:8px; font-size:12px;">';
+            echo '<pre style="max-height:420px;">';
             echo esc_html(wp_json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
             echo '</pre>';
         };
@@ -78,9 +78,9 @@ final class DebugPanel
         /* =======================
          * ENVIRONMENT
          * ======================= */
-        echo '<details open style="margin:12px 0;">';
+        echo '<details open>';
         echo '<summary><strong>Environment</strong></summary>';
-        echo '<table class="widefat striped" style="margin-top:8px;"><tbody>';
+        echo '<table class="widefat striped"><tbody>';
 
         foreach (($snap['environment'] ?? []) as $k => $v) {
             $cls = $boolClass($v);
@@ -96,27 +96,161 @@ final class DebugPanel
         echo '</details>';
 
         /* =======================
-         * MODULES
+         * KERNEL
          * ======================= */
-        echo '<details open style="margin:12px 0;">';
-        echo '<summary><strong>Modules</strong></summary>';
-        echo '<table class="widefat striped" style="margin-top:8px;">';
-        echo '<thead><tr><th style="width:60px;">#</th><th>Class</th></tr></thead><tbody>';
+        $k = (array) ($snap['kernel'] ?? []);
+        $kState    = (string) ($k['state'] ?? '—');
+        $kMeta     = (array)  ($k['meta'] ?? []);
+        $kDisabled = (array)  ($k['disabled'] ?? []);
+        $kModules  = (array)  ($k['modules'] ?? []);
+        $kManif    = (array)  ($k['manifests'] ?? []);
+        $kEvents   = (array)  ($k['events'] ?? []);
 
-        $order = $snap['modules']['boot_order'] ?? ($snap['modules']['registered'] ?? []);
-        $i = 1;
-        foreach ((array) $order as $m) {
-            echo '<tr><td>' . $h($i++) . '</td><td><code>' . $h($m) . '</code></td></tr>';
+        $registerOrder = (array) ($kMeta['register_order'] ?? []);
+        $bootOrder     = (array) ($kMeta['boot_order'] ?? []);
+
+        $bootMs = null;
+        if (isset($kMeta['boot_started_at'], $kMeta['boot_finished_at'])) {
+            $bootMs = (float) ($kMeta['boot_finished_at'] - $kMeta['boot_started_at']) * 1000.0;
+        }
+
+        echo '<details open>';
+        echo '<summary><strong>Kernel</strong></summary>';
+
+        echo '<p class="z-debug-sub">State: <strong>' . $h($kState) . '</strong>';
+        if ($bootMs !== null) {
+            echo ' <span>(' . $h(number_format($bootMs, 1)) . ' ms)</span>';
+        }
+        echo '</p>';
+
+        echo '<details><summary><strong>Modules</strong></summary>';
+
+        echo '<table class="widefat striped">';
+        echo '<thead><tr>';
+        echo '<th style="width:60px;">#</th>';
+        echo '<th style="width:150px;">ID</th>';
+        echo '<th>Name</th>';
+        echo '<th style="width:90px;">Prio</th>';
+        echo '<th>Requires</th>';
+        echo '<th>Status</th>';
+        echo '<th>Reason</th>';
+        echo '<th>Class</th>';
+        echo '<th>Source</th>';
+        echo '</tr></thead><tbody>';
+
+        $allIds = [];
+
+        $push = static function (string $id) use (&$allIds): void {
+            if ($id !== '' && !in_array($id, $allIds, true)) {
+                $allIds[] = $id;
+            }
+        };
+
+        foreach ((array) $registerOrder as $id) $push((string) $id);
+
+        $rest = array_unique(array_merge(
+            array_keys($kManif),
+            array_keys($kModules),
+            array_keys($kDisabled),
+            (array) $bootOrder
+        ));
+
+        sort($rest);
+        foreach ($rest as $id) $push((string) $id);
+
+        $rank = 1;
+        foreach ($allIds as $id) {
+            $m = (array) ($kManif[$id] ?? []);
+            $name = (string) ($m['name'] ?? $id);
+            $prio = isset($m['priority']) ? (string) $m['priority'] : '—';
+            $reqs = (array) ($m['requires'] ?? []);
+            $reqsStr = $reqs ? implode(', ', array_map('strval', $reqs)) : '—';
+            $src = (string) ($m['source'] ?? '—');
+
+            $class = (string) ($m['module'] ?? ($kModules[$id] ?? '—'));
+
+            $isDisabled = array_key_exists($id, $kDisabled);
+            $status = $isDisabled ? 'disabled' : 'active';
+            $reason = $isDisabled ? (string) $kDisabled[$id] : '—';
+
+            // Visual cues
+            $statusCls = $isDisabled ? 'is-false' : 'is-true';
+
+            echo '<tr>';
+            echo '<td>' . $h($rank++) . '</td>';
+            echo '<td><code>' . $h($id) . '</code></td>';
+            echo '<td>' . $h($name) . '</td>';
+            echo '<td>' . $cell($h($prio)) . '</td>';
+            echo '<td>' . $cell($h($reqsStr)) . '</td>';
+            echo '<td class="' . esc_attr($statusCls) . '"><strong>' . $cell($h($status)) . '</strong></td>';
+            echo '<td>' . $cell($h($reason)) . '</td>';
+            echo '<td><code>' . $h($class) . '</code></td>';
+            echo '<td style="max-width:360px;">' . $cell($h($src)) . '</td>';
+            echo '</tr>';
         }
 
         echo '</tbody></table>';
-        echo '<p style="margin-top:8px;">Booted: <strong>' . $h(!empty($snap['modules']['booted']) ? 'yes' : 'no') . '</strong></p>';
+
+        // Orders (so you can see what Kernel actually did)
+        if ($registerOrder) {
+            echo '<details><summary>Register order</summary>';
+            echo '<ol>';
+            foreach ($registerOrder as $id) {
+                echo '<li><code>' . $h($id) . '</code></li>';
+            }
+            echo '</ol></details>';
+        }
+
+        if ($bootOrder) {
+            echo '<details><summary>Runtime boot order</summary>';
+            echo '<ol>';
+            foreach ($bootOrder as $id) {
+                echo '<li><code>' . $h($id) . '</code></li>';
+            }
+            echo '</ol></details>';
+        }
+
+        echo '</details>'; // Modules details
+
+        // Events
+        echo '<details><summary><strong>Kernel events</strong></summary>';
+        if (!$kEvents) {
+            echo '<p><em>No events.</em></p>';
+        } else {
+            echo '<table class="widefat striped">';
+            echo '<thead><tr><th style="width:90px;">Level</th><th>Message</th><th>Context</th></tr></thead><tbody>';
+
+            // show last ~120 to keep it snappy
+            $tail = array_slice($kEvents, -120);
+            foreach ($tail as $ev) {
+                $lvl = (string) ($ev['level'] ?? 'info');
+                $msg = (string) ($ev['msg'] ?? '');
+                $ctx = (array)  ($ev['ctx'] ?? []);
+                $lvlCls = $lvl === 'error' ? 'is-false' : ($lvl === 'warn' ? 'is-mismatch' : '');
+
+                echo '<tr>';
+                echo '<td class="' . esc_attr($lvlCls) . '"><code>' . $h($lvl) . '</code></td>';
+                echo '<td>' . $cell($h($msg)) . '</td>';
+                echo '<td>';
+                if ($ctx) {
+                    echo '<code>' . $h(wp_json_encode($ctx, JSON_UNESCAPED_SLASHES)) . '</code>';
+                } else {
+                    echo '—';
+                }
+                echo '</td>';
+                echo '</tr>';
+            }
+
+            echo '</tbody></table>';
+        }
         echo '</details>';
+
+        echo '</details>'; // Kernel details
 
         /* =======================
          * FLAGS
          * ======================= */
-        echo '<details open style="margin:12px 0;">';
+        echo '<details open>';
         echo '<summary><strong>Feature flags</strong></summary>';
 
         $flags    = (array) ($snap['flags'] ?? []);
@@ -127,7 +261,7 @@ final class DebugPanel
         $effectiveM = (array) ($behavior['effective'] ?? []);
         $mismatchM  = (array) ($behavior['mismatch'] ?? []);
 
-        echo '<table class="widefat striped" style="margin-top:8px;">';
+        echo '<table class="widefat striped">';
         echo '<thead><tr><th>Key</th><th style="width:120px;">Default</th><th style="width:120px;">Enabled</th><th style="width:120px;">Stored</th><th style="width:120px;">Effective</th></tr></thead><tbody>';
 
         $keys = array_unique(array_merge(array_keys($defaults), array_keys($enabled), array_keys($stored)));
@@ -162,7 +296,7 @@ final class DebugPanel
 
         echo '</tbody></table>';
 
-        echo '<details style="margin-top:10px;"><summary>Raw flags</summary>';
+        echo '<details><summary>Raw flags</summary>';
         $pre($flags);
         echo '</details>';
 
@@ -171,29 +305,29 @@ final class DebugPanel
         /* =======================
          * OPTIONS
          * ======================= */
-        echo '<details open style="margin:12px 0;">';
+        echo '<details>';
         echo '<summary><strong>Module options</strong></summary>';
 
         foreach ((array) ($snap['options'] ?? []) as $module => $data) {
             $module  = (string) $module;
             $optName = (string) ($data['option'] ?? '');
 
-            echo '<details style="margin:10px 0; padding-left:8px;">';
+            echo '<details>';
             echo '<summary><strong>' . $h($module) . '</strong> <code>' . $h($optName) . '</code></summary>';
 
             $diff = (array) ($data['diff'] ?? []);
             if ($diff) {
-                echo '<p style="margin:8px 0 6px;">Diff from defaults:</p>';
+                echo '<p>Diff from defaults:</p>';
                 $pre($diff);
             } else {
-                echo '<p style="margin:8px 0;">No diff from defaults.</p>';
+                echo '<p>No diff from defaults.</p>';
             }
 
-            echo '<details style="margin-top:8px;"><summary>Raw option</summary>';
+            echo '<details><summary>Raw option</summary>';
             $pre($data['raw'] ?? []);
             echo '</details>';
 
-            echo '<details style="margin-top:8px;"><summary>Merged (defaults + raw)</summary>';
+            echo '<details><summary>Merged (defaults + raw)</summary>';
             $pre($data['merged'] ?? []);
             echo '</details>';
 
@@ -205,13 +339,13 @@ final class DebugPanel
         /* =======================
          * ASSETS
          * ======================= */
-        echo '<details open style="margin:12px 0;">';
+        echo '<details>';
         echo '<summary><strong>Assets</strong></summary>';
 
         $assets = (array) ($snap['assets'] ?? []);
 
         $renderAssetTable = static function (array $queuedDetails, string $title) use ($cell, $h): void {
-            echo '<h3 style="margin:12px 0 6px;">' . $h($title) . '</h3>';
+            echo '<p class="z-debug-sub">' . $h($title) . '</p>';
             if (!$queuedDetails) {
                 echo '<p><em>Nothing queued.</em></p>';
                 return;
@@ -227,9 +361,9 @@ final class DebugPanel
 
                 echo '<tr>';
                 echo '<td><code>' . $h($handle) . '</code></td>';
-                echo '<td style="word-break:break-all;">' . $cell($h($url)) . '</td>';
+                echo '<td>' . $cell($h($url)) . '</td>';
                 echo '<td>' . $cell($h($ver)) . '</td>';
-                echo '<td style="word-break:break-word;">' . $cell($h($deps)) . '</td>';
+                echo '<td>' . $cell($h($deps)) . '</td>';
                 echo '</tr>';
             }
 
@@ -240,12 +374,12 @@ final class DebugPanel
         $styles  = (array) ($assets['styles'] ?? []);
 
         $renderAssetTable((array) ($scripts['queued_details'] ?? []), 'Queued scripts');
-        echo '<details style="margin-top:8px;"><summary>Zavyn scripts (filtered)</summary>';
+        echo '<details><summary>Zavyn scripts (filtered)</summary>';
         $pre($scripts['zavyn'] ?? []);
         echo '</details>';
 
         $renderAssetTable((array) ($styles['queued_details'] ?? []), 'Queued styles');
-        echo '<details style="margin-top:8px;"><summary>Zavyn styles (filtered)</summary>';
+        echo '<details><summary>Zavyn styles (filtered)</summary>';
         $pre($styles['zavyn'] ?? []);
         echo '</details>';
 

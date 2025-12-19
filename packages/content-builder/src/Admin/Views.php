@@ -33,7 +33,7 @@ final class Views
         }
 
         // Plugin fallback
-        $plugin = trailingslashit((string) ZAVYN_CONTENT_BUILDER_DIR) . 'views/' . $relative;
+        $plugin = trailingslashit((string) \ZAVYN_CONTENT_BUILDER_DIR) . 'views/' . $relative;
         if (is_readable($plugin)) {
             return $plugin;
         }

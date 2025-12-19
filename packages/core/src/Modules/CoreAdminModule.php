@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Modules;
 
-use Zavyn\Core\Debug\DebugModule;
 use Zavyn\Core\Setup;
 use Zavyn\Core\Admin\SettingsStore;
 use Zavyn\Core\Admin\Header;

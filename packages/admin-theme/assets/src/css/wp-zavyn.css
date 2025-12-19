@@ -480,7 +480,7 @@
 .zavyn-debug .is-true span {
   background: color-mix(in oklab, var(--latte-green) 30%, white);
   color: var(--latte-green);
-  padding: 1px 1px;
+  padding: 1px 16px;
   display: block;
   max-width: 70px;
   text-align: center;
@@ -488,12 +488,13 @@
   font-weight: bold;
   border: 1px solid color-mix(in oklab, var(--latte-green) 70%, white);
   border-radius: 3px;
+  box-sizing: border-box;
 }
 
 .zavyn-debug .is-false span {
   background: color-mix(in oklab, var(--latte-red) 30%, white);
   color: var(--latte-red);
-  padding: 1px 1px;
+  padding: 1px 16px;
   display: block;
   max-width: 70px;
   text-align: center;
@@ -501,6 +502,7 @@
   font-weight: bold;
   border: 1px solid color-mix(in oklab, var(--latte-red) 70%, white);
   border-radius: 3px;
+  box-sizing: border-box;
 }
 
 .zavyn-debug tr.is-mismatch td:first-child code {
@@ -512,4 +514,76 @@
   background: color-mix(in oklab,var(--yellow) 50%,white);
   border-top: 1px solid color-mix(in oklab,var(--latte-yellow) 40%,white);
   border-bottom: 1px solid color-mix(in oklab,var(--latte-yellow) 40%,white);
+}
+
+.zavyn-debug details > details {
+  padding: 10px;
+  background: var(--latte-mantle);
+  border: 1px solid var(--latte-crust);
+  border-radius: 3px;
+}
+
+.zavyn-debug details > details > table {
+  margin-top: 10px;
+}
+
+.zavyn-debug summary {
+  padding-bottom: 10px;
+}
+
+.zavyn-debug details {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.zavyn-debug details > details > details {
+  padding: 0 10px;
+  background: var(--latte-surface0);
+}
+
+.zavyn-debug details > details > details summary {
+  padding: 0;
+  padding: 10px 0;
+}
+
+.zavyn-debug ol {
+  background: var(--crust);
+  list-style-position: inside;
+  padding: 1px;
+  margin: 0 0 10px 0;
+  border-radius: 3px;
+  color: var(--text);
+}
+
+.zavyn-debug ol li {
+  margin-bottom: 0;
+  padding: 5px 10px;
+}
+
+.zavyn-debug ol li:nth-child(2n+2) {
+  background: var(--mantle);
+}
+
+.zavyn-debug details > details > details + details {
+}
+
+.zavyn-debug details > details > summary {
+  padding-bottom: 0;
+}
+
+.zavyn-debug pre {
+  background: var(--crust);
+  color: var(--text);
+  font-size: 12px;
+  padding: 10px;
+  border-radius: 3px;
+  overflow: auto;
+}
+
+.z-debug-sub {
+  margin-top: 0;
+}
+
+.zavyn-debug details > details + .z-debug-sub {
+  margin-top: 10px;
 }

@@ -23,7 +23,6 @@ if (! defined('ABSPATH')) {
 // Constants
 // -----------------------------------------------------------------------------
 const ZAVYN_CORE_VERSION = '0.1.0';
-const ZAVYN_CORE_FILE = __FILE__;
 
 if (!defined('ZAVYN_CORE_DIR')) {
     define('ZAVYN_CORE_DIR', __DIR__);
@@ -76,11 +75,51 @@ add_action('plugins_loaded', static function () {
     // Load translations
     \Zavyn\Core\Support\I18n::loadMuPluginTextdomain('zavyn-core', (string) ZAVYN_CORE_DIR);
 
+    add_filter('zavyn/kernel/manifests', static function (array $providers): array {
+        // MU plugins: always on
+        $providers[] = WP_CONTENT_DIR . '/mu-plugins';
+
+        // Normal plugins: only active ones
+        $providers[] = static function (): array {
+            $out = [];
+
+            $active = (array) get_option('active_plugins', []);
+
+            if (is_multisite()) {
+                $sitewide = (array) get_site_option('active_sitewide_plugins', []);
+                $active = array_merge($active, array_keys($sitewide));
+            }
+
+            $active = array_unique(array_filter(array_map('strval', $active)));
+
+            foreach ($active as $basename) {
+                $slug = dirname($basename);
+                if ($slug === '.' || $slug === '') {
+                    continue;
+                }
+
+                $file = WP_CONTENT_DIR . '/plugins/' . $slug . '/zavyn.manifest.php';
+                if (!is_readable($file)) {
+                    continue;
+                }
+
+                $items = require $file;
+                if (is_array($items)) {
+                    $out = array_merge($out, array_is_list($items) ? $items : [$items]);
+                }
+            }
+
+            return $out;
+        };
+
+        return $providers;
+    }, 10, 1);
+
     // Boot the framework
     if (class_exists(\Zavyn\Core\Kernel::class)) {
         add_action('zavyn/kernel/register_modules', [\Zavyn\Core\Modules\RegisterCoreModules::class, 'register'], 1);
 
-        \Zavyn\Core\Kernel::boot();
+        \Zavyn\Core\Kernel::instance()->boot();
 
         if (!did_action('zavyn/core/init')) {
             do_action('zavyn/core/init');
@@ -92,7 +131,7 @@ add_action('plugins_loaded', static function () {
     // Fallback notice if autoload/class is missing
     add_action('admin_notices', static function () {
         echo '<div class="notice notice-error"><p>';
-        echo esc_html__('Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\App). Run composer install.', 'zavyn-core');
+        echo esc_html__('Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install.', 'zavyn-core');
         echo '</p></div>';
     });
 }, 1);

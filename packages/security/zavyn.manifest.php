@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+use Zavyn\Security\SecurityModule;
+
+return [
+    'id'          => 'security',
+    'name'        => 'Zavyn Security',
+    'description' => 'Hardening toggles and security defaults.',
+    'package'     => 'zavyn/security',
+    'version'     => '0.1.0',
+    'module'      => SecurityModule::class,
+    'priority'    => 10,
+    'requires'    => ['core'],
+    'provides'    => ['security', 'hardening'],
+    'enabled'     => true,
+    'tags'        => ['core-feature'],
+];

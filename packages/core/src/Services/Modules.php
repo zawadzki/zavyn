@@ -7,16 +7,10 @@ use Zavyn\Core\Contracts\ZavynModule;
 
 final class Modules
 {
-    /** @var array<class-string<ZavynModule>> */
-    private static array $modules = [];
-
-    /** @var array<class-string<ZavynModule>> */
-    private static array $bootOrder = [];
-
     private static bool $booted = false;
 
     /** @param class-string<ZavynModule> $module */
-    public static function add(string $module): void
+    public static function add(string $module, int $priority = 50, ?string $id = null): void
     {
         if (self::$booted) {
             if (defined('WP_DEBUG') && WP_DEBUG) {
@@ -24,45 +18,26 @@ final class Modules
             }
             return;
         }
+
         if (!is_subclass_of($module, ZavynModule::class)) {
             throw new \InvalidArgumentException("Module must implement ZavynModule: {$module}");
         }
-        if (!in_array($module, self::$modules, true)) {
-            self::$modules[] = $module;
-        }
+
+        $id = $id ?: self::inferId($module);
+        \Zavyn\Core\Kernel::instance()->addModule($id, $module, $priority);
     }
 
-    /** @return array<class-string<ZavynModule>> */
-    public static function all(): array
+    public static function markBooted(): void
     {
-        return self::$modules;
-    }
-
-    public static function boot(): void
-    {
-        if (self::$booted) return;
         self::$booted = true;
-
-        foreach (self::$modules as $m) {
-            $m::register();
-            self::$bootOrder[] = $m;
-        }
-
-        foreach (self::$modules as $m) {
-            $m::boot();
-        }
-
-        do_action('zavyn/kernel/booted', self::$modules);
     }
 
-    /** @return array<class-string<ZavynModule>> */
-    public static function bootOrder(): array
+    private static function inferId(string $class): string
     {
-        return self::$bootOrder;
-    }
-
-    public static function isBooted(): bool
-    {
-        return self::$booted;
+        // Simple stable fallback: last namespace segment lowercased, like "SecurityModule" => "security"
+        $short = (string) preg_replace('/^.*\\\\/', '', $class);
+        $short = preg_replace('/Module$/', '', $short) ?: $short;
+        $short = strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $short));
+        return $short ?: 'module';
     }
 }

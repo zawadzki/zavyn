@@ -15,7 +15,7 @@ final class Setup
 
     public static function register(): void
     {
-        I18n::loadPluginTextdomain(Package::TD, (string) ZAVYN_CONTENT_BUILDER_FILE);
+        I18n::loadPluginTextdomain(Package::TD, (string) \ZAVYN_CONTENT_BUILDER_FILE);
 
         NewsPostType::register();
         ContentBuilderShortcode::register();
@@ -30,7 +30,7 @@ final class Setup
         load_plugin_textdomain(
             Package::TD,
             false,
-            dirname(plugin_basename((string) ZAVYN_CONTENT_BUILDER_FILE)) . '/languages'
+            dirname(plugin_basename((string) \ZAVYN_CONTENT_BUILDER_FILE)) . '/languages'
         );
     }
 

@@ -14,39 +14,25 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/**
- * Defer everything until MU plugins are loaded
- * Core defines ZAVYN_CORE_VERSION during its bootstrap
- */
 add_action('muplugins_loaded', static function (): void {
-    if (!defined('ZAVYN_CORE_VERSION')) {
-        add_action('admin_notices', static function (): void {
-            printf(
-                '<div class="notice notice-error"><p><strong>%s</strong> %s</p></div>',
-                esc_html__(
-                    'Zavyn Admin Theme:',
-                    'zavyn-admin-theme'
-                ),
-                esc_html__(
-                    'Zavyn Core is required.',
-                    'zavyn-admin-theme'
-                )
-            );
-        });
+    if (!defined('ZAVYN_CORE_VERSION') || !class_exists(\Zavyn\Core\Support\PackageBootstrap::class)) {
+        if (is_admin() && current_user_can('activate_plugins')) {
+            add_action('admin_notices', static function (): void {
+                printf(
+                    '<div class="notice notice-error"><p><strong>%s:</strong> %s</p></div>',
+                    esc_html__('Zavyn Admin Theme', 'zavyn-admin-theme'),
+                    esc_html__('Zavyn Core (MU) is required.', 'zavyn-admin-theme')
+                );
+            });
+        }
         return;
     }
 
-    // Define constants once Core is available
-    if (!defined('ZAVYN_ADMIN_THEME_VERSION')) {
-        define('ZAVYN_ADMIN_THEME_VERSION', '0.1.2');
-        define('ZAVYN_ADMIN_THEME_FILE', __FILE__);
-        define('ZAVYN_ADMIN_THEME_DIR', plugin_dir_path(__FILE__));
-        define('ZAVYN_ADMIN_THEME_URL', content_url('mu-plugins/zavyn-admin-theme/'));
-    }
-
-    // Boot only when Core signals it’s ready
-    add_action('zavyn/kernel/register_modules', static function (): void {
-        \Zavyn\Core\Services\Modules::add(\Zavyn\AdminTheme\AdminThemeModule::class);
-    }, 10);
+    \Zavyn\Core\Support\PackageBootstrap::defineConstants(
+        'ZAVYN_ADMIN_THEME',
+        '0.1.2',
+        __FILE__,
+        'zavyn-admin-theme',
+        true
+    );
 }, 20);
-
