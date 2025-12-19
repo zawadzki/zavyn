@@ -15,6 +15,10 @@
 
 declare(strict_types=1);
 
+use Zavyn\Core\Kernel;
+use Zavyn\Core\Modules\RegisterCoreModules;
+use Zavyn\Core\Support\I18n;
+
 if (! defined('ABSPATH')) {
     exit;
 }
@@ -73,15 +77,15 @@ add_action('plugins_loaded', static function () {
     }
 
     // Load translations
-    \Zavyn\Core\Support\I18n::loadMuPluginTextdomain('zavyn-core', (string) ZAVYN_CORE_DIR);
+    I18n::loadMuPluginTextdomain('zavyn-core', (string) ZAVYN_CORE_DIR);
 
     add_filter('zavyn/kernel/manifests', static function (array $providers): array {
-        // MU plugins: always on
+        // 1) MU plugins: scan /wp-content/mu-plugins/*/zavyn.manifest.php
         $providers[] = WP_CONTENT_DIR . '/mu-plugins';
 
-        // Normal plugins: only active ones
+        // 2) Normal plugins: only active ones, but return manifest FILE PATHS
         $providers[] = static function (): array {
-            $out = [];
+            $files = [];
 
             $active = (array) get_option('active_plugins', []);
 
@@ -99,27 +103,40 @@ add_action('plugins_loaded', static function () {
                 }
 
                 $file = WP_CONTENT_DIR . '/plugins/' . $slug . '/zavyn.manifest.php';
-                if (!is_readable($file)) {
-                    continue;
-                }
-
-                $items = require $file;
-                if (is_array($items)) {
-                    $out = array_merge($out, array_is_list($items) ? $items : [$items]);
+                if (is_readable($file)) {
+                    $files[] = wp_normalize_path($file);
                 }
             }
 
-            return $out;
+            sort($files, SORT_STRING);
+
+            // Deduplicate just in case
+            return array_values(array_unique($files));
         };
 
-        return $providers;
+        // 3) Deduplicate string providers (paths) at top level too
+        $out = [];
+        $seen = [];
+        foreach ($providers as $p) {
+            if (is_string($p)) {
+                $key = wp_normalize_path($p);
+                if (isset($seen[$key])) continue;
+                $seen[$key] = true;
+                $out[] = $p;
+            } else {
+                // keep callables/other providers in order
+                $out[] = $p;
+            }
+        }
+
+        return $out;
     }, 10, 1);
 
     // Boot the framework
-    if (class_exists(\Zavyn\Core\Kernel::class)) {
-        add_action('zavyn/kernel/register_modules', [\Zavyn\Core\Modules\RegisterCoreModules::class, 'register'], 1);
+    if (class_exists(Kernel::class)) {
+        add_action('zavyn/kernel/register_modules', [RegisterCoreModules::class, 'register'], 1);
 
-        \Zavyn\Core\Kernel::instance()->boot();
+        Kernel::instance()->boot();
 
         if (!did_action('zavyn/core/init')) {
             do_action('zavyn/core/init');

@@ -3,20 +3,27 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Wp;
 
+use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Services\Features;
+use Zavyn\Security\Package;
 
 final class Hardening
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_filter('xmlrpc_enabled', [self::class, 'xmlrpcEnabled']);
+        $hooks->filter(
+            Package::ID,
+            'xmlrpc_enabled',
+            [self::class, 'xmlrpcEnabled'],
+            10,
+            1
+        );
     }
 
     public static function xmlrpcEnabled(bool $enabled): bool
     {
-        if (!Features::enabled('disable_xmlrpc')) {
-            return $enabled;
-        }
-        return false;
+        return Features::enabled('disable_xmlrpc')
+            ? false
+            : $enabled;
     }
 }

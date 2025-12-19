@@ -3,10 +3,14 @@ declare(strict_types=1);
 
 namespace Zavyn\Core;
 
+use Closure;
+use ReflectionFunction;
+use Throwable;
 use Zavyn\Core\Contracts\ZavynModule;
 use Zavyn\Core\Kernel\DependencyResolver;
 use Zavyn\Core\Kernel\Manifest;
 use Zavyn\Core\Kernel\ModuleState;
+use Zavyn\Core\Kernel\ModuleStatus;
 use Zavyn\Core\Services\Modules;
 
 final class Kernel
@@ -36,7 +40,7 @@ final class Kernel
     /** @var array<string, mixed> */
     private array $meta = [];
 
-    /** @var array<string, \Zavyn\Core\Kernel\ModuleStatus> */
+    /** @var array<string, ModuleStatus> */
     private array $statuses = [];
 
     private function __construct() {}
@@ -96,17 +100,28 @@ final class Kernel
 
     public function setMeta(string $key, mixed $value): void { $this->meta[$key] = $value; }
 
-    /** @return array<string, \Zavyn\Core\Kernel\ModuleStatus> */
+    public function pushMeta(string $key, mixed $value): void
+    {
+        $arr = $this->meta[$key] ?? [];
+        if (!is_array($arr)) $arr = [];
+        $arr[] = $value;
+        $this->meta[$key] = $arr;
+    }
+
+    /** @return array<string, ModuleStatus> */
     public function statuses(): array { return $this->statuses; }
 
     public function setMetaHook(string $moduleId, string $type, string $tag, int $priority, callable $cb, int $args): void
     {
+        $this->meta['hooks'] ??= [];
+        $this->meta['hooks'][$moduleId] ??= [];
+
         $this->meta['hooks'][$moduleId][] = [
-            'type' => $type,
-            'tag' => $tag,
+            'type'     => $type,
+            'tag'      => $tag,
             'priority' => $priority,
-            'cb' => $this->stringifyCallback($cb),
-            'args' => $args,
+            'cb'       => $this->stringifyCallback($cb),
+            'args'     => $args,
         ];
     }
 
@@ -166,7 +181,7 @@ final class Kernel
 
                 do_action('zavyn/kernel/after_module_boot', $id, $m, $this);
                 do_action('zavyn/kernel/after_module_runtime_boot', $id, $m, $this);
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 $this->disable($id, 'runtime-boot-error');
                 $this->log('error', 'Module runtime boot failed', ['id' => $id, 'error' => $e->getMessage()]);
             }
@@ -199,11 +214,20 @@ final class Kernel
         // - a callable returning array(s)
         $providers = apply_filters('zavyn/kernel/manifests', []);
 
+        $this->setMeta(
+            'manifest_providers',
+            array_values(array_map(fn($p) => $this->stringifyProvider($p), (array) $providers))
+        );
+        $this->setMeta('manifest_files', []);
+
         foreach ((array)$providers as $provider) {
             try {
                 $this->ingestProvider($provider);
-            } catch (\Throwable $e) {
-                $this->log('error', 'Manifest provider failed', ['provider' => $provider, 'error' => $e->getMessage()]);
+            } catch (Throwable $e) {
+                $this->log('error', 'Manifest provider failed', [
+                    'provider' => $this->stringifyProvider($provider),
+                    'error' => $e->getMessage(),
+                ]);
             }
         }
 
@@ -219,9 +243,36 @@ final class Kernel
 
     private function ingestProvider(mixed $provider): void
     {
+        // Callable providers are allowed, but they must return manifest ARRAYS
         if (is_callable($provider)) {
-            $items = $provider();
-            $this->ingestManifestItems($items, 'callable');
+            $result = $provider();
+
+            // If callable returns provider paths (files/dirs), ingest them as providers
+            if (is_array($result)) {
+                $allStrings = true;
+                foreach ($result as $x) {
+                    if (!is_string($x)) { $allStrings = false; break; }
+                }
+
+                if ($allStrings) {
+                    $paths = array_values(array_filter(array_map(
+                        static fn($s) => wp_normalize_path((string) $s),
+                        $result
+                    )));
+                    sort($paths, SORT_STRING);
+
+                    foreach ($paths as $p) {
+                        // Only recurse into real paths; ignore junk
+                        if (is_dir($p) || is_file($p)) {
+                            $this->ingestProvider($p);
+                        }
+                    }
+                    return;
+                }
+            }
+
+            // Otherwise treat callable result as manifest items
+            $this->ingestManifestItems($result, 'callable');
             return;
         }
 
@@ -230,16 +281,32 @@ final class Kernel
             return;
         }
 
+        // Directory provider: scan for */zavyn.manifest.php
         if (is_dir($provider)) {
-            $files = glob(rtrim($provider, '/') . '/*/zavyn.manifest.php') ?: [];
+            $pattern = rtrim($provider, '/') . '/*/zavyn.manifest.php';
+            $files = glob($pattern) ?: [];
+            sort($files, SORT_STRING);
+
             foreach ($files as $file) {
+                if (!is_readable($file)) continue;
+
+                $this->pushMeta('manifest_files', $file);
+
                 $items = require $file;
                 $this->ingestManifestItems($items, $file);
             }
             return;
         }
 
+        // Single file provider
         if (is_file($provider)) {
+            if (!is_readable($provider)) {
+                $this->log('warn', 'Manifest provider file not readable', ['provider' => $provider]);
+                return;
+            }
+
+            $this->pushMeta('manifest_files', $provider);
+
             $items = require $provider;
             $this->ingestManifestItems($items, $provider);
             return;
@@ -260,6 +327,14 @@ final class Kernel
         foreach ($list as $raw) {
             if (!is_array($raw)) continue;
             $m = Manifest::fromArray($raw, $source);
+            if (isset($this->manifests[$m->id])) {
+                $prev = $this->manifests[$m->id];
+                $this->log('warn', 'Manifest overridden', [
+                    'id' => $m->id,
+                    'prev_source' => $prev->source ?? null,
+                    'new_source'  => $m->source ?? null,
+                ]);
+            }
             $this->manifests[$m->id] = $m;
         }
     }
@@ -308,7 +383,7 @@ final class Kernel
 
                 do_action('zavyn/kernel/after_module_register', $id, $m, $this);
                 do_action('zavyn/kernel/after_boot_module', $id, $m, $this);
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 $this->disable($id, 'boot-error');
                 $this->log('error', 'Module boot failed', ['id' => $id, 'error' => $e->getMessage()]);
             }
@@ -330,8 +405,6 @@ final class Kernel
     {
         $resolver = new DependencyResolver();
         $this->statuses = $resolver->resolve($this->manifests);
-
-        $this->statuses = $resolver->resolve($this->manifests);
         foreach ($this->statuses as $id => $st) {
             if ($st->state === ModuleState::INACTIVE) {
                 $this->disable($id, $st->reason ?? 'inactive');
@@ -351,8 +424,8 @@ final class Kernel
             return $cb;
         }
 
-        if ($cb instanceof \Closure) {
-            $r = new \ReflectionFunction($cb);
+        if ($cb instanceof Closure) {
+            $r = new ReflectionFunction($cb);
             $file = $r->getFileName();
             $line = $r->getStartLine();
             return is_string($file)
@@ -365,6 +438,15 @@ final class Kernel
         }
 
         return 'callable';
+    }
+
+    private function stringifyProvider(mixed $provider): string
+    {
+        if (is_string($provider)) return $provider;
+        if (is_array($provider)) return 'array-provider';
+        if ($provider instanceof Closure) return $this->stringifyCallback($provider);
+        if (is_object($provider)) return get_class($provider);
+        return gettype($provider);
     }
 
     /**
@@ -424,5 +506,10 @@ final class Kernel
         }
 
         return $out;
+    }
+
+    public function isDisabled(string $id): bool
+    {
+        return isset($this->disabled[$id]);
     }
 }

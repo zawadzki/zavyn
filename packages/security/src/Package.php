@@ -5,12 +5,13 @@ namespace Zavyn\Security;
 
 final class Package
 {
-    public const TD          = 'zavyn-security';
-
-    public const OPTION      = 'zavyn_security';
-    public const GROUP_SLUG  = 'zavyn_security';
-    public const PAGE_SLUG   = 'zavyn';
-    public const SECTION_ID  = 'zavyn_security_section';
+    public const ID = 'security';
+    public const TD = 'zavyn-security';
+    private const FALLBACK_VERSION = '0.1.1';
+    public const OPTION     = 'zavyn_security';
+    public const GROUP_SLUG = 'zavyn_security';
+    public const PAGE_SLUG  = 'zavyn';
+    public const SECTION_ID = 'zavyn_security_section';
 
     public const DEFAULTS = [
         'svg_uploads'         => 0,
@@ -22,4 +23,36 @@ final class Package
         'csp_report'          => 1,
         'user_enumeration'    => 1,
     ];
+
+    public static function dir(): string
+    {
+        if (defined('ZAVYN_SECURITY_DIR')) {
+            return (string) ZAVYN_SECURITY_DIR;
+        }
+        return dirname(__DIR__);
+    }
+
+    public static function url(): string
+    {
+        if (defined('ZAVYN_SECURITY_URL')) {
+            return rtrim((string) ZAVYN_SECURITY_URL, '/');
+        }
+        return '';
+    }
+
+    public static function file(): string
+    {
+        if (defined('ZAVYN_SECURITY_FILE')) {
+            return (string) ZAVYN_SECURITY_FILE;
+        }
+        return '';
+    }
+
+    public static function version(): string
+    {
+        if (defined('ZAVYN_SECURITY_VERSION')) {
+            return (string) ZAVYN_SECURITY_VERSION;
+        }
+        return self::FALLBACK_VERSION;
+    }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core;
 
+use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\Asset;
 
 final class Setup
@@ -30,7 +31,7 @@ final class Setup
             return;
         }
 
-        if (!\Zavyn\Core\Admin\Screen::isZavynSettingsPage()) {
+        if (!Screen::isZavynSettingsPage()) {
             return;
         }
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Zavyn Security
  * Description:       Security module for Zavyn.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Author:            Zawdam
  * Text Domain:       zavyn-security
  * Requires PHP:      8.1
@@ -10,13 +10,12 @@
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH')) exit;
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 add_action('muplugins_loaded', static function (): void {
-    $hasCore = defined('ZAVYN_CORE_VERSION');
-    $hasHelper = $hasCore && class_exists(\Zavyn\Core\Support\PackageBootstrap::class);
-
-    if (!$hasHelper) {
+    if (!class_exists(\Zavyn\Core\Support\PackageBootstrap::class)) {
         if (is_admin() && current_user_can('activate_plugins')) {
             add_action('admin_notices', static function (): void {
                 printf(

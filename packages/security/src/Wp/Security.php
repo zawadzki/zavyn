@@ -3,43 +3,44 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Wp;
 
+use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Support\SecurityOptions;
 
 final class Security
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
         do_action('zavyn/security/init');
 
-        Gutenberg::register();
+        Gutenberg::register($hooks);
 
         if (SecurityOptions::enabled('disable_xmlrpc')) {
-            Hardening::register();
+            Hardening::register($hooks);
         }
 
         if (SecurityOptions::enabled('disable_email_login')) {
-            AuthPolicy::register();
+            AuthPolicy::register($hooks);
         }
 
         if (SecurityOptions::enabled('login_throttle')) {
-            LoginThrottle::register();
+            LoginThrottle::register($hooks);
         }
 
         if (SecurityOptions::enabled('user_enumeration')) {
-            UserEnumeration::register();
+            UserEnumeration::register($hooks);
         }
 
         if (SecurityOptions::enabled('headers')) {
-            Headers::register();
+            Headers::register($hooks);
         }
 
         if (SecurityOptions::enabled('csp_report')) {
-            CspReport::register();
+            CspReport::register($hooks);
         }
 
         if (SecurityOptions::enabled('svg_uploads')) {
-            UploadMimes::register();
-            SvgUploads::register();
+            UploadMimes::register($hooks);
+            SvgUploads::register($hooks);
         }
     }
 }

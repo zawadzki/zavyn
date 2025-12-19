@@ -4,15 +4,17 @@ declare(strict_types=1);
 namespace Zavyn\Security\Admin\Ajax;
 
 use Zavyn\Core\Services\Capabilities;
+use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Package;
 
 final class UserSearch
 {
     private const ACTION = 'zavyn_user_search';
     private const NONCE  = 'zavyn_user_search';
 
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_action('wp_ajax_' . self::ACTION, [self::class, 'handle']);
+        $hooks->action(Package::ID, 'wp_ajax_' . self::ACTION, [self::class, 'handle'], 10, 0);
     }
 
     public static function handle(): void

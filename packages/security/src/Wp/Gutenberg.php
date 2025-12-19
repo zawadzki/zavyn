@@ -1,15 +1,47 @@
 <?php
+declare(strict_types=1);
+
 namespace Zavyn\Security\Wp;
 
-final class Gutenberg {
-    // Prevent Gutenberg assets from loading
-    public static function register(): void {
-        add_filter('use_widgets_block_editor', '__return_false', 10);
-        add_filter('use_block_editor_for_post', '__return_false', 10);
+use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Package;
 
-        add_action('wp_enqueue_scripts', function () {
-            wp_dequeue_style('wp-block-library');
-            wp_dequeue_style('wp-block-library-theme');
-        }, 100);
+final class Gutenberg
+{
+    public static function register(Hooks $hooks): void
+    {
+        // Disable block widgets editor
+        $hooks->filter(Package::ID, 'use_widgets_block_editor', '__return_false', 10, 0);
+
+        // Disable block editor for posts
+        $hooks->filter(Package::ID, 'use_block_editor_for_post', '__return_false', 10, 2);
+
+        // Disable full-site editing when WP checks it
+        $hooks->filter(Package::ID, 'gutenberg_can_edit_post_type', '__return_false', 10, 2);
+        $hooks->filter(Package::ID, 'block_editor_settings_all', [self::class, 'blockEditorSettingsAll'], 10, 2);
+
+        // Frontend: remove block styles
+        $hooks->action(Package::ID, 'wp_enqueue_scripts', [self::class, 'dequeueFrontendBlockStyles'], 100, 0);
+    }
+
+    /**
+     * Some WP versions/plugins consult editor settings rather than the old filters.
+     * @param array<string,mixed> $settings
+     * @param array<string,mixed> $context
+     * @return array<string,mixed>
+     */
+    public static function blockEditorSettingsAll(array $settings, array $context): array
+    {
+        // Hard-disable in settings layer
+        $settings['disableCustomColors'] = true;
+        $settings['disableCustomFontSizes'] = true;
+
+        return $settings;
+    }
+
+    public static function dequeueFrontendBlockStyles(): void
+    {
+        wp_dequeue_style('wp-block-library');
+        wp_dequeue_style('wp-block-library-theme');
     }
 }

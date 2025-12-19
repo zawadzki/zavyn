@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Security\Wp;
 
 use WP_Error;
+use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Package;
 
 final class LoginThrottle
@@ -14,27 +15,38 @@ final class LoginThrottle
     private const BASE_LOCK      = 2 * MINUTE_IN_SECONDS;
     private const MAX_LOCK       = 60 * MINUTE_IN_SECONDS;
 
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_filter('authenticate', [self::class, 'maybeBlock'], 1, 3);
-        add_action('wp_login_failed', [self::class, 'onLoginFailed'], 10, 1);
-        add_action('wp_login', [self::class, 'onLoginSuccess'], 10, 2);
+        // Run early to short-circuit expensive auth work when locked
+        $hooks->filter(Package::ID, 'authenticate', [self::class, 'maybeBlock'], 1, 3);
+
+        // WP core events
+        $hooks->action(Package::ID, 'wp_login_failed', [self::class, 'onLoginFailed'], 10, 1);
+        $hooks->action(Package::ID, 'wp_login', [self::class, 'onLoginSuccess'], 10, 2);
     }
 
+    /** @param mixed $user */
     public static function maybeBlock($user, string $username, string $password)
     {
         $username = trim($username);
-        if ($username === '') return $user;
+        if ($username === '') {
+            return $user;
+        }
 
+        $now     = time();
         $lockKey = self::lockKey($username);
         $until   = (int) get_transient($lockKey);
 
-        if ($until > time()) {
-            $mins = (int) ceil(($until - time()) / 60);
+        if ($until > $now) {
+            $mins = (int) ceil(($until - $now) / 60);
+
             return new WP_Error(
                 'zavyn_login_throttled',
                 /* translators: %d: number of minutes the user must wait before next login attempt */
-                sprintf(__('Too many login attempts. Try again in %d minute(s).', Package::TD), max(1, $mins))
+                sprintf(
+                    __('Too many login attempts. Try again in %d minute(s).', Package::TD),
+                    max(1, $mins)
+                )
             );
         }
 
@@ -44,7 +56,9 @@ final class LoginThrottle
     public static function onLoginFailed(string $username): void
     {
         $username = trim($username);
-        if ($username === '') return;
+        if ($username === '') {
+            return;
+        }
 
         // Unknown usernames -> count per IP only; Known -> per IP+user
         $scopeKey = self::scopeKey($username);
@@ -62,6 +76,7 @@ final class LoginThrottle
         }
     }
 
+    /** @param \WP_User $user */
     public static function onLoginSuccess(string $user_login, $user): void
     {
         $scopeKey = self::scopeKey($user_login);
@@ -75,10 +90,10 @@ final class LoginThrottle
 
     private static function scopeKey(string $username): string
     {
-        $ip = self::ip();
+        $ip     = self::ip();
         $exists = self::userExists($username);
 
-        // unknown: throttle per IP only
+        // throttle per IP only
         $raw = $exists
             ? ('user|' . strtolower($username) . '|' . $ip)
             : ('ip|' . $ip);
@@ -91,12 +106,14 @@ final class LoginThrottle
         if (filter_var($username, FILTER_VALIDATE_EMAIL)) {
             return false;
         }
+
         return (bool) get_user_by('login', $username);
     }
 
     private static function computeBackoffLockSeconds(): int
     {
         $k = self::ipStrikeKey();
+
         $strikes = (int) get_transient($k);
         $strikes = min($strikes + 1, 10);
 
@@ -118,6 +135,7 @@ final class LoginThrottle
 
     private static function ip(): string
     {
+        // Do NOT trust forwarded headers by default
         return (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
     }
 }

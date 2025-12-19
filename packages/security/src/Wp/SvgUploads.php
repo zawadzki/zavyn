@@ -3,21 +3,33 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Wp;
 
+use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Package;
 use Zavyn\Security\Support\SecurityOptions;
 
 final class SvgUploads
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_filter('wp_check_filetype_and_ext', [self::class, 'filetypeAndExt'], 10, 5);
-        add_filter('wp_handle_upload_prefilter', [self::class, 'sanitizeUpload']);
+        // Ensure WP accepts SVG ext/type for allowed users
+        $hooks->filter(Package::ID, 'wp_check_filetype_and_ext', [self::class, 'filetypeAndExt'], 10, 5);
+
+        // Basic sanitization on upload
+        $hooks->filter(Package::ID, 'wp_handle_upload_prefilter', [self::class, 'sanitizeUpload'], 10, 1);
     }
 
-    public static function filetypeAndExt($data, $file, $filename, $mimes, $real_mime)
+    /**
+     * @param array<string,mixed> $data
+     * @param array<string,mixed> $mimes
+     * @return array<string,mixed>
+     */
+    public static function filetypeAndExt(array $data, string $file, string $filename, array $mimes, string $real_mime): array
     {
-        if (!SecurityOptions::currentUserCanSvg()) return $data;
+        if (!SecurityOptions::currentUserCanSvg()) {
+            return $data;
+        }
 
-        $ext = strtolower(pathinfo((string) $filename, PATHINFO_EXTENSION));
+        $ext = strtolower((string) pathinfo($filename, PATHINFO_EXTENSION));
         if ($ext === 'svg' || $ext === 'svgz') {
             $data['ext']  = $ext;
             $data['type'] = 'image/svg+xml';
@@ -26,12 +38,21 @@ final class SvgUploads
         return $data;
     }
 
+    /**
+     * @param array<string,mixed> $file
+     * @return array<string,mixed>
+     */
     public static function sanitizeUpload(array $file): array
     {
-        if (!SecurityOptions::currentUserCanSvg()) return $file;
+        if (!SecurityOptions::currentUserCanSvg()) {
+            return $file;
+        }
 
         $name = (string) ($file['name'] ?? '');
-        if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== 'svg') {
+        $ext  = strtolower((string) pathinfo($name, PATHINFO_EXTENSION));
+
+        // Only plain .svg (not svgz)
+        if ($ext !== 'svg') {
             return $file;
         }
 
@@ -41,15 +62,16 @@ final class SvgUploads
         }
 
         $svg = file_get_contents($tmp);
-        if ($svg === false) {
+        if (!is_string($svg) || $svg === '') {
             return $file;
         }
 
         // Baseline sanitization
-        $svg = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $svg);
-        $svg = preg_replace('#\son\w+\s*=\s*(".*?"|\'.*?\'|[^\s>]+)#is', '', $svg);
+        $svg = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $svg) ?? $svg;
+        $svg = preg_replace('#\son\w+\s*=\s*(".*?"|\'.*?\'|[^\s>]+)#is', '', $svg) ?? $svg;
 
-        file_put_contents($tmp, $svg);
+        // Best-effort write back
+        @file_put_contents($tmp, $svg);
 
         return $file;
     }

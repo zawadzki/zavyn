@@ -3,24 +3,24 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Settings;
 
-use Zavyn\Core\Services\Features;
-use Zavyn\Security\Package;
 use Zavyn\Core\Admin\Settings\SettingsRenderer;
-use Zavyn\Security\Support\SecurityOptions;
+use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Package;
 
 final class SecuritySettings
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        if (is_admin()) {
-            add_action('admin_init', [self::class, 'registerSettings']);
-            add_filter('zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
-            add_action('zavyn/admin/settings/panels', [self::class, 'renderPanel'], 1);
-        }
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerSettings'], 10, 0);
+        $hooks->filter(Package::ID, 'zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
+        $hooks->action(Package::ID, 'zavyn/admin/settings/panels', [self::class, 'renderPanel'], 1, 0);
     }
 
     public static function registerSettings(): void
     {
+        if (!is_admin()) {
+            return;
+        }
 
         register_setting(
             Package::GROUP_SLUG,
@@ -67,7 +67,7 @@ final class SecuritySettings
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
-                'key' => 'disable_xmlrpc',
+                'key'  => 'disable_xmlrpc',
                 'desc' => __('Disables XML-RPC endpoints (recommended unless you explicitly need it).', Package::TD),
             ]
         );
@@ -79,7 +79,7 @@ final class SecuritySettings
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
-                'key' => 'disable_email_login',
+                'key'  => 'disable_email_login',
                 'desc' => __('Forces login by username only.', Package::TD),
             ]
         );
@@ -157,122 +157,6 @@ final class SecuritySettings
         echo '</section>';
     }
 
-    public static function renderSvgEnabledField(): void
-    {
-        $opt = SecurityOptions::all();
-        $on  = !empty($opt['svg_uploads']);
-        ?>
-        <div class="z-checkbox__item">
-            <input type="hidden"
-                   name="<?php echo esc_attr(Package::OPTION); ?>[svg_uploads]"
-                   value="0" />
-            <span><?php echo esc_html__('Enabled', Package::TD); ?></span>
-            <input
-                type="checkbox"
-                id="svg_uploads"
-                name="<?php echo esc_attr(Package::OPTION); ?>[svg_uploads]"
-                value="1"
-                <?php checked($on); ?>
-            />
-            <label for="svg_uploads"></label>
-        </div>
-        <p class="description">
-            <?php echo esc_html__('SVG is XML and can be unsafe. Only enable for trusted users.', Package::TD); ?>
-        </p>
-        <?php
-    }
-
-    public static function renderSvgAllowedUsersField(): void
-    {
-        $opt = SecurityOptions::all();
-        $ids = is_array($opt['svg_allowed_users'] ?? null) ? $opt['svg_allowed_users'] : [];
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
-
-        $users = [];
-        if ($ids) {
-            $objs = get_users(['include' => $ids, 'fields' => ['ID','display_name','user_login','user_email']]);
-            foreach ($objs as $u) {
-                $users[] = [
-                    'id'   => (int) $u->ID,
-                    'text' => sprintf('%s (%s, %s)', $u->display_name, $u->user_login, $u->user_email),
-                ];
-            }
-        }
-
-        $nonce = wp_create_nonce('zavyn_user_search');
-        ?>
-        <div
-            class="z-user-picker"
-            data-ajax="<?php echo esc_attr(admin_url('admin-ajax.php')); ?>"
-            data-nonce="<?php echo esc_attr($nonce); ?>"
-        >
-            <input
-                type="hidden"
-                class="z-user-picker__value"
-                name="<?php echo esc_attr(Package::OPTION); ?>[svg_allowed_users_csv]"
-                value="<?php echo esc_attr(implode(',', $ids)); ?>"
-            />
-
-            <div class="z-user-picker__input">
-                <input
-                    type="text"
-                    class="regular-text z-user-picker__search"
-                    placeholder="<?php echo esc_attr__('Search users…', Package::TD); ?>"
-                    autocomplete="off"
-                />
-
-                <div class="z-user-picker__results" hidden></div>
-            </div>
-
-            <ul class="z-user-picker__selected" data-nousers="<?php echo esc_attr__('No users selected', Package::TD); ?>"><?php
-                if (!empty($users)) :
-                    foreach ($users as $u) : ?>
-                        <li class="z-user-chip" data-id="<?php echo (int) $u['id']; ?>">
-                            <span class="z-user-chip__label"><?php echo esc_html($u['text']); ?></span>
-                            <button
-                                type="button"
-                                class="z-user-chip__remove"
-                                aria-label="<?php echo esc_attr__('Remove', Package::TD); ?>"
-                            ><i class="z-icon z-icon-close"></i></button>
-                        </li>
-                    <?php endforeach;
-                endif;
-                ?></ul>
-
-            <p class="description">
-                <?php echo esc_html__('Only these users can upload SVG.', Package::TD); ?>
-            </p>
-        </div>
-        <?php
-    }
-
-    public static function renderToggleField(array $args): void
-    {
-        $key  = (string) ($args['key'] ?? '');
-        $desc = (string) ($args['desc'] ?? '');
-
-        $opt = SecurityOptions::all();
-        $on  = !empty($opt[$key]);
-        ?>
-        <div class="z-checkbox__item">
-            <input type="hidden"
-                   name="<?php echo esc_attr(Package::OPTION); ?>[<?php echo esc_attr($key); ?>]"
-                   value="0" />
-            <span><?php echo esc_html__('Enabled', Package::TD); ?></span>
-            <input
-                type="checkbox"
-                id="<?php echo esc_attr($key); ?>"
-                name="<?php echo esc_attr(Package::OPTION); ?>[<?php echo esc_attr($key); ?>]"
-                value="1"
-                <?php checked($on); ?>
-            />
-            <label for="<?php echo esc_attr($key); ?>"></label>
-        </div>
-        <?php if ($desc): ?>
-        <p class="description"><?php echo esc_html($desc); ?></p>
-    <?php endif;
-    }
-
     /** @return array<string,mixed> */
     public static function sanitize(mixed $input): array
     {
@@ -280,8 +164,6 @@ final class SecuritySettings
 
         $out = [];
 
-        // checkboxes: explicit false when missing
-        // checkboxes
         $out['svg_uploads']         = ((string)($input['svg_uploads'] ?? '0')) === '1';
         $out['disable_xmlrpc']      = ((string)($input['disable_xmlrpc'] ?? '0')) === '1';
         $out['disable_email_login'] = ((string)($input['disable_email_login'] ?? '0')) === '1';
@@ -297,6 +179,7 @@ final class SecuritySettings
 
         $out['svg_allowed_users'] = $out['svg_uploads'] ? $ids : [];
 
+        // ✅ polish: keep DB clean + stable keys, don’t merge unknown old junk forever
         $existing = get_option(Package::OPTION, []);
         $existing = is_array($existing) ? $existing : [];
 

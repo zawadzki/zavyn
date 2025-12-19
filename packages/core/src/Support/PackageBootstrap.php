@@ -32,15 +32,43 @@ final class PackageBootstrap
         self::def($prefix . '_FILE', $file);
         self::def($prefix . '_DIR', $dir);
 
-        $base = $isMu ? 'mu-plugins' : 'plugins';
-        $url  = content_url($base . '/' . trim($slug, '/') . '/');
+        // Prefer deriving URL from actual file path under WP_CONTENT_DIR
+        $url = self::dirUrlFromFile($file);
+
+        // Fallback: legacy slug-based URL (kept for safety)
+        if ($url === '') {
+            $base = $isMu ? 'mu-plugins' : 'plugins';
+            $url  = content_url($base . '/' . trim($slug, '/') . '/');
+        }
 
         self::def($prefix . '_URL', $url);
     }
 
+    private static function dirUrlFromFile(string $file): string
+    {
+        // realpath() resolves symlinks; if it fails, fall back to the raw path
+        $fileReal = wp_normalize_path((string) realpath($file));
+        if ($fileReal === '' || !is_file($fileReal)) {
+            $fileReal = wp_normalize_path($file);
+        }
+
+        $contentDir = wp_normalize_path((string) WP_CONTENT_DIR);
+
+        // If not inside wp-content, can't derive URL safely
+        if ($contentDir === '' || !str_starts_with($fileReal, $contentDir . '/')) {
+            return '';
+        }
+
+        // Build relative path from wp-content root
+        $rel = ltrim(substr($fileReal, strlen($contentDir)), '/');
+
+        // URL should point to the directory containing the entry file
+        $relDir = trailingslashit(dirname($rel));
+
+        return content_url($relDir);
+    }
+
     /**
-     * Show a standardized “Core required” notice (admin only).
-     *
      * @param string $label Label, e.g. 'Zavyn Security'
      * @param string $textDomain Text domain for translations
      */
@@ -59,6 +87,20 @@ final class PackageBootstrap
     {
         if (!defined($name)) {
             define($name, $value);
+            return;
+        }
+
+        if (
+            defined('WP_DEBUG') &&
+            WP_DEBUG &&
+            constant($name) !== $value
+        ) {
+            error_log(sprintf(
+                '[Zavyn] Constant %s already defined with different value. Existing: %s | New: %s',
+                $name,
+                var_export(constant($name), true),
+                var_export($value, true)
+            ));
         }
     }
 }

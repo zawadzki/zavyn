@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\AdminTheme;
 
 use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
 use Zavyn\AdminTheme\Support\Assets;
 
@@ -19,41 +20,49 @@ final class Setup
     private const STYLE_ACF_THEME    = 'assets/dist/css/acf-theme.css';
     private const STYLE_ZAVYN_THEME  = 'assets/dist/css/wp-zavyn.css';
 
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_action('admin_init', [self::class, 'loadTextdomain'], 0);
-        add_action('change_locale', [self::class, 'loadTextdomain'], 0);
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(Package::ID, 'change_locale', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(Package::ID, 'login_init', [self::class, 'loadTextdomain'], 0, 0);
 
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100);
-        add_action('login_enqueue_scripts', [self::class, 'enqueueLoginAssets']);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100, 0);
+        $hooks->action(Package::ID, 'login_enqueue_scripts', [self::class, 'enqueueLoginAssets'], 10, 0);
 
-        add_action('wp_enqueue_scripts', [self::class, 'enqueueAdminbarAssets']);
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 5);
+        $hooks->action(Package::ID, 'wp_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 10, 0);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 5, 0);
 
-        add_action('after_setup_theme', [self::class, 'setupEditorStyles']);
+        $hooks->action(Package::ID, 'after_setup_theme', [self::class, 'setupEditorStyles'], 10, 0);
 
-        add_filter('admin_footer_text', [self::class, 'leftAdminFooter'], 10);
-        add_filter('update_footer', [self::class, 'rightAdminFooter'], 11);
+        $hooks->filter(Package::ID, 'admin_footer_text', [self::class, 'leftAdminFooter'], 10, 1);
+        $hooks->filter(Package::ID, 'update_footer', [self::class, 'rightAdminFooter'], 11, 1);
 
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20);
-        add_action('wp_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
+        $hooks->action(Package::ID, 'wp_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
 
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueZavynStyles'], 30);
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueClassicEditorUiAssets'], 30);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueZavynStyles'], 30, 1);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueClassicEditorUiAssets'], 30, 0);
 
-        add_filter('tiny_mce_before_init', [self::class, 'tinyMceInit']);
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueAcfWysiwygCounter'], 35);
+        $hooks->filter(Package::ID, 'tiny_mce_before_init', [self::class, 'tinyMceInit'], 10, 1);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAcfWysiwygCounter'], 35, 0);
 
-        add_action('admin_menu', [self::class, 'adminMenuCleanup']);
+        $hooks->action(Package::ID, 'admin_menu', [self::class, 'adminMenuCleanup'], 10, 0);
     }
 
     public static function loadTextdomain(): void
     {
-        static $done = false;
-        if ($done) return;
-        $done = true;
+        static $loadedLocale = null;
 
-        I18n::loadMuPluginTextdomain(Package::TD, (string) ZAVYN_ADMIN_THEME_DIR);
+        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+        if ($loadedLocale === $locale) {
+            return;
+        }
+        $loadedLocale = $locale;
+
+        $dir = Package::dir();
+        if ($dir !== '') {
+            I18n::loadMuPluginTextdomain(Package::TD, $dir);
+        }
     }
 
     private static function baseHandle(string $context): string
@@ -257,7 +266,7 @@ final class Setup
     {
         return sprintf(
             esc_html__('Theme version %s', Package::TD),
-            esc_html((string) ZAVYN_ADMIN_THEME_VERSION)
+            esc_html((string) Package::version())
         );
     }
 

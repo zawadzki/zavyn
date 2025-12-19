@@ -529,6 +529,7 @@
 
 .zavyn-debug summary {
   padding-bottom: 10px;
+  cursor: pointer;
 }
 
 .zavyn-debug details {
@@ -566,9 +567,6 @@
   background: var(--mantle);
 }
 
-.zavyn-debug details > details > details + details {
-}
-
 .zavyn-debug details > details > summary {
   padding-bottom: 0;
 }
@@ -587,5 +585,9 @@
 }
 
 .zavyn-debug details > details + .z-debug-sub {
+  margin-top: 10px;
+}
+
+.zavyn-debug > details:first-child {
   margin-top: 10px;
 }

@@ -4,28 +4,34 @@ declare(strict_types=1);
 namespace Zavyn\Security;
 
 use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
-use Zavyn\Security\Settings\SecuritySettings;
+use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Admin\Ajax\UserSearch;
-use Zavyn\Security\Wp\Security;
 use Zavyn\Security\Install\Defaults;
+use Zavyn\Security\Settings\SecuritySettings;
+use Zavyn\Security\Wp\Security;
 
 final class SecurityModule implements ZavynModule
 {
     public static function register(): void
     {
-        // Expose feature defaults to Core
-        add_filter('zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
+        $kernel = Kernel::instance();
+        $hooks  = new Hooks($kernel);
+
+        $hooks->filter(Package::ID, 'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
 
         if (!Features::enabled('security_enabled', true)) {
             return;
         }
 
-        Setup::register();
+        Setup::register($hooks);
+
         Defaults::register();
-        SecuritySettings::register();
-        Security::register();
-        UserSearch::register();
+        SecuritySettings::register($hooks);
+
+        Security::register($hooks);
+        UserSearch::register($hooks);
     }
 
     public static function boot(): void

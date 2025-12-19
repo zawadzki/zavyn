@@ -3,23 +3,30 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Wp;
 
+use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Package;
 use Zavyn\Security\Support\SecurityOptions;
 
 final class UploadMimes
 {
-    public static function register(): void
+    /** @var list<string> */
+    private const DENY_EXT = [
+        'php', 'phtml', 'php3', 'php4', 'php5',
+        'phar', 'cgi', 'pl', 'py', 'js',
+    ];
+
+    public static function register(Hooks $hooks): void
     {
         // Run very late so we override any plugin/theme that adds SVG.
-        add_filter('upload_mimes', [self::class, 'filterMimes'], PHP_INT_MAX);
+        $hooks->filter(Package::ID, 'upload_mimes', [self::class, 'filterMimes'], PHP_INT_MAX);
     }
 
     public static function filterMimes(array $mimes): array
     {
         // Deny dangerous script-like types
-        unset(
-            $mimes['php'], $mimes['phtml'], $mimes['php3'], $mimes['php4'], $mimes['php5'],
-            $mimes['phar'], $mimes['cgi'], $mimes['pl'], $mimes['py'], $mimes['js']
-        );
+        foreach (self::DENY_EXT as $ext) {
+            unset($mimes[$ext]);
+        }
 
         // Always deny SVG by default (override other plugins)
         unset($mimes['svg'], $mimes['svgz']);

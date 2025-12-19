@@ -3,20 +3,21 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme\Settings;
 
-use Zavyn\Core\Admin\Settings\SettingsRenderer;
-use Zavyn\Core\Services\Capabilities;
-use Zavyn\Core\Admin\Screen;
 use Zavyn\AdminTheme\Package;
 use Zavyn\AdminTheme\Support\Assets;
+use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Admin\Settings\SettingsRenderer;
+use Zavyn\Core\Services\Capabilities;
+use Zavyn\Core\Support\Hooks;
 
 final class AdminThemeSettings
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_action('admin_init', [self::class, 'registerSettings']);
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20);
-        add_filter('zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
-        add_action('zavyn/admin/settings/panels', [self::class, 'renderPanel'], 10);
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerSettings'], 10, 0);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20, 1);
+        $hooks->filter(Package::ID, 'zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
+        $hooks->action(Package::ID, 'zavyn/admin/settings/panels', [self::class, 'renderPanel'], 10, 0);
     }
 
     public static function registerSettings(): void
@@ -83,6 +84,7 @@ final class AdminThemeSettings
             echo '<p class="description">' . esc_html__('You do not have permission to manage Zavyn settings.', Package::TD) . '</p>';
             return;
         }
+
         echo '<section id="zavyn-panel-admin-theme" class="z-panel z-settings-panel" role="tabpanel" tabindex="0">';
         echo '<div id="zavyn-settings-sections--admin-theme" class="z-settings-sections">';
         echo '<form method="post" action="options.php">';
@@ -189,8 +191,8 @@ final class AdminThemeSettings
     {
         $input = is_array($input) ? $input : [];
 
-        $accent = self::sanitizeHex((string) ($input['accent'] ?? Package::DEFAULTS['accent']));
-        $latte  = self::sanitizeHex((string) ($input['latte_accent'] ?? Package::DEFAULTS['latte_accent']));
+        $accent = self::sanitizeHex((string) ($input['accent'] ?? Package::DEFAULTS['accent']), Package::DEFAULTS['accent']);
+        $latte  = self::sanitizeHex((string) ($input['latte_accent'] ?? Package::DEFAULTS['latte_accent']), Package::DEFAULTS['latte_accent']);
         $logo   = isset($input['login_logo_id']) ? absint($input['login_logo_id']) : 0;
 
         return [
@@ -208,7 +210,7 @@ final class AdminThemeSettings
         ];
     }
 
-    private static function sanitizeHex(string $hex): string
+    private static function sanitizeHex(string $hex, string $fallback): string
     {
         $hex = trim($hex);
 
@@ -221,12 +223,12 @@ final class AdminThemeSettings
             return strtolower($hex);
         }
 
-        return Package::DEFAULTS['accent'];
+        return $fallback;
     }
 
     public static function enqueueSettingsAssets(string $hook): void
     {
-        if (!Screen::isZavynSettingsPage()) {
+        if ($hook !== 'toplevel_page_zavyn' || !Screen::isZavynSettingsPage()) {
             return;
         }
 

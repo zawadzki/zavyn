@@ -3,34 +3,36 @@ declare(strict_types=1);
 
 namespace Zavyn\Security;
 
+use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
 use Zavyn\Core\Admin\Screen;
-use Zavyn\Core\Support\Asset;
+use Zavyn\Security\Support\Assets;
 
 final class Setup
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        // i18n
-        add_action('admin_init', [self::class, 'loadTextdomain'], 0);
-        add_action('change_locale', [self::class, 'loadTextdomain'], 0);
+        $hooks->action(Package::ID,'admin_init', [self::class, 'loadTextdomain'], 0);
+        $hooks->action(Package::ID,'change_locale', [self::class, 'loadTextdomain'], 0);
+        $hooks->action(Package::ID, 'login_init', [self::class, 'loadTextdomain'], 0, 0);
 
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20);
+        $hooks->action(Package::ID,'admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20);
     }
 
     public static function loadTextdomain(): void
     {
-        I18n::loadMuPluginTextdomain(Package::TD, (string) ZAVYN_SECURITY_DIR);
-    }
+        static $loadedLocale = null;
 
-    private static function asset(string $relative): string
-    {
-        return Asset::url(
-            ZAVYN_SECURITY_URL,
-            ZAVYN_SECURITY_DIR,
-            $relative,
-            (string) ZAVYN_SECURITY_VERSION
-        );
+        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+        if ($loadedLocale === $locale) {
+            return;
+        }
+        $loadedLocale = $locale;
+
+        $dir = Package::dir();
+        if ($dir !== '') {
+            I18n::loadMuPluginTextdomain(Package::TD, $dir);
+        }
     }
 
     public static function enqueueSettingsAssets(string $hook): void
@@ -46,9 +48,9 @@ final class Setup
 
         wp_enqueue_script(
             'zavyn-security-settings',
-            self::asset('assets/dist/js/security-settings.js'),
+            Assets::url('assets/dist/js/security-settings.js'),
             [],
-            defined('ZAVYN_SECURITY_VERSION') ? ZAVYN_SECURITY_VERSION : null,
+            Package::version(),
             true
         );
     }

@@ -5,44 +5,78 @@ namespace Zavyn\Security\Wp;
 
 use WP_Error;
 use WP_REST_Request;
+use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Package;
 
 final class UserEnumeration
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        // Stop canonical redirects that reveal author usernames
-        add_filter('redirect_canonical', [self::class, 'blockAuthorQueryRedirect'], 10, 2);
+        // Stop canonical redirects that reveal author usernames (/?author=1 -> /author/admin/)
+        $hooks->filter(
+            Package::ID,
+            'redirect_canonical',
+            [self::class, 'blockAuthorQueryRedirect'],
+            10,
+            2
+        );
 
-        // Make author archives 404 for non-logged-in
-        add_action('template_redirect', [self::class, 'maybeBlockAuthorArchive'], 1);
+        // Make author archives 404 for non-logged-in visitors
+        $hooks->action(
+            Package::ID,
+            'template_redirect',
+            [self::class, 'maybeBlockAuthorArchive'],
+            1,
+            0
+        );
 
-        // Block REST users endpoints for non-auth users (route-accurate)
-        add_filter('rest_pre_dispatch', [self::class, 'blockUsersRoutes'], 10, 3);
+        // Block REST users endpoints for non-auth users
+        $hooks->filter(
+            Package::ID,
+            'rest_pre_dispatch',
+            [self::class, 'blockUsersRoutes'],
+            10,
+            3
+        );
     }
 
-    public static function blockAuthorQueryRedirect($redirect_url, $requested_url)
+    public static function blockAuthorQueryRedirect(mixed $redirectUrl, mixed $requestedUrl): mixed
     {
-        if (!is_admin() && isset($_GET['author']) && is_numeric($_GET['author'])) {
+        if (is_admin()) {
+            return $redirectUrl;
+        }
+
+        // Block only numeric author enumeration queries
+        $author = $_GET['author'] ?? null;
+        if ($author !== null && is_scalar($author) && preg_match('/^\d+$/', (string) $author)) {
             return false;
         }
-        return $redirect_url;
+
+        return $redirectUrl;
     }
 
     public static function maybeBlockAuthorArchive(): void
     {
-        if (is_admin() || is_user_logged_in()) {
+        if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+            return;
+        }
+
+        if (is_user_logged_in()) {
             return;
         }
 
         if (is_author()) {
             global $wp_query;
-            $wp_query->set_404();
+            if (is_object($wp_query)) {
+                $wp_query->set_404();
+            }
             status_header(404);
             nocache_headers();
+            // Let theme render 404 template naturally.
         }
     }
 
-    public static function blockUsersRoutes($result, $server, WP_REST_Request $request)
+    public static function blockUsersRoutes(mixed $result, mixed $server, WP_REST_Request $request): mixed
     {
         if (is_user_logged_in()) {
             return $result;
@@ -50,14 +84,14 @@ final class UserEnumeration
 
         $route = (string) $request->get_route();
 
-        // ContentBuilder:
+        // Blocks:
         // /wp/v2/users
         // /wp/v2/users/<id>
         // /wp/v2/users/me
         if (str_starts_with($route, '/wp/v2/users')) {
             return new WP_Error(
                 'rest_forbidden',
-                __('REST users endpoint is disabled.', 'zavyn-core'),
+                __('REST users endpoint is disabled.', Package::TD),
                 ['status' => 403]
             );
         }

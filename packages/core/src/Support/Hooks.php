@@ -14,7 +14,7 @@ final class Hooks
         if (!$this->isRuntimeEnabled($moduleId)) return;
 
         add_action($tag, $cb, $priority, $args);
-        $this->kernel->setMetaHook($moduleId, 'action', $tag, $priority, $cb, $args); // see below
+        $this->kernel->setMetaHook($moduleId, 'action', $tag, $priority, $cb, $args);
     }
 
     public function filter(string $moduleId, string $tag, callable $cb, int $priority = 10, int $args = 1): void
@@ -27,7 +27,6 @@ final class Hooks
 
     private function isRuntimeEnabled(string $moduleId): bool
     {
-        // module is disabled => never attach
-        return !isset($this->kernel->disabledModules()[$moduleId]);
+        return !$this->kernel->isDisabled($moduleId);
     }
 }

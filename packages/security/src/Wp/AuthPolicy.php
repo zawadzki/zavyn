@@ -5,13 +5,15 @@ namespace Zavyn\Security\Wp;
 
 use WP_Error;
 use Zavyn\Core\Services\Features;
+use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Package;
 
 final class AuthPolicy
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_action('init', [self::class, 'maybeDisableEmailAuth'], 20);
-        add_filter('authenticate', [self::class, 'maybeBlockEmailLogin'], 20, 3);
+        $hooks->action(Package::ID, 'init', [self::class, 'maybeDisableEmailAuth'], 20, 0);
+        $hooks->filter(Package::ID, 'authenticate', [self::class, 'maybeBlockEmailLogin'], 20, 3);
     }
 
     public static function maybeDisableEmailAuth(): void
@@ -19,17 +21,21 @@ final class AuthPolicy
         if (!Features::enabled('disable_email_login')) {
             return;
         }
+
         remove_filter('authenticate', 'wp_authenticate_email_password', 20);
     }
 
-    public static function maybeBlockEmailLogin($user, string $username, string $password)
+    public static function maybeBlockEmailLogin(mixed $user, string $username, string $password)
     {
         if (!Features::enabled('disable_email_login')) {
             return $user;
         }
 
         if ($username !== '' && filter_var($username, FILTER_VALIDATE_EMAIL)) {
-            return new WP_Error('email_login_disabled', __('Logging in with email is disabled.', 'zavyn-core'));
+            return new WP_Error(
+                'email_login_disabled',
+                __('Logging in with email is disabled.', Package::TD)
+            );
         }
 
         return $user;

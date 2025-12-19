@@ -212,6 +212,95 @@ final class DebugPanel
 
         echo '</details>'; // Modules details
 
+        // Hooks
+        echo '<details><summary><strong>Registered hooks</strong></summary>';
+
+        $hooksByModule = (array) ($kMeta['hooks'] ?? []);
+        if (!$hooksByModule) {
+            echo '<p><em>No hooks recorded.</em></p>';
+        } else {
+            // Sort modules by id
+            ksort($hooksByModule);
+
+            // Quick counts
+            $total = 0;
+            foreach ($hooksByModule as $items) {
+                $total += is_array($items) ? count($items) : 0;
+            }
+            echo '<p class="z-debug-sub">Total: <strong>' . $h($total) . '</strong></p>';
+
+            foreach ($hooksByModule as $moduleId => $items) {
+                $moduleId = (string) $moduleId;
+                $items = is_array($items) ? $items : [];
+                if (!$items) continue;
+
+                // Sort: type, tag, priority, cb
+                usort($items, static function (array $a, array $b): int {
+                    $ta = (string) ($a['type'] ?? '');
+                    $tb = (string) ($b['type'] ?? '');
+                    if ($ta !== $tb) return strcmp($ta, $tb);
+
+                    $ga = (string) ($a['tag'] ?? '');
+                    $gb = (string) ($b['tag'] ?? '');
+                    if ($ga !== $gb) return strcmp($ga, $gb);
+
+                    $pa = (int) ($a['priority'] ?? 10);
+                    $pb = (int) ($b['priority'] ?? 10);
+                    if ($pa !== $pb) return $pa <=> $pb;
+
+                    return strcmp((string)($a['cb'] ?? ''), (string)($b['cb'] ?? ''));
+                });
+
+                $cntActions = 0;
+                $cntFilters = 0;
+                foreach ($items as $it) {
+                    $t = (string) ($it['type'] ?? '');
+                    if ($t === 'action') $cntActions++;
+                    if ($t === 'filter') $cntFilters++;
+                }
+
+                echo '<details>';
+                echo '<summary><strong><code>' . $h($moduleId) . '</code></strong> '
+                    . '<span class="z-cell">(' . $h((string)count($items)) . ' total, '
+                    . $h((string)$cntActions) . ' actions, ' . $h((string)$cntFilters) . ' filters)</span>'
+                    . '</summary>';
+
+                echo '<table class="widefat striped">';
+                echo '<thead><tr>';
+                echo '<th style="width:80px;">Type</th>';
+                echo '<th style="width:260px;">Tag</th>';
+                echo '<th style="width:80px;">Prio</th>';
+                echo '<th style="width:80px;">Args</th>';
+                echo '<th>Callback</th>';
+                echo '</tr></thead><tbody>';
+
+                foreach ($items as $it) {
+                    $type = (string) ($it['type'] ?? '');
+                    $tag  = (string) ($it['tag'] ?? '');
+                    $prio = (int)    ($it['priority'] ?? 10);
+                    $args = (int)    ($it['args'] ?? 1);
+                    $cb   = (string) ($it['cb'] ?? 'callable');
+
+                    echo '<tr>';
+                    echo '<td><code>' . $h($type) . '</code></td>';
+                    echo '<td>' . $cell('<code>' . $h($tag) . '</code>') . '</td>';
+                    echo '<td>' . $cell($h((string)$prio)) . '</td>';
+                    echo '<td>' . $cell($h((string)$args)) . '</td>';
+                    echo '<td>' . $cell('<code>' . $h($cb) . '</code>') . '</td>';
+                    echo '</tr>';
+                }
+
+                echo '</tbody></table>';
+                echo '</details>';
+            }
+
+            echo '<details><summary>Raw hooks meta</summary>';
+            $pre($hooksByModule);
+            echo '</details>';
+        }
+
+        echo '</details>';
+
         // Events
         echo '<details><summary><strong>Kernel events</strong></summary>';
         if (!$kEvents) {

@@ -4,26 +4,31 @@ declare(strict_types=1);
 namespace Zavyn\AdminTheme;
 
 use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\AdminTheme\Settings\AdminThemeSettings;
 use Zavyn\AdminTheme\Support\AccentCssVars;
+use Zavyn\Core\Support\Hooks;
 
 final class AdminThemeModule implements ZavynModule
 {
     public static function register(): void
     {
+        $kernel = Kernel::instance();
+        $hooks  = new Hooks($kernel);
+
         // Expose feature defaults to Core
-        add_filter('zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
+        $hooks->filter(Package::ID,'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
 
         if (!Features::enabled('admin_theme_enabled', true)) {
             return;
         }
 
         // WP hooks
-        Setup::register();
+        Setup::register($hooks);
 
         // Settings + CSS vars
-        AdminThemeSettings::register();
+        AdminThemeSettings::register($hooks);
         AccentCssVars::register();
     }
 
