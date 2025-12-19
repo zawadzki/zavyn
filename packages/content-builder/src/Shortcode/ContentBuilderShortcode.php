@@ -20,31 +20,33 @@ final class ContentBuilderShortcode
         $atts = shortcode_atts(['id' => 0], $atts, $tag);
 
         $id = (int) ($atts['id'] ?? 0);
-        if ($id <= 0) {
-            $id = get_the_ID() ?: 0;
-        }
-        if ($id <= 0) {
+        if ($id <= 0) $id = (int) (get_the_ID() ?: 0);
+        if ($id <= 0) return '';
+
+        $pt = (string) (get_post_type($id) ?: '');
+        if ($pt !== '' && !ContentBuilderSettings::isEnabledForPostType($pt)) {
             return '';
         }
-
-        $pt = get_post_type($id) ?: '';
-        if ($pt && !ContentBuilderSettings::isEnabledForPostType($pt)) {
-            return '';
-        }
-
-        $settings = get_option(Package::OPTION, []);
-        $settingsHash = md5(wp_json_encode($settings) ?: '');
 
         // Cache key
         $modified = (string) get_post_modified_time('U', true, $id);
         $attsHash = md5(wp_json_encode($atts) ?: '');
-        $cacheKey = "zavyn_content_builder:content_builder:{$id}:{$modified}:{$attsHash}:{$pt}:{$settingsHash}";
+
+        $settings = get_option(Package::OPTION, []);
+        $settingsSlim = is_array($settings)
+            ? [
+                'pts'    => $settings['cb_enabled_post_types'] ?? null,
+                'layouts'=> $settings['cb_layouts_by_post_type'] ?? null,
+                'fields' => $settings['cb_fields_by_post_type'] ?? null,
+            ]
+            : null;
+
+        $settingsHash = md5(wp_json_encode($settingsSlim) ?: '');
+        $cacheKey = "cb:{$id}:{$modified}:{$attsHash}:{$pt}:{$settingsHash}";
         $cacheGrp = 'zavyn_content_builder';
 
         $cached = wp_cache_get($cacheKey, $cacheGrp);
-        if (is_string($cached)) {
-            return $cached;
-        }
+        if (is_string($cached)) return $cached;
 
         ob_start();
 
@@ -57,9 +59,7 @@ final class ContentBuilderShortcode
 
         $html = (string) ob_get_clean();
 
-        // 1 hour
         wp_cache_set($cacheKey, $html, $cacheGrp, HOUR_IN_SECONDS);
-
         return $html;
     }
 }
