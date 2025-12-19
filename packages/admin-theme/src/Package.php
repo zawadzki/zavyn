@@ -5,6 +5,7 @@ namespace Zavyn\AdminTheme;
 
 final class Package
 {
+    public const VERSION = '0.1.0';
     public const TD         = 'zavyn-admin-theme';
     public const OPTION     = 'zavyn_admin_theme';
     public const GROUP_SLUG = 'zavyn_admin_theme';

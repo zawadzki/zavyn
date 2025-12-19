@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Admin;
 
+use Zavyn\ContentBuilder\Package;
+
 final class Views
 {
     /**
@@ -33,7 +35,7 @@ final class Views
         }
 
         // Plugin fallback
-        $plugin = trailingslashit((string) \ZAVYN_CONTENT_BUILDER_DIR) . 'views/' . $relative;
+        $plugin = trailingslashit(Package::dir()) . 'views/' . $relative;
         if (is_readable($plugin)) {
             return $plugin;
         }

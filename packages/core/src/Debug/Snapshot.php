@@ -8,7 +8,6 @@ use Zavyn\Core\Debug\Collectors\FlagsCollector;
 use Zavyn\Core\Debug\Collectors\OptionsCollector;
 use Zavyn\Core\Debug\Collectors\SettingsCollector;
 use Zavyn\Core\Environment;
-use Zavyn\Core\Services\Modules;
 use Zavyn\Security\Package as SecurityPackage;
 use Zavyn\AdminTheme\Package as AdminThemePackage;
 

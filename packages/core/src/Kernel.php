@@ -4,7 +4,10 @@ declare(strict_types=1);
 namespace Zavyn\Core;
 
 use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Kernel\DependencyResolver;
 use Zavyn\Core\Kernel\Manifest;
+use Zavyn\Core\Kernel\ModuleState;
+use Zavyn\Core\Services\Modules;
 
 final class Kernel
 {
@@ -33,6 +36,9 @@ final class Kernel
     /** @var array<string, mixed> */
     private array $meta = [];
 
+    /** @var array<string, \Zavyn\Core\Kernel\ModuleStatus> */
+    private array $statuses = [];
+
     private function __construct() {}
 
     public static function instance(): self
@@ -60,7 +66,7 @@ final class Kernel
         // Back-compat: old registration hook.
         $this->transition(self::STATE_REGISTER);
         do_action('zavyn/kernel/register_modules');
-        \Zavyn\Core\Services\Modules::markBooted();
+        Modules::markBooted();
 
         $this->transition(self::STATE_BOOT);
         $this->resolveAndBoot();
@@ -89,6 +95,20 @@ final class Kernel
     public function meta(): array { return $this->meta; }
 
     public function setMeta(string $key, mixed $value): void { $this->meta[$key] = $value; }
+
+    /** @return array<string, \Zavyn\Core\Kernel\ModuleStatus> */
+    public function statuses(): array { return $this->statuses; }
+
+    public function setMetaHook(string $moduleId, string $type, string $tag, int $priority, callable $cb, int $args): void
+    {
+        $this->meta['hooks'][$moduleId][] = [
+            'type' => $type,
+            'tag' => $tag,
+            'priority' => $priority,
+            'cb' => $this->stringifyCallback($cb),
+            'args' => $args,
+        ];
+    }
 
     /**
      * Back-compat/manual registration.
@@ -308,57 +328,43 @@ final class Kernel
 
     private function applyDisableRules(): void
     {
-        // A) manifest-level enabled=false
-        foreach ($this->manifests as $id => $m) {
-            if ($m->enabled === false) {
-                $this->disable($id, 'manifest-disabled');
+        $resolver = new DependencyResolver();
+        $this->statuses = $resolver->resolve($this->manifests);
+
+        $this->statuses = $resolver->resolve($this->manifests);
+        foreach ($this->statuses as $id => $st) {
+            if ($st->state === ModuleState::INACTIVE) {
+                $this->disable($id, $st->reason ?? 'inactive');
             }
         }
+    }
 
-        // B) DB option: zavyn_modules[module_id]=true/false (false disables)
-        $opt = get_option('zavyn_modules', []);
-        if (is_array($opt)) {
-            foreach ($opt as $id => $enabled) {
-                if ($enabled === false || $enabled === '0' || $enabled === 0) {
-                    $this->disable((string)$id, 'disabled-by-option');
-                }
-            }
+    private function stringifyCallback(callable $cb): string
+    {
+        if (is_array($cb) && count($cb) === 2) {
+            [$a, $b] = $cb;
+            $left = is_object($a) ? get_class($a) : (string) $a;
+            return $left . '::' . (string) $b;
         }
 
-        // C) filter-based hard disables (highest priority after code decisions)
-        $disabled = apply_filters('zavyn/kernel/disabled_modules', []);
-        foreach ((array)$disabled as $k => $v) {
-            if (is_int($k)) {
-                $this->disable((string)$v, 'disabled-by-filter');
-            } else {
-                $this->disable((string)$k, (string)$v);
-            }
+        if (is_string($cb)) {
+            return $cb;
         }
 
-        // D) dependency propagation
-        $changed = true;
-        while ($changed) {
-            $changed = false;
-
-            foreach ($this->manifests as $id => $m) {
-                if (isset($this->disabled[$id])) continue;
-
-                foreach ($m->requires as $req) {
-                    if (!isset($this->manifests[$req])) {
-                        $this->disable($id, 'requires-missing:' . $req);
-                        $changed = true;
-                        break;
-                    }
-                    if (isset($this->disabled[$req])) {
-                        $this->disable($id, 'requires-disabled:' . $req);
-                        $changed = true;
-                        break;
-                    }
-                }
-            }
+        if ($cb instanceof \Closure) {
+            $r = new \ReflectionFunction($cb);
+            $file = $r->getFileName();
+            $line = $r->getStartLine();
+            return is_string($file)
+                ? ('closure@' . basename($file) . ':' . (int) $line)
+                : 'closure';
         }
 
-        $this->log('info', 'Disable rules applied', ['disabled' => $this->disabled]);
+        if (is_object($cb) && method_exists($cb, '__invoke')) {
+            return get_class($cb) . '::__invoke';
+        }
+
+        return 'callable';
     }
 
     /**
