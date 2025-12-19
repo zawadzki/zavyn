@@ -5,6 +5,7 @@ namespace Zavyn\ContentBuilder\Acf;
 
 use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
+use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
 use Zavyn\Core\Support\Hooks;
 
 final class FieldGroups
@@ -32,7 +33,7 @@ final class FieldGroups
         $postType = self::currentPostTypeForAcf();
         if (!$postType) return $field;
 
-        $enabled = ContentBuilderSettings::getEnabledLayoutsForPostType($postType);
+        $enabled = ContentBuilderSettingsFields::getEnabledLayoutsForPostType($postType);
 
         // empty list => hide all layouts
         if (empty($enabled)) {
@@ -93,7 +94,7 @@ final class FieldGroups
     {
         if (($group['key'] ?? '') !== self::GROUP_KEY) return $group;
 
-        $enabled = ContentBuilderSettings::getEnabledPostTypes();
+        $enabled = ContentBuilderSettingsFields::getEnabledPostTypes();
         if (empty($enabled)) $enabled = ['news'];
 
         $group['location'] = array_map(
@@ -155,7 +156,7 @@ final class FieldGroups
 
         if (!$postType) return $match;
 
-        $enabled = ContentBuilderSettings::getEnabledPostTypes();
+        $enabled = ContentBuilderSettingsFields::getEnabledPostTypes();
         return in_array((string) $postType, $enabled, true);
     }
 

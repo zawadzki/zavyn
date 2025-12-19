@@ -584,6 +584,10 @@
   margin-top: 0;
 }
 
+.zavyn-debug details > details .z-debug-sub {
+  margin-top: 10px;
+}
+
 .zavyn-debug details > details + .z-debug-sub {
   margin-top: 10px;
 }

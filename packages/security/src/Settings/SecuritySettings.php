@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Security\Settings;
 
 use Zavyn\Core\Admin\Settings\SettingsRenderer;
+use Zavyn\Core\Services\Capabilities;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Package;
 
@@ -11,6 +12,8 @@ final class SecuritySettings
 {
     public static function register(Hooks $hooks): void
     {
+        if(!Capabilities::canManageZavyn()) return;
+        
         $hooks->action(Package::ID, 'admin_init', [self::class, 'registerSettings'], 10, 0);
         $hooks->filter(Package::ID, 'zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
         $hooks->action(Package::ID, 'zavyn/admin/settings/panels', [self::class, 'renderPanel'], 1, 0);
@@ -18,16 +21,12 @@ final class SecuritySettings
 
     public static function registerSettings(): void
     {
-        if (!is_admin()) {
-            return;
-        }
-
         register_setting(
             Package::GROUP_SLUG,
             Package::OPTION,
             [
                 'type'              => 'array',
-                'sanitize_callback' => [self::class, 'sanitize'],
+                'sanitize_callback' => [SecuritySettingsFields::class, 'sanitize'],
                 'default'           => Package::DEFAULTS,
             ]
         );
@@ -46,7 +45,7 @@ final class SecuritySettings
         add_settings_field(
             'svg_uploads',
             esc_html__('Allow SVG uploads', Package::TD),
-            [self::class, 'renderSvgEnabledField'],
+            [SecuritySettingsFields::class, 'renderSvgEnabledField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             ['label_for' => 'svg_uploads']
@@ -55,7 +54,7 @@ final class SecuritySettings
         add_settings_field(
             'svg_allowed_users',
             esc_html__('SVG allowed users', Package::TD),
-            [self::class, 'renderSvgAllowedUsersField'],
+            [SecuritySettingsFields::class, 'renderSvgAllowedUsersField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID
         );
@@ -63,7 +62,7 @@ final class SecuritySettings
         add_settings_field(
             'disable_xmlrpc',
             esc_html__('Disable XML-RPC', Package::TD),
-            [self::class, 'renderToggleField'],
+            [SecuritySettingsFields::class, 'renderToggleField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
@@ -75,7 +74,7 @@ final class SecuritySettings
         add_settings_field(
             'disable_email_login',
             esc_html__('Disable email login', Package::TD),
-            [self::class, 'renderToggleField'],
+            [SecuritySettingsFields::class, 'renderToggleField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
@@ -87,7 +86,7 @@ final class SecuritySettings
         add_settings_field(
             'login_throttle',
             esc_html__('Login throttle', Package::TD),
-            [self::class, 'renderToggleField'],
+            [SecuritySettingsFields::class, 'renderToggleField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
@@ -99,7 +98,7 @@ final class SecuritySettings
         add_settings_field(
             'headers',
             esc_html__('Security headers', Package::TD),
-            [self::class, 'renderToggleField'],
+            [SecuritySettingsFields::class, 'renderToggleField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
@@ -111,7 +110,7 @@ final class SecuritySettings
         add_settings_field(
             'csp_report',
             esc_html__('CSP report endpoint', Package::TD),
-            [self::class, 'renderToggleField'],
+            [SecuritySettingsFields::class, 'renderToggleField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
@@ -123,7 +122,7 @@ final class SecuritySettings
         add_settings_field(
             'user_enumeration',
             esc_html__('User enumeration hardening', Package::TD),
-            [self::class, 'renderToggleField'],
+            [SecuritySettingsFields::class, 'renderToggleField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
@@ -155,34 +154,5 @@ final class SecuritySettings
         echo '</form>';
         echo '</div>';
         echo '</section>';
-    }
-
-    /** @return array<string,mixed> */
-    public static function sanitize(mixed $input): array
-    {
-        $input = is_array($input) ? $input : [];
-
-        $out = [];
-
-        $out['svg_uploads']         = ((string)($input['svg_uploads'] ?? '0')) === '1';
-        $out['disable_xmlrpc']      = ((string)($input['disable_xmlrpc'] ?? '0')) === '1';
-        $out['disable_email_login'] = ((string)($input['disable_email_login'] ?? '0')) === '1';
-        $out['login_throttle']      = ((string)($input['login_throttle'] ?? '0')) === '1';
-        $out['headers']             = ((string)($input['headers'] ?? '0')) === '1';
-        $out['csp_report']          = ((string)($input['csp_report'] ?? '0')) === '1';
-        $out['user_enumeration']    = ((string)($input['user_enumeration'] ?? '0')) === '1';
-
-        $csv = (string) ($input['svg_allowed_users_csv'] ?? '');
-        $ids = $csv !== '' ? preg_split('/\s*,\s*/', trim($csv), -1, PREG_SPLIT_NO_EMPTY) : [];
-        $ids = is_array($ids) ? $ids : [];
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
-
-        $out['svg_allowed_users'] = $out['svg_uploads'] ? $ids : [];
-
-        // ✅ polish: keep DB clean + stable keys, don’t merge unknown old junk forever
-        $existing = get_option(Package::OPTION, []);
-        $existing = is_array($existing) ? $existing : [];
-
-        return array_merge($existing, $out);
     }
 }

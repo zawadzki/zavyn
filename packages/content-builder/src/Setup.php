@@ -6,6 +6,7 @@ namespace Zavyn\ContentBuilder;
 use Zavyn\Core\Support\I18n;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
+use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
 use Zavyn\ContentBuilder\Support\Assets;
 
@@ -52,7 +53,7 @@ final class Setup
         if ($hook !== 'post.php' && $hook !== 'post-new.php') return;
 
         $postType = self::currentEditorPostType();
-        $fields   = $postType ? ContentBuilderSettings::getEnabledFieldsForPostType($postType) : [];
+        $fields   = $postType ? ContentBuilderSettingsFields::getEnabledFieldsForPostType($postType) : [];
 
         Assets::enqueueScript(
             'zavyn-content-builder-cb-editor',

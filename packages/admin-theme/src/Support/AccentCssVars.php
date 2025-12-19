@@ -76,12 +76,11 @@ final class AccentCssVars
         $opt = get_option(Package::OPTION, []);
         $opt = is_array($opt) ? $opt : [];
 
-        // If you applied the AdminThemeSettings refactor, use its DEFAULTS.
         if (defined(Package::class . '::DEFAULTS')) {
             return wp_parse_args($opt, Package::DEFAULTS);
         }
 
-        // Fallback (if DEFAULTS isn't present yet).
+        // Fallback (if DEFAULTS isn't present yet)
         return wp_parse_args($opt, [
             'accent'              => '#9999d7',
             'accent_filter'       => 'brightness(0) saturate(100%) invert(69%) sepia(24%) saturate(544%) hue-rotate(202deg) brightness(86%) contrast(96%)',
@@ -98,7 +97,7 @@ final class AccentCssVars
             return '';
         }
 
-        // Allow only safe chars for CSS filter functions.
+        // Allow only safe chars for CSS filter functions
         return preg_replace('/[^a-zA-Z0-9()\s,%.\-]/', '', $filter) ?? '';
     }
 }
