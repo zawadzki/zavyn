@@ -20,7 +20,11 @@ final class AdminThemeSettingsFields
         $id  = (int) ($opt['login_logo_id'] ?? 0);
         $url = $id ? wp_get_attachment_url($id) : '';
         ?>
-        <div class="z-media-field" data-target="login_logo_id">
+        <div class="z-media-field"
+             data-target="login_logo_id"
+             data-title="<?php echo esc_attr__('Select login logo', Package::TD); ?>"
+             data-button="<?php echo esc_attr__('Use this logo', Package::TD); ?>"
+        >
             <input
                 type="hidden"
                 id="login_logo_id"
@@ -46,6 +50,62 @@ final class AdminThemeSettingsFields
 
             <p class="description">
                 <?php echo esc_html__('Logo that appears during login screen.', Package::TD); ?>
+            </p>
+        </div>
+        <?php
+    }
+
+    public static function renderDefaultAvatarField(): void
+    {
+        $opt   = self::option();
+        $id    = (int) ($opt['default_avatar_id'] ?? 0);
+        $force = !empty($opt['default_avatar_force']);
+
+        $url = $id ? (wp_get_attachment_image_url($id, [96, 96]) ?: wp_get_attachment_url($id)) : '';
+        ?>
+        <div
+            class="z-media-field"
+            data-target="default_avatar_id"
+            data-title="<?php echo esc_attr__('Select default avatar', Package::TD); ?>"
+            data-button="<?php echo esc_attr__('Use this avatar', Package::TD); ?>"
+        >
+            <input
+                type="hidden"
+                id="default_avatar_id"
+                name="<?php echo esc_attr(Package::OPTION); ?>[default_avatar_id]"
+                value="<?php echo esc_attr((string) $id); ?>"
+            />
+
+            <div>
+                <div class="z-media-preview"><?php
+                    if ($url) {
+                        echo '<img src="' . esc_url($url) . '" alt=""/>';
+                    }
+                    ?></div>
+
+                <button type="button" class="button z-media-pick">
+                    <?php echo esc_html__('Choose avatar', Package::TD); ?>
+                </button>
+
+                <button type="button" class="button-link delete-attachment z-media-remove" <?php disabled(!$id); ?>>
+                    <?php echo esc_html__('Remove', Package::TD); ?>
+                </button>
+
+                <div class="z-checkbox__item z-checkbox__item--sm">
+                    <span><?php echo esc_html__('Enabled', Package::TD); ?></span>
+                    <input
+                        type="checkbox"
+                        id="default_avatar_force"
+                        name="<?php echo esc_attr(Package::OPTION); ?>[default_avatar_force]"
+                        value="1"
+                        <?php checked($force); ?>
+                    />
+                    <label for="default_avatar_force"></label>
+                </div>
+            </div>
+
+            <p class="description">
+                <?php echo esc_html__('Used when a user has no avatar (or forced for all users if enabled).', Package::TD); ?>
             </p>
         </div>
         <?php
@@ -118,6 +178,16 @@ final class AdminThemeSettingsFields
 
         $logo = isset($input['login_logo_id']) ? absint($input['login_logo_id']) : 0;
 
+        $avatar = isset($input['default_avatar_id']) ? absint($input['default_avatar_id']) : 0;
+        $force  = !empty($input['default_avatar_force']) ? 1 : 0;
+
+        if ($avatar > 0) {
+            $mime = get_post_mime_type($avatar);
+            if (!$mime || !str_starts_with((string)$mime, 'image/')) {
+                $avatar = 0;
+            }
+        }
+
         $out = [
             'accent'              => $accent,
             'accent_filter'       => isset($input['accent_filter'])
@@ -129,7 +199,9 @@ final class AdminThemeSettingsFields
                 ? sanitize_text_field((string) $input['latte_accent_filter'])
                 : Package::DEFAULTS['latte_accent_filter'],
 
-            'login_logo_id'       => $logo,
+            'login_logo_id'        => $logo,
+            'default_avatar_id'    => $avatar,
+            'default_avatar_force' => $force,
         ];
 
         return array_merge($existing, $out);

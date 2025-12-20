@@ -6,7 +6,7 @@ use Zavyn\Security\SecurityModule;
 return [
     'id'          => 'security',
     'name'        => 'Zavyn Security',
-    'description' => 'Hardening toggles and security defaults.',
+    'description' => 'XmlRpcProtection toggles and security defaults.',
     'package'     => 'zavyn/security',
     'version'     => '0.1.1',
     'module'      => SecurityModule::class,

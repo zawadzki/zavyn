@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\AdminTheme;
 
 use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Admin\Settings\SettingsRegistry;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
 use Zavyn\AdminTheme\Support\Assets;
@@ -36,6 +37,8 @@ final class Setup
 
         $hooks->filter(Package::ID, 'admin_footer_text', [self::class, 'leftAdminFooter'], 10, 1);
         $hooks->filter(Package::ID, 'update_footer', [self::class, 'rightAdminFooter'], 11, 1);
+
+        $hooks->filter(Package::ID, 'pre_get_avatar_data', [self::class, 'filterDefaultAvatar'], 10, 2);
 
         $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
         $hooks->action(Package::ID, 'wp_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
@@ -304,5 +307,39 @@ final class Setup
             ]) . ');',
             'before'
         );
+    }
+
+    /** @param array<string,mixed> $args */
+    public static function filterDefaultAvatar(array $args, $id_or_email): array
+    {
+        if (!get_option('show_avatars')) {
+            return $args;
+        }
+
+        $opt = SettingsRegistry::all(Package::KEY);
+
+        $avatarId = (int) ($opt['default_avatar_id'] ?? 0);
+        if ($avatarId <= 0) {
+            return $args;
+        }
+
+        $force = !empty($opt['default_avatar_force']);
+        $found = (bool) ($args['found_avatar'] ?? false);
+
+        if (!$force && $found) {
+            return $args;
+        }
+
+        $size = isset($args['size']) ? max(1, (int) $args['size']) : 96;
+
+        $src = wp_get_attachment_image_url($avatarId, [$size, $size]) ?: wp_get_attachment_url($avatarId);
+        if (!$src) {
+            return $args;
+        }
+
+        $args['url'] = $src;
+        $args['found_avatar'] = true;
+
+        return $args;
     }
 }

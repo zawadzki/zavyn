@@ -57,6 +57,15 @@ final class AdminThemeSettings
             Package::SECTION_ID,
             ['label_for' => 'login_logo_id']
         );
+
+        add_settings_field(
+            'default_avatar_id',
+            esc_html__('Default avatar', Package::TD),
+            [AdminThemeSettingsFields::class, 'renderDefaultAvatarField'],
+            Package::PAGE_SLUG,
+            Package::SECTION_ID,
+            ['label_for' => 'default_avatar_id']
+        );
     }
 
     public static function registerTab(array $tabs): array

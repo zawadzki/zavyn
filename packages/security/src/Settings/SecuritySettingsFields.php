@@ -143,13 +143,15 @@ final class SecuritySettingsFields
 
         $out = [];
 
-        $out['svg_uploads']         = ((string)($input['svg_uploads'] ?? '0')) === '1';
-        $out['disable_xmlrpc']      = ((string)($input['disable_xmlrpc'] ?? '0')) === '1';
-        $out['disable_email_login'] = ((string)($input['disable_email_login'] ?? '0')) === '1';
-        $out['login_throttle']      = ((string)($input['login_throttle'] ?? '0')) === '1';
-        $out['headers']             = ((string)($input['headers'] ?? '0')) === '1';
-        $out['csp_report']          = ((string)($input['csp_report'] ?? '0')) === '1';
-        $out['user_enumeration']    = ((string)($input['user_enumeration'] ?? '0')) === '1';
+        $out['svg_uploads']            = ((string)($input['svg_uploads'] ?? '0')) === '1';
+        $out['xmlrpc_harden']          = ((string)($input['xmlrpc_harden'] ?? '0')) === '1';
+        $out['xmlrpc_block_pingbacks'] = ((string)($input['xmlrpc_block_pingbacks'] ?? '0')) === '1';
+        $out['xmlrpc_limited_mode']    = ((string)($input['xmlrpc_limited_mode'] ?? '0')) === '1';
+        $out['disable_email_login']    = ((string)($input['disable_email_login'] ?? '0')) === '1';
+        $out['login_throttle']         = ((string)($input['login_throttle'] ?? '0')) === '1';
+        $out['headers']                = ((string)($input['headers'] ?? '0')) === '1';
+        $out['csp_report']             = ((string)($input['csp_report'] ?? '0')) === '1';
+        $out['user_enumeration']       = ((string)($input['user_enumeration'] ?? '0')) === '1';
 
         $csv = (string) ($input['svg_allowed_users_csv'] ?? '');
         $ids = $csv !== '' ? preg_split('/\s*,\s*/', trim($csv), -1, PREG_SPLIT_NO_EMPTY) : [];

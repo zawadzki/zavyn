@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Admin Theme 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-theme\n"
-"POT-Creation-Date: 2025-12-18T12:13:35+00:00\n"
-"PO-Revision-Date: 2025-12-18 13:20+0100\n"
+"POT-Creation-Date: 2025-12-20T18:22:22+00:00\n"
+"PO-Revision-Date: 2025-12-20 19:26+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
-#: zavyn-admin-theme.php
+#: zavyn-admin-theme.php zavyn-admin-theme.php:23
 msgid "Zavyn Admin Theme"
 msgstr "Zavyn – Motyw panelu administracyjnego"
 
@@ -29,25 +29,29 @@ msgstr "Warstwa stylów dla WordPressa, ACF oraz Klasycznego Edytora."
 msgid "Zawdam"
 msgstr "Zawdam"
 
-#: src/Settings/AdminThemeSettings.php:36
+#: src/Settings/AdminThemeSettings.php:27
 msgid "Admin Theme"
 msgstr "Motyw panelu"
 
-#: src/Settings/AdminThemeSettings.php:39
+#: src/Settings/AdminThemeSettings.php:30
 msgid "WP Admin changes for styles and other variables."
-msgstr "Zmiany wyglądu panelu administracyjnego oraz innych zmiennych."
+msgstr "Zmiany wyglądu dla panelu administracyjnego."
 
-#: src/Settings/AdminThemeSettings.php:47
+#: src/Settings/AdminThemeSettings.php:38
 msgid "For dark background"
 msgstr "Dla ciemnego tła"
 
-#: src/Settings/AdminThemeSettings.php:55
+#: src/Settings/AdminThemeSettings.php:46
 msgid "For light background color"
 msgstr "Dla jasnego tła"
 
-#: src/Settings/AdminThemeSettings.php:63
+#: src/Settings/AdminThemeSettings.php:54
 msgid "Admin screen logo"
 msgstr "Logo panelu logowania"
+
+#: src/Settings/AdminThemeSettings.php:63
+msgid "Default avatar"
+msgstr "Domyślny avatar"
 
 #: src/Settings/AdminThemeSettings.php:74
 msgid "Admin theme"
@@ -57,44 +61,74 @@ msgstr "Motyw panelu"
 msgid "You do not have permission to manage Zavyn settings."
 msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
 
-#: src/Settings/AdminThemeSettings.php:127
+#: src/Settings/AdminThemeSettingsFields.php:25
+msgid "Select login logo"
+msgstr "Wybierz logo logowania"
+
+#: src/Settings/AdminThemeSettingsFields.php:26
+msgid "Use this logo"
+msgstr "Użyj tego logo"
+
+#: src/Settings/AdminThemeSettingsFields.php:43
 msgid "Upload logo"
 msgstr "Prześlij logo"
 
-#: src/Settings/AdminThemeSettings.php:131
+#: src/Settings/AdminThemeSettingsFields.php:47
+#: src/Settings/AdminThemeSettingsFields.php:91
 msgid "Remove"
 msgstr "Usuń"
 
-#: src/Settings/AdminThemeSettings.php:136
+#: src/Settings/AdminThemeSettingsFields.php:52
 msgid "Logo that appears during login screen."
 msgstr "Logo wyświetlane na ekranie logowania."
 
-#: src/Settings/AdminThemeSettings.php:161
-#: src/Settings/AdminThemeSettings.php:184
+#: src/Settings/AdminThemeSettingsFields.php:69
+msgid "Select default avatar"
+msgstr "Wybierz domyślny avatar"
+
+#: src/Settings/AdminThemeSettingsFields.php:70
+msgid "Use this avatar"
+msgstr "Użyj tego avatara"
+
+#: src/Settings/AdminThemeSettingsFields.php:87
+msgid "Choose avatar"
+msgstr "Wybierz avatar"
+
+#: src/Settings/AdminThemeSettingsFields.php:95
+msgid "Enabled"
+msgstr "Włączone"
+
+#: src/Settings/AdminThemeSettingsFields.php:108
+msgid "Used when a user has no avatar (or forced for all users if enabled)."
+msgstr "Używany, gdy użytkownik nie ma avatara (lub wymuszony dla wszystkich, jeśli włączone)."
+
+#: src/Settings/AdminThemeSettingsFields.php:133
+#: src/Settings/AdminThemeSettingsFields.php:156
 msgid "CSS vars:"
 msgstr "Zmienne CSS:"
 
-#: src/Setup.php:253
+#: src/Setup.php:264
 msgid "FCG APPS"
 msgstr "FCG APPS"
 
-#: src/Setup.php:261
+#: src/Setup.php:272
 #, php-format
 msgid "Theme version %s"
 msgstr "Wersja motywu %s"
 
-#: src/Setup.php:293
+#: src/Setup.php:304
 msgid "Word count:"
 msgstr "Liczba słów:"
 
-#: src/Setup.php:294
+#: src/Setup.php:305
 msgid "Characters:"
 msgstr "Znaki:"
 
-#: zavyn-admin-theme.php:26
-msgid "Zavyn Admin Theme:"
-msgstr "Zavyn – Motyw panelu:"
-
-#: zavyn-admin-theme.php:30
-msgid "Zavyn Core is required."
+#: zavyn-admin-theme.php:24
+#, fuzzy
+#| msgid "Zavyn Core is required."
+msgid "Zavyn Core (MU) is required."
 msgstr "Wymagany jest Zavyn Core."
+
+#~ msgid "Zavyn Admin Theme:"
+#~ msgstr "Zavyn – Motyw panelu:"

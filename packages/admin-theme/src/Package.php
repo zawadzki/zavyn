@@ -21,6 +21,8 @@ final class Package
         'latte_accent'        => '#8b8bce',
         'latte_accent_filter' => 'brightness(0) saturate(100%) invert(68%) sepia(7%) saturate(2242%) hue-rotate(201deg) brightness(83%) contrast(95%)',
         'login_logo_id'       => 0,
+        'default_avatar_id'    => 0,
+        'default_avatar_force' => 0,
     ];
 
     public static function dir(): string

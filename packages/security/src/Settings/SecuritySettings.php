@@ -45,21 +45,45 @@ final class SecuritySettings
 
         add_settings_field(
             'svg_allowed_users',
-            esc_html__('SVG allowed users', Package::TD),
+            esc_html__('Users allowed to upload SVG files', Package::TD),
             [SecuritySettingsFields::class, 'renderSvgAllowedUsersField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID
         );
 
         add_settings_field(
-            'disable_xmlrpc',
-            esc_html__('Disable XML-RPC', Package::TD),
+            'xmlrpc_harden',
+            esc_html__('XML-RPC hardening', Package::TD),
             [SecuritySettingsFields::class, 'renderToggleField'],
             Package::PAGE_SLUG,
             Package::SECTION_ID,
             [
-                'key'  => 'disable_xmlrpc',
-                'desc' => __('Disables XML-RPC endpoints (recommended unless you explicitly need it).', Package::TD),
+                'key'  => 'xmlrpc_harden',
+                'desc' => __('Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force abuse.', Package::TD),
+            ]
+        );
+
+        add_settings_field(
+            'xmlrpc_block_pingbacks',
+            esc_html__('Block XML-RPC pingbacks', Package::TD),
+            [SecuritySettingsFields::class, 'renderToggleField'],
+            Package::PAGE_SLUG,
+            Package::SECTION_ID,
+            [
+                'key'  => 'xmlrpc_block_pingbacks',
+                'desc' => __('Disables pingback methods and removes X-Pingback header (common abuse vector).', Package::TD),
+            ]
+        );
+
+        add_settings_field(
+            'xmlrpc_limited_mode',
+            esc_html__('Limit XML-RPC methods', Package::TD),
+            [SecuritySettingsFields::class, 'renderToggleField'],
+            Package::PAGE_SLUG,
+            Package::SECTION_ID,
+            [
+                'key'  => 'xmlrpc_limited_mode',
+                'desc' => __('Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy clients).', Package::TD),
             ]
         );
 

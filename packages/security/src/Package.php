@@ -15,14 +15,16 @@ final class Package
     public const SECTION_ID = 'zavyn_security_section';
 
     public const DEFAULTS = [
-        'svg_uploads'         => 0,
-        'svg_allowed_users'   => [],
-        'disable_xmlrpc'      => 1,
-        'disable_email_login' => 1,
-        'login_throttle'      => 1,
-        'headers'             => 1,
-        'csp_report'          => 1,
-        'user_enumeration'    => 1,
+        'svg_uploads'            => 0,
+        'svg_allowed_users'      => [],
+        'xmlrpc_harden'          => 1,
+        'xmlrpc_block_pingbacks' => 1,
+        'xmlrpc_limited_mode'    => 0,
+        'disable_email_login'    => 1,
+        'login_throttle'         => 1,
+        'headers'                => 1,
+        'csp_report'             => 1,
+        'user_enumeration'       => 1,
     ];
 
     public static function dir(): string

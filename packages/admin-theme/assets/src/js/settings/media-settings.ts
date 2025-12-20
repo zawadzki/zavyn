@@ -11,11 +11,7 @@ type MediaAttachment = {
   const $ = window.jQuery;
 
   function getAttachmentUrl(att: MediaAttachment): string {
-    return (
-      att.url ||
-      att.sizes?.full?.url ||
-      ""
-    );
+    return att.url || att.sizes?.full?.url || "";
   }
 
   function initMediaField($root: any) {
@@ -23,6 +19,9 @@ type MediaAttachment = {
     const $pick = $root.find(".z-media-pick");
     const $remove = $root.find(".z-media-remove");
     const $preview = $root.find(".z-media-preview");
+
+    const title = String($root.data("title") || "Select image");
+    const buttonText = String($root.data("button") || "Use this image");
 
     let frame: any;
 
@@ -36,8 +35,8 @@ type MediaAttachment = {
 
       // @ts-ignore
       frame = window.wp.media({
-        title: "Select login logo",
-        button: { text: "Use this logo" },
+        title,
+        button: { text: buttonText },
         multiple: false,
         library: { type: ["image"] },
       });
@@ -46,14 +45,10 @@ type MediaAttachment = {
         const selection = frame.state().get("selection");
         const att = selection.first().toJSON() as MediaAttachment;
 
-        $input.val(String(att.id));
+        $input.val(String(att.id || ""));
 
         const url = getAttachmentUrl(att);
-        $preview.html(
-          url
-            ? `<img src="${url}" alt=""/>`
-            : ""
-        );
+        $preview.html(url ? `<img src="${url}" alt=""/>` : "");
 
         $remove.prop("disabled", !att.id);
       });

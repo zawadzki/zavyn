@@ -14,8 +14,12 @@ final class Security
 
         Gutenberg::register($hooks);
 
-        if (SecurityOptions::enabled('disable_xmlrpc')) {
-            Hardening::register($hooks);
+        if (
+            SecurityOptions::enabled('xmlrpc_harden') ||
+            SecurityOptions::enabled('xmlrpc_block_pingbacks') ||
+            SecurityOptions::enabled('xmlrpc_limited_mode')
+        ) {
+            XmlRpcProtection::register($hooks);
         }
 
         if (SecurityOptions::enabled('disable_email_login')) {

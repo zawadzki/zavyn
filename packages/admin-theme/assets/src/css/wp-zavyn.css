@@ -116,6 +116,21 @@
   border-radius: 3px;
 }
 
+.z-checkbox__item.z-checkbox__item--sm label {
+  height: 25px;
+  width: 50px;
+}
+
+.z-checkbox__item.z-checkbox__item--sm label::before {
+  width: 20px;
+  height: 19px;
+  border-radius: 5px;
+}
+
+.z-checkbox__item.z-checkbox__item--sm input[type=checkbox]:checked + label:before{
+  left: 26px;
+}
+
 .z-wrap {
   background: var(--latte-base);
   border: 1px solid var(--latte-overlay0);
@@ -317,6 +332,12 @@
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
+}
+
+
+.z-media-field > div .z-checkbox__item {
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .z-media-preview {

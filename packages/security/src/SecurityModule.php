@@ -61,8 +61,7 @@ final class SecurityModule implements ZavynModule
         $mine = [
             'security_enabled'    => true,
             'svg_uploads'         => false,
-            'disable_xmlrpc'      => true,
-            'disable_email_login' => false,
+            'disable_email_login' => true,
             'login_throttle'      => true,
             'headers'             => true,
             'csp_report'          => false,
