@@ -43,13 +43,15 @@ final class Snapshot
         $assets = AssetsCollector::collect();
 
         $behaviorMap = [
-            'svg_uploads'         => ['security', 'svg_uploads'],
-            'disable_xmlrpc'      => ['security', 'disable_xmlrpc'],
-            'disable_email_login' => ['security', 'disable_email_login'],
-            'login_throttle'      => ['security', 'login_throttle'],
-            'headers'             => ['security', 'headers'],
-            'csp_report'          => ['security', 'csp_report'],
-            'user_enumeration'    => ['security', 'user_enumeration'],
+            'svg_uploads'            => ['security', 'svg_uploads'],
+            'xmlrpc_harden'          => ['security', 'xmlrpc_harden'],
+            'xmlrpc_block_pingbacks' => ['security', 'xmlrpc_block_pingbacks'],
+            'xmlrpc_limited_mode'    => ['security', 'xmlrpc_limited_mode'],
+            'disable_email_login'    => ['security', 'disable_email_login'],
+            'login_throttle'         => ['security', 'login_throttle'],
+            'headers'                => ['security', 'headers'],
+            'csp_report'             => ['security', 'csp_report'],
+            'user_enumeration'       => ['security', 'user_enumeration'],
         ];
 
         $behavior = self::computeBehavior($flags, $options, $behaviorMap);
