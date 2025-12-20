@@ -6,6 +6,7 @@ namespace Zavyn\ContentBuilder\Settings;
 use Zavyn\ContentBuilder\Package;
 use Zavyn\Core\Admin\Settings\SettingsRenderer;
 use Zavyn\Core\Services\Capabilities;
+use Zavyn\Core\Support\Hooks;
 
 final class ContentBuilderSettings
 {
@@ -15,11 +16,11 @@ final class ContentBuilderSettings
         'cb_fields_by_post_type'  => [],
     ];
 
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_action('admin_init', [self::class, 'registerSettings']);
-        add_filter('zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
-        add_action('zavyn/admin/settings/panels', [self::class, 'renderPanel'], 20);
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerSettings'], 10, 0);
+        $hooks->filter(Package::ID, 'zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
+        $hooks->action(Package::ID, 'zavyn/admin/settings/panels', [self::class, 'renderPanel'], 20, 0);
     }
 
     public static function registerSettings(): void

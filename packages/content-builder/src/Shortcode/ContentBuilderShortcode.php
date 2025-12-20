@@ -6,10 +6,16 @@ namespace Zavyn\ContentBuilder\Shortcode;
 use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Admin\Views;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
+use Zavyn\Core\Support\Hooks;
 
 final class ContentBuilderShortcode
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
+    {
+        $hooks->action(Package::ID, 'init', [self::class, 'registerShortcode'], 10, 0);
+    }
+
+    public static function registerShortcode(): void
     {
         add_shortcode('content_builder', [self::class, 'render']);
     }

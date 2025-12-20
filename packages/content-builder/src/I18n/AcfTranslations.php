@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\ContentBuilder\I18n;
 
 use Zavyn\ContentBuilder\Package;
+use Zavyn\Core\Support\Hooks;
 
 final class AcfTranslations
 {
@@ -164,20 +165,22 @@ final class AcfTranslations
         ],
     ];
 
-    public static function boot(): void
+    public static function register(Hooks $hooks): void
     {
-        // Handles top-level fields too (including flexible_content itself).
-        add_filter('acf/load_field', [self::class, 'translateField'], 20);
+        // Handles top-level fields too
+        $hooks->filter(Package::ID, 'acf/load_field', [self::class, 'translateField'], 20, 1);
 
-        // Handles layout labels + nested fields inside layouts.
-        add_filter('acf/load_field/type=flexible_content', [self::class, 'translateFlexible'], 20);
+        // Handles layout labels + nested fields inside layouts
+        $hooks->filter(Package::ID, 'acf/load_field/type=flexible_content', [self::class, 'translateFlexible'], 20, 1);
     }
 
+    /** @param array<string,mixed> $field @return array<string,mixed> */
     public static function translateField(array $field): array
     {
         return self::applyMapRecursive($field);
     }
 
+    /** @param array<string,mixed> $field @return array<string,mixed> */
     public static function translateFlexible(array $field): array
     {
         $field = self::applyMapRecursive($field);
@@ -189,12 +192,10 @@ final class AcfTranslations
         foreach ($field['layouts'] as $layoutIndex => $layout) {
             if (!is_array($layout)) continue;
 
-            // Layout label translation by layout key
             if (!empty($layout['key']) && isset(self::MAP[$layout['key']]['label'])) {
                 $field['layouts'][$layoutIndex]['label'] = __(self::MAP[$layout['key']]['label'], Package::TD);
             }
 
-            // Translate any fields inside the layout recursively
             if (!empty($layout['sub_fields']) && is_array($layout['sub_fields'])) {
                 foreach ($layout['sub_fields'] as $i => $subField) {
                     if (!is_array($subField)) continue;
@@ -206,9 +207,9 @@ final class AcfTranslations
         return $field;
     }
 
+    /** @param array<string,mixed> $field @return array<string,mixed> */
     private static function applyMapRecursive(array $field): array
     {
-        // Apply translation for this field by its stable "key"
         $key = $field['key'] ?? null;
         if ($key && isset(self::MAP[$key])) {
             $t = self::MAP[$key];
@@ -220,7 +221,6 @@ final class AcfTranslations
             }
         }
 
-        // Recurse into sub_fields (repeaters, groups, flexible layout sub_fields, etc.)
         if (!empty($field['sub_fields']) && is_array($field['sub_fields'])) {
             foreach ($field['sub_fields'] as $i => $sub) {
                 if (!is_array($sub)) continue;

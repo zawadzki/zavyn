@@ -46,7 +46,7 @@ final class Setup
         $hooks->filter(Package::ID, 'tiny_mce_before_init', [self::class, 'tinyMceInit'], 10, 1);
         $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAcfWysiwygCounter'], 35, 0);
 
-        $hooks->action(Package::ID, 'admin_menu', [self::class, 'adminMenuCleanup'], 10, 0);
+        $hooks->action(Package::ID, 'admin_menu', [self::class, 'adminMenuCleanup'], 999, 0);
     }
 
     public static function loadTextdomain(): void
@@ -246,6 +246,7 @@ final class Setup
 
     public static function adminMenuCleanup(): void
     {
+        remove_submenu_page('themes.php','site-editor.php');
         remove_submenu_page('themes.php', 'site-editor.php?p=/pattern');
         remove_submenu_page('themes.php', 'site-editor.php?path=/patterns');
         remove_submenu_page('themes.php', 'edit.php?post_type=wp_block');

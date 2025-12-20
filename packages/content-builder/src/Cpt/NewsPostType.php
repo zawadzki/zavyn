@@ -4,13 +4,14 @@ declare(strict_types=1);
 namespace Zavyn\ContentBuilder\Cpt;
 
 use Zavyn\ContentBuilder\Package;
+use Zavyn\Core\Support\Hooks;
 
 final class NewsPostType
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
     {
-        add_action('init', [self::class, 'registerPostType']);
-        add_action('init', [self::class, 'registerOptionsPage']);
+        $hooks->action(Package::ID, 'init', [self::class, 'registerPostType'], 10, 0);
+        $hooks->action(Package::ID, 'init', [self::class, 'registerOptionsPage'], 20, 0);
 
         // If ContentBuilder boots late run immediately
         if (did_action('init') > 0) {

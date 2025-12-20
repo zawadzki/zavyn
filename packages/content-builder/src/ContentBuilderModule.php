@@ -3,46 +3,62 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
-use Zavyn\Core\Kernel;
-use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Kernel;
+use Zavyn\Core\Services\Features;
+use Zavyn\Core\Support\Hooks;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
+use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\I18n\AcfTranslations;
+use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
+use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
 
 final class ContentBuilderModule implements ZavynModule
 {
-    private static bool $booted = false;
-
     public static function register(): void
     {
         $kernel = Kernel::instance();
         $hooks  = new Hooks($kernel);
 
-        // Always register ACF JSON + location/layout filters.
+        // Feature defaults
+        $hooks->filter(Package::ID, 'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
+
+        // Always register ACF JSON + location/layout filters
         FieldGroups::register($hooks);
 
-        // If ACF/SCF is available now, boot.
-        if (self::hasAcfOrScf()) {
-            self::bootOnce();
+        // Gate the whole module by feature flag
+        if (!Features::enabled('content_builder_enabled', true)) {
             return;
         }
 
-        // No ACF: show admin notice
-        $hooks->action(Package::ID, 'admin_notices', [self::class, 'noticeMissingAcf'], 10, 0);
+        // If ACF/SCF missing, show notice
+        if (!self::hasAcfOrScf()) {
+            $hooks->action(Package::ID, 'admin_notices', [self::class, 'noticeMissingAcf'], 10, 0);
+            return;
+        }
+
+        // Module wiring
+        Setup::register($hooks);
+        ContentBuilderSettings::register($hooks);
+        NewsPostType::register($hooks);
+        ContentBuilderShortcode::register($hooks);
+
+        AcfTranslations::register($hooks);
     }
 
     public static function boot(): void
     {
-        // runtime-only hooks could go here later
+        // reserved
     }
 
-    private static function bootOnce(): void
+    /** @param array<string,mixed> $defaults @return array<string,mixed> */
+    public static function registerFeatureDefaults(array $defaults): array
     {
-        if (self::$booted) return;
-        self::$booted = true;
+        $mine = [
+            'content_builder_enabled' => true,
+        ];
 
-        Setup::register();
-        AcfTranslations::boot();
+        return $defaults + $mine;
     }
 
     private static function hasAcfOrScf(): bool
@@ -57,6 +73,7 @@ final class ContentBuilderModule implements ZavynModule
     public static function noticeMissingAcf(): void
     {
         if (!is_admin()) return;
+        if (!current_user_can('activate_plugins')) return;
 
         echo '<div class="notice notice-warning"><p>';
         echo esc_html__('Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields.', Package::TD);

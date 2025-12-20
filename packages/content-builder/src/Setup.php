@@ -3,28 +3,27 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
+use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
-use Zavyn\ContentBuilder\Cpt\NewsPostType;
-use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
-use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
 use Zavyn\ContentBuilder\Support\Assets;
 
 final class Setup
 {
-    public static function register(): void
+    public static function register(Hooks $hooks): void
+    {
+        $hooks->action(Package::ID, 'init', [self::class, 'loadTextdomain'], 1, 0);
+
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueSettingsHubAssets'], 10, 1);
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueEditorAssets'], 20, 1);
+    }
+
+    public static function loadTextdomain(): void
     {
         $file = Package::pluginFile();
         if ($file !== '') {
             I18n::loadPluginTextdomain(Package::TD, $file);
         }
-
-        NewsPostType::register();
-        ContentBuilderShortcode::register();
-        ContentBuilderSettings::register();
-
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueSettingsHubAssets'], 10);
-        add_action('admin_enqueue_scripts', [self::class, 'enqueueEditorAssets'], 20);
     }
 
     public static function enqueueSettingsHubAssets(string $hook): void
