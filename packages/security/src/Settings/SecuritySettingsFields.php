@@ -3,14 +3,20 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Settings;
 
+use Zavyn\Core\Admin\Settings\SettingsRegistry;
 use Zavyn\Security\Package;
-use Zavyn\Security\Support\SecurityOptions;
 
 final class SecuritySettingsFields
 {
+    /** @return array<string,mixed> */
+    private static function opt(): array
+    {
+        return SettingsRegistry::all(Package::KEY);
+    }
+
     public static function renderSvgEnabledField(): void
     {
-        $opt = SecurityOptions::all();
+        $opt = self::opt();
         $on  = !empty($opt['svg_uploads']);
         ?>
         <div class="z-checkbox__item">
@@ -35,7 +41,8 @@ final class SecuritySettingsFields
 
     public static function renderSvgAllowedUsersField(): void
     {
-        $opt = SecurityOptions::all();
+        $opt = self::opt();
+
         $ids = is_array($opt['svg_allowed_users'] ?? null) ? $opt['svg_allowed_users'] : [];
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
 
@@ -102,8 +109,8 @@ final class SecuritySettingsFields
         $key  = (string) ($args['key'] ?? '');
         $desc = (string) ($args['desc'] ?? '');
 
-        $opt = SecurityOptions::all();
-        $on  = !empty($opt[$key]);
+        $opt = self::opt();
+        $on  = $key !== '' && !empty($opt[$key]);
         ?>
         <div class="z-checkbox__item">
             <input type="hidden"
@@ -129,6 +136,11 @@ final class SecuritySettingsFields
     {
         $input = is_array($input) ? $input : [];
 
+        // Start from existing so we preserve unknown keys
+        // but then overwrite known ones with normalized values
+        $existing = get_option(Package::OPTION, []);
+        $existing = is_array($existing) ? $existing : [];
+
         $out = [];
 
         $out['svg_uploads']         = ((string)($input['svg_uploads'] ?? '0')) === '1';
@@ -145,9 +157,6 @@ final class SecuritySettingsFields
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
 
         $out['svg_allowed_users'] = $out['svg_uploads'] ? $ids : [];
-
-        $existing = get_option(Package::OPTION, []);
-        $existing = is_array($existing) ? $existing : [];
 
         return array_merge($existing, $out);
     }

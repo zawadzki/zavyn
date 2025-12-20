@@ -5,6 +5,7 @@ namespace Zavyn\AdminTheme;
 
 final class Package
 {
+    public const KEY        = 'admin-theme';
     public const ID         = 'admin-theme';
     public const TD         = 'zavyn-admin-theme';
     private const FALLBACK_VERSION = '0.1.2';

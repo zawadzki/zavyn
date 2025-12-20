@@ -5,6 +5,7 @@ namespace Zavyn\ContentBuilder;
 
 final class Package
 {
+    public const KEY        = 'content-builder';
     public const ID         = 'content-builder';
     public const TD         = 'zavyn-content-builder';
     public const VERSION    = '0.1.0';
@@ -15,6 +16,12 @@ final class Package
     public const SECTION_ID = 'zavyn_content_builder';
 
     public const PLUGIN_BASENAME = 'zavyn-content-builder/zavyn-content-builder.php';
+
+    public const DEFAULTS = [
+        'cb_enabled_post_types'   => [],
+        'cb_layouts_by_post_type' => [],
+        'cb_fields_by_post_type'  => [],
+    ];
 
     public static function pluginFile(): string
     {

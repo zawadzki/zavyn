@@ -6,6 +6,7 @@ namespace Zavyn\Core;
 use Closure;
 use ReflectionFunction;
 use Throwable;
+use Zavyn\Core\Admin\Settings\SettingsRegistry;
 use Zavyn\Core\Contracts\ZavynModule;
 use Zavyn\Core\Kernel\DependencyResolver;
 use Zavyn\Core\Kernel\Manifest;

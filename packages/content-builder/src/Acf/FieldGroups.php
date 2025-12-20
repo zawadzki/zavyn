@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Zavyn\ContentBuilder\Acf;
 
 use Zavyn\ContentBuilder\Package;
-use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
 use Zavyn\Core\Support\Hooks;
 
@@ -33,17 +32,27 @@ final class FieldGroups
         $postType = self::currentPostTypeForAcf();
         if (!$postType) return $field;
 
-        $enabled = ContentBuilderSettingsFields::getEnabledLayoutsForPostType($postType);
+        // If post type is not enabled at all, hide the field layouts
+        if (!ContentBuilderSettingsFields::isEnabledForPostType($postType)) {
+            $field['layouts'] = [];
+            return $field;
+        }
 
-        // empty list => hide all layouts
-        if (empty($enabled)) {
+        // Null = not configured yet, show all layouts
+        $selection = ContentBuilderSettingsFields::getLayoutsSelectionForPostType($postType);
+        if ($selection === null) {
+            return $field;
+        }
+
+        // Configured explicitly
+        if ($selection === []) {
             $field['layouts'] = [];
             return $field;
         }
 
         $field['layouts'] = array_values(array_filter(
             $field['layouts'] ?? [],
-            static fn(array $layout): bool => in_array((string)($layout['name'] ?? ''), $enabled, true)
+            static fn(array $layout): bool => in_array((string) ($layout['name'] ?? ''), $selection, true)
         ));
 
         return $field;
@@ -70,32 +79,15 @@ final class FieldGroups
         return null;
     }
 
-    /** @todo Wire into ContentBuilder renderer */
-    public static function getEnabledLayouts(): array
-    {
-        $opt     = get_option(Package::OPTION, []);
-        $enabled = is_array($opt) ? ($opt['cb_layouts_by_post_type'] ?? []) : [];
-
-        if (!is_array($enabled) || $enabled === []) return [];
-
-        $enabled = array_values(array_filter($enabled, 'is_string'));
-        if ($enabled === []) return [];
-
-        $choices = self::getLayoutChoicesFromJson(); // [name => label]
-        if ($choices === []) return [];
-
-        return array_values(array_filter(
-            $enabled,
-            static fn(string $name): bool => array_key_exists($name, $choices)
-        ));
-    }
-
     public static function applyContentBuilderLocation(array $group): array
     {
         if (($group['key'] ?? '') !== self::GROUP_KEY) return $group;
 
         $enabled = ContentBuilderSettingsFields::getEnabledPostTypes();
-        if (empty($enabled)) $enabled = ['news'];
+        if (empty($enabled)) {
+            $group['location'] = [];
+            return $group;
+        }
 
         $group['location'] = array_map(
             static fn(string $pt) => [[

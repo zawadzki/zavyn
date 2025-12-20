@@ -5,8 +5,9 @@ namespace Zavyn\Security;
 
 final class Package
 {
-    public const ID = 'security';
-    public const TD = 'zavyn-security';
+    public const KEY = 'security';
+    public const ID  = 'security';
+    public const TD  = 'zavyn-security';
     private const FALLBACK_VERSION = '0.1.1';
     public const OPTION     = 'zavyn_security';
     public const GROUP_SLUG = 'zavyn_security';

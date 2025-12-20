@@ -3,32 +3,43 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Support;
 
-use Zavyn\Security\Package;
+use Zavyn\Core\Admin\Settings\SettingsRegistry;
 
 final class SecurityOptions
 {
+    private const KEY = 'security';
+
+    /** @var array<string,mixed>|null */
+    private static ?array $cache = null;
+
     /** @return array<string,mixed> */
     public static function all(): array
     {
-        $opt = get_option(Package::OPTION, []);
-        return wp_parse_args(is_array($opt) ? $opt : [], Package::DEFAULTS);
+        // Cache per request (optional but reduces repeated get_option calls)
+        if (self::$cache !== null) {
+            return self::$cache;
+        }
+        return self::$cache = SettingsRegistry::all(self::KEY);
     }
 
-    public static function enabled(string $key): bool
+    public static function value(string $field, mixed $fallback = null): mixed
     {
-        $opt = self::all();
-        return !empty($opt[$key]);
+        $all = self::all();
+        return array_key_exists($field, $all) ? $all[$field] : $fallback;
     }
 
-    public static function value(string $key, mixed $default = null): mixed
+    public static function enabled(string $field, bool $fallback = false): bool
     {
-        $opt = self::all();
-        return $opt[$key] ?? $default;
+        return (bool) self::value($field, $fallback);
     }
 
     public static function currentUserCanSvg(): bool
     {
-        if (!is_user_logged_in() || !self::enabled('svg_uploads')) {
+        if (!is_user_logged_in()) {
+            return false;
+        }
+
+        if (!self::enabled('svg_uploads')) {
             return false;
         }
 
@@ -39,5 +50,10 @@ final class SecurityOptions
 
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
         return in_array((int) get_current_user_id(), $ids, true);
+    }
+
+    public static function flush(): void
+    {
+        self::$cache = null;
     }
 }

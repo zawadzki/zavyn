@@ -322,7 +322,7 @@ final class DebugPanel
                     $cb   = (string) ($it['cb'] ?? 'callable');
 
                     echo '<tr>';
-                    echo '<td><code>' . $h($type) . '</code></td>';
+                    echo '<td><code class="z-type-'.$h($type).'">' . $h($type) . '</code></td>';
                     echo '<td>' . $cell('<code>' . $h($tag) . '</code>') . '</td>';
                     echo '<td>' . $cell($h((string)$prio)) . '</td>';
                     echo '<td>' . $cell($h((string)$args)) . '</td>';
@@ -358,7 +358,7 @@ final class DebugPanel
                 $lvlCls = $lvl === 'error' ? 'is-false' : ($lvl === 'warn' ? 'is-mismatch' : '');
 
                 echo '<tr>';
-                echo '<td class="' . esc_attr($lvlCls) . '"><code>' . $h($lvl) . '</code></td>';
+                echo '<td class="' . esc_attr($lvlCls) . '"><code class="z-level-'.$h($lvl).'">' . $h($lvl) . '</code></td>';
                 echo '<td>' . $cell($h($msg)) . '</td>';
                 echo '<td>';
                 if ($ctx) {

@@ -12,25 +12,17 @@ final class SecuritySettings
 {
     public static function register(Hooks $hooks): void
     {
-        if(!Capabilities::canManageZavyn()) return;
-        
-        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerSettings'], 10, 0);
+        if (!Capabilities::canManageZavyn()) {
+            return;
+        }
+
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerFields'], 10, 0);
         $hooks->filter(Package::ID, 'zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
         $hooks->action(Package::ID, 'zavyn/admin/settings/panels', [self::class, 'renderPanel'], 1, 0);
     }
 
-    public static function registerSettings(): void
+    public static function registerFields(): void
     {
-        register_setting(
-            Package::GROUP_SLUG,
-            Package::OPTION,
-            [
-                'type'              => 'array',
-                'sanitize_callback' => [SecuritySettingsFields::class, 'sanitize'],
-                'default'           => Package::DEFAULTS,
-            ]
-        );
-
         add_settings_section(
             Package::SECTION_ID,
             esc_html__('Security', Package::TD),

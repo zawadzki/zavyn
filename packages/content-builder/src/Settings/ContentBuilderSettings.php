@@ -10,31 +10,15 @@ use Zavyn\Core\Support\Hooks;
 
 final class ContentBuilderSettings
 {
-    public const DEFAULTS = [
-        'cb_enabled_post_types'   => ['news', 'post', 'page'],
-        'cb_layouts_by_post_type' => [],
-        'cb_fields_by_post_type'  => [],
-    ];
-
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerSettings'], 10, 0);
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerFields'], 10, 0);
         $hooks->filter(Package::ID, 'zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
         $hooks->action(Package::ID, 'zavyn/admin/settings/panels', [self::class, 'renderPanel'], 20, 0);
     }
 
-    public static function registerSettings(): void
+    public static function registerFields(): void
     {
-        register_setting(
-            Package::GROUP_SLUG,
-            Package::OPTION,
-            [
-                'type'              => 'array',
-                'sanitize_callback' => [ContentBuilderSettingsFields::class, 'sanitize'],
-                'default'           => self::DEFAULTS,
-            ]
-        );
-
         add_settings_section(
             Package::SECTION_ID,
             __('Content Builder', Package::TD),

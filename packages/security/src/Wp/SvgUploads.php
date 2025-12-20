@@ -23,7 +23,7 @@ final class SvgUploads
      * @param array<string,mixed> $mimes
      * @return array<string,mixed>
      */
-    public static function filetypeAndExt(array $data, string $file, string $filename, array $mimes, string $real_mime): array
+    public static function filetypeAndExt(array $data, string $file, string $filename, ?array $mimes, string $real_mime): array
     {
         if (!SecurityOptions::currentUserCanSvg()) {
             return $data;

@@ -14,24 +14,14 @@ final class AdminThemeSettings
 {
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerSettings'], 10, 0);
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'registerFields'], 10, 0);
         $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20, 1);
         $hooks->filter(Package::ID, 'zavyn/admin/settings/tabs', [self::class, 'registerTab'], 10, 1);
         $hooks->action(Package::ID, 'zavyn/admin/settings/panels', [self::class, 'renderPanel'], 10, 0);
     }
 
-    public static function registerSettings(): void
+    public static function registerFields(): void
     {
-        register_setting(
-            Package::GROUP_SLUG,
-            Package::OPTION,
-            [
-                'type'              => 'array',
-                'sanitize_callback' => [AdminThemeSettingsFields::class, 'sanitize'],
-                'default'           => Package::DEFAULTS,
-            ]
-        );
-
         add_settings_section(
             Package::SECTION_ID,
             esc_html__('Admin Theme', Package::TD),

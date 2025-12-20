@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
+use Zavyn\Core\Admin\Settings\SettingSpec;
+use Zavyn\Core\Admin\Settings\SettingsRegistry;
 use Zavyn\Core\Contracts\ZavynModule;
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
@@ -11,6 +13,7 @@ use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\I18n\AcfTranslations;
 use Zavyn\ContentBuilder\Settings\ContentBuilderSettings;
+use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
 
 final class ContentBuilderModule implements ZavynModule
@@ -30,6 +33,20 @@ final class ContentBuilderModule implements ZavynModule
         if (!Features::enabled('content_builder_enabled', true)) {
             return;
         }
+
+        // Settings contract
+        SettingsRegistry::register(new SettingSpec(
+            key: Package::KEY,
+            option: Package::OPTION,
+            group: Package::GROUP_SLUG,
+            page: Package::PAGE_SLUG,
+            section: Package::SECTION_ID,
+            capability: 'manage_options',
+            defaults: Package::DEFAULTS,
+            sanitize: [ContentBuilderSettingsFields::class, 'sanitize'],
+            autoload: false,
+            type: 'array',
+        ));
 
         // If ACF/SCF missing, show notice
         if (!self::hasAcfOrScf()) {

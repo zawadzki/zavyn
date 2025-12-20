@@ -17,7 +17,7 @@ final class UploadMimes
 
     public static function register(Hooks $hooks): void
     {
-        // Run very late so we override any plugin/theme that adds SVG.
+        // Run very late so we override any plugin/theme that adds SVG
         $hooks->filter(Package::ID, 'upload_mimes', [self::class, 'filterMimes'], PHP_INT_MAX);
     }
 

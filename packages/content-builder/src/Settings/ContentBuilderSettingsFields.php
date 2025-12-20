@@ -5,20 +5,39 @@ namespace Zavyn\ContentBuilder\Settings;
 
 use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
+use Zavyn\Core\Admin\Settings\SettingsRegistry;
 
 final class ContentBuilderSettingsFields
 {
     private const ALLOWED_FIELDS = [
         'content__lead',
     ];
+
+    /** @return array<string,mixed> */
+    private static function opt(): array
+    {
+        // defaults are merged by SettingsRegistry
+        return SettingsRegistry::all(Package::KEY);
+    }
+
     public static function sanitize(mixed $input): array
     {
         $input = is_array($input) ? $input : [];
 
+        // Preserve unknown keys + preserve per-post-type config
+        $existing = get_option(Package::OPTION, []);
+        $existing = is_array($existing) ? $existing : [];
+
         // Enabled post types
         $postTypes = $input['cb_enabled_post_types'] ?? [];
+        if (is_string($postTypes)) {
+            $postTypes = $postTypes !== '' ? [$postTypes] : [];
+        }
         $postTypes = is_array($postTypes) ? $postTypes : [];
-        $postTypes = array_values(array_filter(array_map('sanitize_key', $postTypes)));
+        $postTypes = array_values(array_filter(array_map(
+            static fn($v) => is_string($v) ? sanitize_key($v) : '',
+            $postTypes
+        )));
 
         $available = self::availablePostTypeNames();
         $postTypes = array_values(array_filter(
@@ -26,17 +45,38 @@ final class ContentBuilderSettingsFields
             static fn(string $pt): bool => isset($available[$pt])
         ));
 
-        // Per-post-type layouts
+        // Layout choices from JSON
+        $choices = FieldGroups::getLayoutChoicesFromJson(); // [name => label]
+
+        // Existing maps (so we don't wipe other post types)
+        $existingLayouts = $existing['cb_layouts_by_post_type'] ?? [];
+        $existingLayouts = is_array($existingLayouts) ? $existingLayouts : [];
+
+        $existingFields = $existing['cb_fields_by_post_type'] ?? [];
+        $existingFields = is_array($existingFields) ? $existingFields : [];
+
+        // Submitted maps
         $layoutsMap = $input['cb_layouts_by_post_type'] ?? [];
         $layoutsMap = is_array($layoutsMap) ? $layoutsMap : [];
 
-        $choices = FieldGroups::getLayoutChoicesFromJson(); // [name => label]
+        $fieldsMap = $input['cb_fields_by_post_type'] ?? [];
+        $fieldsMap = is_array($fieldsMap) ? $fieldsMap : [];
 
-        $layoutsOut = [];
+        // Build sanitized updates only for enabled post types
+        $layoutsUpdates = [];
+        $fieldsUpdates  = [];
+
         foreach ($postTypes as $pt) {
+            // Layouts for pt. Hidden input may submit "".
             $enabled = $layoutsMap[$pt] ?? [];
+            if (is_string($enabled)) {
+                $enabled = []; // hidden "" treat as none selected
+            }
             $enabled = is_array($enabled) ? $enabled : [];
-            $enabled = array_values(array_unique(array_values(array_filter($enabled, 'is_string'))));
+            $enabled = array_values(array_unique(array_values(array_filter(
+                $enabled,
+                static fn($v): bool => is_string($v) && $v !== ''
+            ))));
 
             if ($choices !== []) {
                 $enabled = array_values(array_filter(
@@ -45,15 +85,9 @@ final class ContentBuilderSettingsFields
                 ));
             }
 
-            $layoutsOut[$pt] = $enabled;
-        }
+            $layoutsUpdates[$pt] = $enabled;
 
-        // Per-post-type fields
-        $fieldsMap = $input['cb_fields_by_post_type'] ?? [];
-        $fieldsMap = is_array($fieldsMap) ? $fieldsMap : [];
-
-        $fieldsOut = [];
-        foreach ($postTypes as $pt) {
+            // Fields toggles for pt
             $fields = $fieldsMap[$pt] ?? [];
             $fields = is_array($fields) ? $fields : [];
 
@@ -62,27 +96,40 @@ final class ContentBuilderSettingsFields
                 $ptOut[$k] = !empty($fields[$k]) ? 1 : 0;
             }
 
-            $fieldsOut[$pt] = $ptOut;
+            $fieldsUpdates[$pt] = $ptOut;
         }
 
-        return [
+        // Merge updates into existing maps
+        $layoutsOut = $existingLayouts;
+        foreach ($layoutsUpdates as $pt => $enabled) {
+            $layoutsOut[$pt] = $enabled;
+        }
+
+        $fieldsOut = $existingFields;
+        foreach ($fieldsUpdates as $pt => $ptFields) {
+            $fieldsOut[$pt] = $ptFields;
+        }
+
+        $out = [
             'cb_enabled_post_types'   => $postTypes,
             'cb_layouts_by_post_type' => $layoutsOut,
             'cb_fields_by_post_type'  => $fieldsOut,
         ];
+
+        return array_merge($existing, $out);
     }
 
     public static function renderPerPostTypeToggles(): void
     {
         $enabledPts = self::getEnabledPostTypes();
         if ($enabledPts === []) {
-            echo '<p class="description">' . esc_html__('Enable at least one post type above.', Package::TD) . '</p>';
+            echo '<p class="z-notice z-warn description">' . esc_html__('Enable at least one post type above.', Package::TD) . '</p>';
             return;
         }
 
         $choices = FieldGroups::getLayoutChoicesFromJson();
         if ($choices === []) {
-            echo '<p class="description">' . esc_html__('No layouts found in ACF JSON.', Package::TD) . '</p>';
+            echo '<p class="z-notice z-error description">' . esc_html__('No layouts found in ACF JSON.', Package::TD) . '</p>';
             return;
         }
 
@@ -101,7 +148,7 @@ final class ContentBuilderSettingsFields
                 esc_html($label) . ' <code>(' . esc_html($pt) . ')</code>' .
                 '</h3></div>';
 
-            // Fields toggle(s)
+            // Fields toggles
             foreach (self::ALLOWED_FIELDS as $fieldKey) {
                 printf(
                     '<input type="hidden" name="%s[cb_fields_by_post_type][%s][%s]" value="0" />',
@@ -173,7 +220,7 @@ final class ContentBuilderSettingsFields
         echo '<div class="z-cb-enabled-post-types" data-z-cb-enabled-post-types="1">';
 
         printf(
-            '<input type="hidden" name="%s[cb_enabled_post_types]" value="" />',
+            '<input type="hidden" name="%s[cb_enabled_post_types][]" value="" />',
             esc_attr(Package::OPTION)
         );
 
@@ -214,14 +261,13 @@ final class ContentBuilderSettingsFields
     /** @return list<string> */
     public static function getEnabledPostTypes(): array
     {
-        $opt = get_option(Package::OPTION, ContentBuilderSettings::DEFAULTS);
+        $opt = self::opt();
 
-        $pts = is_array($opt) ? ($opt['cb_enabled_post_types'] ?? []) : [];
+        $pts = $opt['cb_enabled_post_types'] ?? [];
         $pts = is_array($pts) ? $pts : [];
 
         $pts = array_values(array_filter(array_map('sanitize_key', $pts)));
 
-        // keep only valid post types
         $available = self::availablePostTypeNames();
         return array_values(array_filter($pts, static fn(string $pt): bool => isset($available[$pt])));
     }
@@ -229,8 +275,8 @@ final class ContentBuilderSettingsFields
     /** @return list<string> */
     public static function getEnabledLayoutsForPostType(string $postType): array
     {
-        $opt = get_option(Package::OPTION, ContentBuilderSettings::DEFAULTS);
-        $map = is_array($opt) ? ($opt['cb_layouts_by_post_type'] ?? []) : [];
+        $opt = self::opt();
+        $map = $opt['cb_layouts_by_post_type'] ?? [];
         $map = is_array($map) ? $map : [];
 
         $enabled = $map[$postType] ?? [];
@@ -248,11 +294,37 @@ final class ContentBuilderSettingsFields
         return $enabled;
     }
 
+    /** @return ?list<string> Null = not configured; [] = configured to none */
+    public static function getLayoutsSelectionForPostType(string $postType): ?array
+    {
+        $opt = self::opt();
+        $map = $opt['cb_layouts_by_post_type'] ?? [];
+        $map = is_array($map) ? $map : [];
+
+        if (!array_key_exists($postType, $map)) {
+            return null; // not configured
+        }
+
+        $enabled = $map[$postType];
+        $enabled = is_array($enabled) ? $enabled : [];
+        $enabled = array_values(array_filter($enabled, 'is_string'));
+
+        $choices = FieldGroups::getLayoutChoicesFromJson();
+        if ($choices !== []) {
+            $enabled = array_values(array_filter(
+                $enabled,
+                static fn(string $name): bool => $name !== '' && array_key_exists($name, $choices)
+            ));
+        }
+
+        return $enabled;
+    }
+
     /** @return array<string,int> */
     public static function getEnabledFieldsForPostType(string $postType): array
     {
-        $opt = get_option(Package::OPTION, ContentBuilderSettings::DEFAULTS);
-        $map = is_array($opt) ? ($opt['cb_fields_by_post_type'] ?? []) : [];
+        $opt = self::opt();
+        $map = $opt['cb_fields_by_post_type'] ?? [];
         $map = is_array($map) ? $map : [];
 
         $fields = $map[$postType] ?? [];

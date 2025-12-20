@@ -4,15 +4,14 @@ declare(strict_types=1);
 namespace Zavyn\AdminTheme\Settings;
 
 use Zavyn\AdminTheme\Package;
-use Zavyn\AdminTheme\Support\Assets;
-use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Admin\Settings\SettingsRegistry;
 
 final class AdminThemeSettingsFields
 {
+    /** @return array<string,mixed> */
     private static function option(): array
     {
-        $opt = get_option(Package::OPTION, []);
-        return wp_parse_args(is_array($opt) ? $opt : [], Package::DEFAULTS);
+        return SettingsRegistry::all(Package::KEY);
     }
 
     public static function renderLoginLogoField(): void
@@ -55,8 +54,8 @@ final class AdminThemeSettingsFields
     public static function renderAccentField(): void
     {
         $opt    = self::option();
-        $accent = (string) $opt['accent'];
-        $filter = (string) $opt['accent_filter'];
+        $accent = (string) ($opt['accent'] ?? Package::DEFAULTS['accent']);
+        $filter = (string) ($opt['accent_filter'] ?? Package::DEFAULTS['accent_filter']);
 
         printf(
             '<input type="text" class="zavyn-color" data-filter-target="#zavyn-accent-filter" name="%s[accent]" value="%s" />',
@@ -78,8 +77,8 @@ final class AdminThemeSettingsFields
     public static function renderLatteAccentField(): void
     {
         $opt    = self::option();
-        $accent = (string) $opt['latte_accent'];
-        $filter = (string) $opt['latte_accent_filter'];
+        $accent = (string) ($opt['latte_accent'] ?? Package::DEFAULTS['latte_accent']);
+        $filter = (string) ($opt['latte_accent_filter'] ?? Package::DEFAULTS['latte_accent_filter']);
 
         printf(
             '<input type="text" class="zavyn-color" data-filter-target="#zavyn-latte-accent-filter" name="%s[latte_accent]" value="%s" />',
@@ -98,15 +97,28 @@ final class AdminThemeSettingsFields
             ' <code>--latte-accent</code>, <code>--latte-accent-filter</code></p>';
     }
 
+    /** @return array<string,mixed> */
     public static function sanitize(mixed $input): array
     {
         $input = is_array($input) ? $input : [];
 
-        $accent = self::sanitizeHex((string) ($input['accent'] ?? Package::DEFAULTS['accent']), Package::DEFAULTS['accent']);
-        $latte  = self::sanitizeHex((string) ($input['latte_accent'] ?? Package::DEFAULTS['latte_accent']), Package::DEFAULTS['latte_accent']);
-        $logo   = isset($input['login_logo_id']) ? absint($input['login_logo_id']) : 0;
+        // Preserve unknown keys
+        $existing = get_option(Package::OPTION, []);
+        $existing = is_array($existing) ? $existing : [];
 
-        return [
+        $accent = self::sanitizeHex(
+            (string) ($input['accent'] ?? Package::DEFAULTS['accent']),
+            Package::DEFAULTS['accent']
+        );
+
+        $latte = self::sanitizeHex(
+            (string) ($input['latte_accent'] ?? Package::DEFAULTS['latte_accent']),
+            Package::DEFAULTS['latte_accent']
+        );
+
+        $logo = isset($input['login_logo_id']) ? absint($input['login_logo_id']) : 0;
+
+        $out = [
             'accent'              => $accent,
             'accent_filter'       => isset($input['accent_filter'])
                 ? sanitize_text_field((string) $input['accent_filter'])
@@ -119,6 +131,8 @@ final class AdminThemeSettingsFields
 
             'login_logo_id'       => $logo,
         ];
+
+        return array_merge($existing, $out);
     }
 
     private static function sanitizeHex(string $hex, string $fallback): string
