@@ -12,7 +12,9 @@ return [
     'module'      => AdminThemeModule::class,
     'priority'    => 20,
     'requires'    => ['core'],
-    'provides'    => ['admin-ui'],
+    'optional'    => [],
+    'requiresAny' => [],
+    'provides'    => ['admin-theme'],
     'enabled'     => true,
-    'tags'        => ['ui'],
+    'tags'        => ['admin'],
 ];

@@ -9,7 +9,7 @@ final class RegisterCoreModules
 {
     public static function register(): void
     {
-        Modules::add(\Zavyn\Core\Modules\CoreAdminModule::class, 15, 'core-admin');
+        Modules::add(\Zavyn\Core\Modules\CoreAdminModule::class, 5, 'core-admin');
         Modules::add(\Zavyn\Core\Debug\DebugModule::class, 90, 'debug');
     }
 }

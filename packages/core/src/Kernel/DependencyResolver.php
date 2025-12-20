@@ -43,27 +43,136 @@ final class DependencyResolver
 
         // Build effective statuses
         $out = [];
-        foreach ($manifests as $id => $_m) {
+        foreach ($manifests as $id => $m) {
             if (isset($disabled[$id])) {
                 $out[$id] = new ModuleStatus(
                     id: $id,
                     state: ModuleState::INACTIVE,
                     reason: $disabled[$id],
                 );
-            } else {
+                continue;
+            }
+
+            $warnings = [];
+            $missing = [];
+
+            // optional deps
+            $missingOptional = $this->missingOptional($m, $manifests);
+            if ($missingOptional) {
+                $warnings[] = 'optional-missing:' . implode(',', $missingOptional);
+            }
+
+            // requiresAny deps
+            $missingAny = $this->missingRequiresAny($m, $manifests);
+            if ($missingAny !== null) {
+                $missing = $missingAny;
+                $warnings[] = 'requires-any-missing:' . implode(',', $missingAny);
+
                 $out[$id] = new ModuleStatus(
                     id: $id,
-                    state: ModuleState::ACTIVE,
-                    reason: null,
+                    state: ModuleState::DEGRADED,
+                    reason: 'requires-any-missing',
+                    missing: $missing,
+                    warnings: $warnings,
                 );
+                continue;
             }
+
+            $out[$id] = new ModuleStatus(
+                id: $id,
+                state: ModuleState::ACTIVE,
+                reason: null,
+                missing: [],
+                blockedBy: [],
+                conflicts: [],
+                warnings: $warnings,
+            );
         }
 
         return $out;
     }
 
     /**
-     * Base disables (no dependency propagation).
+     * @param array<string, Manifest> $manifests
+     * @return list<string>
+     */
+    private function missingOptional(Manifest $m, array $manifests): array
+    {
+        if (!$m->optional) return [];
+
+        $missing = [];
+        foreach ($m->optional as $opt) {
+            if (!$this->isSatisfied($opt, $manifests)) {
+                $missing[] = $opt;
+            }
+        }
+        return $missing;
+    }
+
+    /**
+     * If requiresAny list exists and none are satisfied, returns missing candidates.
+     * Otherwise, returns null.
+     *
+     * @param array<string, Manifest> $manifests
+     * @return list<string>|null
+     */
+    private function missingRequiresAny(Manifest $m, array $manifests): ?array
+    {
+        if (!$m->requiresAny) return null;
+
+        foreach ($m->requiresAny as $dep) {
+            if ($this->isSatisfied($dep, $manifests)) {
+                return null;
+            }
+        }
+
+        // None satisfied, return candidates
+        return $m->requiresAny;
+    }
+
+    /**
+     * A dependency token is satisfied if:
+     * - it's an internal module id present
+     * - OR it's provided by any manifest via provides[]
+     * - OR it's an external capability detected at runtime (acf/scf, etc.)
+     *
+     * @param array<string, Manifest> $manifests
+     */
+    private function isSatisfied(string $token, array $manifests): bool
+    {
+        // internal module id exists
+        if (isset($manifests[$token])) {
+            return true;
+        }
+
+        // provided by any manifest
+        foreach ($manifests as $mx) {
+            if (in_array($token, $mx->provides, true)) {
+                return true;
+            }
+        }
+
+        // external capabilities
+        return $this->externalSatisfied($token);
+    }
+
+    private function externalSatisfied(string $token): bool
+    {
+        // Allow integrations to override/declare external capabilities
+        $map = apply_filters('zavyn/kernel/external_provides', []);
+        if (is_array($map) && array_key_exists($token, $map)) {
+            return (bool) $map[$token];
+        }
+
+        return match ($token) {
+            'acf' => function_exists('acf_add_local_field_group') || class_exists('ACF'),
+            'scf' => class_exists('\\SCF\\SCF') || class_exists('SCF'),
+            default => false,
+        };
+    }
+
+    /**
+     * Base disables
      *
      * Rules:
      * A) manifest enabled=false

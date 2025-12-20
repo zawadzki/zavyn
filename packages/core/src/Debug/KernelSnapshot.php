@@ -14,17 +14,31 @@ final class KernelSnapshot
 
         $manifests = array_map(function ($m) {
             return [
-                'id' => $m->id,
-                'name' => $m->name,
-                'module' => $m->moduleClass,
-                'priority' => $m->priority,
-                'requires' => $m->requires,
-                'provides' => $m->provides,
-                'enabled' => $m->enabled,
-                'tags' => $m->tags,
-                'source' => $m->source,
+                'id'          => $m->id,
+                'name'        => $m->name,
+                'module'      => $m->moduleClass,
+                'priority'    => $m->priority,
+                'requires'    => $m->requires,
+                'optional'    => $m->optional ?? [],
+                'requiresAny' => $m->requiresAny ?? [],
+                'provides'    => $m->provides,
+                'enabled'     => $m->enabled,
+                'tags'        => $m->tags,
+                'source'      => $m->source,
             ];
         }, $k->manifests());
+
+        $statuses = array_map(static function ($s) {
+            return [
+                'id'        => $s->id,
+                'state'     => $s->state,
+                'reason'    => $s->reason,
+                'missing'   => $s->missing,
+                'blockedBy' => $s->blockedBy,
+                'conflicts' => $s->conflicts,
+                'warnings'  => $s->warnings,
+            ];
+        }, $k->statuses());
 
         return [
             'kernel' => [
@@ -34,6 +48,7 @@ final class KernelSnapshot
                 'meta'      => $k->meta(),
                 'events'    => $k->events(),
                 'manifests' => $manifests,
+                'statuses'  => $statuses,
             ],
         ];
     }

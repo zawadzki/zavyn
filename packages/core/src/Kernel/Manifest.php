@@ -7,6 +7,8 @@ final class Manifest
 {
     /**
      * @param list<string> $requires
+     * @param list<string> $optional
+     * @param list<string> $requiresAny
      * @param list<string> $provides
      * @param list<string> $tags
      */
@@ -20,6 +22,8 @@ final class Manifest
         public readonly ?string $moduleClass,
         public readonly int $priority,
         public readonly array $requires,
+        public readonly array $optional,
+        public readonly array $requiresAny,
         public readonly array $provides,
         public readonly ?bool $enabled,
         public readonly array $tags,
@@ -42,6 +46,8 @@ final class Manifest
             moduleClass: isset($a['module']) ? (string)$a['module'] : null,
             priority: (int)($a['priority'] ?? 50),
             requires: self::listOfStrings($a['requires'] ?? []),
+            optional: self::listOfStrings($a['optional'] ?? []),
+            requiresAny: self::listOfStrings($a['requiresAny'] ?? []),
             provides: self::listOfStrings($a['provides'] ?? []),
             enabled: array_key_exists('enabled', $a) ? (bool)$a['enabled'] : null,
             tags: self::listOfStrings($a['tags'] ?? []),
@@ -60,6 +66,8 @@ final class Manifest
             moduleClass: $moduleClass,
             priority: $priority,
             requires: [],
+            optional: [],
+            requiresAny: [],
             provides: [],
             enabled: null,
             tags: [],

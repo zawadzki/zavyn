@@ -12,7 +12,9 @@ return [
     'module'      => SecurityModule::class,
     'priority'    => 10,
     'requires'    => ['core'],
+    'optional'    => [],
+    'requiresAny' => [],
     'provides'    => ['security', 'hardening'],
     'enabled'     => true,
-    'tags'        => ['core-feature'],
+    'tags'        => ['security'],
 ];

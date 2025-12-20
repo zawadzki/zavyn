@@ -5,6 +5,7 @@ namespace Zavyn\Core\Debug;
 
 use WP_Admin_Bar;
 use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Kernel\ModuleState;
 
 final class DebugPanel
 {
@@ -104,6 +105,7 @@ final class DebugPanel
         $kDisabled = (array)  ($k['disabled'] ?? []);
         $kModules  = (array)  ($k['modules'] ?? []);
         $kManif    = (array)  ($k['manifests'] ?? []);
+        $kStatuses = (array)  ($k['statuses'] ?? []);
         $kEvents   = (array)  ($k['events'] ?? []);
 
         $registerOrder = (array) ($kMeta['register_order'] ?? []);
@@ -127,12 +129,14 @@ final class DebugPanel
 
         echo '<table class="widefat striped">';
         echo '<thead><tr>';
-        echo '<th style="width:60px;">#</th>';
-        echo '<th style="width:150px;">ID</th>';
-        echo '<th>Name</th>';
-        echo '<th style="width:90px;">Prio</th>';
+        echo '<th style="width:100px;">ID</th>';
+        echo '<th style="width:20px;">Prio</th>';
         echo '<th>Requires</th>';
-        echo '<th>Status</th>';
+        echo '<th>Optional</th>';
+        echo '<th>RequiresAny</th>';
+        echo '<th>Missing</th>';
+        echo '<th>Warnings</th>';
+        echo '<th style="width:80px;">Status</th>';
         echo '<th>Reason</th>';
         echo '<th>Class</th>';
         echo '<th>Source</th>';
@@ -161,27 +165,63 @@ final class DebugPanel
         $rank = 1;
         foreach ($allIds as $id) {
             $m = (array) ($kManif[$id] ?? []);
-            $name = (string) ($m['name'] ?? $id);
             $prio = isset($m['priority']) ? (string) $m['priority'] : '—';
+
             $reqs = (array) ($m['requires'] ?? []);
             $reqsStr = $reqs ? implode(', ', array_map('strval', $reqs)) : '—';
+
+            $opt = (array) ($m['optional'] ?? []);
+            $optStr = $opt ? implode(', ', array_map('strval', $opt)) : '—';
+
+            $any = (array) ($m['requiresAny'] ?? []);
+            $anyStr = $any ? implode(', ', array_map('strval', $any)) : '—';
+
             $src = (string) ($m['source'] ?? '—');
 
             $class = (string) ($m['module'] ?? ($kModules[$id] ?? '—'));
 
-            $isDisabled = array_key_exists($id, $kDisabled);
-            $status = $isDisabled ? 'disabled' : 'active';
-            $reason = $isDisabled ? (string) $kDisabled[$id] : '—';
+            // Statuses
+            $st = (array) ($kStatuses[$id] ?? []);
+            $stState    = (string) ($st['state'] ?? '');
+            $stReason   = (string) ($st['reason'] ?? '');
+            $stMissing  = (array)  ($st['missing'] ?? []);
+            $stWarnings = (array)  ($st['warnings'] ?? []);
 
-            // Visual cues
-            $statusCls = $isDisabled ? 'is-false' : 'is-true';
+            $missingStr  = $stMissing ? implode(', ', array_map('strval', $stMissing)) : '—';
+            $warningsStr = $stWarnings ? implode(' | ', array_map('strval', $stWarnings)) : '—';
+
+            // Disabled overrides everything
+            $isDisabled = array_key_exists($id, $kDisabled);
+
+            $status = 'active';
+            $reason = '—';
+            $statusCls = 'is-true';
+
+            if ($isDisabled) {
+                $status = 'disabled';
+                $reason = (string) $kDisabled[$id];
+                $statusCls = 'is-false';
+            } elseif ($stState !== '') {
+                $status = $stState;
+                $reason = $stReason !== '' ? $stReason : '—';
+
+                if ($stState === ModuleState::DEGRADED) {
+                    $statusCls = 'is-mismatch';
+                } elseif ($stState === ModuleState::INACTIVE) {
+                    $statusCls = 'is-false';
+                } else {
+                    $statusCls = 'is-true';
+                }
+            }
 
             echo '<tr>';
-            echo '<td>' . $h($rank++) . '</td>';
             echo '<td><code>' . $h($id) . '</code></td>';
-            echo '<td>' . $h($name) . '</td>';
             echo '<td>' . $cell($h($prio)) . '</td>';
             echo '<td>' . $cell($h($reqsStr)) . '</td>';
+            echo '<td>' . $cell($h($optStr)) . '</td>';
+            echo '<td>' . $cell($h($anyStr)) . '</td>';
+            echo '<td>' . $cell($h($missingStr)) . '</td>';
+            echo '<td style="max-width:420px;">' . $cell($h($warningsStr)) . '</td>';
             echo '<td class="' . esc_attr($statusCls) . '"><strong>' . $cell($h($status)) . '</strong></td>';
             echo '<td>' . $cell($h($reason)) . '</td>';
             echo '<td><code>' . $h($class) . '</code></td>';
@@ -342,10 +382,10 @@ final class DebugPanel
         echo '<details open>';
         echo '<summary><strong>Feature flags</strong></summary>';
 
-        $flags    = (array) ($snap['flags'] ?? []);
-        $defaults = (array) ($flags['defaults'] ?? []);
-        $enabled  = (array) ($flags['enabled'] ?? []);
-        $stored   = (array) ($flags['stored'] ?? []);
+        $flags      = (array) ($snap['flags'] ?? []);
+        $defaults   = (array) ($flags['defaults'] ?? []);
+        $enabled    = (array) ($flags['enabled'] ?? []);
+        $stored     = (array) ($flags['stored'] ?? []);
         $behavior   = (array) ($snap['behavior'] ?? []);
         $effectiveM = (array) ($behavior['effective'] ?? []);
         $mismatchM  = (array) ($behavior['mismatch'] ?? []);

@@ -595,3 +595,17 @@
 .zavyn-debug > details:first-child {
   margin-top: 10px;
 }
+
+.zavyn-debug td.is-mismatch .z-cell {
+  background: color-mix(in oklab,var(--latte-red) 30%,white);
+  color: var(--latte-red);
+  padding: 1px 16px;
+  display: block;
+  max-width: 100px;
+  text-align: center;
+  line-height: 1;
+  font-weight: 700;
+  border: 1px solid color-mix(in oklab,var(--latte-red) 70%,white);
+  border-radius: 3px;
+  box-sizing: border-box;
+}

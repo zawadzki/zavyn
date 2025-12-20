@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-use Zavyn\Core\Kernel;
-
 return [
     'id'          => 'core',
     'name'        => 'Zavyn Core',
@@ -12,7 +10,9 @@ return [
     'module'      => null,
     'priority'    => 0,
     'requires'    => [],
-    'provides'    => ['kernel', 'core'],
+    'optional'    => [],
+    'requiresAny' => [],
+    'provides'    => ['kernel', 'core', 'settings-hub', 'features'],
     'enabled'     => true,
     'tags'        => ['core', 'kernel'],
 ];
