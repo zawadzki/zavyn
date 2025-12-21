@@ -424,17 +424,22 @@ final class Kernel
             return $cb;
         }
 
-        if ($cb instanceof Closure) {
-            $r = new ReflectionFunction($cb);
-            $file = $r->getFileName();
-            $line = $r->getStartLine();
-            return is_string($file)
-                ? ('closure@' . basename($file) . ':' . (int) $line)
-                : 'closure';
+        if ($cb instanceof \Closure) {
+            try {
+                $r = new \ReflectionFunction($cb);
+                $file = $r->getFileName();
+                $line = $r->getStartLine();
+
+                return is_string($file)
+                    ? ('closure@' . basename($file) . ':' . (int) $line)
+                    : 'closure';
+            } catch (\ReflectionException) {
+                return 'closure';
+            }
         }
 
         if (is_object($cb) && method_exists($cb, '__invoke')) {
-            return get_class($cb) . '::__invoke';
+            return get_class((object) $cb) . '::__invoke';
         }
 
         return 'callable';
