@@ -544,9 +544,15 @@
   color: var(--latte-green);
 }
 
+.zavyn-debug .blocked,
 .zavyn-debug .login_failed {
   background: rgb(from var(--latte-red) r g b / 0.3);
   color: var(--latte-red);
+}
+
+.zavyn-debug .xmlrpc_hit {
+  background: rgb(from var(--latte-yellow) r g b / 0.3);
+  color: var(--latte-peach);
 }
 
 .zavyn-debug tr.is-mismatch td:first-child code {

@@ -7,12 +7,23 @@ final class AuditHooks
 {
     public static function register(): void
     {
-        // Failed login
+        // XML-RPC method logger
+        add_filter('wp_xmlrpc_server_class', static function (string $class): string {
+            if (!defined('XMLRPC_REQUEST') || !XMLRPC_REQUEST) {
+                return $class;
+            }
+
+            return ZavynXmlRpcServer::class;
+        }, 1);
+
+        // Failed login (also fires for XML-RPC auth failures)
         add_action('wp_login_failed', static function (string $username): void {
+            $isXmlrpc = defined('XMLRPC_REQUEST') && XMLRPC_REQUEST;
+
             AuditLog::add(AuditLog::TYPE_LOGIN_FAILED, [
                 'user' => $username,
                 'meta' => [
-                    'reason' => 'wp_login_failed',
+                    'reason' => $isXmlrpc ? 'xmlrpc_auth_failed' : 'wp_login_failed',
                 ],
             ]);
         }, 10, 1);
@@ -27,7 +38,7 @@ final class AuditHooks
             ]);
         }, 10, 2);
 
-        // XML-RPC hits: method name
+        // Fallback
         add_action('xmlrpc_call', static function (string $method): void {
             AuditLog::add(AuditLog::TYPE_XMLRPC_HIT, [
                 'meta' => [
@@ -37,11 +48,7 @@ final class AuditHooks
         }, 10, 1);
     }
 
-    /**
-     * Convenience helper for your own blockers.
-     *
-     * @param array<string,mixed> $meta
-     */
+    // Helper
     public static function blocked(string $reason, array $meta = []): void
     {
         $meta = array_merge(['reason' => $reason], $meta);

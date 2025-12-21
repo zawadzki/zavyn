@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Audit;
 
+use JetBrains\PhpStorm\NoReturn;
 use Zavyn\Security\Package as SecurityPackage;
 
 final class AuditAdminActions
@@ -12,10 +13,9 @@ final class AuditAdminActions
         add_action('admin_post_zavyn_security_audit_clear', [self::class, 'clear']);
     }
 
+    #[NoReturn]
     public static function clear(): void
     {
-        error_log('Zavyn audit clear hit');
-
         if (!current_user_can('manage_options')) {
             wp_die(esc_html__('You do not have permission to do this.', 'zavyn-security'));
         }

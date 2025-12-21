@@ -7,6 +7,7 @@ use WP_Error;
 use WP_User;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Admin\Settings\SecurityOptions;
+use Zavyn\Security\Audit\AuditHooks;
 
 final class XmlRpcProtection
 {
@@ -104,6 +105,10 @@ final class XmlRpcProtection
         $key = self::key('auth', $ip . '|' . strtolower($username));
 
         if (self::isRateLimited($key, self::AUTH_MAX_ATTEMPTS)) {
+            AuditHooks::blocked('xmlrpc_auth_rate_limited', [
+                'username' => $username,
+            ]);
+
             return new WP_Error(
                 'zavyn_xmlrpc_rate_limited',
                 __('XML-RPC authentication temporarily blocked. Try again later.', 'zavyn-security')
@@ -142,6 +147,10 @@ final class XmlRpcProtection
 
         // Hard cap per request
         if ($calls > self::MULTICALL_MAX_CALLS_PER_REQUEST) {
+            AuditHooks::blocked('xmlrpc_multicall_too_many_calls', [
+                'calls' => (string) $calls,
+            ]);
+
             if (is_object($server) && method_exists($server, 'error')) {
                 $server->error(429, __('Too many XML-RPC calls in one request.', 'zavyn-security'));
             }
@@ -152,6 +161,10 @@ final class XmlRpcProtection
         $key = self::key('multicall', $ip);
 
         if (self::isRateLimited($key, self::MULTICALL_MAX_REQUESTS_PER_WINDOW)) {
+            AuditHooks::blocked('xmlrpc_multicall_rate_limited', [
+                'window' => (string) self::MULTICALL_WINDOW_SECONDS,
+            ]);
+
             if (is_object($server) && method_exists($server, 'error')) {
                 $server->error(429, __('XML-RPC multicall temporarily blocked. Try again later.', 'zavyn-security'));
             }

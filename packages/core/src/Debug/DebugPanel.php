@@ -521,8 +521,8 @@ final class DebugPanel
         echo '</details>';
 
         /* =======================
- * SECURITY
- * ======================= */
+         * SECURITY
+         * ======================= */
         if (class_exists(\Zavyn\Security\Debug\Collectors\AuditCollector::class)) {
             $audit = (array) \Zavyn\Security\Debug\Collectors\AuditCollector::collect();
 
