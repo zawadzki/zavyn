@@ -507,30 +507,90 @@
                 },
                 "layout_5f8c659f3df09": {
                     "key": "layout_5f8c659f3df09",
-                    "name": "media__youtube",
-                    "label": "YouTube",
+                    "name": "media__embed",
+                    "label": "Media Embed",
                     "display": "block",
                     "sub_fields": [
                         {
                             "key": "field_5f8c65ab3df0a",
-                            "label": "YouTube ID",
-                            "name": "media__youtube",
+                            "label": "YouTube",
+                            "name": "media__embed__youtube",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "Layout used to display YouTube videos. Provide the video <strong>ID<\/strong> (e.g. https:\/\/www.youtube.com\/watch?v=<strong>dQw4w9WgXcQ<\/strong>).",
+                            "type": "url",
+                            "instructions": "Layout used to display YouTube videos. Provide the video <strong>URL<\/strong>.",
                             "required": 0,
-                            "conditional_logic": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_694850c0c1c72",
+                                        "operator": "==",
+                                        "value": "youtube"
+                                    }
+                                ]
+                            ],
                             "wrapper": {
-                                "width": "",
+                                "width": "75",
                                 "class": "",
                                 "id": ""
                             },
                             "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 1,
+                            "allow_in_bindings": 0,
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_6948507bc1c71",
+                            "label": "Vimeo",
+                            "name": "media__embed__vimeo",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "Layout used to display Vimeo videos. Provide the video <strong>URL<\/strong>.",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_694850c0c1c72",
+                                        "operator": "==",
+                                        "value": "vimeo"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "75",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_694850c0c1c72",
+                            "label": "Source",
+                            "name": "media__embed__source",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Source",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "youtube": "YouTube",
+                                "vimeo": "Vimeo"
+                            },
+                            "default_value": "youtube",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
                             "placeholder": "",
-                            "prepend": "",
-                            "append": ""
+                            "create_options": 0,
+                            "save_options": 0
                         }
                     ],
                     "min": "",
@@ -675,5 +735,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1766345285
+    "modified": 1766347245
 }

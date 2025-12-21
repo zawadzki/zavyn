@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+use Zavyn\ContentBuilder\Admin\Views;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -20,7 +22,7 @@ foreach ($content_builder as $block) {
 
     $view = 'blocks/content-builder/' . $layout . '.php';
 
-    if (!\Zavyn\ContentBuilder\Admin\Views::locate($view)) {
+    if (!Views::locate($view)) {
         if (defined('WP_DEBUG') && WP_DEBUG) {
             echo '<!-- Zavyn Content Builder: missing view ' . esc_html($view) . ' -->';
         }
@@ -28,7 +30,7 @@ foreach ($content_builder as $block) {
     }
 
     // Render each block layout: views/blocks/content-builder/{layout}.php
-    \Zavyn\ContentBuilder\Admin\Views::render(
+    Views::render(
         'blocks/content-builder/' . $layout . '.php',
         [
             'block'  => $block,

@@ -37,7 +37,7 @@ final class AcfTranslations
         'layout_5f354fdf5960e' => ['label' => 'Gallery'],
         'layout_658eafd6dde01' => ['label' => 'Slider'],
         'layout_611f5debb0166' => ['label' => 'Logos'],
-        'layout_5f8c659f3df09' => ['label' => 'YouTube'],
+        'layout_5f8c659f3df09' => ['label' => 'Media Embed'],
         'layout_601ca45615c22' => ['label' => 'Separator'],
         'layout_6386c316cfd19' => ['label' => 'Accordion'],
 
@@ -139,11 +139,19 @@ final class AcfTranslations
         ],
 
         // ─────────────────────────────────────────────
-        // YouTube
+        // Embed
         // ─────────────────────────────────────────────
         'field_5f8c65ab3df0a' => [
-            'label'        => 'YouTube ID',
-            'instructions' => 'Layout used to display YouTube videos. Provide the video <strong>ID</strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>).',
+            'label'        => 'YouTube',
+            'instructions' => 'Layout used to display YouTube videos. Provide the video <strong>URL</strong>.',
+        ],
+        'field_6948507bc1c71' => [
+            'label'        => 'Vimeo',
+            'instructions' => 'Layout used to display Vimeo videos. Provide the video <strong>URL</strong>.',
+        ],
+        'field_694850c0c1c72' => [
+            'label'        => 'Source',
+            'instructions' => 'Source',
         ],
 
         // ─────────────────────────────────────────────

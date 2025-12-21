@@ -30,8 +30,8 @@ final class Strings
         __('Slider', ContentBuilderPackage::TD);
         __('Arrows', ContentBuilderPackage::TD);
         __('Dots', ContentBuilderPackage::TD);
-        __('YouTube', ContentBuilderPackage::TD);
-        __('YouTube ID', ContentBuilderPackage::TD);
+        __('Media Embed', ContentBuilderPackage::TD);
+        __('Source', ContentBuilderPackage::TD);
         __('Separator', ContentBuilderPackage::TD);
         __('Logos', ContentBuilderPackage::TD);
         __('Accordion', ContentBuilderPackage::TD);
@@ -55,7 +55,8 @@ final class Strings
         __('Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos).', ContentBuilderPackage::TD);
         __('Show navigation arrows', ContentBuilderPackage::TD);
         __('Show navigation dots', ContentBuilderPackage::TD);
-        __('Layout used to display YouTube videos. Provide the video <strong>ID</strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>).', ContentBuilderPackage::TD);
+        __('Layout used to display YouTube videos. Provide the video <strong>URL</strong>.', ContentBuilderPackage::TD);
+        __('Layout used to display Vimeo videos. Provide the video <strong>URL</strong>.', ContentBuilderPackage::TD);
         __('Helps separate blocks to improve content readability.', ContentBuilderPackage::TD);
 
         // JS
