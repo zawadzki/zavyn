@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme;
 
-use Zavyn\AdminTheme\Support\Assets;
+use Zavyn\AdminTheme\Package as AdminThemePackage;
+use Zavyn\AdminTheme\Support\Assets as AdminThemeAssets;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
@@ -22,33 +23,33 @@ final class Setup
 
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'admin_init', [self::class, 'loadTextdomain'], 0, 0);
-        $hooks->action(Package::ID, 'change_locale', [self::class, 'loadTextdomain'], 0, 0);
-        $hooks->action(Package::ID, 'login_init', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(AdminThemePackage::ID, 'admin_init', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(AdminThemePackage::ID, 'change_locale', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(AdminThemePackage::ID, 'login_init', [self::class, 'loadTextdomain'], 0, 0);
 
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100, 0);
-        $hooks->action(Package::ID, 'login_enqueue_scripts', [self::class, 'enqueueLoginAssets'], 10, 0);
+        $hooks->action(AdminThemePackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAdminAssets'], 100, 0);
+        $hooks->action(AdminThemePackage::ID, 'login_enqueue_scripts', [self::class, 'enqueueLoginAssets'], 10, 0);
 
-        $hooks->action(Package::ID, 'wp_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 10, 0);
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 5, 0);
+        $hooks->action(AdminThemePackage::ID, 'wp_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 10, 0);
+        $hooks->action(AdminThemePackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 5, 0);
 
-        $hooks->action(Package::ID, 'after_setup_theme', [self::class, 'setupEditorStyles'], 10, 0);
+        $hooks->action(AdminThemePackage::ID, 'after_setup_theme', [self::class, 'setupEditorStyles'], 10, 0);
 
-        $hooks->filter(Package::ID, 'admin_footer_text', [self::class, 'leftAdminFooter'], 10, 1);
-        $hooks->filter(Package::ID, 'update_footer', [self::class, 'rightAdminFooter'], 11, 1);
+        $hooks->filter(AdminThemePackage::ID, 'admin_footer_text', [self::class, 'leftAdminFooter'], 10, 1);
+        $hooks->filter(AdminThemePackage::ID, 'update_footer', [self::class, 'rightAdminFooter'], 11, 1);
 
-        $hooks->filter(Package::ID, 'pre_get_avatar_data', [self::class, 'filterDefaultAvatar'], 10, 2);
+        $hooks->filter(AdminThemePackage::ID, 'pre_get_avatar_data', [self::class, 'filterDefaultAvatar'], 10, 2);
 
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
-        $hooks->action(Package::ID, 'wp_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
+        $hooks->action(AdminThemePackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
+        $hooks->action(AdminThemePackage::ID, 'wp_enqueue_scripts', [self::class, 'enqueueMediaModalAssets'], 20, 0);
 
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueZavynStyles'], 30, 1);
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueClassicEditorUiAssets'], 30, 0);
+        $hooks->action(AdminThemePackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueZavynStyles'], 30, 1);
+        $hooks->action(AdminThemePackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueClassicEditorUiAssets'], 30, 0);
 
-        $hooks->filter(Package::ID, 'tiny_mce_before_init', [self::class, 'tinyMceInit'], 10, 1);
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAcfWysiwygCounter'], 35, 0);
+        $hooks->filter(AdminThemePackage::ID, 'tiny_mce_before_init', [self::class, 'tinyMceInit'], 10, 1);
+        $hooks->action(AdminThemePackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAcfWysiwygCounter'], 35, 0);
 
-        $hooks->action(Package::ID, 'admin_menu', [self::class, 'adminMenuCleanup'], 999, 0);
+        $hooks->action(AdminThemePackage::ID, 'admin_menu', [self::class, 'adminMenuCleanup'], 999, 0);
     }
 
     public static function loadTextdomain(): void
@@ -61,9 +62,9 @@ final class Setup
         }
         $loadedLocale = $locale;
 
-        $dir = Package::dir();
+        $dir = AdminThemePackage::dir();
         if ($dir !== '') {
-            I18n::loadMuPluginTextdomain(Package::TD, $dir);
+            I18n::loadMuPluginTextdomain(AdminThemePackage::TD, $dir);
         }
     }
 
@@ -80,10 +81,10 @@ final class Setup
             return $cached;
         }
 
-        $raw = get_option(Package::OPTION, []);
+        $raw = get_option(AdminThemePackage::OPTION, []);
         $raw = is_array($raw) ? $raw : [];
 
-        $cached = self::mergeDefaults(Package::DEFAULTS, $raw);
+        $cached = self::mergeDefaults(AdminThemePackage::DEFAULTS, $raw);
         return $cached;
     }
 
@@ -115,11 +116,10 @@ final class Setup
             return;
         }
 
-        wp_enqueue_style(
+        AdminThemeAssets::enqueueStyle(
             $handle,
-            Assets::url(self::STYLE_BASE),
-            [],
-            null
+            self::STYLE_BASE,
+            []
         );
     }
 
@@ -137,19 +137,17 @@ final class Setup
         $ctx = 'admin';
         self::enqueueBase($ctx);
 
-        wp_enqueue_style(
+        AdminThemeAssets::enqueueStyle(
             'zavyn-admin-theme',
-            Assets::url(self::STYLE_WP_ADMIN),
-            [self::baseHandle($ctx), 'wp-admin'],
-            null
+            self::STYLE_WP_ADMIN,
+            [self::baseHandle($ctx), 'wp-admin']
         );
 
         if (self::hasAcf()) {
-            wp_enqueue_style(
+            AdminThemeAssets::enqueueStyle(
                 'zavyn-admin-acf-theme',
-                Assets::url(self::STYLE_ACF_THEME),
-                ['zavyn-admin-theme'],
-                null
+                self::STYLE_ACF_THEME,
+                ['zavyn-admin-theme']
             );
         }
     }
@@ -159,11 +157,10 @@ final class Setup
         $ctx = 'login';
         self::enqueueBase($ctx);
 
-        wp_enqueue_style(
+        AdminThemeAssets::enqueueStyle(
             'zavyn-admin-login',
-            Assets::url(self::STYLE_WP_LOGIN),
-            [self::baseHandle($ctx)],
-            null
+            self::STYLE_WP_LOGIN,
+            [self::baseHandle($ctx)]
         );
     }
 
@@ -176,11 +173,10 @@ final class Setup
         $ctx = is_admin() ? 'adminbar-admin' : 'adminbar-frontend';
         self::enqueueBase($ctx);
 
-        wp_enqueue_style(
+        AdminThemeAssets::enqueueStyle(
             'zavyn-admin-bar',
-            Assets::url(self::STYLE_WP_ADMIN_BAR),
-            [self::baseHandle($ctx)],
-            null
+            self::STYLE_WP_ADMIN_BAR,
+            [self::baseHandle($ctx)]
         );
     }
 
@@ -193,11 +189,10 @@ final class Setup
         $ctx = 'zavyn-theme';
         self::enqueueBase($ctx);
 
-        wp_enqueue_style(
+        AdminThemeAssets::enqueueStyle(
             'zavyn-wp-theme',
-            Assets::url(self::STYLE_ZAVYN_THEME),
-            [self::baseHandle($ctx), 'wp-admin'],
-            null
+            self::STYLE_ZAVYN_THEME,
+            [self::baseHandle($ctx), 'wp-admin']
         );
     }
 
@@ -206,16 +201,16 @@ final class Setup
         add_theme_support('editor-styles');
 
         add_editor_style([
-            Assets::url(self::STYLE_BASE),
-            Assets::url(self::STYLE_WP_TINYMCE),
+            AdminThemeAssets::url(self::STYLE_BASE),
+            AdminThemeAssets::url(self::STYLE_WP_TINYMCE),
         ]);
     }
 
     public static function tinyMceInit(array $init): array
     {
         $css = [
-            Assets::url(self::STYLE_BASE),
-            Assets::url(self::STYLE_WP_TINYMCE),
+            AdminThemeAssets::url(self::STYLE_BASE),
+            AdminThemeAssets::url(self::STYLE_WP_TINYMCE),
         ];
 
         $toAdd = implode(',', $css);
@@ -238,11 +233,10 @@ final class Setup
         $ctx = is_admin() ? 'modal-admin' : 'modal-frontend';
         self::enqueueBase($ctx);
 
-        wp_enqueue_style(
+        AdminThemeAssets::enqueueStyle(
             'zavyn-wp-modal',
-            Assets::url(self::STYLE_WP_MODAL),
-            ['media-views', self::baseHandle($ctx)],
-            null
+            self::STYLE_WP_MODAL,
+            ['media-views', self::baseHandle($ctx)]
         );
     }
 
@@ -269,11 +263,10 @@ final class Setup
             $deps[] = 'editor-buttons';
         }
 
-        wp_enqueue_style(
+        AdminThemeAssets::enqueueStyle(
             'zavyn-classic-editor-ui',
-            Assets::url(self::STYLE_WP_EDITOR),
-            $deps,
-            null
+            self::STYLE_WP_EDITOR,
+            $deps
         );
     }
 
@@ -295,7 +288,7 @@ final class Setup
     {
         return sprintf(
             '%s &copy; %s',
-            esc_html__('FCG APPS', Package::TD),
+            esc_html__('FCG APPS', AdminThemePackage::TD),
             esc_html(wp_date('Y'))
         );
     }
@@ -303,18 +296,14 @@ final class Setup
     public static function rightAdminFooter(?string $text): string
     {
         return sprintf(
-            esc_html__('Theme version %s', Package::TD),
-            esc_html((string) Package::version())
+            esc_html__('Theme version %s', AdminThemePackage::TD),
+            esc_html((string) AdminThemePackage::version())
         );
     }
 
     public static function enqueueAcfWysiwygCounter(): void
     {
-        if (
-            !is_admin() ||
-            !self::hasAcf() ||
-            !function_exists('get_current_screen')
-        ) {
+        if (!is_admin() || !self::hasAcf() || !function_exists('get_current_screen')) {
             return;
         }
 
@@ -323,11 +312,10 @@ final class Setup
             return;
         }
 
-        wp_enqueue_script(
+        AdminThemeAssets::enqueueScript(
             'zavyn-admin-acf-wysiwyg-counter',
-            Assets::url('assets/dist/js/acf-wysiwyg-counter.js'),
+            'assets/dist/js/acf-wysiwyg-counter.js',
             [],
-            null,
             true
         );
 
@@ -335,8 +323,8 @@ final class Setup
             'zavyn-admin-acf-wysiwyg-counter',
             'window.ZAVYN_ADMIN_THEME = Object.assign({}, window.ZAVYN_ADMIN_THEME || {}, ' . wp_json_encode([
                 'i18n' => [
-                    'word_count' => esc_html__('Word count:', Package::TD),
-                    'characters' => esc_html__('Characters:', Package::TD),
+                    'word_count' => esc_html__('Word count:', AdminThemePackage::TD),
+                    'characters' => esc_html__('Characters:', AdminThemePackage::TD),
                 ],
             ]) . ');',
             'before'

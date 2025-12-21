@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Acf;
 
-use Zavyn\ContentBuilder\Package;
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
 use Zavyn\Core\Support\Hooks;
 
@@ -16,16 +16,16 @@ final class FieldGroups
     public static function register(Hooks $hooks): void
     {
         // ACF JSON paths
-        $hooks->filter(Package::ID, 'acf/settings/load_json', [self::class, 'addJsonLoadPaths'], 10, 1);
-        $hooks->filter(Package::ID, 'acf/settings/save_json', [self::class, 'setJsonSavePath'], 10, 1);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/settings/load_json', [self::class, 'addJsonLoadPaths'], 10, 1);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/settings/save_json', [self::class, 'setJsonSavePath'], 10, 1);
 
         // Group location + rule matching
-        $hooks->filter(Package::ID, 'acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999, 1);
-        $hooks->filter(Package::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999, 1);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
 
         // Filter layouts shown inside the flexible field
         $hooks->filter(
-            Package::ID,
+            ContentBuilderPackage::ID,
             'acf/load_field/name=' . self::FLEX_FIELD_NAME,
             [self::class, 'filterFlexibleLayouts'],
             10,
@@ -224,7 +224,7 @@ final class FieldGroups
 
     private static function jsonDir(): string
     {
-        $dir = Package::pluginDir();
+        $dir = ContentBuilderPackage::dir();
         if ($dir === '') {
             return '';
         }

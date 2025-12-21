@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\I18n;
 
-use Zavyn\ContentBuilder\Package;
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\Core\Support\Hooks;
 
 final class AcfTranslations
@@ -168,10 +168,10 @@ final class AcfTranslations
     public static function register(Hooks $hooks): void
     {
         // Handles top-level fields too
-        $hooks->filter(Package::ID, 'acf/load_field', [self::class, 'translateField'], 20, 1);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field', [self::class, 'translateField'], 20, 1);
 
         // Handles layout labels + nested fields inside layouts
-        $hooks->filter(Package::ID, 'acf/load_field/type=flexible_content', [self::class, 'translateFlexible'], 20, 1);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field/type=flexible_content', [self::class, 'translateFlexible'], 20, 1);
     }
 
     /** @param array<string,mixed> $field @return array<string,mixed> */
@@ -193,7 +193,7 @@ final class AcfTranslations
             if (!is_array($layout)) continue;
 
             if (!empty($layout['key']) && isset(self::MAP[$layout['key']]['label'])) {
-                $field['layouts'][$layoutIndex]['label'] = __(self::MAP[$layout['key']]['label'], Package::TD);
+                $field['layouts'][$layoutIndex]['label'] = __(self::MAP[$layout['key']]['label'], ContentBuilderPackage::TD);
             }
 
             if (!empty($layout['sub_fields']) && is_array($layout['sub_fields'])) {
@@ -216,7 +216,7 @@ final class AcfTranslations
 
             foreach (['label', 'instructions', 'button_label', 'message'] as $prop) {
                 if (isset($t[$prop]) && is_string($t[$prop]) && $t[$prop] !== '') {
-                    $field[$prop] = __($t[$prop], Package::TD);
+                    $field[$prop] = __($t[$prop], ContentBuilderPackage::TD);
                 }
             }
         }

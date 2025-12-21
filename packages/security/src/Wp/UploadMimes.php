@@ -4,8 +4,8 @@ declare(strict_types=1);
 namespace Zavyn\Security\Wp;
 
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
 use Zavyn\Security\Admin\Settings\SecurityOptions;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class UploadMimes
 {
@@ -17,7 +17,7 @@ final class UploadMimes
 
     public static function register(Hooks $hooks): void
     {
-        $hooks->filter(Package::ID, 'upload_mimes', [self::class, 'filterMimes'], PHP_INT_MAX);
+        $hooks->filter(SecurityPackage::ID, 'upload_mimes', [self::class, 'filterMimes'], PHP_INT_MAX);
     }
 
     public static function filterMimes(array $mimes): array

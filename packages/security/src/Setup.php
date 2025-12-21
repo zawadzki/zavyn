@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security;
 
+use Zavyn\Security\Package as SecurityPackage;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
@@ -12,12 +13,12 @@ final class Setup
 {
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'admin_init', [self::class, 'loadTextdomain'], 0, 0);
-        $hooks->action(Package::ID, 'change_locale', [self::class, 'loadTextdomain'], 0, 0);
-        $hooks->action(Package::ID, 'login_init', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(SecurityPackage::ID, 'admin_init', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(SecurityPackage::ID, 'change_locale', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(SecurityPackage::ID, 'login_init', [self::class, 'loadTextdomain'], 0, 0);
 
         // WP passes $hook here
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20, 1);
+        $hooks->action(SecurityPackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20, 1);
     }
 
     public static function loadTextdomain(): void
@@ -30,9 +31,9 @@ final class Setup
         }
         $loadedLocale = $locale;
 
-        $dir = Package::dir();
+        $dir = SecurityPackage::dir();
         if ($dir !== '') {
-            I18n::loadMuPluginTextdomain(Package::TD, $dir);
+            I18n::loadMuPluginTextdomain(SecurityPackage::TD, $dir);
         }
     }
 
@@ -46,7 +47,7 @@ final class Setup
             'zavyn-security-settings',
             Assets::url('assets/dist/js/security-settings.js'),
             [],
-            Package::version(),
+            SecurityPackage::version(),
             true
         );
     }

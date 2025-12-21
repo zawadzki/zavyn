@@ -5,7 +5,7 @@ namespace Zavyn\Security\Admin\Ajax;
 
 use Zavyn\Core\Services\Capabilities;
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class UserSearch
 {
@@ -13,7 +13,7 @@ final class UserSearch
 
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'wp_ajax_' . self::ACTION, [self::class, 'handle'], 10, 0);
+        $hooks->action(SecurityPackage::ID, 'wp_ajax_' . self::ACTION, [self::class, 'handle'], 10, 0);
     }
 
     public static function handle(): void

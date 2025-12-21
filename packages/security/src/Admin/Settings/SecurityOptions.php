@@ -3,17 +3,17 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Admin\Settings;
 
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class SecurityOptions
 {
     /** @return array<string,mixed> */
     public static function all(): array
     {
-        $raw = get_option(Package::OPTION, []);
+        $raw = get_option(SecurityPackage::OPTION, []);
         $raw = is_array($raw) ? $raw : [];
 
-        return self::mergeDefaults(Package::DEFAULTS, $raw);
+        return self::mergeDefaults(SecurityPackage::DEFAULTS, $raw);
     }
 
     public static function value(string $key, mixed $fallback = null): mixed

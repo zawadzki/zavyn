@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme;
 
+use Zavyn\AdminTheme\Package as AdminThemePackage;
 use Zavyn\AdminTheme\Admin\Settings\AdminThemeProvider;
 use Zavyn\AdminTheme\Support\AccentCssVars;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
@@ -19,7 +20,7 @@ final class AdminThemeModule implements ZavynModule
         $hooks  = new Hooks($kernel);
 
         // Expose feature defaults to Core
-        $hooks->filter(Package::ID, 'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
+        $hooks->filter(AdminThemePackage::ID, 'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
 
         add_action('zavyn/settings/register_providers', static function (ProvidersRegistry $r): void {
             $r->addProvider(AdminThemeProvider::class);

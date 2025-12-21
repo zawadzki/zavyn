@@ -3,25 +3,24 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
-use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
+use Zavyn\ContentBuilder\Support\Assets as ContentBuilderAssets;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
-use Zavyn\ContentBuilder\Support\Assets;
 
 final class Setup
 {
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'init', [self::class, 'loadTextdomain'], 1, 0);
-
-        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueEditorAssets'], 20, 1);
+        $hooks->action(ContentBuilderPackage::ID, 'init', [self::class, 'loadTextdomain'], 1, 0);
+        $hooks->action(ContentBuilderPackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueEditorAssets'], 20, 1);
     }
 
     public static function loadTextdomain(): void
     {
-        $file = Package::pluginFile();
+        $file = ContentBuilderPackage::file();
         if ($file !== '') {
-            I18n::loadPluginTextdomain(Package::TD, $file);
+            I18n::loadPluginTextdomain(ContentBuilderPackage::TD, $file);
         }
     }
 
@@ -36,9 +35,9 @@ final class Setup
         }
 
         $postType = self::currentEditorPostType();
-        $fields = $postType ? ContentBuilderOptions::enabledFieldsForPostType($postType) : [];
+        $fields   = $postType ? self::enabledFieldsForPostType($postType) : [];
 
-        Assets::enqueueScript(
+        ContentBuilderAssets::enqueueScript(
             'zavyn-content-builder-cb-editor',
             'assets/dist/js/content-builder-editor.js',
             ['jquery']
@@ -72,8 +71,7 @@ final class Setup
     }
 
     /**
-     * Read enabled field toggles for a post type from the option,
-     * without depending on ContentBuilderSettingsFields.
+     * Read enabled field toggles for a post type from the option.
      *
      * @return array<string,int>
      */
@@ -81,7 +79,7 @@ final class Setup
     {
         $postType = sanitize_key($postType);
 
-        $opt = get_option(Package::OPTION, []);
+        $opt = get_option(ContentBuilderPackage::OPTION, []);
         $opt = is_array($opt) ? $opt : [];
 
         $map = $opt['cb_fields_by_post_type'] ?? [];
@@ -90,7 +88,6 @@ final class Setup
         $fields = $map[$postType] ?? [];
         $fields = is_array($fields) ? $fields : [];
 
-        // Keep stable keys for JS
         return [
             'content__lead' => !empty($fields['content__lead']) ? 1 : 0,
         ];

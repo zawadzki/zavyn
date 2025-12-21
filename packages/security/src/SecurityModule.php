@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security;
 
+use Zavyn\Security\Package as SecurityPackage;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
 use Zavyn\Core\Contracts\ZavynModule;
 use Zavyn\Core\Kernel;
@@ -20,7 +21,7 @@ final class SecurityModule implements ZavynModule
         $kernel = Kernel::instance();
         $hooks  = new Hooks($kernel);
 
-        $hooks->filter(Package::ID, 'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
+        $hooks->filter(SecurityPackage::ID, 'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
 
         add_action('zavyn/settings/register_providers', static function (ProvidersRegistry $r): void {
             $r->addProvider(SecurityProvider::class);

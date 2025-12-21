@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Shortcode;
 
-use Zavyn\ContentBuilder\Package;
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Admin\Views;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
 use Zavyn\Core\Support\Hooks;
@@ -12,7 +12,7 @@ final class ContentBuilderShortcode
 {
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'init', [self::class, 'registerShortcode'], 10, 0);
+        $hooks->action(ContentBuilderPackage::ID, 'init', [self::class, 'registerShortcode'], 10, 0);
     }
 
     public static function registerShortcode(): void
@@ -38,7 +38,7 @@ final class ContentBuilderShortcode
         $modified = (string) get_post_modified_time('U', true, $id);
         $attsHash = md5(wp_json_encode($atts) ?: '');
 
-        $settings = get_option(Package::OPTION, []);
+        $settings = get_option(ContentBuilderPackage::OPTION, []);
         $settingsSlim = is_array($settings)
             ? [
                 'pts'    => $settings['cb_enabled_post_types'] ?? null,

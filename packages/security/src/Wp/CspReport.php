@@ -5,14 +5,14 @@ namespace Zavyn\Security\Wp;
 
 use WP_REST_Request;
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class CspReport
 {
     public static function register(Hooks $hooks): void
     {
         // rest_api_init passes no args
-        $hooks->action(Package::ID, 'rest_api_init', [self::class, 'routes'], 10, 0);
+        $hooks->action(SecurityPackage::ID, 'rest_api_init', [self::class, 'routes'], 10, 0);
     }
 
     public static function routes(): void

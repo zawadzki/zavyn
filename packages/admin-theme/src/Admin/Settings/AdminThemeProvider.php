@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\AdminTheme\Admin\Settings;
 
 use Zavyn\AdminTheme\Package as AdminThemePackage;
+use Zavyn\AdminTheme\Support\Assets as AdminThemeAssets;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Admin\Settings\Contracts\SettingsProvider;
 use Zavyn\Core\Admin\Settings\Schema\DTO\Field;
@@ -71,7 +72,6 @@ final class AdminThemeProvider implements SettingsProvider
                 priority: 10
             ),
 
-            // Hidden accent_filter
             new Field(
                 id: 'accent_filter',
                 sectionId: AdminThemePackage::SECTION_ID,
@@ -166,22 +166,18 @@ final class AdminThemeProvider implements SettingsProvider
         wp_enqueue_style('wp-color-picker');
         wp_enqueue_script('wp-color-picker');
 
-        wp_enqueue_script(
+        AdminThemeAssets::enqueueScript(
             'zavyn-admin-theme-accent-settings',
-            AdminThemePackage::url() . '/assets/dist/js/accent-settings.js',
-            ['wp-color-picker', 'jquery'],
-            AdminThemePackage::version(),
-            true
+            'assets/dist/js/accent-settings.js',
+            ['wp-color-picker', 'jquery']
         );
 
-        // Media picker
         wp_enqueue_media();
-        wp_enqueue_script(
+
+        AdminThemeAssets::enqueueScript(
             'zavyn-admin-theme-media-settings',
-            AdminThemePackage::url() . '/assets/dist/js/media-settings.js',
-            ['jquery', 'media-editor'],
-            AdminThemePackage::version(),
-            true
+            'assets/dist/js/media-settings.js',
+            ['jquery', 'media-editor']
         );
     }
 }

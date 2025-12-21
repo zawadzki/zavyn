@@ -5,17 +5,14 @@ namespace Zavyn\ContentBuilder;
 
 final class Package
 {
-    public const KEY        = 'content-builder';
-    public const ID         = 'content-builder';
-    public const TD         = 'zavyn-content-builder';
-    public const VERSION    = '0.1.0';
-
-    public const OPTION     = 'zavyn_content_builder';
-    public const GROUP_SLUG = 'zavyn_content_builder';
-    public const PAGE_SLUG  = 'zavyn';
-    public const SECTION_ID = 'zavyn_content_builder';
-
-    public const PLUGIN_BASENAME = 'zavyn-content-builder/zavyn-content-builder.php';
+    public const KEY              = 'content-builder';
+    public const ID               = 'content-builder';
+    public const TD               = 'zavyn-content-builder';
+    public const OPTION           = 'zavyn_content_builder';
+    public const GROUP_SLUG       = 'zavyn_content_builder';
+    public const PAGE_SLUG        = 'zavyn';
+    public const SECTION_ID       = 'zavyn_content_builder';
+    private const FALLBACK_VERSION = '0.1.0';
 
     public const DEFAULTS = [
         'cb_enabled_post_types'   => [],
@@ -23,21 +20,39 @@ final class Package
         'cb_fields_by_post_type'  => [],
     ];
 
-    public static function pluginFile(): string
+    public static function dir(): string
     {
-        $file = WP_PLUGIN_DIR . '/' . self::PLUGIN_BASENAME;
-        return is_file($file) ? $file : '';
+        if (defined('ZAVYN_CONTENT_BUILDER_DIR')) {
+            return (string) ZAVYN_CONTENT_BUILDER_DIR;
+        }
+
+        return dirname(__DIR__);
     }
 
-    public static function pluginDir(): string
+    public static function url(): string
     {
-        $file = self::pluginFile();
-        return $file !== '' ? dirname($file) : '';
+        if (defined('ZAVYN_CONTENT_BUILDER_URL')) {
+            return rtrim((string) ZAVYN_CONTENT_BUILDER_URL, '/');
+        }
+
+        return '';
     }
 
-    public static function pluginUrl(): string
+    public static function file(): string
     {
-        $file = self::pluginFile();
-        return $file !== '' ? rtrim(plugin_dir_url($file), '/') : '';
+        if (defined('ZAVYN_CONTENT_BUILDER_FILE')) {
+            return (string) ZAVYN_CONTENT_BUILDER_FILE;
+        }
+
+        return '';
+    }
+
+    public static function version(): string
+    {
+        if (defined('ZAVYN_CONTENT_BUILDER_VERSION')) {
+            return (string) ZAVYN_CONTENT_BUILDER_VERSION;
+        }
+
+        return self::FALLBACK_VERSION;
     }
 }

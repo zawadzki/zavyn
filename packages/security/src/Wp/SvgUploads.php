@@ -4,18 +4,18 @@ declare(strict_types=1);
 namespace Zavyn\Security\Wp;
 
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
 use Zavyn\Security\Admin\Settings\SecurityOptions;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class SvgUploads
 {
     public static function register(Hooks $hooks): void
     {
         // Ensure WP accepts SVG ext/type for allowed users
-        $hooks->filter(Package::ID, 'wp_check_filetype_and_ext', [self::class, 'filetypeAndExt'], 10, 5);
+        $hooks->filter(SecurityPackage::ID, 'wp_check_filetype_and_ext', [self::class, 'filetypeAndExt'], 10, 5);
 
         // Basic sanitization on upload
-        $hooks->filter(Package::ID, 'wp_handle_upload_prefilter', [self::class, 'sanitizeUpload'], 10, 1);
+        $hooks->filter(SecurityPackage::ID, 'wp_handle_upload_prefilter', [self::class, 'sanitizeUpload'], 10, 1);
     }
 
     /**

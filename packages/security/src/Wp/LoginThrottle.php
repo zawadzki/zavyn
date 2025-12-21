@@ -5,7 +5,7 @@ namespace Zavyn\Security\Wp;
 
 use WP_Error;
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class LoginThrottle
 {
@@ -18,11 +18,11 @@ final class LoginThrottle
     public static function register(Hooks $hooks): void
     {
         // Run early to short-circuit expensive auth work when locked
-        $hooks->filter(Package::ID, 'authenticate', [self::class, 'maybeBlock'], 1, 3);
+        $hooks->filter(SecurityPackage::ID, 'authenticate', [self::class, 'maybeBlock'], 1, 3);
 
         // WP core events
-        $hooks->action(Package::ID, 'wp_login_failed', [self::class, 'onLoginFailed'], 10, 1);
-        $hooks->action(Package::ID, 'wp_login', [self::class, 'onLoginSuccess'], 10, 2);
+        $hooks->action(SecurityPackage::ID, 'wp_login_failed', [self::class, 'onLoginFailed'], 10, 1);
+        $hooks->action(SecurityPackage::ID, 'wp_login', [self::class, 'onLoginSuccess'], 10, 2);
     }
 
     public static function maybeBlock(mixed $user, string $username, string $password)
@@ -43,7 +43,7 @@ final class LoginThrottle
                 'zavyn_login_throttled',
                 /* translators: %d: number of minutes the user must wait before next login attempt */
                 sprintf(
-                    __('Too many login attempts. Try again in %d minute(s).', Package::TD),
+                    __('Too many login attempts. Try again in %d minute(s).', SecurityPackage::TD),
                     max(1, $mins)
                 )
             );

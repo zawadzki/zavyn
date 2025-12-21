@@ -6,7 +6,7 @@ namespace Zavyn\Security\Wp;
 use WP_Error;
 use WP_REST_Request;
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class UserEnumeration
 {
@@ -14,7 +14,7 @@ final class UserEnumeration
     {
         // Stop canonical redirects that reveal author usernames (/?author=1 -> /author/admin/)
         $hooks->filter(
-            Package::ID,
+            SecurityPackage::ID,
             'redirect_canonical',
             [self::class, 'blockAuthorQueryRedirect'],
             10,
@@ -23,7 +23,7 @@ final class UserEnumeration
 
         // Make author archives 404 for non-logged-in visitors
         $hooks->action(
-            Package::ID,
+            SecurityPackage::ID,
             'template_redirect',
             [self::class, 'maybeBlockAuthorArchive'],
             1,
@@ -32,7 +32,7 @@ final class UserEnumeration
 
         // Block REST users endpoints for non-auth users
         $hooks->filter(
-            Package::ID,
+            SecurityPackage::ID,
             'rest_pre_dispatch',
             [self::class, 'blockUsersRoutes'],
             10,
@@ -91,7 +91,7 @@ final class UserEnumeration
         if (str_starts_with($route, '/wp/v2/users')) {
             return new WP_Error(
                 'rest_forbidden',
-                __('REST users endpoint is disabled.', Package::TD),
+                __('REST users endpoint is disabled.', SecurityPackage::TD),
                 ['status' => 403]
             );
         }

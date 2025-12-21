@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace Zavyn\Security\Wp;
 
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class Headers
 {
     public static function register(Hooks $hooks): void
     {
         // send_headers passes no args
-        $hooks->action(Package::ID, 'send_headers', [self::class, 'send'], 10, 0);
+        $hooks->action(SecurityPackage::ID, 'send_headers', [self::class, 'send'], 10, 0);
     }
 
     public static function send(): void

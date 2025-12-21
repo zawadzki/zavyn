@@ -5,14 +5,14 @@ namespace Zavyn\Security;
 
 final class Package
 {
-    public const KEY = 'security';
-    public const ID  = 'security';
-    public const TD  = 'zavyn-security';
+    public const KEY               = 'security';
+    public const ID                = 'security';
+    public const TD                = 'zavyn-security';
+    public const OPTION            = 'zavyn_security';
+    public const GROUP_SLUG        = 'zavyn_security';
+    public const PAGE_SLUG         = 'zavyn';
+    public const SECTION_ID        = 'zavyn_security_section';
     private const FALLBACK_VERSION = '0.1.1';
-    public const OPTION     = 'zavyn_security';
-    public const GROUP_SLUG = 'zavyn_security';
-    public const PAGE_SLUG  = 'zavyn';
-    public const SECTION_ID = 'zavyn_security_section';
 
     public const DEFAULTS = [
         'svg_uploads'            => 0,

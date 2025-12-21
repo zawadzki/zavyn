@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Admin;
 
-use Zavyn\ContentBuilder\Package;
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 
 final class Views
 {
@@ -28,7 +28,7 @@ final class Views
         $parent = trailingslashit((string) get_template_directory()) . $themeRel;
         if (is_readable($parent)) return $parent;
 
-        $pluginDir = Package::pluginDir();
+        $pluginDir = ContentBuilderPackage::dir();
         if ($pluginDir !== '') {
             $plugin = trailingslashit($pluginDir) . 'views/' . $relative;
             if (is_readable($plugin)) return $plugin;

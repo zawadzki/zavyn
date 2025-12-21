@@ -5,15 +5,14 @@ namespace Zavyn\AdminTheme;
 
 final class Package
 {
-    public const KEY        = 'admin-theme';
-    public const ID         = 'admin-theme';
-    public const TD         = 'zavyn-admin-theme';
+    public const KEY               = 'admin-theme';
+    public const ID                = 'admin-theme';
+    public const TD                = 'zavyn-admin-theme';
+    public const OPTION            = 'zavyn_admin_theme';
+    public const GROUP_SLUG        = 'zavyn_admin_theme';
+    public const PAGE_SLUG         = 'zavyn';
+    public const SECTION_ID        = 'zavyn_admin_theme_section';
     private const FALLBACK_VERSION = '0.1.2';
-
-    public const OPTION     = 'zavyn_admin_theme';
-    public const GROUP_SLUG = 'zavyn_admin_theme';
-    public const PAGE_SLUG  = 'zavyn';
-    public const SECTION_ID = 'zavyn_admin_theme_section';
 
     public const DEFAULTS = [
         'accent'              => '#9999d7',

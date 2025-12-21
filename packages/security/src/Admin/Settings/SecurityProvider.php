@@ -3,12 +3,13 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Admin\Settings;
 
+use Zavyn\Security\Package as SecurityPackage;
+
 use Zavyn\Core\Admin\Settings\Contracts\SettingsProvider;
 use Zavyn\Core\Admin\Settings\Schema\DTO\Field;
 use Zavyn\Core\Admin\Settings\Schema\DTO\Section;
 use Zavyn\Core\Admin\Settings\Schema\DTO\SettingsMeta;
 use Zavyn\Core\Admin\Settings\Schema\DTO\Tab;
-use Zavyn\Security\Package as SecurityPackage;
 
 final class SecurityProvider implements SettingsProvider
 {

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Install;
 
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class Defaults
 {
@@ -15,7 +15,7 @@ final class Defaults
 
     public static function ensureDefaults(): void
     {
-        self::ensureOption(Package::OPTION, Package::DEFAULTS);
+        self::ensureOption(SecurityPackage::OPTION, SecurityPackage::DEFAULTS);
     }
 
     public static function ensureDefaultsForNewBlog(int $blog_id): void

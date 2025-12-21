@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderProvider;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
@@ -89,7 +90,7 @@ final class ContentBuilderModule implements ZavynModule
         echo '<div class="notice notice-warning"><p>';
         echo esc_html__(
             'Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields.',
-            Package::TD
+            ContentBuilderPackage::TD
         );
         echo '</p></div>';
     }

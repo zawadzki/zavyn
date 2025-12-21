@@ -35,10 +35,13 @@ final class PackageBootstrap
         // Prefer deriving URL from actual file path under WP_CONTENT_DIR
         $url = self::dirUrlFromFile($file);
 
-        // Fallback: legacy slug-based URL (kept for safety)
+        // Fallback
         if ($url === '') {
-            $base = $isMu ? 'mu-plugins' : 'plugins';
-            $url  = content_url($base . '/' . trim($slug, '/') . '/');
+            if ($isMu) {
+                $url = content_url('mu-plugins/' . trim($slug, '/') . '/');
+            } else {
+                $url = plugin_dir_url($file);
+            }
         }
 
         self::def($prefix . '_URL', $url);

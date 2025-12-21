@@ -6,14 +6,14 @@ namespace Zavyn\Security\Wp;
 use WP_Error;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Package;
+use Zavyn\Security\Package as SecurityPackage;
 
 final class AuthPolicy
 {
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID, 'init', [self::class, 'maybeDisableEmailAuth'], 20, 0);
-        $hooks->filter(Package::ID, 'authenticate', [self::class, 'maybeBlockEmailLogin'], 20, 3);
+        $hooks->action(SecurityPackage::ID, 'init', [self::class, 'maybeDisableEmailAuth'], 20, 0);
+        $hooks->filter(SecurityPackage::ID, 'authenticate', [self::class, 'maybeBlockEmailLogin'], 20, 3);
     }
 
     public static function maybeDisableEmailAuth(): void
@@ -34,7 +34,7 @@ final class AuthPolicy
         if ($username !== '' && filter_var($username, FILTER_VALIDATE_EMAIL)) {
             return new WP_Error(
                 'email_login_disabled',
-                __('Logging in with email is disabled.', Package::TD)
+                __('Logging in with email is disabled.', SecurityPackage::TD)
             );
         }
 
