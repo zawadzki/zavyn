@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace Zavyn\ContentBuilder\Admin\Settings;
 
 use Zavyn\ContentBuilder\Acf\FieldGroups;
-use Zavyn\ContentBuilder\Package;
+use Zavyn\ContentBuilder\I18n\AcfTranslations;
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 
 final class ContentBuilderOptions
 {
@@ -15,7 +16,7 @@ final class ContentBuilderOptions
     /** @return array<string,mixed> */
     public static function all(): array
     {
-        $opt = get_option(Package::OPTION, []);
+        $opt = get_option(ContentBuilderPackage::OPTION, []);
         return is_array($opt) ? $opt : [];
     }
 
@@ -92,7 +93,7 @@ final class ContentBuilderOptions
         $enabled = is_array($enabled) ? $enabled : [];
         $enabled = array_values(array_filter($enabled, 'is_string'));
 
-        // Validate against current JSON choices
+        // Validate against current JSON choices (keys are layout names)
         $choices = FieldGroups::getLayoutChoicesFromJson();
         if ($choices !== []) {
             $enabled = array_values(array_filter(
@@ -102,16 +103,6 @@ final class ContentBuilderOptions
         }
 
         return $enabled;
-    }
-
-    /**
-     * BC alias (old name used in FieldGroups in your snippet).
-     *
-     * @return ?list<string>
-     */
-    public static function getLayoutsSelectionForPostType(string $postType): ?array
-    {
-        return self::layoutsSelectionForPostType($postType);
     }
 
     /** @return list<string> */
@@ -131,7 +122,7 @@ final class ContentBuilderOptions
         // allow “empty submit” so sanitize sees the key
         printf(
             '<input type="hidden" name="%s[cb_enabled_post_types][]" value="" />',
-            esc_attr(Package::OPTION)
+            esc_attr(ContentBuilderPackage::OPTION)
         );
 
         echo '<div class="z-cb-enabled-layouts__list">';
@@ -149,7 +140,7 @@ final class ContentBuilderOptions
                 </div>',
                 esc_html((string) $obj->labels->singular_name),
                 esc_html($pt),
-                esc_attr(Package::OPTION),
+                esc_attr(ContentBuilderPackage::OPTION),
                 esc_attr($id),
                 esc_attr($pt),
                 $checked,
@@ -165,13 +156,16 @@ final class ContentBuilderOptions
     {
         $enabledPts = self::enabledPostTypes();
         if ($enabledPts === []) {
-            echo '<p class="z-notice z-warn description">' . esc_html__('Enable at least one post type above.', Package::TD) . '</p>';
+            echo '<p class="z-notice z-warn description">' . esc_html__('Enable at least one post type above.', ContentBuilderPackage::TD) . '</p>';
             return;
         }
 
+        /**
+         * @var array<string,array{key:string,label:string}> $choices
+         */
         $choices = FieldGroups::getLayoutChoicesFromJson();
         if ($choices === []) {
-            echo '<p class="z-notice z-error description">' . esc_html__('No layouts found in ACF JSON.', Package::TD) . '</p>';
+            echo '<p class="z-notice z-error description">' . esc_html__('No layouts found in ACF JSON.', ContentBuilderPackage::TD) . '</p>';
             return;
         }
 
@@ -195,7 +189,7 @@ final class ContentBuilderOptions
                 // allow unchecked submit
                 printf(
                     '<input type="hidden" name="%s[cb_fields_by_post_type][%s][%s]" value="0" />',
-                    esc_attr(Package::OPTION),
+                    esc_attr(ContentBuilderPackage::OPTION),
                     esc_attr($pt),
                     esc_attr($fieldKey)
                 );
@@ -203,14 +197,18 @@ final class ContentBuilderOptions
                 $checked = !empty($fieldsEnabled[$fieldKey]) ? 'checked' : '';
                 $id      = 'cb_' . $pt . '_' . $fieldKey;
 
+                $fieldLabel = $fieldKey === 'content__lead'
+                    ? esc_html__('Content Lead', ContentBuilderPackage::TD)
+                    : $fieldKey;
+
                 printf(
                     '<div class="z-checkbox__item">
-                    <span>%s</span>
-                    <input type="checkbox" name="%s[cb_fields_by_post_type][%s][%s]" id="%s" value="1" %s />
-                    <label for="%s"></label>
-                </div>',
-                    esc_html($fieldKey === 'content__lead' ? __('Content Lead', Package::TD) : $fieldKey),
-                    esc_attr(Package::OPTION),
+                        <span>%s</span>
+                        <input type="checkbox" name="%s[cb_fields_by_post_type][%s][%s]" id="%s" value="1" %s />
+                        <label for="%s"></label>
+                    </div>',
+                    esc_html($fieldLabel),
+                    esc_attr(ContentBuilderPackage::OPTION),
                     esc_attr($pt),
                     esc_attr($fieldKey),
                     esc_attr($id),
@@ -222,25 +220,32 @@ final class ContentBuilderOptions
             // Allow “no layout selected” submit
             printf(
                 '<input type="hidden" name="%s[cb_layouts_by_post_type][%s]" value="" />',
-                esc_attr(Package::OPTION),
+                esc_attr(ContentBuilderPackage::OPTION),
                 esc_attr($pt)
             );
 
             echo '<div class="z-cb-enabled-layouts__list">';
 
-            foreach ($choices as $name => $layoutLabel) {
-                $name    = (string) $name;
+            foreach ($choices as $name => $data) {
+                $name = (string) $name;
+
+                $layoutKey  = (string) ($data['key'] ?? '');
+                $labelRaw   = (string) ($data['label'] ?? $name);
+                $labelFinal = $layoutKey !== ''
+                    ? AcfTranslations::labelFor($layoutKey, $labelRaw)
+                    : __($labelRaw, ContentBuilderPackage::TD);
+
                 $checked = in_array($name, $layoutsEnabled, true) ? 'checked' : '';
                 $id      = 'cb_' . $pt . '_layout_' . $name;
 
                 printf(
                     '<div class="z-checkbox__item">
-                    <span>%s</span>
-                    <input type="checkbox" name="%s[cb_layouts_by_post_type][%s][]" id="%s" value="%s" %s />
-                    <label for="%s"></label>
-                </div>',
-                    esc_html((string) $layoutLabel),
-                    esc_attr(Package::OPTION),
+                        <span>%s</span>
+                        <input type="checkbox" name="%s[cb_layouts_by_post_type][%s][]" id="%s" value="%s" %s />
+                        <label for="%s"></label>
+                    </div>',
+                    esc_html($labelFinal),
+                    esc_attr(ContentBuilderPackage::OPTION),
                     esc_attr($pt),
                     esc_attr($id),
                     esc_attr($name),

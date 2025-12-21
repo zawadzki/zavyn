@@ -12,15 +12,24 @@ final class Setup
 {
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(ContentBuilderPackage::ID, 'init', [self::class, 'loadTextdomain'], 1, 0);
+        $hooks->action(ContentBuilderPackage::ID, 'plugins_loaded', [self::class, 'loadTextdomain'], 20, 0);
+        $hooks->action(ContentBuilderPackage::ID, 'change_locale', [self::class, 'loadTextdomain'], 20, 0);
         $hooks->action(ContentBuilderPackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueEditorAssets'], 20, 1);
     }
 
     public static function loadTextdomain(): void
     {
-        $file = ContentBuilderPackage::file();
-        if ($file !== '') {
-            I18n::loadPluginTextdomain(ContentBuilderPackage::TD, $file);
+        static $loadedLocale = null;
+
+        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+        if ($loadedLocale === $locale) {
+            return;
+        }
+        $loadedLocale = $locale;
+
+        $dir = ContentBuilderPackage::dir();
+        if ($dir !== '') {
+            I18n::loadPackageTextdomain(ContentBuilderPackage::TD, $dir);
         }
     }
 

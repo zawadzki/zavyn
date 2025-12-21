@@ -64,7 +64,7 @@ final class FieldGroups
         $field['layouts'] = array_values(array_filter(
             $layouts,
             static fn($layout): bool =>
-                is_array($layout) && in_array((string)($layout['name'] ?? ''), $selection, true)
+                is_array($layout) && in_array((string) ($layout['name'] ?? ''), $selection, true)
         ));
 
         return $field;
@@ -122,7 +122,9 @@ final class FieldGroups
     }
 
     /**
-     * @return array<string,string> [layout_name => label]
+     * Returns layout choices from ACF JSON for the Content Builder flexible field
+     *
+     * @return array<string,array{key:string,label:string}> [layout_name => ['key' => layout_key, 'label' => label]]
      */
     public static function getLayoutChoicesFromJson(): array
     {
@@ -162,18 +164,30 @@ final class FieldGroups
         }
 
         $choices = [];
+
         foreach (($flex['layouts'] ?? []) as $layout) {
             if (!is_array($layout)) {
                 continue;
             }
+
             $name  = $layout['name'] ?? null;
             $label = $layout['label'] ?? null;
+            $key   = $layout['key'] ?? null;
 
-            if (!is_string($name) || $name === '' || !is_string($label) || $label === '') {
+            if (!is_string($name) || $name === '') {
                 continue;
             }
 
-            $choices[$name] = $label;
+            // label is optional fallback to name
+            $label = is_string($label) && $label !== '' ? $label : $name;
+
+            // key may be missing in some exports; keep as empty string
+            $key = is_string($key) ? $key : '';
+
+            $choices[$name] = [
+                'key'   => $key,
+                'label' => $label,
+            ];
         }
 
         return $cache = $choices;

@@ -45,4 +45,23 @@ final class I18n
             load_muplugin_textdomain($domain, $rel . '/languages');
         }
     }
+
+    public static function loadPackageTextdomain(string $domain, string $packageDir): void
+    {
+        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+
+        // Prefer languages shipped with the package dir
+        $mofile = trailingslashit($packageDir) . 'languages/' . $domain . '-' . $locale . '.mo';
+        if (is_readable($mofile)) {
+            load_textdomain($domain, $mofile);
+            return;
+        }
+
+        // Fallback: wp-content/languages/plugins
+        $global = trailingslashit(WP_LANG_DIR) . 'plugins/' . $domain . '-' . $locale . '.mo';
+        if (is_readable($global)) {
+            load_textdomain($domain, $global);
+            return;
+        }
+    }
 }

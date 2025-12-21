@@ -207,6 +207,14 @@ final class AcfTranslations
         return $field;
     }
 
+    public static function labelFor(string $acfKey, string $fallback): string
+    {
+        if ($acfKey !== '' && isset(self::MAP[$acfKey]['label'])) {
+            return __(self::MAP[$acfKey]['label'], ContentBuilderPackage::TD);
+        }
+        return __($fallback, ContentBuilderPackage::TD);
+    }
+
     /** @param array<string,mixed> $field @return array<string,mixed> */
     private static function applyMapRecursive(array $field): array
     {
