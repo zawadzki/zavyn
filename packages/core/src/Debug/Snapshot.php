@@ -56,6 +56,8 @@ final class Snapshot
 
         $behavior = self::computeBehavior($flags, $options, $behaviorMap);
 
+        $modules = apply_filters('zavyn/debug/modules', []);
+
         return [
             'environment' => $environment,
 
@@ -66,6 +68,7 @@ final class Snapshot
             'options'     => $options,
             'behavior'    => $behavior,
             'assets'      => $assets,
+            'modules'     => is_array($modules) ? $modules : [],
         ];
     }
 

@@ -2,10 +2,9 @@
 declare(strict_types=1);
 
 use Zavyn\ContentBuilder\Admin\Views;
+use Zavyn\ContentBuilder\Render\Normalizer;
 
-if (!defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
 /** @var array $content_builder */
 /** @var int|string $post_id */
@@ -13,29 +12,36 @@ if (empty($content_builder) || !is_array($content_builder)) {
     return;
 }
 
-foreach ($content_builder as $block) {
-    if (!is_array($block) || empty($block['acf_fc_layout'])) {
+$postId = isset($post_id) ? (int) $post_id : 0;
+
+foreach ($content_builder as $i => $raw) {
+    if (!is_array($raw) || empty($raw['acf_fc_layout'])) {
         continue;
     }
 
-    $layout = sanitize_file_name((string) $block['acf_fc_layout']);
+    $layout = sanitize_key((string) $raw['acf_fc_layout']);
+    if ($layout === '') {
+        continue;
+    }
 
-    $view = 'blocks/content-builder/' . $layout . '.php';
+    $relative = 'blocks/content-builder/' . $layout . '.php';
+    $file = Views::locate($relative);
 
-    if (!Views::locate($view)) {
+    if ($file === '') {
         if (defined('WP_DEBUG') && WP_DEBUG) {
-            echo '<!-- Zavyn Content Builder: missing view ' . esc_html($view) . ' -->';
+            echo '<!-- Zavyn Content Builder: missing view ' . esc_html($relative) . ' -->';
         }
         continue;
     }
 
-    // Render each block layout: views/blocks/content-builder/{layout}.php
-    Views::render(
-        'blocks/content-builder/' . $layout . '.php',
-        [
-            'block'  => $block,
-            'layout' => $layout,
-            'post_id' => isset($post_id) ? (int) $post_id : 0,
-        ]
-    );
+    $block = Normalizer::normalizeBlock($raw, (int) $i);
+    if (!$block) {
+        continue;
+    }
+
+    Views::renderFile($file, [
+        'block'   => $block,
+        'layout'  => $layout,
+        'post_id' => $postId,
+    ]);
 }

@@ -1,7 +1,5 @@
 <?php
-if (! defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 ?>
 <div class="l-article__separator">
     <hr>

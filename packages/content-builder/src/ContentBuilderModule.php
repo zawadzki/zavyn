@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder;
 
+use Zavyn\ContentBuilder\Debug\ContentBuilderDebug;
 use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderProvider;
@@ -35,9 +36,6 @@ final class ContentBuilderModule implements ZavynModule
             $r->addProvider(ContentBuilderProvider::class);
         }, 10);
 
-        // Always register ACF JSON + location/layout filters (even when disabled)
-        FieldGroups::register($hooks);
-
         // Gate the module by feature flag
         if (!Features::enabled('content_builder_enabled', true)) {
             return;
@@ -49,11 +47,36 @@ final class ContentBuilderModule implements ZavynModule
             return;
         }
 
+        // Now it's safe to touch ACF/SCF hooks
+        FieldGroups::register($hooks);
+
         // Module wiring
         Setup::register($hooks);
         NewsPostType::register($hooks);
         ContentBuilderShortcode::register($hooks);
         AcfTranslations::register($hooks);
+
+        add_filter('zavyn/debug/modules', static function (array $modules): array {
+            if (!is_admin()) return $modules;
+
+            $isDebugPage = isset($_GET['page']) && $_GET['page'] === 'zavyn-debug';
+            $hasPost     = isset($_GET['post']) && (int) $_GET['post'] > 0;
+            if (!$isDebugPage && !$hasPost) return $modules;
+
+            $view = isset($_GET['cb_view']) ? (string) $_GET['cb_view'] : 'normalized';
+            $includeRaw = ($view === 'raw' || $view === 'both');
+
+            $modules['content-builder'] = [
+                'title'   => 'Content Builder',
+                'summary' => 'Blocks inspector (raw + normalized)',
+                'data'    => ContentBuilderDebug::collect($includeRaw),
+                'meta'    => [
+                    'cb_view' => $view,
+                ],
+            ];
+
+            return $modules;
+        }, 20);
     }
 
     public static function boot(): void

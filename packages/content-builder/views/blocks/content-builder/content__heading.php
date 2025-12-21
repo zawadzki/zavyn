@@ -1,17 +1,15 @@
 <?php
-if (! defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
 /** @var array $block */
-$headline = $block['content__heading'] ?? '';
-$size = $block['content__heading__size'] ?? 'h2';
+$data = $block['data'] ?? [];
 
-$allowed = ['h2', 'h3', 'h4', 'h5'];
-$tag     = in_array($size, $allowed, true) ? $size : 'h2';
+$headline = isset($data['text']) ? (string) $data['text'] : '';
+$tag      = isset($data['tag']) ? (string) $data['tag'] : 'h2';
+$id       = isset($data['id']) ? (string) $data['id'] : '';
 
-if ($headline) { ?>
-    <<?= esc_html($tag); ?> id="<?= esc_attr(sanitize_title($headline)); ?>">
-        <?= esc_html($headline); ?>
-    </<?= esc_html($tag); ?>>
-<?php } ?>
+if ($headline === '') return;
+?>
+<<?= esc_html($tag); ?> id="<?= esc_attr($id); ?>">
+<?= esc_html($headline); ?>
+</<?= esc_html($tag); ?>>

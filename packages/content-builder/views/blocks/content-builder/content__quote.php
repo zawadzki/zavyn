@@ -1,17 +1,16 @@
 <?php
-if (! defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
 /** @var array $block */
-$content = $block['content__quote__text'] ?? '';
-$sign = $block['content__quote__sign'] ?? '';
+$data = $block['data'] ?? [];
+$text = isset($data['text']) ? (string) $data['text'] : '';
+$sign = isset($data['sign']) ? (string) $data['sign'] : '';
 
-if ($content) { ?>
-    <blockquote>
-        <p><?= esc_html($content); ?></p>
-        <?php if ($sign) { ?>
-            <cite><?= esc_html($sign); ?></cite>
-        <?php } ?>
-    </blockquote>
-<?php } ?>
+if ($text === '') return;
+?>
+<blockquote>
+    <p><?= esc_html($text); ?></p>
+    <?php if ($sign !== ''): ?>
+        <cite><?= esc_html($sign); ?></cite>
+    <?php endif; ?>
+</blockquote>

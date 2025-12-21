@@ -49,4 +49,14 @@ final class Views
 
         include $file;
     }
+
+    public static function renderFile(string $file, array $args = []): void
+    {
+        if ($file === '' || !is_readable($file)) return;
+
+        if ($args !== []) {
+            extract($args, EXTR_SKIP);
+        }
+        include $file;
+    }
 }

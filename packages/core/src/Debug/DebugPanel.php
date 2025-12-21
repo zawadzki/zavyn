@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Core\Debug;
 
 use WP_Admin_Bar;
+use Zavyn\ContentBuilder\Admin\Views;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Kernel\ModuleState;
 
@@ -131,7 +132,7 @@ final class DebugPanel
         }
         echo '</p>';
 
-        echo '<details><summary><strong>Modules</strong></summary>';
+        echo '<details open><summary><strong>Modules</strong></summary>';
 
         echo '<table class="widefat striped">';
         echo '<thead><tr>';
@@ -385,7 +386,7 @@ final class DebugPanel
         /* =======================
          * FLAGS
          * ======================= */
-        echo '<details open>';
+        echo '<details>';
         echo '<summary><strong>Feature flags</strong></summary>';
 
         $flags      = (array) ($snap['flags'] ?? []);
@@ -521,12 +522,65 @@ final class DebugPanel
         echo '</details>';
 
         /* =======================
+         * MODULE DEBUG
+         * ======================= */
+        $modules = (array) ($snap['modules'] ?? []);
+
+        if ($modules) {
+            echo '<details>';
+            echo '<summary><strong>Content Builder</strong></summary>';
+
+            echo '<form method="get" action="" class="z-debug-input">';
+            echo '<input type="hidden" name="page" value="zavyn-debug" />';
+
+            $postOverride = isset($_GET['post']) ? (int) $_GET['post'] : 0;
+
+            echo '<label for="zavyn-debug-post" style="margin-right:8px;">Inspect post ID:</label> ';
+            echo '<input id="zavyn-debug-post" type="number" name="post" min="1" value="' . esc_attr((string)$postOverride) . '" style="width:110px;" /> ';
+            $cbView = isset($_GET['cb_view']) ? (string) $_GET['cb_view'] : 'normalized';
+            if (!in_array($cbView, ['normalized', 'raw', 'both'], true)) {
+                $cbView = 'normalized';
+            }
+
+            echo '<label for="zavyn-debug-cb-view">CB view:</label> ';
+            echo '<select id="zavyn-debug-cb-view" name="cb_view">';
+            foreach (['normalized' => 'Normalized', 'raw' => 'Raw', 'both' => 'Both'] as $val => $label) {
+                $sel = $cbView === $val ? ' selected' : '';
+                echo '<option value="' . esc_attr($val) . '"' . $sel . '>' . esc_html($label) . '</option>';
+            }
+            echo '</select> ';
+            echo '<button type="submit" class="button button-secondary">Load</button> ';
+
+            if ($postOverride > 0) {
+                echo '<a class="button button-secondary" href="' . esc_url(admin_url('tools.php?page=zavyn-debug')) . '">Clear</a>';
+            }
+
+            echo '</form>';
+
+            ksort($modules);
+
+            foreach ($modules as $key => $payload) {
+                $key = (string) $key;
+                $payload = is_array($payload) ? $payload : ['value' => $payload];
+                if ($key === 'content-builder' && isset($payload['data']) && is_array($payload['data'])) {
+                    self::renderContentBuilderDebug($payload, $pre, $h, $cell);
+                } else {
+                    echo '<details><summary>Raw</summary>';
+                    $pre($payload);
+                    echo '</details>';
+                }
+            }
+
+            echo '</details>';
+        }
+
+        /* =======================
          * SECURITY
          * ======================= */
         if (class_exists(\Zavyn\Security\Debug\Collectors\AuditCollector::class)) {
             $audit = (array) \Zavyn\Security\Debug\Collectors\AuditCollector::collect();
 
-            echo '<details open>';
+            echo '<details>';
             echo '<summary><strong>Security</strong></summary>';
 
             echo '<details>';
@@ -611,5 +665,119 @@ final class DebugPanel
         }
 
         echo '</div>';
+    }
+
+    private static function renderContentBuilderDebug(array $payload, callable $pre, callable $h, callable $cell): void
+    {
+        $data = (array) ($payload['data'] ?? []);
+        $meta = (array) ($payload['meta'] ?? []);
+
+        $postId = (int) ($data['post_id'] ?? 0);
+        $count  = (int) ($data['count'] ?? 0);
+        $reason = (string) ($data['reason'] ?? '');
+        $blocks = (array) ($data['blocks'] ?? []);
+
+        $cbView = (string) ($meta['cb_view'] ?? 'normalized');
+
+        if ($postId <= 0) {
+            echo '<p class="z-debug-sub is-mismatch">No post context. Use “Inspect post ID” at the top.</p>';
+            echo '<details><summary>Raw payload</summary>';
+            $pre($payload);
+            echo '</details>';
+            return;
+        }
+
+        echo '<p class="z-debug-sub">';
+        echo 'Post ID: <strong>' . $h((string) $postId) . '</strong>';
+        echo ' <span>•</span> Blocks: <strong>' . $h((string) $count) . '</strong>';
+        echo ' <span>•</span> View: <strong>' . $h($cbView) . '</strong>';
+        echo '</p>';
+
+        if ($reason !== '') {
+            echo '<p class="z-debug-sub is-mismatch">Reason: <code>' . $h($reason) . '</code></p>';
+        }
+
+        if (!$blocks) {
+            echo '<p><em>No blocks.</em></p>';
+            return;
+        }
+
+        // Layout counts
+        $layoutCounts = [];
+        foreach ($blocks as $b) {
+            if (!is_array($b)) continue;
+            $layout = (string) ($b['layout'] ?? '');
+            if ($layout === '') continue;
+            $layoutCounts[$layout] = ($layoutCounts[$layout] ?? 0) + 1;
+        }
+        if ($layoutCounts) {
+            ksort($layoutCounts);
+            $chips = [];
+            foreach ($layoutCounts as $layout => $n) {
+                $chips[] = $layout . '(' . $n . ')';
+            }
+            echo '<p class="z-debug-sub">Layouts: <code>' . $h(implode(', ', $chips)) . '</code></p>';
+        }
+
+        // Expanders per block
+        foreach ($blocks as $b) {
+            if (!is_array($b)) {
+                // notices like truncation
+                echo '<p class="z-debug-sub is-mismatch">' . $h(wp_json_encode($b, JSON_UNESCAPED_SLASHES) ?: '') . '</p>';
+                continue;
+            }
+
+            $i      = (int) ($b['index'] ?? -1);
+            $layout = (string) ($b['layout'] ?? '');
+            $id     = (string) ($b['id'] ?? '');
+
+            $viewRel = 'blocks/content-builder/' . $layout . '.php';
+            $viewAbs = class_exists(Views::class) ? Views::locate($viewRel) : '';
+
+            $where = 'missing';
+            if ($viewAbs !== '') {
+                $themeBase = (string) apply_filters('zavyn/content-builder/views/theme_base', 'zavyn/content-builder');
+                $themeBase = trailingslashit(trim($themeBase, '/'));
+
+                $stylesheetDir = trailingslashit((string) get_stylesheet_directory());
+                $templateDir   = trailingslashit((string) get_template_directory());
+
+                if (str_starts_with($viewAbs, $stylesheetDir . $themeBase)) {
+                    $where = 'child-theme';
+                } elseif (str_starts_with($viewAbs, $templateDir . $themeBase)) {
+                    $where = 'parent-theme';
+                } else {
+                    $where = 'plugin';
+                }
+            }
+
+            echo '<details style="margin:10px 0;">';
+            echo '<summary><strong>#' . $h((string) $i) . '</strong> '
+                . '<code>' . $h($layout) . '</code> '
+                . '<span class="z-cell">id: <code>' . $h($id) . '</code></span>'
+                . '</summary>';
+
+            echo '<p class="z-debug-sub">';
+            echo 'View: <code>' . $h($viewRel) . '</code>';
+            echo ' <span>•</span> Source: <strong>' . $h($where) . '</strong>';
+            if ($viewAbs !== '') {
+                echo ' <span>•</span> Path: <code>' . $h($viewAbs) . '</code>';
+            }
+            echo '</p>';
+
+            if ($cbView === 'normalized' || $cbView === 'both') {
+                echo '<details open><summary>Normalized</summary>';
+                $pre($b['normalized'] ?? []);
+                echo '</details>';
+            }
+
+            if (($cbView === 'raw' || $cbView === 'both') && array_key_exists('raw', $b)) {
+                echo '<details><summary>Raw</summary>';
+                $pre($b['raw'] ?? []);
+                echo '</details>';
+            }
+
+            echo '</details>';
+        }
     }
 }

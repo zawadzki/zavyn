@@ -1,13 +1,12 @@
 <?php
-if (! defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
 /** @var array $block */
-$content = $block['content__text'] ?? '';
+$data = $block['data'] ?? [];
+$html = isset($data['html']) ? (string) $data['html'] : '';
 
-if ($content) { ?>
-    <div class="l-article__block">
-        <?= wp_kses_post($content); ?>
-    </div>
-<?php } ?>
+if ($html === '') return;
+?>
+<div class="l-article__block">
+    <?= wp_kses_post($html); ?>
+</div>

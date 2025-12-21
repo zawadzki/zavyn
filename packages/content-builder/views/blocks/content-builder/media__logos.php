@@ -1,34 +1,25 @@
 <?php
-if (! defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
 /** @var array $block */
-
-use Zavyn\Core\Support\Image;
-
-$logotypes = $block['media__logos'] ?? [];
-if (empty($logotypes) || ! is_array($logotypes)) {
-    return;
-}
+$data = $block['data'] ?? [];
+$items = $data['items'] ?? [];
+if (!is_array($items) || $items === []) return;
 ?>
 <div class="l-article__gallery">
-    <?php foreach ($logotypes as $image) {
-        if (empty($image) || !is_array($image)) {
-            continue;
-        }
+    <?php foreach ($items as $it):
+        if (!is_array($it)) continue;
+        $src = (string)($it['src'] ?? '');
+        if ($src === '') continue;
 
-        $src = Image::src($image, ['gallery-sm', 'medium', 'thumbnail', 'large']);
-
-        if ($src === '') {
-            continue;
-        }
+        $alt = (string)($it['alt'] ?? '');
+        $caption = (string)($it['caption'] ?? '');
         ?>
         <figure>
-            <img src="<?= esc_url($src); ?>" alt="<?= esc_attr($image['alt'] ?? ''); ?>">
-            <?php if (!empty($image['caption'])): ?>
-                <figcaption><?= esc_html($image['caption']); ?></figcaption>
+            <img src="<?= esc_url($src); ?>" alt="<?= esc_attr($alt); ?>">
+            <?php if ($caption !== ''): ?>
+                <figcaption><?= esc_html($caption); ?></figcaption>
             <?php endif; ?>
         </figure>
-    <?php } ?>
+    <?php endforeach; ?>
 </div>

@@ -1,47 +1,38 @@
 <?php
-if (! defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
 /** @var array $block */
-
-use Zavyn\Core\Support\Image;
-
-$gallery = $block['media__gallery'] ?? [];
-if (empty($gallery) || ! is_array($gallery)) {
-    return;
-}
+$data = $block['data'] ?? [];
+$items = $data['items'] ?? [];
+if (!is_array($items) || $items === []) return;
 ?>
 <div class="l-article__gallery js-gallery" data-ui-pswp>
-    <?php foreach ($gallery as $image) {
-        if (empty($image) || !is_array($image)) {
-            continue;
-        }
+    <?php foreach ($items as $it):
+        if (!is_array($it)) continue;
+        $href = (string)($it['href'] ?? '');
+        $src  = (string)($it['src'] ?? '');
+        if ($href === '' || $src === '') continue;
 
-        $href = Image::src($image, ['gallery-md', 'large', 'medium_large', 'medium']);
-        $src  = Image::src($image, ['gallery-sm', 'medium', 'thumbnail', 'large']);
-
-        if ($href === '' || $src === '') {
-            continue;
-        }
-
-        [$w, $h] = Image::dims($image, ['gallery-md', 'large', 'medium_large', 'medium']);
+        $w = (int)($it['w'] ?? 0);
+        $h = (int)($it['h'] ?? 0);
+        $alt = (string)($it['alt'] ?? '');
+        $caption = (string)($it['caption'] ?? '');
         ?>
         <figure>
             <a class="js-gallery-item"
                href="<?= esc_url($href); ?>"
-                    <?php if ($w > 0 && $h > 0): ?>
-                        data-pswp-width="<?= esc_attr((string) $w); ?>"
-                        data-pswp-height="<?= esc_attr((string) $h); ?>"
-                    <?php endif; ?>
+                <?php if ($w > 0 && $h > 0): ?>
+                    data-pswp-width="<?= esc_attr((string)$w); ?>"
+                    data-pswp-height="<?= esc_attr((string)$h); ?>"
+                <?php endif; ?>
                data-cropped="true"
                target="_blank" rel="noopener">
-                <img src="<?= esc_url($src); ?>" alt="<?= esc_attr($image['alt'] ?? ''); ?>">
+                <img src="<?= esc_url($src); ?>" alt="<?= esc_attr($alt); ?>">
             </a>
 
-            <?php if (!empty($image['caption'])): ?>
-                <figcaption><?= esc_html($image['caption']); ?></figcaption>
+            <?php if ($caption !== ''): ?>
+                <figcaption><?= esc_html($caption); ?></figcaption>
             <?php endif; ?>
         </figure>
-    <?php } ?>
+    <?php endforeach; ?>
 </div>

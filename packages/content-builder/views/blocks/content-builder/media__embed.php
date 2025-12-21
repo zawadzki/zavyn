@@ -1,66 +1,13 @@
 <?php
-if (!defined('ABSPATH')) {
-    exit;
-}
+if (!defined('ABSPATH')) exit;
 
 /** @var array $block */
-$source       = $block['media__embed__source'] ?? '';
-$youtube_url  = $block['media__embed__youtube'] ?? '';
-$vimeo_url    = $block['media__embed__vimeo'] ?? '';
+$data = $block['data'] ?? [];
+$embedUrl = isset($data['embed_url']) ? (string) $data['embed_url'] : '';
+if ($embedUrl === '') return;
 
-$embedUrl = null;
-
-// Extract YouTube ID from URL
-$youtubeIdFromUrl = static function (string $url): ?string {
-    if ($url === '') {
-        return null;
-    }
-
-    // youtu.be/ID
-    if (preg_match('~youtu\.be/([^?&/]+)~', $url, $m)) {
-        return $m[1];
-    }
-
-    // youtube.com/watch?v=ID or /embed/ID
-    if (preg_match('~(v=|/embed/)([^?&/]+)~', $url, $m)) {
-        return $m[2];
-    }
-
-    return null;
-};
-
-// Extract Vimeo ID from URL
-$vimeoIdFromUrl = static function (string $url): ?string {
-    if ($url === '') {
-        return null;
-    }
-
-    if (preg_match('~vimeo\.com/(?:video/)?([0-9]+)~', $url, $m)) {
-        return $m[1];
-    }
-
-    return null;
-};
-
-if ($source === 'youtube') {
-    $id = $youtubeIdFromUrl($youtube_url);
-    if ($id) {
-        $embedUrl = 'https://www.youtube-nocookie.com/embed/' . $id;
-    }
-}
-
-if ($source === 'vimeo') {
-    $id = $vimeoIdFromUrl($vimeo_url);
-    if ($id) {
-        $embedUrl = 'https://player.vimeo.com/video/' . $id;
-    }
-}
-
-if (!$embedUrl) {
-    return;
-}
+$loading = isset($data['loading']) ? (string) $data['loading'] : 'lazy';
 ?>
-
 <div class="l-article__media">
     <figure>
         <iframe
@@ -69,7 +16,7 @@ if (!$embedUrl) {
             allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
-            loading="lazy">
+            loading="<?= esc_attr($loading); ?>">
         </iframe>
     </figure>
 </div>

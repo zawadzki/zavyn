@@ -704,3 +704,22 @@
   background: rgb(from var(--latte-red) r g b / 0.25);
   color: var(--latte-red);
 }
+
+.z-wrap .z-debug-input {
+  padding: 10px;
+  background: var(--latte-mantle);
+  border: 1px solid var(--latte-crust);
+  border-radius: 3px;
+  display: flex;
+  align-content: center;
+  justify-content: flex-start;
+  gap: 10px;
+  max-width: 563px;
+  margin-bottom: 10px;
+}
+
+.z-wrap .z-debug-input label {
+  line-height: 1;
+  font-weight: 700;
+  margin: auto 0;
+}
