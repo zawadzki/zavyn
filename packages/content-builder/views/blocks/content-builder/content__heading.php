@@ -5,9 +5,13 @@ if (! defined('ABSPATH')) {
 
 /** @var array $block */
 $headline = $block['content__heading'] ?? '';
+$size = $block['content__heading__size'] ?? 'h2';
+
+$allowed = ['h2', 'h3', 'h4', 'h5'];
+$tag     = in_array($size, $allowed, true) ? $size : 'h2';
 
 if ($headline) { ?>
-    <h2 id="<?= esc_attr(sanitize_title($headline)); ?>">
+    <<?= esc_html($tag); ?> id="<?= esc_attr(sanitize_title($headline)); ?>">
         <?= esc_html($headline); ?>
-    </h2>
+    </<?= esc_html($tag); ?>>
 <?php } ?>

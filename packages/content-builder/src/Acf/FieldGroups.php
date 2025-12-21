@@ -35,6 +35,13 @@ final class FieldGroups
 
     public static function filterFlexibleLayouts(array $field): array
     {
+        if (is_admin() && function_exists('get_current_screen')) {
+            $s = get_current_screen();
+            if ($s && in_array($s->id, ['acf-field-group', 'edit-acf-field-group'], true)) {
+                return $field;
+            }
+        }
+
         $postType = self::currentPostTypeForAcf();
         if ($postType === null || $postType === '') {
             return $field;
@@ -74,7 +81,13 @@ final class FieldGroups
     {
         $screen = function_exists('acf_get_form_data') ? acf_get_form_data('screen') : null;
         if (is_array($screen) && !empty($screen['post_type'])) {
-            return (string) $screen['post_type'];
+            $pt = (string) $screen['post_type'];
+
+            if (in_array($pt, ['acf-field-group', 'acf-field'], true)) {
+                return null;
+            }
+
+            return $pt;
         }
 
         if (!is_admin()) {
@@ -83,13 +96,22 @@ final class FieldGroups
 
         $pt = $_GET['post_type'] ?? '';
         if (is_string($pt) && $pt !== '') {
-            return sanitize_key($pt);
+            $pt = sanitize_key($pt);
+
+            if (in_array($pt, ['acf-field-group', 'acf-field'], true)) {
+                return null;
+            }
+
+            return $pt;
         }
 
         $postId = isset($_GET['post']) ? (int) $_GET['post'] : 0;
         if ($postId > 0) {
             $pt = get_post_type($postId);
             if ($pt) {
+                if (in_array((string) $pt, ['acf-field-group', 'acf-field'], true)) {
+                    return null;
+                }
                 return (string) $pt;
             }
         }

@@ -36,16 +36,6 @@ final class ContentBuilderOptions
         return array_values(array_filter($pts, static fn(string $pt): bool => isset($available[$pt])));
     }
 
-    /**
-     * BC alias (old name used in some places).
-     *
-     * @return list<string>
-     */
-    public static function getEnabledPostTypes(): array
-    {
-        return self::enabledPostTypes();
-    }
-
     public static function isEnabledForPostType(string $postType): bool
     {
         $postType = sanitize_key($postType);

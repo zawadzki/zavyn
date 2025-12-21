@@ -37,8 +37,8 @@
                 "class": "",
                 "id": ""
             },
-            "layouts": [
-                {
+            "layouts": {
+                "layout_5f9c058204f6a": {
                     "key": "layout_5f9c058204f6a",
                     "name": "content__heading",
                     "label": "Heading",
@@ -54,7 +54,7 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "",
+                                "width": "90",
                                 "class": "",
                                 "id": ""
                             },
@@ -64,12 +64,43 @@
                             "placeholder": "",
                             "prepend": "",
                             "append": ""
+                        },
+                        {
+                            "key": "field_694846feab508",
+                            "label": "Size",
+                            "name": "content__heading__size",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Size",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "10",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "h2": "H2",
+                                "h3": "H3",
+                                "h4": "H4",
+                                "h5": "H5"
+                            },
+                            "default_value": "h2",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0
                         }
                     ],
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_5ee6ab784c18c": {
                     "key": "layout_5ee6ab784c18c",
                     "name": "content__text",
                     "label": "Text",
@@ -100,7 +131,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_6461f19f59268": {
                     "key": "layout_6461f19f59268",
                     "name": "content__quote",
                     "label": "Quote",
@@ -112,7 +143,7 @@
                             "name": "content__quote__text",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Text",
+                            "instructions": "Treść",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -133,7 +164,7 @@
                             "name": "content__quote__sign",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Signature",
+                            "instructions": "Podpis",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -152,7 +183,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_5f880613ca808": {
                     "key": "layout_5f880613ca808",
                     "name": "content__links",
                     "label": "Links",
@@ -203,7 +234,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_5f9c0521123fb": {
                     "key": "layout_5f9c0521123fb",
                     "name": "files__attachments",
                     "label": "Files",
@@ -258,7 +289,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_601c19fc6e6d3": {
                     "key": "layout_601c19fc6e6d3",
                     "name": "media__photos",
                     "label": "Photos",
@@ -318,7 +349,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_5f354fdf5960e": {
                     "key": "layout_5f354fdf5960e",
                     "name": "media__gallery",
                     "label": "Gallery",
@@ -356,7 +387,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_658eafd6dde01": {
                     "key": "layout_658eafd6dde01",
                     "name": "media__slider",
                     "label": "Slider",
@@ -400,7 +431,7 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "",
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },
@@ -421,7 +452,7 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "",
+                                "width": "50",
                                 "class": "",
                                 "id": ""
                             },
@@ -436,7 +467,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_611f5debb0166": {
                     "key": "layout_611f5debb0166",
                     "name": "media__logos",
                     "label": "Logos",
@@ -474,7 +505,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_5f8c659f3df09": {
                     "key": "layout_5f8c659f3df09",
                     "name": "media__youtube",
                     "label": "YouTube",
@@ -505,7 +536,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_601ca45615c22": {
                     "key": "layout_601ca45615c22",
                     "name": "content__separator",
                     "label": "Separator",
@@ -533,7 +564,7 @@
                     "min": "",
                     "max": ""
                 },
-                {
+                "layout_6386c316cfd19": {
                     "key": "layout_6386c316cfd19",
                     "name": "ui__accordion",
                     "label": "Accordion",
@@ -610,13 +641,20 @@
                     "min": "",
                     "max": ""
                 }
-            ],
+            },
             "min": "",
             "max": "",
             "button_label": "Add block"
         }
     ],
     "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ],
         [
             {
                 "param": "post_type",
@@ -637,5 +675,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765915942
+    "modified": 1766345285
 }

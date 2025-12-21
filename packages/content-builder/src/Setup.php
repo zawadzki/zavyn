@@ -43,8 +43,22 @@ final class Setup
             return;
         }
 
+        $screenPostType = null;
+        if (function_exists('get_current_screen')) {
+            $s = get_current_screen();
+            $screenPostType = $s ? (string) ($s->post_type ?? '') : null;
+        }
+
+        if ($screenPostType === 'acf-field-group') {
+            return;
+        }
+
         $postType = self::currentEditorPostType();
-        $fields   = $postType ? self::enabledFieldsForPostType($postType) : [];
+        if ($postType === 'acf-field-group' || $postType === 'acf-field') {
+            return;
+        }
+
+        $fields = $postType ? self::enabledFieldsForPostType($postType) : [];
 
         ContentBuilderAssets::enqueueScript(
             'zavyn-content-builder-cb-editor',

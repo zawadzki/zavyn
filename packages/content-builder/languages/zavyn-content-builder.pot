@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-21T13:48:30+00:00\n"
+"POT-Creation-Date: 2025-12-21T19:33:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -29,15 +29,15 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderOptions.php:168
+#: src/Admin/Settings/ContentBuilderOptions.php:149
 msgid "Enable at least one post type above."
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderOptions.php:174
+#: src/Admin/Settings/ContentBuilderOptions.php:158
 msgid "No layouts found in ACF JSON."
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderOptions.php:212
+#: src/Admin/Settings/ContentBuilderOptions.php:191
 msgid "Content Lead"
 msgstr ""
 
@@ -59,28 +59,28 @@ msgid "Per post type"
 msgstr ""
 
 #: src/Admin/Settings/ContentBuilderProvider.php:96
-#: src/I18n/Strings.php:61
+#: src/I18n/Strings.php:62
 msgid "Content"
 msgstr ""
 
 #: src/Admin/Settings/ContentBuilderProvider.php:97
-#: src/I18n/Strings.php:62
+#: src/I18n/Strings.php:63
 msgid "Media"
 msgstr ""
 
 #: src/Admin/Settings/ContentBuilderProvider.php:98
-#: src/I18n/Strings.php:63
+#: src/I18n/Strings.php:64
 msgid "UI"
 msgstr ""
 
 #: src/Admin/Settings/ContentBuilderProvider.php:99
 #: src/I18n/Strings.php:25
-#: src/I18n/Strings.php:64
+#: src/I18n/Strings.php:65
 msgid "Files"
 msgstr ""
 
 #: src/Admin/Settings/ContentBuilderProvider.php:100
-#: src/I18n/Strings.php:65
+#: src/I18n/Strings.php:66
 msgid "Other"
 msgstr ""
 
@@ -149,12 +149,12 @@ msgstr ""
 msgid "Content Builder"
 msgstr ""
 
-#: src/I18n/Strings.php:18
-msgid "Add block"
+#: src/I18n/Strings.php:19
+msgid "Heading"
 msgstr ""
 
 #: src/I18n/Strings.php:20
-msgid "Heading"
+msgid "Size"
 msgstr ""
 
 #: src/I18n/Strings.php:21
@@ -230,62 +230,66 @@ msgid "Signature"
 msgstr ""
 
 #: src/I18n/Strings.php:42
-msgid "Add link"
+msgid "Add block"
 msgstr ""
 
 #: src/I18n/Strings.php:43
-msgid "Add file"
+msgid "Add link"
 msgstr ""
 
 #: src/I18n/Strings.php:44
-msgid "Add photo"
+msgid "Add file"
 msgstr ""
 
 #: src/I18n/Strings.php:45
+msgid "Add photo"
+msgstr ""
+
+#: src/I18n/Strings.php:46
 msgid "Add another item"
 msgstr ""
 
-#: src/I18n/Strings.php:48
+#: src/I18n/Strings.php:49
 msgid "A short text encouraging the user to visit the <strong>Post</strong>/<strong>Page</strong>."
 msgstr ""
 
-#: src/I18n/Strings.php:49
+#: src/I18n/Strings.php:50
 msgid "Used as a subtitle for the <strong>Text</strong> block."
 msgstr ""
 
-#: src/I18n/Strings.php:50
+#: src/I18n/Strings.php:51
 msgid "Layout used to display rich text blocks."
 msgstr ""
 
-#: src/I18n/Strings.php:51
+#: src/I18n/Strings.php:52
 msgid "Layout used for internal or external links."
 msgstr ""
 
-#: src/I18n/Strings.php:52
+#: src/I18n/Strings.php:53
 msgid "Layout used to attach downloadable files (.pdf, .doc, etc.)."
 msgstr ""
 
-#: src/I18n/Strings.php:53
+#: src/I18n/Strings.php:54
 msgid "Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
 msgstr ""
 
-#: src/I18n/Strings.php:54
+#: src/I18n/Strings.php:55
 msgid "Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos)."
 msgstr ""
 
-#: src/I18n/Strings.php:55
+#: src/I18n/Strings.php:56
 msgid "Show navigation arrows"
 msgstr ""
 
-#: src/I18n/Strings.php:56
+#: src/I18n/Strings.php:57
 msgid "Show navigation dots"
 msgstr ""
 
-#: src/I18n/Strings.php:57
+#: src/I18n/Strings.php:58
 msgid "Layout used to display YouTube videos. Provide the video <strong>ID</strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
 msgstr ""
 
-#: src/I18n/Strings.php:58
+#: src/I18n/Strings.php:59
 msgid "Helps separate blocks to improve content readability."
 msgstr ""
 

@@ -15,9 +15,9 @@ final class Strings
         // Field labels
         __('Lead', ContentBuilderPackage::TD);
         __('Content Builder', ContentBuilderPackage::TD);
-        __('Add block', ContentBuilderPackage::TD);
 
         __('Heading', ContentBuilderPackage::TD);
+        __('Size', ContentBuilderPackage::TD);
         __('Text', ContentBuilderPackage::TD);
         __('Quote', ContentBuilderPackage::TD);
         __('Links', ContentBuilderPackage::TD);
@@ -38,7 +38,8 @@ final class Strings
         __('Title', ContentBuilderPackage::TD);
         __('Signature', ContentBuilderPackage::TD);
 
-        // Repeater / button labels
+        // Button labels
+        __('Add block', ContentBuilderPackage::TD);
         __('Add link', ContentBuilderPackage::TD);
         __('Add file', ContentBuilderPackage::TD);
         __('Add photo', ContentBuilderPackage::TD);

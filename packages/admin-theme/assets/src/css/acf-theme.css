@@ -894,3 +894,14 @@ body:not(.block-editor-page) .acf-more-layout-actions li a:focus {
     background-color: var(--latte-surface2);
     color: var(--latte-text);
 }
+
+
+[data-layout="content__heading"] select {
+  height: 100%;
+  font-size: 30px;
+  font-weight: 500;
+  font-family: var(--font-serif),serif;
+  line-height: 1.4;
+  margin: 0;
+  width: 100%;
+}

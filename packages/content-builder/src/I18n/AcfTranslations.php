@@ -56,6 +56,10 @@ final class AcfTranslations
             'label'        => 'Text',
             'instructions' => 'Layout used to display rich text blocks.',
         ],
+        'field_694846feab508' => [
+            'label'        => 'Size',
+            'instructions' => 'Size',
+        ],
 
         // ─────────────────────────────────────────────
         // Quote
