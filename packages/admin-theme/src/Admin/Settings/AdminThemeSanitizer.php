@@ -31,13 +31,17 @@ final class AdminThemeSanitizer
         $avatar = isset($input['default_avatar_id']) ? absint($input['default_avatar_id']) : 0;
         $force  = !empty($input['default_avatar_force']) ? 1 : 0;
 
-        // (Optional) Validate that avatar is an image
+        // Validate that avatar is an image
         if ($avatar > 0) {
             $mime = get_post_mime_type($avatar);
             if (!$mime || !str_starts_with((string) $mime, 'image/')) {
                 $avatar = 0;
             }
         }
+
+        $footer = isset($input['default_admin_footer'])
+            ? wp_kses_post((string) $input['default_admin_footer'])
+            : (string) AdminThemePackage::DEFAULTS['default_admin_footer'];
 
         $out = [
             'accent'              => $accent,
@@ -53,6 +57,7 @@ final class AdminThemeSanitizer
             'login_logo_id'        => $logo,
             'default_avatar_id'    => $avatar,
             'default_avatar_force' => $force,
+            'default_admin_footer' => $footer,
         ];
 
         return array_merge($existing, $out);

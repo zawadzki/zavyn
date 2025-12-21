@@ -286,16 +286,25 @@ final class Setup
 
     public static function leftAdminFooter(?string $text): string
     {
-        return sprintf(
-            '%s &copy; %s',
-            esc_html__('FCG APPS', AdminThemePackage::TD),
-            esc_html(wp_date('Y'))
-        );
+        $opt = get_option(AdminThemePackage::OPTION, []);
+        $opt = is_array($opt) ? $opt : [];
+
+        $custom = trim((string) ($opt['default_admin_footer'] ?? ''));
+        if ($custom === '') {
+            return sprintf(
+                '%s &copy; %s',
+                esc_html__('FCG APPS', AdminThemePackage::TD),
+                esc_html(wp_date('Y'))
+            );
+        }
+
+        return $custom;
     }
 
     public static function rightAdminFooter(?string $text): string
     {
         return sprintf(
+            /* translators: %s: current version of Admin Theme module  */
             esc_html__('Theme version %s', AdminThemePackage::TD),
             esc_html((string) AdminThemePackage::version())
         );

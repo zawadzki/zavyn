@@ -15,13 +15,14 @@ final class Package
     private const FALLBACK_VERSION = '0.1.2';
 
     public const DEFAULTS = [
-        'accent'              => '#9999d7',
-        'accent_filter'       => 'brightness(0) saturate(100%) invert(69%) sepia(24%) saturate(544%) hue-rotate(202deg) brightness(86%) contrast(96%)',
-        'latte_accent'        => '#8b8bce',
-        'latte_accent_filter' => 'brightness(0) saturate(100%) invert(68%) sepia(7%) saturate(2242%) hue-rotate(201deg) brightness(83%) contrast(95%)',
-        'login_logo_id'       => 0,
+        'accent'               => '#9999d7',
+        'accent_filter'        => 'brightness(0) saturate(100%) invert(69%) sepia(24%) saturate(544%) hue-rotate(202deg) brightness(86%) contrast(96%)',
+        'latte_accent'         => '#8b8bce',
+        'latte_accent_filter'  => 'brightness(0) saturate(100%) invert(68%) sepia(7%) saturate(2242%) hue-rotate(201deg) brightness(83%) contrast(95%)',
+        'login_logo_id'        => 0,
         'default_avatar_id'    => 0,
         'default_avatar_force' => 0,
+        'default_admin_footer' => '',
     ];
 
     public static function dir(): string

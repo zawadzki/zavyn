@@ -68,6 +68,7 @@ final class AdminThemeProvider implements SettingsProvider
                     'vars_help'        => esc_html__('CSS vars:', AdminThemePackage::TD)
                         . ' <code>--accent</code>, <code>--accent-filter</code>',
                 ],
+                priority: 10
             ),
 
             // Latte accent
@@ -84,6 +85,7 @@ final class AdminThemeProvider implements SettingsProvider
                     'vars_help'        => esc_html__('CSS vars:', AdminThemePackage::TD)
                         . ' <code>--latte-accent</code>, <code>--latte-accent-filter</code>',
                 ],
+                priority: 20
             ),
 
             // Login logo
@@ -125,6 +127,18 @@ final class AdminThemeProvider implements SettingsProvider
                     ],
                 ],
                 priority: 40
+            ),
+
+            new Field(
+                id: 'default_admin_footer',
+                sectionId: AdminThemePackage::SECTION_ID,
+                label: __('Admin footer text', AdminThemePackage::TD),
+                type: 'text',
+                default: (int) AdminThemePackage::DEFAULTS['default_admin_footer'],
+                args: [
+                    'help'  => __('Custom footer HTML. Leave empty to keep WordPress default.', AdminThemePackage::TD),
+                ],
+                priority: 50
             ),
         ];
     }

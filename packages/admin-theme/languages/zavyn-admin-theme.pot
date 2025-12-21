@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-20T18:22:22+00:00\n"
+"POT-Creation-Date: 2025-12-21T18:49:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -29,98 +29,100 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Settings/AdminThemeSettings.php:27
-msgid "Admin Theme"
-msgstr ""
-
-#: src/Settings/AdminThemeSettings.php:30
-msgid "WP Admin changes for styles and other variables."
-msgstr ""
-
-#: src/Settings/AdminThemeSettings.php:38
-msgid "For dark background"
-msgstr ""
-
-#: src/Settings/AdminThemeSettings.php:46
-msgid "For light background color"
-msgstr ""
-
-#: src/Settings/AdminThemeSettings.php:54
-msgid "Admin screen logo"
-msgstr ""
-
-#: src/Settings/AdminThemeSettings.php:63
-msgid "Default avatar"
-msgstr ""
-
-#: src/Settings/AdminThemeSettings.php:74
+#: src/Admin/Settings/AdminThemeProvider.php:34
 msgid "Admin theme"
 msgstr ""
 
-#: src/Settings/AdminThemeSettings.php:83
-msgid "You do not have permission to manage Zavyn settings."
+#: src/Admin/Settings/AdminThemeProvider.php:47
+msgid "Admin Theme"
 msgstr ""
 
-#: src/Settings/AdminThemeSettingsFields.php:25
-msgid "Select login logo"
+#: src/Admin/Settings/AdminThemeProvider.php:48
+msgid "WP Admin changes for styles and other variables."
 msgstr ""
 
-#: src/Settings/AdminThemeSettingsFields.php:26
-msgid "Use this logo"
+#: src/Admin/Settings/AdminThemeProvider.php:61
+#: src/Admin/Settings/AdminThemeProvider.php:78
+msgid "For dark background"
 msgstr ""
 
-#: src/Settings/AdminThemeSettingsFields.php:43
-msgid "Upload logo"
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:47
-#: src/Settings/AdminThemeSettingsFields.php:91
-msgid "Remove"
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:52
-msgid "Logo that appears during login screen."
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:69
-msgid "Select default avatar"
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:70
-msgid "Use this avatar"
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:87
-msgid "Choose avatar"
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:95
-msgid "Enabled"
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:108
-msgid "Used when a user has no avatar (or forced for all users if enabled)."
-msgstr ""
-
-#: src/Settings/AdminThemeSettingsFields.php:133
-#: src/Settings/AdminThemeSettingsFields.php:156
+#: src/Admin/Settings/AdminThemeProvider.php:68
+#: src/Admin/Settings/AdminThemeProvider.php:85
 msgid "CSS vars:"
 msgstr ""
 
-#: src/Setup.php:264
+#: src/Admin/Settings/AdminThemeProvider.php:95
+msgid "Admin screen logo"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:99
+msgid "Select login logo"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:100
+msgid "Use this logo"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:101
+msgid "Upload logo"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:102
+#: src/Admin/Settings/AdminThemeProvider.php:120
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:103
+msgid "Logo that appears during login screen."
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:113
+msgid "Default avatar"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:117
+msgid "Select default avatar"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:118
+msgid "Use this avatar"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:119
+msgid "Choose avatar"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:121
+msgid "Used when a user has no avatar (or forced for all users if enabled)."
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:125
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:135
+msgid "Admin footer text"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:139
+msgid "Custom footer HTML. Leave empty to keep WordPress default."
+msgstr ""
+
+#: src/Setup.php:296
 msgid "FCG APPS"
 msgstr ""
 
-#: src/Setup.php:272
+#. translators: %s: current version of Admin Theme module
+#: src/Setup.php:308
 #, php-format
 msgid "Theme version %s"
 msgstr ""
 
-#: src/Setup.php:304
+#: src/Setup.php:335
 msgid "Word count:"
 msgstr ""
 
-#: src/Setup.php:305
+#: src/Setup.php:336
 msgid "Characters:"
 msgstr ""
 

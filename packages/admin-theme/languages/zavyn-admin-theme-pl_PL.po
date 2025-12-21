@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Admin Theme 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-theme\n"
-"POT-Creation-Date: 2025-12-20T18:22:22+00:00\n"
-"PO-Revision-Date: 2025-12-20 19:26+0100\n"
+"POT-Creation-Date: 2025-12-21T18:49:27+00:00\n"
+"PO-Revision-Date: 2025-12-21 19:51+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -29,98 +29,104 @@ msgstr "Warstwa stylów dla WordPressa, ACF oraz Klasycznego Edytora."
 msgid "Zawdam"
 msgstr "Zawdam"
 
-#: src/Settings/AdminThemeSettings.php:27
-msgid "Admin Theme"
-msgstr "Motyw panelu"
-
-#: src/Settings/AdminThemeSettings.php:30
-msgid "WP Admin changes for styles and other variables."
-msgstr "Zmiany wyglądu dla panelu administracyjnego."
-
-#: src/Settings/AdminThemeSettings.php:38
-msgid "For dark background"
-msgstr "Dla ciemnego tła"
-
-#: src/Settings/AdminThemeSettings.php:46
-msgid "For light background color"
-msgstr "Dla jasnego tła"
-
-#: src/Settings/AdminThemeSettings.php:54
-msgid "Admin screen logo"
-msgstr "Logo panelu logowania"
-
-#: src/Settings/AdminThemeSettings.php:63
-msgid "Default avatar"
-msgstr "Domyślny avatar"
-
-#: src/Settings/AdminThemeSettings.php:74
+#: src/Admin/Settings/AdminThemeProvider.php:34
 msgid "Admin theme"
 msgstr "Motyw panelu"
 
-#: src/Settings/AdminThemeSettings.php:83
-msgid "You do not have permission to manage Zavyn settings."
-msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
+#: src/Admin/Settings/AdminThemeProvider.php:47
+msgid "Admin Theme"
+msgstr "Motyw panelu"
 
-#: src/Settings/AdminThemeSettingsFields.php:25
-msgid "Select login logo"
-msgstr "Wybierz logo logowania"
+#: src/Admin/Settings/AdminThemeProvider.php:48
+msgid "WP Admin changes for styles and other variables."
+msgstr "Zmiany wyglądu dla panelu administracyjnego."
 
-#: src/Settings/AdminThemeSettingsFields.php:26
-msgid "Use this logo"
-msgstr "Użyj tego logo"
+#: src/Admin/Settings/AdminThemeProvider.php:61
+#: src/Admin/Settings/AdminThemeProvider.php:78
+msgid "For dark background"
+msgstr "Dla ciemnego tła"
 
-#: src/Settings/AdminThemeSettingsFields.php:43
-msgid "Upload logo"
-msgstr "Prześlij logo"
-
-#: src/Settings/AdminThemeSettingsFields.php:47
-#: src/Settings/AdminThemeSettingsFields.php:91
-msgid "Remove"
-msgstr "Usuń"
-
-#: src/Settings/AdminThemeSettingsFields.php:52
-msgid "Logo that appears during login screen."
-msgstr "Logo wyświetlane na ekranie logowania."
-
-#: src/Settings/AdminThemeSettingsFields.php:69
-msgid "Select default avatar"
-msgstr "Wybierz domyślny avatar"
-
-#: src/Settings/AdminThemeSettingsFields.php:70
-msgid "Use this avatar"
-msgstr "Użyj tego avatara"
-
-#: src/Settings/AdminThemeSettingsFields.php:87
-msgid "Choose avatar"
-msgstr "Wybierz avatar"
-
-#: src/Settings/AdminThemeSettingsFields.php:95
-msgid "Enabled"
-msgstr "Włączone"
-
-#: src/Settings/AdminThemeSettingsFields.php:108
-msgid "Used when a user has no avatar (or forced for all users if enabled)."
-msgstr "Używany, gdy użytkownik nie ma avatara (lub wymuszony dla wszystkich, jeśli włączone)."
-
-#: src/Settings/AdminThemeSettingsFields.php:133
-#: src/Settings/AdminThemeSettingsFields.php:156
+#: src/Admin/Settings/AdminThemeProvider.php:68
+#: src/Admin/Settings/AdminThemeProvider.php:85
 msgid "CSS vars:"
 msgstr "Zmienne CSS:"
 
-#: src/Setup.php:264
+#: src/Admin/Settings/AdminThemeProvider.php:95
+msgid "Admin screen logo"
+msgstr "Logo panelu logowania"
+
+#: src/Admin/Settings/AdminThemeProvider.php:99
+msgid "Select login logo"
+msgstr "Wybierz logo logowania"
+
+#: src/Admin/Settings/AdminThemeProvider.php:100
+msgid "Use this logo"
+msgstr "Użyj tego logo"
+
+#: src/Admin/Settings/AdminThemeProvider.php:101
+msgid "Upload logo"
+msgstr "Prześlij logo"
+
+#: src/Admin/Settings/AdminThemeProvider.php:102
+#: src/Admin/Settings/AdminThemeProvider.php:120
+msgid "Remove"
+msgstr "Usuń"
+
+#: src/Admin/Settings/AdminThemeProvider.php:103
+msgid "Logo that appears during login screen."
+msgstr "Logo wyświetlane na ekranie logowania."
+
+#: src/Admin/Settings/AdminThemeProvider.php:113
+msgid "Default avatar"
+msgstr "Domyślny avatar"
+
+#: src/Admin/Settings/AdminThemeProvider.php:117
+msgid "Select default avatar"
+msgstr "Wybierz domyślny avatar"
+
+#: src/Admin/Settings/AdminThemeProvider.php:118
+msgid "Use this avatar"
+msgstr "Użyj tego avatara"
+
+#: src/Admin/Settings/AdminThemeProvider.php:119
+msgid "Choose avatar"
+msgstr "Wybierz avatar"
+
+#: src/Admin/Settings/AdminThemeProvider.php:121
+msgid "Used when a user has no avatar (or forced for all users if enabled)."
+msgstr ""
+"Używany, gdy użytkownik nie ma avatara (lub wymuszony dla wszystkich, jeśli "
+"włączone)."
+
+#: src/Admin/Settings/AdminThemeProvider.php:125
+msgid "Enabled"
+msgstr "Włączone"
+
+#: src/Admin/Settings/AdminThemeProvider.php:135
+msgid "Admin footer text"
+msgstr "Tekst stopki panelu administracyjnego"
+
+#: src/Admin/Settings/AdminThemeProvider.php:139
+msgid "Custom footer HTML. Leave empty to keep WordPress default."
+msgstr ""
+"Własny kod HTML stopki. Pozostaw puste, aby zachować domyślną stopkę "
+"WordPressa."
+
+#: src/Setup.php:296
 msgid "FCG APPS"
 msgstr "FCG APPS"
 
-#: src/Setup.php:272
+#. translators: %s: current version of Admin Theme module
+#: src/Setup.php:308
 #, php-format
 msgid "Theme version %s"
 msgstr "Wersja motywu %s"
 
-#: src/Setup.php:304
+#: src/Setup.php:335
 msgid "Word count:"
 msgstr "Liczba słów:"
 
-#: src/Setup.php:305
+#: src/Setup.php:336
 msgid "Characters:"
 msgstr "Znaki:"
 
@@ -129,6 +135,12 @@ msgstr "Znaki:"
 #| msgid "Zavyn Core is required."
 msgid "Zavyn Core (MU) is required."
 msgstr "Wymagany jest Zavyn Core."
+
+#~ msgid "For light background color"
+#~ msgstr "Dla jasnego tła"
+
+#~ msgid "You do not have permission to manage Zavyn settings."
+#~ msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
 
 #~ msgid "Zavyn Admin Theme:"
 #~ msgstr "Zavyn – Motyw panelu:"
