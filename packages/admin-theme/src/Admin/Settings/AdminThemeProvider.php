@@ -59,59 +59,31 @@ final class AdminThemeProvider implements SettingsProvider
                 id: 'accent',
                 sectionId: AdminThemePackage::SECTION_ID,
                 label: esc_html__('For dark background', AdminThemePackage::TD),
-                type: 'text',
+                type: 'color_picker',
                 default: (string) AdminThemePackage::DEFAULTS['accent'],
                 args: [
-                    'class' => 'zavyn-color',
-                    'attrs' => [
-                        'data-filter-target' => '#zavyn-accent-filter',
-                    ],
-                    'help' => esc_html__('CSS vars:', AdminThemePackage::TD)
+                    'class'            => 'zavyn-color',
+                    'filter_key'       => 'accent_filter',
+                    'filter_target_id' => 'zavyn-accent-filter',
+                    'vars_help'        => esc_html__('CSS vars:', AdminThemePackage::TD)
                         . ' <code>--accent</code>, <code>--accent-filter</code>',
                 ],
-                priority: 10
-            ),
-
-            new Field(
-                id: 'accent_filter',
-                sectionId: AdminThemePackage::SECTION_ID,
-                label: '',
-                type: 'hidden',
-                default: (string) AdminThemePackage::DEFAULTS['accent_filter'],
-                args: [
-                    'id' => 'zavyn-accent-filter',
-                ],
-                priority: 11
             ),
 
             // Latte accent
             new Field(
                 id: 'latte_accent',
                 sectionId: AdminThemePackage::SECTION_ID,
-                label: esc_html__('For light background color', AdminThemePackage::TD),
-                type: 'text',
+                label: esc_html__('For dark background', AdminThemePackage::TD),
+                type: 'color_picker',
                 default: (string) AdminThemePackage::DEFAULTS['latte_accent'],
                 args: [
-                    'class' => 'zavyn-color',
-                    'attrs' => [
-                        'data-filter-target' => '#zavyn-latte-accent-filter',
-                    ],
-                    'help' => esc_html__('CSS vars:', AdminThemePackage::TD)
+                    'class'            => 'zavyn-color',
+                    'filter_key'       => 'latte_accent_filter',
+                    'filter_target_id' => 'zavyn-latte-accent-filter',
+                    'vars_help'        => esc_html__('CSS vars:', AdminThemePackage::TD)
                         . ' <code>--latte-accent</code>, <code>--latte-accent-filter</code>',
                 ],
-                priority: 20
-            ),
-
-            new Field(
-                id: 'latte_accent_filter',
-                sectionId: AdminThemePackage::SECTION_ID,
-                label: '',
-                type: 'hidden',
-                default: (string) AdminThemePackage::DEFAULTS['latte_accent_filter'],
-                args: [
-                    'id' => 'zavyn-latte-accent-filter',
-                ],
-                priority: 21
             ),
 
             // Login logo

@@ -33,6 +33,10 @@ final class FieldRenderer
                 Fields\UserPickerField::render($meta, $f, $value);
                 return;
 
+            case 'color_picker':
+                Fields\ColorPickerField::render($meta, $f, $value);
+                return;
+
             case 'callback':
                 $cb = $f->args['callback'] ?? null;
                 if (is_callable($cb)) {
