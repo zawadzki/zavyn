@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Security\Wp;
 
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Support\SecurityOptions;
+use Zavyn\Security\Admin\Settings\SecurityOptions;
 
 final class Security
 {
@@ -42,9 +42,10 @@ final class Security
             CspReport::register($hooks);
         }
 
-        if (SecurityOptions::enabled('svg_uploads')) {
-            UploadMimes::register($hooks);
-            SvgUploads::register($hooks);
+        if (!SecurityOptions::enabled('svg_uploads')) {
+            return;
         }
+        UploadMimes::register($hooks);
+        SvgUploads::register($hooks);
     }
 }

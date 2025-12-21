@@ -119,6 +119,7 @@
 .z-checkbox__item.z-checkbox__item--sm label {
   height: 25px;
   width: 50px;
+  border-radius: 8px;
 }
 
 .z-checkbox__item.z-checkbox__item--sm label::before {
@@ -261,11 +262,11 @@
   height: 325px;
 }
 
-#zavyn-settings-sections--content-builder .form-table th[scope="row"] {
+#zavyn-panel-content-builder .form-table th[scope="row"] {
   display: none;
 }
 
-#zavyn-settings-sections--content-builder .form-table td {
+#zavyn-panel-content-builder .form-table td {
   padding-left: 0;
   padding-right: 0;
 }
@@ -355,7 +356,15 @@
   display:block;
 }
 
-#zavyn-settings-sections--security .z-checkbox__item {
+[data-target="default_avatar_id"] .z-media-preview img {
+  max-height: 50px;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+#zavyn-panel-security .z-checkbox__item {
   margin-bottom: 0;
 }
 

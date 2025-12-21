@@ -5,7 +5,7 @@ namespace Zavyn\ContentBuilder\Shortcode;
 
 use Zavyn\ContentBuilder\Package;
 use Zavyn\ContentBuilder\Admin\Views;
-use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
+use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
 use Zavyn\Core\Support\Hooks;
 
 final class ContentBuilderShortcode
@@ -30,7 +30,7 @@ final class ContentBuilderShortcode
         if ($id <= 0) return '';
 
         $pt = (string) (get_post_type($id) ?: '');
-        if ($pt !== '' && !ContentBuilderSettingsFields::isEnabledForPostType($pt)) {
+        if ($pt !== '' && !ContentBuilderOptions::isEnabledForPostType($pt)) {
             return '';
         }
 

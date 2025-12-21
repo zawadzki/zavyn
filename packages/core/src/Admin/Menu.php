@@ -5,6 +5,7 @@ namespace Zavyn\Core\Admin;
 
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
+use Zavyn\Core\Admin\Settings\Render\SettingsPage;
 
 final class Menu
 {
@@ -26,7 +27,7 @@ final class Menu
             __('Zavyn', Package::TD),
             'administrator',
             Package::PARENT_SLUG,
-            [SettingsHub::class, 'render'],
+            [SettingsPage::class, 'render'],
             'dashicons-admin-generic',
             999
         );
@@ -37,7 +38,7 @@ final class Menu
             __('Settings', Package::TD),
             'administrator',
             Package::PARENT_SLUG,
-            [SettingsHub::class, 'render'],
+            [SettingsPage::class, 'render'],
             0
         );
 

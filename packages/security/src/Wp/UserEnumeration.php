@@ -48,7 +48,7 @@ final class UserEnumeration
 
         // Block only numeric author enumeration queries
         $author = $_GET['author'] ?? null;
-        if ($author !== null && is_scalar($author) && preg_match('/^\d+$/', (string) $author)) {
+        if (is_scalar($author) && preg_match('/^\d+$/', (string) $author)) {
             return false;
         }
 

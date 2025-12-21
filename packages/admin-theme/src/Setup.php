@@ -3,11 +3,10 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme;
 
+use Zavyn\AdminTheme\Support\Assets;
 use Zavyn\Core\Admin\Screen;
-use Zavyn\Core\Admin\Settings\SettingsRegistry;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
-use Zavyn\AdminTheme\Support\Assets;
 
 final class Setup
 {
@@ -66,6 +65,41 @@ final class Setup
         if ($dir !== '') {
             I18n::loadMuPluginTextdomain(Package::TD, $dir);
         }
+    }
+
+    /**
+     * Canonical options read for AdminTheme.
+     * Local defaults merge (SettingsRegistry removed).
+     *
+     * @return array<string,mixed>
+     */
+    private static function opt(): array
+    {
+        static $cached = null;
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        $raw = get_option(Package::OPTION, []);
+        $raw = is_array($raw) ? $raw : [];
+
+        $cached = self::mergeDefaults(Package::DEFAULTS, $raw);
+        return $cached;
+    }
+
+    /** @param array<string,mixed> $defaults @param array<string,mixed> $raw */
+    private static function mergeDefaults(array $defaults, array $raw): array
+    {
+        foreach ($defaults as $k => $v) {
+            if (!array_key_exists($k, $raw)) {
+                $raw[$k] = $v;
+                continue;
+            }
+            if (is_array($v) && is_array($raw[$k])) {
+                $raw[$k] = self::mergeDefaults($v, $raw[$k]);
+            }
+        }
+        return $raw;
     }
 
     private static function baseHandle(string $context): string
@@ -249,7 +283,7 @@ final class Setup
 
     public static function adminMenuCleanup(): void
     {
-        remove_submenu_page('themes.php','site-editor.php');
+        remove_submenu_page('themes.php', 'site-editor.php');
         remove_submenu_page('themes.php', 'site-editor.php?p=/pattern');
         remove_submenu_page('themes.php', 'site-editor.php?path=/patterns');
         remove_submenu_page('themes.php', 'edit.php?post_type=wp_block');
@@ -316,7 +350,7 @@ final class Setup
             return $args;
         }
 
-        $opt = SettingsRegistry::all(Package::KEY);
+        $opt = self::opt();
 
         $avatarId = (int) ($opt['default_avatar_id'] ?? 0);
         if ($avatarId <= 0) {
@@ -337,7 +371,7 @@ final class Setup
             return $args;
         }
 
-        $args['url'] = $src;
+        $args['url']          = $src;
         $args['found_avatar'] = true;
 
         return $args;

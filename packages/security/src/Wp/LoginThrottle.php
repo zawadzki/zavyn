@@ -25,8 +25,7 @@ final class LoginThrottle
         $hooks->action(Package::ID, 'wp_login', [self::class, 'onLoginSuccess'], 10, 2);
     }
 
-    /** @param mixed $user */
-    public static function maybeBlock($user, string $username, string $password)
+    public static function maybeBlock(mixed $user, string $username, string $password)
     {
         $username = trim($username);
         if ($username === '') {
