@@ -17,6 +17,10 @@ final class FieldRenderer
                 Fields\TextField::render($meta, $f, $value);
                 return;
 
+            case 'number':
+                Fields\NumberField::render($meta, $f, $value);
+                return;
+
             case 'hidden':
                 Fields\HiddenField::render($meta, $f, $value);
                 return;

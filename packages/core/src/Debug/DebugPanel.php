@@ -59,6 +59,12 @@ final class DebugPanel
         // Small helper renderers
         $h = static fn($s) => esc_html((string) $s);
 
+        $boolClassEnv = static function ($v): string {
+            if ($v === true)  return 'is-false';
+            if ($v === false) return 'is-true';
+            return '';
+        };
+
         $boolClass = static function ($v): string {
             if ($v === true)  return 'is-true';
             if ($v === false) return 'is-false';
@@ -84,7 +90,7 @@ final class DebugPanel
         echo '<table class="widefat striped"><tbody>';
 
         foreach (($snap['environment'] ?? []) as $k => $v) {
-            $cls = $boolClass($v);
+            $cls = $boolClassEnv($v);
             $val = is_bool($v) ? ($v ? 'true' : 'false') : ($v ?? 'null');
 
             echo '<tr>';
@@ -513,6 +519,96 @@ final class DebugPanel
         echo '</details>';
 
         echo '</details>';
+
+        /* =======================
+ * SECURITY
+ * ======================= */
+        if (class_exists(\Zavyn\Security\Debug\Collectors\AuditCollector::class)) {
+            $audit = (array) \Zavyn\Security\Debug\Collectors\AuditCollector::collect();
+
+            echo '<details open>';
+            echo '<summary><strong>Security</strong></summary>';
+
+            echo '<details>';
+            echo '<summary><strong>Audit log</strong></summary>';
+
+            $enabled = !empty($audit['enabled']);
+            $max     = (int) ($audit['max'] ?? 50);
+            $events  = (array) ($audit['events'] ?? []);
+            if (!empty($_GET['zavyn_audit_cleared'])) {
+                echo '<p class="z-debug-sub is-true">Audit log cleared.</p>';
+            }
+
+            echo '<p class="z-debug-sub">';
+            echo 'Enabled: <strong>' . $h($enabled ? 'true' : 'false') . '</strong>';
+            echo ' <span>•</span> Max: <strong>' . $h((string) $max) . '</strong>';
+            echo ' <span>•</span> Stored: <strong>' . $h((string) count($events)) . '</strong>';
+            echo '</p>';
+
+            // Clear button (POST, nonce)
+            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="margin:10px 0 14px;">';
+            echo '<input type="hidden" name="action" value="zavyn_security_audit_clear" />';
+            wp_nonce_field('zavyn_security_audit_clear');
+            echo '<button type="submit" class="button button-secondary" onclick="return confirm(\'Clear audit log?\')">Clear audit log</button>';
+            echo '</form>';
+
+            if (!$enabled) {
+                echo '<p><em>Audit log is disabled.</em></p>';
+            } elseif (!$events) {
+                echo '<p><em>No audit events recorded.</em></p>';
+            } else {
+                echo '<table class="widefat striped">';
+                echo '<thead><tr>';
+                echo '<th style="width:170px;">Time</th>';
+                echo '<th style="width:120px;">Type</th>';
+                echo '<th style="width:160px;">User</th>';
+                echo '<th style="width:140px;">IP</th>';
+                echo '<th>URI</th>';
+                echo '<th style="width:260px;">Meta</th>';
+                echo '</tr></thead><tbody>';
+
+                foreach ($events as $e) {
+                    $e = is_array($e) ? $e : [];
+
+                    $ts   = (int) ($e['ts'] ?? 0);
+                    $time = $ts > 0 ? wp_date('Y-m-d H:i:s', $ts) : '—';
+
+                    $type = (string) ($e['type'] ?? '—');
+                    $user = (string) ($e['user'] ?? '');
+                    $ip   = (string) ($e['ip'] ?? '');
+                    $uri  = (string) ($e['uri'] ?? '');
+                    $meta = (array)  ($e['meta'] ?? []);
+
+                    // compact meta: k=v, k=v
+                    $pairs = [];
+                    foreach ($meta as $k => $v) {
+                        $k = (string) $k;
+                        $v = (string) $v;
+                        if ($k === '' || $v === '') continue;
+                        $pairs[] = $k . '=' . $v;
+                    }
+                    $metaText = $pairs ? implode(', ', $pairs) : '—';
+
+                    echo '<tr>';
+                    echo '<td>' . $cell('<code>' . $h($time) . '</code>') . '</td>';
+                    echo '<td>' . $cell('<code class="' . $h($type) . '">' . $h($type) . '</code>') . '</td>';
+                    echo '<td>' . $cell($h($user !== '' ? $user : '—')) . '</td>';
+                    echo '<td>' . $cell('<code>' . $h($ip !== '' ? $ip : '—') . '</code>') . '</td>';
+                    echo '<td>' . $cell('<code>' . $h($uri !== '' ? $uri : '—') . '</code>') . '</td>';
+                    echo '<td>' . $cell('<small>' . $h($metaText) . '</small>') . '</td>';
+                    echo '</tr>';
+                }
+
+                echo '</tbody></table>';
+            }
+
+            echo '<details><summary>Raw audit data</summary>';
+            $pre($audit);
+            echo '</details>';
+
+            echo '</details>'; // Audit log details
+            echo '</details>'; // Security details
+        }
 
         echo '</div>';
     }

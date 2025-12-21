@@ -132,6 +132,29 @@ final class SecurityProvider implements SettingsProvider
                 esc_html__('User enumeration hardening', SecurityPackage::TD),
                 esc_html__('Hardens common user enumeration vectors (e.g. ?author=, REST users exposure).', SecurityPackage::TD)
             ),
+
+            self::toggle(
+                'audit_enabled',
+                110,
+                esc_html__('Audit log', SecurityPackage::TD),
+                esc_html__('Stores the last events (login failures/success, XML-RPC hits, blocked requests) and shows them in Zavyn Debug.', SecurityPackage::TD)
+            ),
+
+            new Field(
+                id: 'audit_max',
+                sectionId: SecurityPackage::SECTION_ID,
+                label: esc_html__('Audit log size', SecurityPackage::TD),
+                type: 'number',
+                default: (int) (SecurityPackage::DEFAULTS['audit_max'] ?? 50),
+                args: [
+                    'min'  => 10,
+                    'max'  => 200,
+                    'step' => 1,
+                    'help' => esc_html__('How many events to keep (ring buffer). Recommended: 50.', SecurityPackage::TD),
+                    'desc' => esc_html__('How many events to keep (ring buffer). Recommended: 50.', SecurityPackage::TD),
+                ],
+                priority: 120
+            ),
         ];
     }
 

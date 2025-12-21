@@ -539,6 +539,16 @@
   color: var(--latte-red);
 }
 
+.zavyn-debug .login_ok {
+  background: rgb(from var(--latte-green) r g b / 0.3);
+  color: var(--latte-green);
+}
+
+.zavyn-debug .login_failed {
+  background: rgb(from var(--latte-red) r g b / 0.3);
+  color: var(--latte-red);
+}
+
 .zavyn-debug tr.is-mismatch td:first-child code {
   background: rgb(from var(--latte-yellow) r g b / 0.3);
   color: var(--latte-peach);

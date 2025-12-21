@@ -25,6 +25,10 @@ final class Package
         'headers'                => 1,
         'csp_report'             => 1,
         'user_enumeration'       => 1,
+        'audit_enabled'          => true,
+        'audit_max'              => 50,
+        'audit_events'           => [],
+        'audit_clear_at'         => 0,
     ];
 
     public static function dir(): string

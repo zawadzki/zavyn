@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\Security;
 
+use Zavyn\Security\Audit\AuditAdminActions;
+use Zavyn\Security\Audit\AuditHooks;
 use Zavyn\Security\Package as SecurityPackage;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
 use Zavyn\Core\Contracts\ZavynModule;
@@ -37,6 +39,14 @@ final class SecurityModule implements ZavynModule
 
         Security::register($hooks);
         UserSearch::register($hooks);
+
+        AuditHooks::register();
+
+        if (is_admin()) {
+            add_action('plugins_loaded', static function (): void {
+                AuditAdminActions::register();
+            });
+        }
     }
 
     public static function boot(): void {}

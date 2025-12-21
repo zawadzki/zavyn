@@ -12,9 +12,14 @@ final class SecuritySanitizer
     {
         $input = is_array($input) ? $input : [];
 
-        // Preserve unknown keys
+        // Start from defaults + existing to ensure new keys are present
         $existing = get_option(SecurityPackage::OPTION, []);
         $existing = is_array($existing) ? $existing : [];
+
+        $base = array_merge(
+            (array) SecurityPackage::DEFAULTS,
+            $existing
+        );
 
         // Normalize toggles to 0/1
         $boolKeys = [
@@ -27,11 +32,30 @@ final class SecuritySanitizer
             'headers',
             'csp_report',
             'user_enumeration',
+            'audit_enabled',
         ];
 
         $out = [];
         foreach ($boolKeys as $k) {
             $out[$k] = !empty($input[$k]) ? 1 : 0;
+        }
+
+        // Audit max (clamp 10–200). If missing in input, keep current
+        $rawMax = $input['audit_max'] ?? $base['audit_max'] ?? 50;
+        $out['audit_max'] = max(10, min(200, (int) $rawMax));
+
+        // Preserve internal audit buffer regardless of form input
+        $storedClearAt = (int) ($base['audit_clear_at'] ?? 0);
+        $inClearAt     = (int) ($input['audit_clear_at'] ?? 0);
+
+        // Preserve internal fields by default
+        $out['audit_clear_at'] = $storedClearAt;
+        $out['audit_events']   = (array) ($base['audit_events'] ?? []);
+
+        // If code has bumped the marker, allow empty buffer to persist
+        if ($inClearAt > $storedClearAt) {
+            $out['audit_clear_at'] = $inClearAt;
+            $out['audit_events']   = [];
         }
 
         // CSV -> ids (supports either "1,2,3" or ["1","2"])
@@ -54,6 +78,6 @@ final class SecuritySanitizer
         // Only keep allowed users when svg enabled
         $out['svg_allowed_users'] = ($out['svg_uploads'] === 1) ? $ids : [];
 
-        return array_merge($existing, $out);
+        return array_merge($base, $out);
     }
 }
