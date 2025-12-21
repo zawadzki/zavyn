@@ -6,7 +6,7 @@ namespace Zavyn\Security\Wp;
 use WP_Error;
 use WP_User;
 use Zavyn\Core\Support\Hooks;
-use Zavyn\Security\Support\SecurityOptions;
+use Zavyn\Security\Admin\Settings\SecurityOptions;
 
 final class XmlRpcProtection
 {

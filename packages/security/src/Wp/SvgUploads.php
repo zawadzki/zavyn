@@ -5,7 +5,7 @@ namespace Zavyn\Security\Wp;
 
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Package;
-use Zavyn\Security\Support\SecurityOptions;
+use Zavyn\Security\Admin\Settings\SecurityOptions;
 
 final class SvgUploads
 {
@@ -30,10 +30,16 @@ final class SvgUploads
         }
 
         $ext = strtolower((string) pathinfo($filename, PATHINFO_EXTENSION));
-        if ($ext === 'svg' || $ext === 'svgz') {
-            $data['ext']  = $ext;
-            $data['type'] = 'image/svg+xml';
+        if ($ext !== 'svg' && $ext !== 'svgz') {
+            return $data;
         }
+
+        if (!empty($data['ext']) && !empty($data['type'])) {
+            return $data;
+        }
+
+        $data['ext']  = $ext;
+        $data['type'] = 'image/svg+xml';
 
         return $data;
     }
@@ -50,8 +56,6 @@ final class SvgUploads
 
         $name = (string) ($file['name'] ?? '');
         $ext  = strtolower((string) pathinfo($name, PATHINFO_EXTENSION));
-
-        // Only plain .svg (not svgz)
         if ($ext !== 'svg') {
             return $file;
         }
@@ -61,16 +65,19 @@ final class SvgUploads
             return $file;
         }
 
+        $head = file_get_contents($tmp, false, null, 0, 2048);
+        if (!is_string($head) || stripos($head, '<svg') === false) {
+            return $file;
+        }
+
         $svg = file_get_contents($tmp);
         if (!is_string($svg) || $svg === '') {
             return $file;
         }
 
-        // Baseline sanitization
         $svg = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $svg) ?? $svg;
         $svg = preg_replace('#\son\w+\s*=\s*(".*?"|\'.*?\'|[^\s>]+)#is', '', $svg) ?? $svg;
 
-        // Best-effort write back
         @file_put_contents($tmp, $svg);
 
         return $file;

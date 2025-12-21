@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2025-12-18T18:47:27+00:00\n"
-"PO-Revision-Date: 2025-12-18 19:50+0100\n"
+"POT-Creation-Date: 2025-12-21T01:49:33+00:00\n"
+"PO-Revision-Date: 2025-12-21 02:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -35,11 +35,12 @@ msgstr "Główny framework dla pakietu Zavyn."
 msgid "Zawdam"
 msgstr "Zawdam"
 
-#: src/Admin/Header.php:23 src/Admin/Menu.php:25 src/Admin/Menu.php:26
+#: src/Admin/Header.php:23 src/Admin/Menu.php:26 src/Admin/Menu.php:27
 msgid "Zavyn"
 msgstr "Zavyn"
 
-#: src/Admin/Menu.php:36 src/Admin/Menu.php:37 src/Admin/SettingsHub.php:77
+#: src/Admin/Menu.php:37 src/Admin/Menu.php:38
+#: src/Admin/Settings/Render/SettingsPage.php:50
 msgid "Settings"
 msgstr "Ustawienia"
 
@@ -56,22 +57,60 @@ msgstr "Dostępna jest aktualizacja WordPressa."
 msgid "WP_DEBUG is enabled in production."
 msgstr "WP_DEBUG jest włączony w środowisku produkcyjnym."
 
-#: src/Admin/SettingsHub.php:81
+#: src/Admin/Settings/Render/Fields/MediaImageField.php:24
+msgid "Upload"
+msgstr "Prześlij"
+
+#: src/Admin/Settings/Render/Fields/MediaImageField.php:25
+#: src/Admin/Settings/Render/Fields/UserPickerField.php:40
+msgid "Remove"
+msgstr "Usuń"
+
+#: src/Admin/Settings/Render/Fields/MediaImageField.php:82
+#: src/Admin/Settings/Render/Fields/ToggleField.php:24
+msgid "Enabled"
+msgstr "Włączone"
+
+#: src/Admin/Settings/Render/Fields/UserPickerField.php:39
+msgid "No users selected"
+msgstr "Nie wybrano żadnych użytkowników"
+
+#: src/Admin/Settings/Render/Fields/UserPickerField.php:41
+msgid "Search users…"
+msgstr "Szukaj użytkowników…"
+
+#: src/Admin/Settings/Render/SettingsPage.php:42
+msgid "You do not have permission to manage Zavyn settings."
+msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
+
+#: src/Admin/Settings/Render/SettingsPage.php:54
 msgid "Zavyn settings"
 msgstr "Ustawienia Zavyn"
 
-#: zavyn-core.php:54
+#: src/Admin/Settings/Render/SettingsPage.php:80
+msgid "No provider registered for this tab."
+msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
+
+#: src/Support/PackageBootstrap.php:81
+msgid "Zavyn Core (MU) is required."
+msgstr "Wymagany jest Zavyn Core."
+
+#: zavyn-core.php:57
 msgid "Composer autoload not found."
 msgstr "Nie znaleziono autoloadera Composera."
 
-#: zavyn-core.php:69
+#: zavyn-core.php:72
 msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
 
-#: zavyn-core.php:95
+#: zavyn-core.php:151
+#, fuzzy
+#| msgid ""
+#| "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\App). Run "
+#| "composer install."
 msgid ""
-"Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\App). Run "
+"Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run "
 "composer install."
 msgstr ""
-"Nie udało się uruchomić Zavyn Core (brak autoloadera lub "
-"Zavyn\\Core\\App). Uruchom composer install."
+"Nie udało się uruchomić Zavyn Core (brak autoloadera lub Zavyn\\Core\\App). "
+"Uruchom composer install."

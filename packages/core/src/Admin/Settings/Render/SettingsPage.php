@@ -1,0 +1,157 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\Core\Admin\Settings\Render;
+
+use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
+use Zavyn\Core\Package;
+use Zavyn\Core\Services\Capabilities;
+
+final class SettingsPage
+{
+    public static function register(): void
+    {
+        add_action('admin_enqueue_scripts', [self::class, 'enqueue'], 20);
+    }
+
+    public static function enqueue(): void
+    {
+        if (!Screen::isZavynSettingsPage()) {
+            return;
+        }
+
+        \Zavyn\Core\Support\Asset::enqueueCoreScript(
+            'zavyn-settings-hub',
+            'assets/dist/js/settings-hub.js',
+            [],
+            true
+        );
+
+        foreach (SettingsManager::providers() as $p) {
+            if (method_exists($p, 'enqueueAssets')) {
+                $p::enqueueAssets('toplevel_page_' . Package::PARENT_SLUG);
+            }
+        }
+    }
+
+
+    public static function render(): void
+    {
+        if (!Capabilities::canManageZavyn()) {
+            echo '<div class="wrap"><p>' . esc_html__('You do not have permission to manage Zavyn settings.', Package::TD) . '</p></div>';
+            return;
+        }
+
+        $tabs = SettingsManager::tabs();
+
+        echo '<div class="z-wrap" data-zavyn-tabs="1">';
+        echo '<div class="z-wrap-header">';
+        echo '<h2 class="z-title">' . esc_html__('Settings', Package::TD) . '</h2>';
+        echo '</div>';
+
+        // Tabs
+        echo '<nav class="z-tabs" role="tablist" aria-label="' . esc_attr__('Zavyn settings', Package::TD) . '">';
+        $first = true;
+        foreach ($tabs as $t) {
+            $panelId = $t->panelId ?: ('zavyn-panel-' . $t->id);
+            echo '<button type="button" class="z-tab" role="tab"'
+                . ' data-tab="' . esc_attr($t->id) . '"'
+                . ' aria-controls="' . esc_attr($panelId) . '"'
+                . ' aria-selected="' . ($first ? 'true' : 'false') . '"'
+                . '>';
+            echo esc_html($t->label);
+            echo '</button>';
+            $first = false;
+        }
+        echo '</nav>';
+
+        foreach ($tabs as $t) {
+            $tabId   = $t->id;
+            $panelId = $t->panelId ?: ('zavyn-panel-' . $tabId);
+
+            echo '<section id="' . esc_attr($panelId) . '" class="z-panel z-settings-panel" role="tabpanel" tabindex="0">'
+                . '<div class="z-settings-sections">';
+
+            // Find first provider that owns this tab to drive form meta
+            $tabProvider = SettingsManager::providerForTab($tabId);
+
+            if ($tabProvider === null) {
+                echo '<p class="description">' . esc_html__('No provider registered for this tab.', Package::TD) . '</p>';
+                echo '</div></section>';
+                continue;
+            }
+
+            $meta     = $tabProvider::settings();
+            $sections = array_values(array_filter(
+                $tabProvider::sections(),
+                static fn($s) => $s->tabId === $tabId
+            ));
+            usort($sections, static fn($a, $b) => ($a->priority <=> $b->priority) ?: strcmp($a->id, $b->id));
+
+            $raw = get_option($meta->option, []);
+            $raw = is_array($raw) ? $raw : [];
+            $opt = self::mergeDefaults($meta->defaults, $raw);
+
+            echo '<form method="post" action="options.php">';
+            settings_fields($meta->group);
+
+            foreach ($sections as $s) {
+                echo '<h2>' . esc_html($s->title) . '</h2>';
+
+                if (method_exists($tabProvider, 'sectionDescription')) {
+                    $tabProvider::sectionDescription($s->id);
+                } elseif ($s->description !== '') {
+                    echo '<p class="description">' . wp_kses_post($s->description) . '</p>';
+                }
+
+                $fields = array_values(array_filter(
+                    $tabProvider::fields(),
+                    static fn($f) => $f->sectionId === $s->id
+                ));
+                usort($fields, static fn($a, $b) => ($a->priority <=> $b->priority) ?: strcmp($a->id, $b->id));
+
+                echo '<table class="form-table" role="presentation">';
+                foreach ($fields as $f) {
+                    $value = array_key_exists($f->id, $opt) ? $opt[$f->id] : $f->default;
+
+                    echo '<tr>';
+                    echo '<th scope="row">';
+                    if ($f->label !== '') {
+                        echo '<label>' . esc_html($f->label) . '</label>';
+                    }
+                    echo '</th>';
+                    echo '<td>';
+                    FieldRenderer::render($meta, $f, $value);
+                    echo '</td>';
+                    echo '</tr>';
+                }
+                echo '</table>';
+            }
+
+            submit_button();
+
+            echo '</form>';
+            echo '</div></section>';
+
+            $firstPanel = false;
+        }
+
+        echo '</div>';
+    }
+
+    /** @param array<string,mixed> $defaults @param array<string,mixed> $raw */
+    private static function mergeDefaults(array $defaults, array $raw): array
+    {
+        foreach ($defaults as $k => $v) {
+            if (!array_key_exists($k, $raw)) {
+                $raw[$k] = $v;
+                continue;
+            }
+            if (is_array($v) && is_array($raw[$k])) {
+                $raw[$k] = self::mergeDefaults($v, $raw[$k]);
+            }
+        }
+        return $raw;
+    }
+}

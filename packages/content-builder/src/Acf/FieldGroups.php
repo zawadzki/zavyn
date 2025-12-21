@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\ContentBuilder\Acf;
 
 use Zavyn\ContentBuilder\Package;
-use Zavyn\ContentBuilder\Settings\ContentBuilderSettingsFields;
+use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
 use Zavyn\Core\Support\Hooks;
 
 final class FieldGroups
@@ -24,22 +24,30 @@ final class FieldGroups
         $hooks->filter(Package::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
 
         // Filter layouts shown inside the flexible field
-        $hooks->filter(Package::ID, 'acf/load_field/name=' . self::FLEX_FIELD_NAME, [self::class, 'filterFlexibleLayouts'], 10, 1);
+        $hooks->filter(
+            Package::ID,
+            'acf/load_field/name=' . self::FLEX_FIELD_NAME,
+            [self::class, 'filterFlexibleLayouts'],
+            10,
+            1
+        );
     }
 
     public static function filterFlexibleLayouts(array $field): array
     {
         $postType = self::currentPostTypeForAcf();
-        if (!$postType) return $field;
+        if ($postType === null || $postType === '') {
+            return $field;
+        }
 
         // If post type is not enabled at all, hide the field layouts
-        if (!ContentBuilderSettingsFields::isEnabledForPostType($postType)) {
+        if (!ContentBuilderOptions::isEnabledForPostType($postType)) {
             $field['layouts'] = [];
             return $field;
         }
 
         // Null = not configured yet, show all layouts
-        $selection = ContentBuilderSettingsFields::getLayoutsSelectionForPostType($postType);
+        $selection = ContentBuilderOptions::layoutsSelectionForPostType($postType);
         if ($selection === null) {
             return $field;
         }
@@ -50,9 +58,13 @@ final class FieldGroups
             return $field;
         }
 
+        $layouts = $field['layouts'] ?? [];
+        $layouts = is_array($layouts) ? $layouts : [];
+
         $field['layouts'] = array_values(array_filter(
-            $field['layouts'] ?? [],
-            static fn(array $layout): bool => in_array((string) ($layout['name'] ?? ''), $selection, true)
+            $layouts,
+            static fn($layout): bool =>
+                is_array($layout) && in_array((string)($layout['name'] ?? ''), $selection, true)
         ));
 
         return $field;
@@ -65,15 +77,21 @@ final class FieldGroups
             return (string) $screen['post_type'];
         }
 
-        if (!is_admin()) return null;
+        if (!is_admin()) {
+            return null;
+        }
 
         $pt = $_GET['post_type'] ?? '';
-        if (is_string($pt) && $pt !== '') return sanitize_key($pt);
+        if (is_string($pt) && $pt !== '') {
+            return sanitize_key($pt);
+        }
 
         $postId = isset($_GET['post']) ? (int) $_GET['post'] : 0;
         if ($postId > 0) {
             $pt = get_post_type($postId);
-            if ($pt) return (string) $pt;
+            if ($pt) {
+                return (string) $pt;
+            }
         }
 
         return null;
@@ -81,16 +99,18 @@ final class FieldGroups
 
     public static function applyContentBuilderLocation(array $group): array
     {
-        if (($group['key'] ?? '') !== self::GROUP_KEY) return $group;
+        if (($group['key'] ?? '') !== self::GROUP_KEY) {
+            return $group;
+        }
 
-        $enabled = ContentBuilderSettingsFields::getEnabledPostTypes();
-        if (empty($enabled)) {
+        $enabled = ContentBuilderOptions::enabledPostTypes();
+        if ($enabled === []) {
             $group['location'] = [];
             return $group;
         }
 
         $group['location'] = array_map(
-            static fn(string $pt) => [[
+            static fn(string $pt): array => [[
                 'param'    => 'post_type',
                 'operator' => '==',
                 'value'    => $pt,
@@ -101,35 +121,58 @@ final class FieldGroups
         return $group;
     }
 
+    /**
+     * @return array<string,string> [layout_name => label]
+     */
     public static function getLayoutChoicesFromJson(): array
     {
         static $cache = null;
-        if (is_array($cache)) return $cache;
+        if (is_array($cache)) {
+            return $cache;
+        }
 
         $dir = self::jsonDir();
-        if ($dir === '') return $cache = [];
+        if ($dir === '') {
+            return $cache = [];
+        }
 
         $jsonFile = rtrim($dir, '/') . '/' . self::GROUP_JSON;
-        if (!is_readable($jsonFile)) return $cache = [];
+        if (!is_readable($jsonFile)) {
+            return $cache = [];
+        }
 
         $raw = file_get_contents($jsonFile);
-        if (!is_string($raw) || $raw === '') return $cache = [];
+        if (!is_string($raw) || $raw === '') {
+            return $cache = [];
+        }
 
         $group = json_decode($raw, true);
-        if (!is_array($group)) return $cache = [];
+        if (!is_array($group)) {
+            return $cache = [];
+        }
 
         $fields = $group['fields'] ?? null;
-        if (!is_array($fields)) return $cache = [];
+        if (!is_array($fields)) {
+            return $cache = [];
+        }
 
         $flex = self::findFieldRecursive($fields, self::FLEX_FIELD_NAME, 'flexible_content');
-        if (!$flex) return $cache = [];
+        if (!$flex) {
+            return $cache = [];
+        }
 
         $choices = [];
         foreach (($flex['layouts'] ?? []) as $layout) {
-            if (!is_array($layout)) continue;
+            if (!is_array($layout)) {
+                continue;
+            }
             $name  = $layout['name'] ?? null;
             $label = $layout['label'] ?? null;
-            if (!is_string($name) || $name === '' || !is_string($label) || $label === '') continue;
+
+            if (!is_string($name) || $name === '' || !is_string($label) || $label === '') {
+                continue;
+            }
+
             $choices[$name] = $label;
         }
 
@@ -138,7 +181,9 @@ final class FieldGroups
 
     public static function ruleMatchPostType(bool $match, array $rule, array $screen, array $fieldGroup): bool
     {
-        if (($fieldGroup['key'] ?? '') !== self::GROUP_KEY) return $match;
+        if (($fieldGroup['key'] ?? '') !== self::GROUP_KEY) {
+            return $match;
+        }
 
         $postType = $screen['post_type'] ?? null;
 
@@ -146,16 +191,19 @@ final class FieldGroups
             $postType = get_post_type($screen['post']) ?: null;
         }
 
-        if (!$postType) return $match;
+        if (!is_string($postType) || $postType === '') {
+            return $match;
+        }
 
-        $enabled = ContentBuilderSettingsFields::getEnabledPostTypes();
-        return in_array((string) $postType, $enabled, true);
+        return in_array((string) $postType, ContentBuilderOptions::enabledPostTypes(), true);
     }
 
     private static function findFieldRecursive(array $fields, string $name, string $type): ?array
     {
         foreach ($fields as $f) {
-            if (!is_array($f)) continue;
+            if (!is_array($f)) {
+                continue;
+            }
 
             if (($f['name'] ?? '') === $name && ($f['type'] ?? '') === $type) {
                 return $f;
@@ -164,7 +212,9 @@ final class FieldGroups
             foreach (['sub_fields', 'fields'] as $childKey) {
                 if (!empty($f[$childKey]) && is_array($f[$childKey])) {
                     $found = self::findFieldRecursive($f[$childKey], $name, $type);
-                    if ($found) return $found;
+                    if ($found) {
+                        return $found;
+                    }
                 }
             }
         }
@@ -175,7 +225,9 @@ final class FieldGroups
     private static function jsonDir(): string
     {
         $dir = Package::pluginDir();
-        if ($dir === '') return '';
+        if ($dir === '') {
+            return '';
+        }
         return rtrim($dir, '/') . '/acf-json';
     }
 

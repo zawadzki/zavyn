@@ -3,20 +3,21 @@ declare(strict_types=1);
 
 namespace Zavyn\Security;
 
+use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
-use Zavyn\Core\Admin\Screen;
 use Zavyn\Security\Support\Assets;
 
 final class Setup
 {
     public static function register(Hooks $hooks): void
     {
-        $hooks->action(Package::ID,'admin_init', [self::class, 'loadTextdomain'], 0);
-        $hooks->action(Package::ID,'change_locale', [self::class, 'loadTextdomain'], 0);
+        $hooks->action(Package::ID, 'admin_init', [self::class, 'loadTextdomain'], 0, 0);
+        $hooks->action(Package::ID, 'change_locale', [self::class, 'loadTextdomain'], 0, 0);
         $hooks->action(Package::ID, 'login_init', [self::class, 'loadTextdomain'], 0, 0);
 
-        $hooks->action(Package::ID,'admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20);
+        // WP passes $hook here
+        $hooks->action(Package::ID, 'admin_enqueue_scripts', [self::class, 'enqueueSettingsAssets'], 20, 1);
     }
 
     public static function loadTextdomain(): void
@@ -37,11 +38,6 @@ final class Setup
 
     public static function enqueueSettingsAssets(string $hook): void
     {
-        // Only load on Zavyn settings page
-        if ($hook !== 'toplevel_page_zavyn') {
-            return;
-        }
-
         if (!Screen::isZavynSettingsPage()) {
             return;
         }

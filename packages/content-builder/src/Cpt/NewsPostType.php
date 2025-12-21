@@ -22,7 +22,7 @@ final class NewsPostType
 
     public static function registerPostType(): void
     {
-        // prevent double registration if called twice
+        // Prevent double registration if called twice
         if (post_type_exists('news')) {
             return;
         }

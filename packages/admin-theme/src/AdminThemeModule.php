@@ -3,11 +3,9 @@ declare(strict_types=1);
 
 namespace Zavyn\AdminTheme;
 
-use Zavyn\AdminTheme\Settings\AdminThemeSettings;
-use Zavyn\AdminTheme\Settings\AdminThemeSettingsFields;
+use Zavyn\AdminTheme\Admin\Settings\AdminThemeProvider;
 use Zavyn\AdminTheme\Support\AccentCssVars;
-use Zavyn\Core\Admin\Settings\SettingSpec;
-use Zavyn\Core\Admin\Settings\SettingsRegistry;
+use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
 use Zavyn\Core\Contracts\ZavynModule;
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
@@ -23,29 +21,19 @@ final class AdminThemeModule implements ZavynModule
         // Expose feature defaults to Core
         $hooks->filter(Package::ID, 'zavyn/features/defaults', [self::class, 'registerFeatureDefaults'], 10, 1);
 
+        add_action('zavyn/settings/register_providers', static function (ProvidersRegistry $r): void {
+            $r->addProvider(AdminThemeProvider::class);
+        }, 10);
+
+        // Feature gate
         if (!Features::enabled('admin_theme_enabled', true)) {
             return;
         }
 
-        // Settings contract
-        SettingsRegistry::register(new SettingSpec(
-            key: Package::KEY,
-            option: Package::OPTION,
-            group: Package::GROUP_SLUG,
-            page: Package::PAGE_SLUG,
-            section: Package::SECTION_ID,
-            capability: 'manage_options',
-            defaults: Package::DEFAULTS,
-            sanitize: [AdminThemeSettingsFields::class, 'sanitize'],
-            autoload: false,
-            type: 'array',
-        ));
-
         // WP hooks
         Setup::register($hooks);
 
-        // Settings + CSS vars
-        AdminThemeSettings::register($hooks);
+        // CSS vars printer
         AccentCssVars::register();
     }
 

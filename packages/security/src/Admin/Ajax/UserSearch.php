@@ -10,7 +10,6 @@ use Zavyn\Security\Package;
 final class UserSearch
 {
     private const ACTION = 'zavyn_user_search';
-    private const NONCE  = 'zavyn_user_search';
 
     public static function register(Hooks $hooks): void
     {
@@ -23,9 +22,13 @@ final class UserSearch
             wp_send_json_error(['message' => 'Forbidden'], 403);
         }
 
-        check_ajax_referer(self::NONCE, 'nonce');
+        $nonceAction = isset($_GET['nonce_action'])
+            ? sanitize_key((string) wp_unslash($_GET['nonce_action']))
+            : self::ACTION;
 
-        $term = isset($_GET['term']) ? sanitize_text_field((string) $_GET['term']) : '';
+        check_ajax_referer($nonceAction, 'nonce');
+
+        $term = isset($_GET['term']) ? sanitize_text_field((string) wp_unslash($_GET['term'])) : '';
         if ($term === '' || strlen($term) < 2) {
             wp_send_json_success([]);
         }

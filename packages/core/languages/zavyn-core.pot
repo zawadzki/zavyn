@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-18T18:47:27+00:00\n"
+"POT-Creation-Date: 2025-12-21T01:49:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -35,14 +35,14 @@ msgid "Zawdam"
 msgstr ""
 
 #: src/Admin/Header.php:23
-#: src/Admin/Menu.php:25
 #: src/Admin/Menu.php:26
+#: src/Admin/Menu.php:27
 msgid "Zavyn"
 msgstr ""
 
-#: src/Admin/Menu.php:36
 #: src/Admin/Menu.php:37
-#: src/Admin/SettingsHub.php:77
+#: src/Admin/Menu.php:38
+#: src/Admin/Settings/Render/SettingsPage.php:50
 msgid "Settings"
 msgstr ""
 
@@ -59,18 +59,52 @@ msgstr ""
 msgid "WP_DEBUG is enabled in production."
 msgstr ""
 
-#: src/Admin/SettingsHub.php:81
+#: src/Admin/Settings/Render/Fields/MediaImageField.php:24
+msgid "Upload"
+msgstr ""
+
+#: src/Admin/Settings/Render/Fields/MediaImageField.php:25
+#: src/Admin/Settings/Render/Fields/UserPickerField.php:40
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Settings/Render/Fields/MediaImageField.php:82
+#: src/Admin/Settings/Render/Fields/ToggleField.php:24
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin/Settings/Render/Fields/UserPickerField.php:39
+msgid "No users selected"
+msgstr ""
+
+#: src/Admin/Settings/Render/Fields/UserPickerField.php:41
+msgid "Search users…"
+msgstr ""
+
+#: src/Admin/Settings/Render/SettingsPage.php:42
+msgid "You do not have permission to manage Zavyn settings."
+msgstr ""
+
+#: src/Admin/Settings/Render/SettingsPage.php:54
 msgid "Zavyn settings"
 msgstr ""
 
-#: zavyn-core.php:54
+#: src/Admin/Settings/Render/SettingsPage.php:80
+msgid "No provider registered for this tab."
+msgstr ""
+
+#: src/Support/PackageBootstrap.php:81
+msgid "Zavyn Core (MU) is required."
+msgstr ""
+
+#: zavyn-core.php:57
 msgid "Composer autoload not found."
 msgstr ""
 
-#: zavyn-core.php:69
+#: zavyn-core.php:72
 msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr ""
 
-#: zavyn-core.php:95
-msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\App). Run composer install."
+#: zavyn-core.php:151
+msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
 msgstr ""

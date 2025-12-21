@@ -1,0 +1,76 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\AdminTheme\Admin\Settings;
+
+use Zavyn\AdminTheme\Package as AdminThemePackage;
+
+final class AdminThemeSanitizer
+{
+    /** @return array<string,mixed> */
+    public static function sanitize(mixed $input): array
+    {
+        $input = is_array($input) ? $input : [];
+
+        // Preserve unknown keys
+        $existing = get_option(AdminThemePackage::OPTION, []);
+        $existing = is_array($existing) ? $existing : [];
+
+        $accent = self::sanitizeHex(
+            (string) ($input['accent'] ?? AdminThemePackage::DEFAULTS['accent']),
+            (string) AdminThemePackage::DEFAULTS['accent']
+        );
+
+        $latte = self::sanitizeHex(
+            (string) ($input['latte_accent'] ?? AdminThemePackage::DEFAULTS['latte_accent']),
+            (string) AdminThemePackage::DEFAULTS['latte_accent']
+        );
+
+        $logo = isset($input['login_logo_id']) ? absint($input['login_logo_id']) : 0;
+
+        $avatar = isset($input['default_avatar_id']) ? absint($input['default_avatar_id']) : 0;
+        $force  = !empty($input['default_avatar_force']) ? 1 : 0;
+
+        // (Optional) Validate that avatar is an image
+        if ($avatar > 0) {
+            $mime = get_post_mime_type($avatar);
+            if (!$mime || !str_starts_with((string) $mime, 'image/')) {
+                $avatar = 0;
+            }
+        }
+
+        $out = [
+            'accent'              => $accent,
+            'accent_filter'       => isset($input['accent_filter'])
+                ? sanitize_text_field((string) $input['accent_filter'])
+                : (string) AdminThemePackage::DEFAULTS['accent_filter'],
+
+            'latte_accent'        => $latte,
+            'latte_accent_filter' => isset($input['latte_accent_filter'])
+                ? sanitize_text_field((string) $input['latte_accent_filter'])
+                : (string) AdminThemePackage::DEFAULTS['latte_accent_filter'],
+
+            'login_logo_id'        => $logo,
+            'default_avatar_id'    => $avatar,
+            'default_avatar_force' => $force,
+        ];
+
+        return array_merge($existing, $out);
+    }
+
+    private static function sanitizeHex(string $hex, string $fallback): string
+    {
+        $hex = trim($hex);
+
+        if (preg_match('/^#([0-9a-f]{3})$/i', $hex, $m)) {
+            $h = $m[1];
+            return '#' . $h[0] . $h[0] . $h[1] . $h[1] . $h[2] . $h[2];
+        }
+
+        if (preg_match('/^#([0-9a-f]{6})$/i', $hex)) {
+            return strtolower($hex);
+        }
+
+        return $fallback;
+    }
+}
