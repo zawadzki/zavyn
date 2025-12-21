@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Security 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security\n"
-"POT-Creation-Date: 2025-12-20T18:27:32+00:00\n"
-"PO-Revision-Date: 2025-12-20 19:33+0100\n"
+"POT-Creation-Date: 2025-12-21T17:28:40+00:00\n"
+"PO-Revision-Date: 2025-12-21 18:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -29,27 +29,51 @@ msgstr "Moduł bezpieczeństwa dla Zavyn."
 msgid "Zawdam"
 msgstr "Zawdam"
 
-#: src/Settings/SecuritySettings.php:28 src/Settings/SecuritySettings.php:154
+#: src/Admin/Settings/SecurityProvider.php:33
+#: src/Admin/Settings/SecurityProvider.php:46
 msgid "Security"
 msgstr "Bezpieczeństwo"
 
-#: src/Settings/SecuritySettings.php:31
+#: src/Admin/Settings/SecurityProvider.php:47
 msgid "Security-related options for the Zavyn stack."
 msgstr "Moduł bezpieczeństwa dla Zavyn."
 
-#: src/Settings/SecuritySettings.php:39
+#: src/Admin/Settings/SecurityProvider.php:59
 msgid "Allow SVG uploads"
 msgstr "Zezwól na przesyłanie plików SVG"
 
-#: src/Settings/SecuritySettings.php:48
+#: src/Admin/Settings/SecurityProvider.php:60
+msgid "SVG is XML and can be unsafe. Only enable for trusted users."
+msgstr ""
+"SVG jest formatem XML i może być niebezpieczny. Włączaj tylko dla zaufanych "
+"użytkowników."
+
+#: src/Admin/Settings/SecurityProvider.php:66
 msgid "Users allowed to upload SVG files"
 msgstr "Użytkownicy uprawnieni do przesyłania plików SVG"
 
-#: src/Settings/SecuritySettings.php:56
+#: src/Admin/Settings/SecurityProvider.php:71
+msgid "Search users…"
+msgstr "Szukaj użytkowników…"
+
+#: src/Admin/Settings/SecurityProvider.php:72
+msgid "No users selected"
+msgstr "Nie wybrano żadnych użytkowników"
+
+#: src/Admin/Settings/SecurityProvider.php:73
+msgid "Remove"
+msgstr "Usuń"
+
+#: src/Admin/Settings/SecurityProvider.php:74
+#: src/Admin/Settings/SecurityProvider.php:75
+msgid "Only these users can upload SVG."
+msgstr "Tylko ci użytkownicy mogą przesyłać pliki SVG."
+
+#: src/Admin/Settings/SecurityProvider.php:83
 msgid "XML-RPC hardening"
 msgstr "Wzmocnienie zabezpieczeń XML-RPC"
 
-#: src/Settings/SecuritySettings.php:62
+#: src/Admin/Settings/SecurityProvider.php:84
 msgid ""
 "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force "
 "abuse."
@@ -57,22 +81,22 @@ msgstr ""
 "Ogranicza częstotliwość uwierzytelniania XML-RPC i chroni system.multicall "
 "przed atakami brute force."
 
-#: src/Settings/SecuritySettings.php:68
+#: src/Admin/Settings/SecurityProvider.php:90
 msgid "Block XML-RPC pingbacks"
 msgstr "Blokuj pingbacki XML-RPC"
 
-#: src/Settings/SecuritySettings.php:74
+#: src/Admin/Settings/SecurityProvider.php:91
 msgid ""
 "Disables pingback methods and removes X-Pingback header (common abuse "
 "vector)."
 msgstr ""
 "Wyłącza metody pingback i usuwa nagłówek X-Pingback (częsty wektor nadużyć)."
 
-#: src/Settings/SecuritySettings.php:80
+#: src/Admin/Settings/SecurityProvider.php:97
 msgid "Limit XML-RPC methods"
 msgstr "Ogranicz metody XML-RPC"
 
-#: src/Settings/SecuritySettings.php:86
+#: src/Admin/Settings/SecurityProvider.php:98
 msgid ""
 "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy "
 "clients)."
@@ -80,87 +104,86 @@ msgstr ""
 "Zezwala tylko na metody XML-RPC wp.*, jetpack.* oraz system.* (może wpłynąć "
 "na starsze klienty)."
 
-#: src/Settings/SecuritySettings.php:92
+#: src/Admin/Settings/SecurityProvider.php:104
 msgid "Disable email login"
 msgstr "Wyłącz logowanie e-mailem"
 
-#: src/Settings/SecuritySettings.php:98
+#: src/Admin/Settings/SecurityProvider.php:105
 msgid "Forces login by username only."
 msgstr "Wymusza logowanie wyłącznie przy użyciu nazwy użytkownika."
 
-#: src/Settings/SecuritySettings.php:104
+#: src/Admin/Settings/SecurityProvider.php:111
 msgid "Login throttle"
 msgstr "Ograniczanie prób logowania"
 
-#: src/Settings/SecuritySettings.php:110
+#: src/Admin/Settings/SecurityProvider.php:112
 msgid "Rate-limits login attempts to slow brute-force attacks."
 msgstr ""
 "Ogranicza liczbę prób logowania w celu spowolnienia ataków typu brute force."
 
-#: src/Settings/SecuritySettings.php:116
+#: src/Admin/Settings/SecurityProvider.php:118
 msgid "Security headers"
 msgstr "Nagłówki bezpieczeństwa"
 
-#: src/Settings/SecuritySettings.php:122
+#: src/Admin/Settings/SecurityProvider.php:119
 msgid "Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.)."
 msgstr ""
 "Dodaje nagłówki wzmacniające bezpieczeństwo (X-Content-Type-Options, "
 "Referrer-Policy itd.)."
 
-#: src/Settings/SecuritySettings.php:128
+#: src/Admin/Settings/SecurityProvider.php:125
 msgid "CSP report endpoint"
 msgstr "Endpoint raportów CSP"
 
-#: src/Settings/SecuritySettings.php:134
+#: src/Admin/Settings/SecurityProvider.php:126
 msgid ""
 "Enables the REST endpoint that receives Content-Security-Policy violation "
 "reports."
 msgstr ""
 "Włącza endpoint REST odbierający raporty naruszeń Content-Security-Policy."
 
-#: src/Settings/SecuritySettings.php:140
+#: src/Admin/Settings/SecurityProvider.php:132
 msgid "User enumeration hardening"
 msgstr "Ochrona przed enumeracją użytkowników"
 
-#: src/Settings/SecuritySettings.php:146
+#: src/Admin/Settings/SecurityProvider.php:133
 msgid ""
 "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
 msgstr ""
 "Zabezpiecza typowe wektory enumeracji użytkowników (np. ?author=, ekspozycja "
 "użytkowników w REST)."
 
-#: src/Settings/SecuritySettingsFields.php:26
-#: src/Settings/SecuritySettingsFields.php:119
-msgid "Enabled"
-msgstr "Włączone"
+#: src/Admin/Settings/SecurityProvider.php:139
+msgid "Audit log"
+msgstr "Dziennik audytu"
 
-#: src/Settings/SecuritySettingsFields.php:37
-msgid "SVG is XML and can be unsafe. Only enable for trusted users."
+#: src/Admin/Settings/SecurityProvider.php:140
+msgid ""
+"Stores the last events (login failures/success, XML-RPC hits, blocked "
+"requests) and shows them in Zavyn Debug."
 msgstr ""
-"SVG jest formatem XML i może być niebezpieczny. Włączaj tylko dla zaufanych "
-"użytkowników."
+"Przechowuje ostatnie zdarzenia (nieudane i udane logowania, żądania XML-RPC, "
+"zablokowane żądania) i wyświetla je w panelu debugowania Zavyn."
 
-#: src/Settings/SecuritySettingsFields.php:78
-msgid "Search users…"
-msgstr "Szukaj użytkowników…"
+#: src/Admin/Settings/SecurityProvider.php:146
+msgid "Audit log size"
+msgstr "Rozmiar dziennika audytu"
 
-#: src/Settings/SecuritySettingsFields.php:85
-msgid "No users selected"
-msgstr "Nie wybrano żadnych użytkowników"
+#: src/Admin/Settings/SecurityProvider.php:153
+#: src/Admin/Settings/SecurityProvider.php:154
+msgid "How many events to keep (ring buffer). Recommended: 50."
+msgstr "Ile zdarzeń przechowywać (bufor cykliczny). Zalecane: 50."
 
-#: src/Settings/SecuritySettingsFields.php:93
-msgid "Remove"
-msgstr "Usuń"
-
-#: src/Settings/SecuritySettingsFields.php:101
-msgid "Only these users can upload SVG."
-msgstr "Tylko ci użytkownicy mogą przesyłać pliki SVG."
+#: src/Audit/AuditAdminActions.php:20
+msgid "You do not have permission to do this."
+msgstr "Nie masz uprawnień do wykonania tej operacji."
 
 #: src/Wp/AuthPolicy.php:37
 msgid "Logging in with email is disabled."
 msgstr "Logowanie przy użyciu adresu e-mail jest wyłączone."
 
-#: src/Wp/LoginThrottle.php:47
+#. translators: %d: number of minutes the user must wait before next login attempt
+#: src/Wp/LoginThrottle.php:46
 #, php-format
 msgid "Too many login attempts. Try again in %d minute(s)."
 msgstr "Zbyt wiele prób logowania. Spróbuj ponownie za %d minut."
@@ -169,17 +192,17 @@ msgstr "Zbyt wiele prób logowania. Spróbuj ponownie za %d minut."
 msgid "REST users endpoint is disabled."
 msgstr "Endpoint REST użytkowników jest wyłączony."
 
-#: src/Wp/XmlRpcProtection.php:109
+#: src/Wp/XmlRpcProtection.php:114
 msgid "XML-RPC authentication temporarily blocked. Try again later."
 msgstr ""
 "Uwierzytelnianie XML-RPC zostało tymczasowo zablokowane. Spróbuj ponownie "
 "później."
 
-#: src/Wp/XmlRpcProtection.php:146
+#: src/Wp/XmlRpcProtection.php:155
 msgid "Too many XML-RPC calls in one request."
 msgstr "Zbyt wiele wywołań XML-RPC w jednym żądaniu."
 
-#: src/Wp/XmlRpcProtection.php:156
+#: src/Wp/XmlRpcProtection.php:169
 msgid "XML-RPC multicall temporarily blocked. Try again later."
 msgstr ""
 "XML-RPC multicall zostało tymczasowo zablokowane. Spróbuj ponownie później."
@@ -189,6 +212,9 @@ msgstr ""
 #| msgid "Zavyn Core is required."
 msgid "Zavyn Core (MU) is required."
 msgstr "Wymagany jest Zavyn Core."
+
+#~ msgid "Enabled"
+#~ msgstr "Włączone"
 
 #~ msgid "Disable XML-RPC"
 #~ msgstr "Wyłącz XML-RPC"

@@ -24,7 +24,7 @@ final class NumberField
         // Keep empty if not numeric
         $val = is_numeric($raw) ? (string) $raw : '';
 
-        $class = isset($f->args['class']) ? (string) $f->args['class'] : 'regular-text';
+        $class = isset($f->args['class']) ? (string) $f->args['class'] : '';
         $classAttr = esc_attr($class);
 
         $placeholder = isset($f->args['placeholder'])

@@ -41,8 +41,8 @@ final class LoginThrottle
 
             return new WP_Error(
                 'zavyn_login_throttled',
-                /* translators: %d: number of minutes the user must wait before next login attempt */
                 sprintf(
+                    /* translators: %d: number of minutes the user must wait before next login attempt */
                     __('Too many login attempts. Try again in %d minute(s).', SecurityPackage::TD),
                     max(1, $mins)
                 )

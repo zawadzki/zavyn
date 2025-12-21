@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-20T18:27:32+00:00\n"
+"POT-Creation-Date: 2025-12-21T17:28:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -29,117 +29,135 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Settings/SecuritySettings.php:28
-#: src/Settings/SecuritySettings.php:154
+#: src/Admin/Settings/SecurityProvider.php:33
+#: src/Admin/Settings/SecurityProvider.php:46
 msgid "Security"
 msgstr ""
 
-#: src/Settings/SecuritySettings.php:31
+#: src/Admin/Settings/SecurityProvider.php:47
 msgid "Security-related options for the Zavyn stack."
 msgstr ""
 
-#: src/Settings/SecuritySettings.php:39
+#: src/Admin/Settings/SecurityProvider.php:59
 msgid "Allow SVG uploads"
 msgstr ""
 
-#: src/Settings/SecuritySettings.php:48
-msgid "Users allowed to upload SVG files"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:56
-msgid "XML-RPC hardening"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:62
-msgid "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force abuse."
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:68
-msgid "Block XML-RPC pingbacks"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:74
-msgid "Disables pingback methods and removes X-Pingback header (common abuse vector)."
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:80
-msgid "Limit XML-RPC methods"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:86
-msgid "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy clients)."
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:92
-msgid "Disable email login"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:98
-msgid "Forces login by username only."
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:104
-msgid "Login throttle"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:110
-msgid "Rate-limits login attempts to slow brute-force attacks."
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:116
-msgid "Security headers"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:122
-msgid "Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.)."
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:128
-msgid "CSP report endpoint"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:134
-msgid "Enables the REST endpoint that receives Content-Security-Policy violation reports."
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:140
-msgid "User enumeration hardening"
-msgstr ""
-
-#: src/Settings/SecuritySettings.php:146
-msgid "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
-msgstr ""
-
-#: src/Settings/SecuritySettingsFields.php:26
-#: src/Settings/SecuritySettingsFields.php:119
-msgid "Enabled"
-msgstr ""
-
-#: src/Settings/SecuritySettingsFields.php:37
+#: src/Admin/Settings/SecurityProvider.php:60
 msgid "SVG is XML and can be unsafe. Only enable for trusted users."
 msgstr ""
 
-#: src/Settings/SecuritySettingsFields.php:78
+#: src/Admin/Settings/SecurityProvider.php:66
+msgid "Users allowed to upload SVG files"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:71
 msgid "Search users…"
 msgstr ""
 
-#: src/Settings/SecuritySettingsFields.php:85
+#: src/Admin/Settings/SecurityProvider.php:72
 msgid "No users selected"
 msgstr ""
 
-#: src/Settings/SecuritySettingsFields.php:93
+#: src/Admin/Settings/SecurityProvider.php:73
 msgid "Remove"
 msgstr ""
 
-#: src/Settings/SecuritySettingsFields.php:101
+#: src/Admin/Settings/SecurityProvider.php:74
+#: src/Admin/Settings/SecurityProvider.php:75
 msgid "Only these users can upload SVG."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:83
+msgid "XML-RPC hardening"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:84
+msgid "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force abuse."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:90
+msgid "Block XML-RPC pingbacks"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:91
+msgid "Disables pingback methods and removes X-Pingback header (common abuse vector)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:97
+msgid "Limit XML-RPC methods"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:98
+msgid "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy clients)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:104
+msgid "Disable email login"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:105
+msgid "Forces login by username only."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:111
+msgid "Login throttle"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:112
+msgid "Rate-limits login attempts to slow brute-force attacks."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:118
+msgid "Security headers"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:119
+msgid "Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:125
+msgid "CSP report endpoint"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:126
+msgid "Enables the REST endpoint that receives Content-Security-Policy violation reports."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:132
+msgid "User enumeration hardening"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:133
+msgid "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:139
+msgid "Audit log"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:140
+msgid "Stores the last events (login failures/success, XML-RPC hits, blocked requests) and shows them in Zavyn Debug."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:146
+msgid "Audit log size"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:153
+#: src/Admin/Settings/SecurityProvider.php:154
+msgid "How many events to keep (ring buffer). Recommended: 50."
+msgstr ""
+
+#: src/Audit/AuditAdminActions.php:20
+msgid "You do not have permission to do this."
 msgstr ""
 
 #: src/Wp/AuthPolicy.php:37
 msgid "Logging in with email is disabled."
 msgstr ""
 
-#: src/Wp/LoginThrottle.php:47
+#. translators: %d: number of minutes the user must wait before next login attempt
+#: src/Wp/LoginThrottle.php:46
 #, php-format
 msgid "Too many login attempts. Try again in %d minute(s)."
 msgstr ""
@@ -148,15 +166,15 @@ msgstr ""
 msgid "REST users endpoint is disabled."
 msgstr ""
 
-#: src/Wp/XmlRpcProtection.php:109
+#: src/Wp/XmlRpcProtection.php:114
 msgid "XML-RPC authentication temporarily blocked. Try again later."
 msgstr ""
 
-#: src/Wp/XmlRpcProtection.php:146
+#: src/Wp/XmlRpcProtection.php:155
 msgid "Too many XML-RPC calls in one request."
 msgstr ""
 
-#: src/Wp/XmlRpcProtection.php:156
+#: src/Wp/XmlRpcProtection.php:169
 msgid "XML-RPC multicall temporarily blocked. Try again later."
 msgstr ""
 
