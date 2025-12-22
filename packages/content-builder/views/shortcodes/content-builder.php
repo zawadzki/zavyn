@@ -1,4 +1,7 @@
 <?php
+
+use Zavyn\ContentBuilder\Admin\Views;
+
 if (!defined('ABSPATH')) exit;
 
 $id = (int) ($id ?? get_the_ID());
@@ -14,7 +17,7 @@ if ($content__lead || $content_builder) : ?>
             </div>
         <?php endif; ?>
 
-        <?php \Zavyn\ContentBuilder\Admin\Views::render('blocks/content-builder.php', [
+        <?php Views::render('blocks/content-builder.php', [
                 'content_builder' => is_array($content_builder) ? $content_builder : [],
                 'post_id'         => (int) $id,
         ]); ?>

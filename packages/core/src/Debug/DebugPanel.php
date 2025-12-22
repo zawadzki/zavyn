@@ -527,17 +527,18 @@ final class DebugPanel
         $modules = (array) ($snap['modules'] ?? []);
 
         if ($modules) {
-            echo '<details>';
+            $postOverride = isset($_GET['post']) ? (int) $_GET['post'] : 0;
+            $cbView = isset($_GET['cb_view']) ? (string) $_GET['cb_view'] : 'normalized';
+            $detailsOpen = $postOverride > 0 ? ' open' : '';
+
+            echo '<details' . $detailsOpen . '>';
             echo '<summary><strong>Content Builder</strong></summary>';
 
             echo '<form method="get" action="" class="z-debug-input">';
             echo '<input type="hidden" name="page" value="zavyn-debug" />';
 
-            $postOverride = isset($_GET['post']) ? (int) $_GET['post'] : 0;
-
-            echo '<label for="zavyn-debug-post" style="margin-right:8px;">Inspect post ID:</label> ';
+            echo '<label for="zavyn-debug-post">Inspect post ID:</label>';
             echo '<input id="zavyn-debug-post" type="number" name="post" min="1" value="' . esc_attr((string)$postOverride) . '" style="width:110px;" /> ';
-            $cbView = isset($_GET['cb_view']) ? (string) $_GET['cb_view'] : 'normalized';
             if (!in_array($cbView, ['normalized', 'raw', 'both'], true)) {
                 $cbView = 'normalized';
             }
@@ -680,7 +681,7 @@ final class DebugPanel
         $cbView = (string) ($meta['cb_view'] ?? 'normalized');
 
         if ($postId <= 0) {
-            echo '<p class="z-debug-sub is-mismatch">No post context. Use “Inspect post ID” at the top.</p>';
+            echo '<p class="z-debug-sub is-mismatch">No post context. Use “Inspect post ID”.</p>';
             echo '<details><summary>Raw payload</summary>';
             $pre($payload);
             echo '</details>';

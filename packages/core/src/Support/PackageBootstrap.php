@@ -49,26 +49,25 @@ final class PackageBootstrap
 
     private static function dirUrlFromFile(string $file): string
     {
-        // realpath() resolves symlinks; if it fails, fall back to the raw path
-        $fileReal = wp_normalize_path((string) realpath($file));
-        if ($fileReal === '' || !is_file($fileReal)) {
-            $fileReal = wp_normalize_path($file);
-        }
+        // Prefer the symlink path
+        $filePath = wp_normalize_path($file);
 
         $contentDir = wp_normalize_path((string) WP_CONTENT_DIR);
-
-        // If not inside wp-content, can't derive URL safely
-        if ($contentDir === '' || !str_starts_with($fileReal, $contentDir . '/')) {
-            return '';
+        if ($contentDir !== '' && str_starts_with($filePath, $contentDir . '/')) {
+            $rel    = ltrim(substr($filePath, strlen($contentDir)), '/');
+            $relDir = trailingslashit(dirname($rel));
+            return content_url($relDir);
         }
 
-        // Build relative path from wp-content root
-        $rel = ltrim(substr($fileReal, strlen($contentDir)), '/');
+        // Fallback
+        $fileReal = wp_normalize_path((string) realpath($file));
+        if ($fileReal !== '' && is_file($fileReal) && $contentDir !== '' && str_starts_with($fileReal, $contentDir . '/')) {
+            $rel    = ltrim(substr($fileReal, strlen($contentDir)), '/');
+            $relDir = trailingslashit(dirname($rel));
+            return content_url($relDir);
+        }
 
-        // URL should point to the directory containing the entry file
-        $relDir = trailingslashit(dirname($rel));
-
-        return content_url($relDir);
+        return '';
     }
 
     /**
