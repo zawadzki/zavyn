@@ -56,11 +56,11 @@ final class SecurityModule implements ZavynModule
     {
         return $defaults + [
                 'security_enabled'    => true,
-                'svg_uploads'         => false,
+                'svg_uploads'         => true,
                 'disable_email_login' => true,
                 'login_throttle'      => true,
                 'headers'             => true,
-                'csp_report'          => false,
+                'csp_report'          => true,
                 'user_enumeration'    => true,
             ];
     }

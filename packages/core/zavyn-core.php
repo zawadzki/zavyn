@@ -3,7 +3,7 @@
  * Plugin Name:       Zavyn Core
  * Plugin URI:        https://zawdam.dev
  * Description:       Core framework for Zavyn suite.
- * Version:           0.1.0
+ * Version:           0.1.3
  * Author:            Zawdam
  * Author URI:        https://zawdam.dev
  * Text Domain:       zavyn-core

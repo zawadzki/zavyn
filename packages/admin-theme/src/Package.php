@@ -12,7 +12,7 @@ final class Package
     public const GROUP_SLUG        = 'zavyn_admin_theme';
     public const PAGE_SLUG         = 'zavyn';
     public const SECTION_ID        = 'zavyn_admin_theme_section';
-    private const FALLBACK_VERSION = '0.1.2';
+    private const FALLBACK_VERSION = '0.1.3';
 
     public const DEFAULTS = [
         'accent'               => '#9999d7',
