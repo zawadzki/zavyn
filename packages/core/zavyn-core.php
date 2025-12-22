@@ -17,7 +17,6 @@ declare(strict_types=1);
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Modules\RegisterCoreModules;
 use Zavyn\Core\Support\I18n;
-use Zavyn\Core\Support\PackageBootstrap;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -34,68 +33,55 @@ if (!defined('ZAVYN_CORE_DIR')) {
 
 // Handles symlinks + non-standard slugs
 if (!defined('ZAVYN_CORE_URL')) {
-    $url = '';
-    if (class_exists(PackageBootstrap::class)) {
-        $url = (new \ReflectionClass(PackageBootstrap::class))->getFileName() ? '' : '';
-    }
-    $fileReal   = wp_normalize_path((string) realpath(__FILE__));
-    if ($fileReal === '' || !is_file($fileReal)) {
-        $fileReal = wp_normalize_path(__FILE__);
-    }
+    $file = wp_normalize_path(__FILE__);
     $contentDir = wp_normalize_path((string) WP_CONTENT_DIR);
-    if ($contentDir !== '' && str_starts_with($fileReal, $contentDir . '/')) {
-        $rel    = ltrim(substr($fileReal, strlen($contentDir)), '/');
-        $relDir = trailingslashit(dirname($rel));
-        $url    = content_url($relDir);
+
+    $url = '';
+    if ($contentDir !== '' && str_starts_with($file, $contentDir . '/')) {
+        $rel = ltrim(substr($file, strlen($contentDir)), '/');
+        $url = content_url(trailingslashit(dirname($rel)));
     }
+
+    // Fallback: classic MU path
     if ($url === '') {
-        // Fallback
         $url = content_url('mu-plugins/zavyn-core/');
     }
+
     define('ZAVYN_CORE_URL', $url);
 }
 
 // -----------------------------------------------------------------------------
 // Composer autoload
 // -----------------------------------------------------------------------------
-if (!defined('ZAVYN_VENDOR_AUTOLOAD')) {
-    $abs = rtrim(wp_normalize_path(ABSPATH), '/');
-    $bedrockRoot = str_ends_with($abs, '/web/wp') ? dirname($abs, 2) : '';
 
-    $candidates = [];
+// 0) Prefer explicit override (distribution bundle / custom setups)
+$autoload = defined('ZAVYN_VENDOR_AUTOLOAD') ? (string) ZAVYN_VENDOR_AUTOLOAD : '';
 
-    if ($bedrockRoot !== '') {
-        $candidates[] = $bedrockRoot . '/vendor/autoload.php';
+// 1) If no override, detect Bedrock root before autoload exists
+if ($autoload === '') {
+    $abs = rtrim(ABSPATH, '/');
+    $bedrockRoot = str_ends_with($abs, '/web/wp') ? dirname($abs, 2) : $abs;
+
+    if (!defined('ZAVYN_ROOT_DIR')) {
+        define('ZAVYN_ROOT_DIR', $bedrockRoot);
     }
 
-    $candidates[] = WP_CONTENT_DIR . '/vendor/autoload.php';
-
-    $candidates[] = __DIR__ . '/vendor/autoload.php';
-
-    $candidates = apply_filters('zavyn/core/autoload_candidates', $candidates);
-
-    foreach ($candidates as $f) {
-        $f = (string) $f;
-        if ($f !== '' && is_readable($f)) {
-            define('ZAVYN_VENDOR_AUTOLOAD', $f);
-            break;
-        }
-    }
+    $autoload = rtrim((string) ZAVYN_ROOT_DIR, '/') . '/vendor/autoload.php';
 }
 
-if (!defined('ZAVYN_VENDOR_AUTOLOAD') || !is_readable((string) ZAVYN_VENDOR_AUTOLOAD)) {
-    $shown = defined('ZAVYN_VENDOR_AUTOLOAD') ? (string) ZAVYN_VENDOR_AUTOLOAD : '(not resolved)';
-    add_action('admin_notices', static function () use ($shown) {
+// 2) Load autoload if present
+if (is_readable($autoload)) {
+    require_once $autoload;
+} else {
+    add_action('admin_notices', static function () use ($autoload) {
         echo '<div class="notice notice-error"><p>';
         echo '<strong>Zavyn Core:</strong> ';
         echo esc_html__('Composer autoload not found.', 'zavyn-core') . ' ';
-        echo '<code>' . esc_html($shown) . '</code>';
+        echo '<code>' . esc_html($autoload) . '</code>';
         echo '</p></div>';
     });
     return;
 }
-
-require_once (string) ZAVYN_VENDOR_AUTOLOAD;
 
 // -----------------------------------------------------------------------------
 // Minimal compatibility checks

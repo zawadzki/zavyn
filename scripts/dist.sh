@@ -9,24 +9,25 @@ VERSION="${1:-0.1.0}"
 rm -rf "$DIST" "$OUT"
 mkdir -p "$DIST/wp-content/mu-plugins" "$DIST/wp-content/plugins" "$OUT"
 
-# 1) Build assets (adjust to your actual commands)
+# Build assets
 ( cd "$ROOT" && pnpm -r build )
 
-# 2) Build prod vendor once at repo root (self-contained)
+# Build prod vendor once at repo root (self-contained)
 ( cd "$ROOT" && composer install --no-dev --prefer-dist --optimize-autoloader --classmap-authoritative )
 
-# 3) MU loader
+# MU loader (points to Zavyn bridge autoload)
 cat > "$DIST/wp-content/mu-plugins/000-zavyn-loader.php" <<'PHP'
 <?php
 /**
  * Plugin Name: Zavyn Loader (MU)
- * Description: Boots Zavyn Core + MU modules and provides bundled Composer autoload.
+ * Description: Boots Zavyn Core + MU modules and provides bundled autoload.
  */
 declare(strict_types=1);
+
 if (!defined('ABSPATH')) { exit; }
 
 if (!defined('ZAVYN_VENDOR_AUTOLOAD')) {
-    define('ZAVYN_VENDOR_AUTOLOAD', WP_CONTENT_DIR . '/mu-plugins/zavyn-vendor/vendor/autoload.php');
+    define('ZAVYN_VENDOR_AUTOLOAD', WP_CONTENT_DIR . '/mu-plugins/zavyn-vendor/autoload.php');
 }
 
 require_once WP_CONTENT_DIR . '/mu-plugins/zavyn-core/zavyn-core.php';
@@ -34,9 +35,76 @@ require_once WP_CONTENT_DIR . '/mu-plugins/zavyn-admin-theme/zavyn-admin-theme.p
 require_once WP_CONTENT_DIR . '/mu-plugins/zavyn-security/zavyn-security.php';
 PHP
 
-# 4) Bundle vendor under mu-plugins/zavyn-vendor
+# Bundle vendor under mu-plugins/zavyn-vendor
 mkdir -p "$DIST/wp-content/mu-plugins/zavyn-vendor"
 rsync -a --delete "$ROOT/vendor/" "$DIST/wp-content/mu-plugins/zavyn-vendor/vendor/"
+
+# Remove Composer path-repo installed Zavyn packages from bundled vendor
+rm -rf "$DIST/wp-content/mu-plugins/zavyn-vendor/vendor/zavyn" || true
+
+# Create Zavyn autoload bridge (auto-discovery via zavyn.manifest.php)
+cat > "$DIST/wp-content/mu-plugins/zavyn-vendor/autoload.php" <<'PHP'
+<?php
+declare(strict_types=1);
+
+if (!defined('ABSPATH')) { exit; }
+
+// Zavyn autoloader (must run BEFORE any Composer loader)
+$zavynLoader = static function (string $class): void {
+    if (!str_starts_with($class, 'Zavyn\\')) {
+        return;
+    }
+
+    $map = [
+        'Zavyn\\Core\\'           => WP_CONTENT_DIR . '/mu-plugins/zavyn-core/src/',
+        'Zavyn\\AdminTheme\\'     => WP_CONTENT_DIR . '/mu-plugins/zavyn-admin-theme/src/',
+        'Zavyn\\Security\\'       => WP_CONTENT_DIR . '/mu-plugins/zavyn-security/src/',
+        'Zavyn\\ContentBuilder\\' => WP_CONTENT_DIR . '/plugins/zavyn-content-builder/src/',
+    ];
+
+    foreach ($map as $prefix => $baseDir) {
+        if (!str_starts_with($class, $prefix)) {
+            continue;
+        }
+
+        $rel  = substr($class, strlen($prefix));
+        $file = $baseDir . str_replace('\\', '/', $rel) . '.php';
+
+        if (is_readable($file)) {
+            require_once $file;
+        }
+
+        return;
+    }
+};
+
+// Register Zavyn first (prepend)
+spl_autoload_register($zavynLoader, true, true);
+
+// Load bundled Composer vendor autoload (third-party deps)
+$vendorAutoload = __DIR__ . '/vendor/autoload.php';
+$composerLoader = null;
+
+if (is_readable($vendorAutoload)) {
+    // vendor/autoload.php returns Composer\Autoload\ClassLoader
+    $composerLoader = require $vendorAutoload;
+}
+
+// --- Enforce autoload order: Zavyn first, Composer after ---
+// Some Composer setups may register with prepend; we re-order explicitly.
+
+if (is_object($composerLoader) && method_exists($composerLoader, 'loadClass')) {
+    // Move Composer loader to the end (after Zavyn)
+    @spl_autoload_unregister([$composerLoader, 'loadClass']);
+    spl_autoload_register([$composerLoader, 'loadClass'], true, false);
+}
+
+// Re-prepend Zavyn loader to guarantee it stays first
+@spl_autoload_unregister($zavynLoader);
+spl_autoload_register($zavynLoader, true, true);
+PHP
+
+php -l "$DIST/wp-content/mu-plugins/zavyn-vendor/autoload.php"
 
 # Helper: copy package with sane excludes
 copy_pkg () {
@@ -56,9 +124,9 @@ copy_pkg () {
 }
 
 # 5) MU packages
-copy_pkg "$ROOT/packages/core"       "$DIST/wp-content/mu-plugins/zavyn-core"
-copy_pkg "$ROOT/packages/admin-theme" "$DIST/wp-content/mu-plugins/zavyn-admin-theme"
-copy_pkg "$ROOT/packages/security"   "$DIST/wp-content/mu-plugins/zavyn-security"
+copy_pkg "$ROOT/packages/core"         "$DIST/wp-content/mu-plugins/zavyn-core"
+copy_pkg "$ROOT/packages/admin-theme"  "$DIST/wp-content/mu-plugins/zavyn-admin-theme"
+copy_pkg "$ROOT/packages/security"     "$DIST/wp-content/mu-plugins/zavyn-security"
 
 # 6) Normal plugins
 copy_pkg "$ROOT/packages/content-builder" "$DIST/wp-content/plugins/zavyn-content-builder"
