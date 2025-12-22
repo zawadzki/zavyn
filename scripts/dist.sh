@@ -134,4 +134,24 @@ copy_pkg "$ROOT/packages/content-builder" "$DIST/wp-content/plugins/zavyn-conten
 # 7) Zip bundle
 ( cd "$DIST" && zip -r "$OUT/zavyn-bundle-$VERSION.zip" . )
 
-echo "Built: $OUT/zavyn-bundle-$VERSION.zip"
+ZIP="$OUT/zavyn-bundle-$VERSION.zip"
+SUM="$OUT/zavyn-bundle-$VERSION.SHA256SUMS"
+
+# 8) Checksums
+( cd "$OUT" && shasum -a 256 "$(basename "$ZIP")" > "$(basename "$SUM")" ) 2>/dev/null \
+  || ( cd "$OUT" && sha256sum "$(basename "$ZIP")" > "$(basename "$SUM")" )
+
+# 9) Sign checksum
+if command -v minisign >/dev/null 2>&1; then
+  if [[ -n "${MINISIGN_KEY:-}" && -f "${MINISIGN_KEY:-}" ]]; then
+    minisign -S -s "$MINISIGN_KEY" -m "$SUM" -x "$SUM.minisig"
+    echo "Signed: $SUM.minisig"
+  else
+    echo "minisign installed but MINISIGN_KEY not set; skipping signature"
+  fi
+else
+  echo "minisign not installed; skipping signature"
+fi
+
+echo "Built: $ZIP"
+echo "SHA256: $SUM"
