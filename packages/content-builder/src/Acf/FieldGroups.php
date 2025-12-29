@@ -20,7 +20,6 @@ final class FieldGroups
         $hooks->filter(ContentBuilderPackage::ID, 'acf/settings/save_json', [self::class, 'setJsonSavePath'], 10, 1);
 
         // Group location + rule matching
-        $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999, 1);
         $hooks->filter(ContentBuilderPackage::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
 
         // Filter layouts shown inside the flexible field
@@ -221,6 +220,13 @@ final class FieldGroups
             return $match;
         }
 
+        // First respect ACF's own evaluation of the rule
+        // if it doesn't match, never override that
+        if (!$match) {
+            return false;
+        }
+
+        // Only allow if this post type is enabled in options
         $postType = $screen['post_type'] ?? null;
 
         if (!$postType && !empty($screen['post']) && is_object($screen['post'])) {
@@ -228,10 +234,10 @@ final class FieldGroups
         }
 
         if (!is_string($postType) || $postType === '') {
-            return $match;
+            return false;
         }
 
-        return in_array((string) $postType, ContentBuilderOptions::enabledPostTypes(), true);
+        return in_array($postType, ContentBuilderOptions::enabledPostTypes(), true);
     }
 
     private static function findFieldRecursive(array $fields, string $name, string $type): ?array

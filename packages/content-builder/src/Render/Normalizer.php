@@ -23,10 +23,12 @@ final class Normalizer
             'data'   => [],
         ];
 
-        return match ($layout) {
+        $normalized = match ($layout) {
             'content__heading'   => Layouts\ContentHeading::normalize($base, $raw),
             'content__links'     => Layouts\ContentLinks::normalize($base, $raw),
             'content__quote'     => Layouts\ContentQuote::normalize($base, $raw),
+            'content__twocolumn' => Layouts\ContentTwoColumn::normalize($base, $raw),
+            'content__masthead'  => Layouts\ContentMasthead::normalize($base, $raw),
             'content__separator' => Layouts\ContentSeparator::normalize($base, $raw),
             'content__text'      => Layouts\ContentText::normalize($base, $raw),
             'files__attachments' => Layouts\FilesAttachments::normalize($base, $raw),
@@ -39,8 +41,14 @@ final class Normalizer
 
             'ui__accordion'      => Layouts\UiAccordion::normalize($base, $raw),
 
-            default => null, // unknown layout => skip
+            default => null,
         };
+
+        if ($normalized && defined('WP_DEBUG') && WP_DEBUG) {
+            Contract::assertBlock($normalized);
+        }
+
+        return $normalized;
     }
 
     /** @param array<string,mixed> $raw */

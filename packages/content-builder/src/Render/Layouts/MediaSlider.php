@@ -28,8 +28,9 @@ final class MediaSlider
             if (!$item) continue;
 
             $items[] = [
-                'src' => $item['src'],
-                'alt' => $item['alt'],
+                'src'     => $item['src'],
+                'alt'     => $item['alt'],
+                'caption' => $item['caption'],
             ];
         }
 
@@ -40,7 +41,7 @@ final class MediaSlider
         $base['data'] = [
             'items'   => $items,
             'arrows'  => !empty($raw['media__slider__arrows']),
-            'bullets' => !empty($raw['media__slider__bullets']), // not used yet but kept
+            'bullets' => !empty($raw['media__slider__bullets']),
             'speed'   => 900,
             'loop'    => true,
             'peek'    => true,

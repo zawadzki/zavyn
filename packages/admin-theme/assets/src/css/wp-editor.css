@@ -109,11 +109,15 @@
     background: var(--latte-base)
 }
 
+.wp-editor-wrap {
+  background: transparent;
+}
+
 .wp-editor-wrap .wp-editor-container {
     box-shadow: 0 0 0 transparent;
     border-radius: 0 3px 3px 3px;
     border: 1px solid var(--latte-surface1);
-    background: transparent;
+    background: white;
     color: var(--latte-text);
 }
 
@@ -203,6 +207,10 @@
 .wp-editor-wrap .quicktags-toolbar .button:active {
     box-shadow: 0 0 0 0 rgba(153,141,129,0);
     transform: translateY(2px);
+}
+
+.wp-editor-wrap .wp-editor-tools {
+  background: transparent;
 }
 
 /* Link modal */

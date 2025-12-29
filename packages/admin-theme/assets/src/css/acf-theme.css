@@ -621,7 +621,8 @@ textarea:focus {
 }
 
 [data-layout="content__heading"] .acf-input input,
-[data-name*="title"] .acf-input input {
+[data-name*="title"] .acf-input input,
+[data-name*="heading"] .acf-input input {
   font-size: 30px;
   font-weight: 500;
   font-family: var(--font-serif), serif;
@@ -909,7 +910,30 @@ body:not(.block-editor-page) .acf-more-layout-actions li a:focus {
   color: var(--latte-text);
 }
 
+.acf-fields > .acf-tab-wrap .acf-tab-group li a {
+  color: var(--latte-subtext0);
+  background: var(--latte-surface0);
+  border-color: var(--latte-surface1);
+}
 
+.acf-fields > .acf-tab-wrap .acf-tab-group li.active a {
+  background: var(--latte-base);
+  color: var(--latte-text);
+  border-color: var(--latte-surface1);
+}
+
+.acf-fields > .acf-tab-wrap .acf-tab-group li a:hover {
+  background: var(--latte-mantle);
+  border-color: var(--latte-surface1);
+}
+
+.acf-fields > .acf-tab-wrap .acf-tab-group li.active a:hover {
+  background: var(--latte-base);
+  color: var(--latte-text);
+  border-color: var(--latte-surface1);
+}
+
+[data-name*="size"] select,
 [data-layout="content__heading"] select {
   height: 100%;
   font-size: 30px;
@@ -918,4 +942,22 @@ body:not(.block-editor-page) .acf-more-layout-actions li a:focus {
   line-height: 1.4;
   margin: 0;
   width: 100%;
+}
+
+/* Select2 */
+.select2-dropdown {
+  border: 1px solid var(--latte-overlay1);
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  border: 1px solid var(--latte-overlay0);
+}
+
+.select2-container--default .select2-results__option[aria-selected="true"] {
+  background-color: var(--latte-mantle);
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: var(--latte-accent);
+  color: var(--latte-base);
 }

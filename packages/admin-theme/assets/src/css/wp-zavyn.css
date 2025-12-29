@@ -257,9 +257,9 @@
 
 .z-cb-groups {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   flex-wrap: wrap;
-  height: 325px;
+  justify-content: space-between;
 }
 
 #zavyn-panel-content-builder .form-table th[scope="row"] {
@@ -308,7 +308,6 @@
   background: var(--latte-crust);
   padding: 1rem;
   margin-bottom: 0;
-  order: 1;
   border-bottom: 1px solid var(--latte-surface1);
 }
 
@@ -322,12 +321,10 @@
 
 .z-cb-by-post-type .z-cb-groups {
   padding: 1rem 1rem 12px 1rem;
-  order: 2;
 }
 
 .z-cb-by-post-type > .z-cb-group > .z-checkbox__item {
   padding-left: 1rem;
-  order: 3;
 }
 
 .z-cb-by-post-type > .z-cb-group {

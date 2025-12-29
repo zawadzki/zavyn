@@ -8,7 +8,7 @@ return [
     'name'        => 'Zavyn Content Builder',
     'description' => 'ACF-powered content builder module.',
     'package'     => 'zavyn/content-builder',
-    'version'     => '0.1.3',
+    'version'     => '0.1.4',
     'module'      => ContentBuilderModule::class,
     'priority'    => 30,
     'requires'    => ['core'],
