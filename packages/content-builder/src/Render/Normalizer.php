@@ -6,13 +6,20 @@ namespace Zavyn\ContentBuilder\Render;
 final class Normalizer
 {
     /**
-     * @param array<string,mixed> $raw Raw ACF/SCF flexible layout row
-     * @return array{layout:string,id:string,index:int,data:array<string,mixed>}|null
+     * @param array<string,mixed> $raw Raw ACF flexible layout row
+     * @return array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null
      */
     public static function normalizeBlock(array $raw, int $index): ?array
     {
         $layout = isset($raw['acf_fc_layout']) ? (string) $raw['acf_fc_layout'] : '';
+        $layout = trim($layout);
+
         if ($layout === '') {
+            return null;
+        }
+
+        $entry = LayoutRegistry::get($layout);
+        if (!$entry) {
             return null;
         }
 
@@ -20,29 +27,19 @@ final class Normalizer
             'layout' => $layout,
             'index'  => $index,
             'id'     => self::makeId($layout, $index, $raw),
+            'v'      => 1,
             'data'   => [],
         ];
 
-        $normalized = match ($layout) {
-            'content__heading'   => Layouts\ContentHeading::normalize($base, $raw),
-            'content__links'     => Layouts\ContentLinks::normalize($base, $raw),
-            'content__quote'     => Layouts\ContentQuote::normalize($base, $raw),
-            'content__twocolumn' => Layouts\ContentTwoColumn::normalize($base, $raw),
-            'content__masthead'  => Layouts\ContentMasthead::normalize($base, $raw),
-            'content__separator' => Layouts\ContentSeparator::normalize($base, $raw),
-            'content__text'      => Layouts\ContentText::normalize($base, $raw),
-            'files__attachments' => Layouts\FilesAttachments::normalize($base, $raw),
+        /** @var class-string $cls */
+        $cls = $entry['normalizer'];
 
-            'media__embed'       => Layouts\MediaEmbed::normalize($base, $raw),
-            'media__gallery'     => Layouts\MediaGallery::normalize($base, $raw),
-            'media__logos'       => Layouts\MediaLogos::normalize($base, $raw),
-            'media__photos'      => Layouts\MediaPhotos::normalize($base, $raw),
-            'media__slider'      => Layouts\MediaSlider::normalize($base, $raw),
+        if (!is_string($cls) || $cls === '' || !class_exists($cls) || !method_exists($cls, 'normalize')) {
+            return null;
+        }
 
-            'ui__accordion'      => Layouts\UiAccordion::normalize($base, $raw),
-
-            default => null,
-        };
+        /** @var array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null $normalized */
+        $normalized = $cls::normalize($base, $raw);
 
         if ($normalized && defined('WP_DEBUG') && WP_DEBUG) {
             Contract::assertBlock($normalized);

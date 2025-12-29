@@ -1,0 +1,123 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\ContentBuilder\Render;
+
+final class LayoutRegistry
+{
+    /**
+     * Layout registry entry
+     *
+     * @phpstan-type Entry array{
+     *   normalizer: class-string,
+     *   template?: non-empty-string
+     * }
+     */
+
+    /**
+     * @return array<non-empty-string, Entry>
+     */
+    public static function all(): array
+    {
+        $layouts = [
+            // -------------------
+            // Content
+            // -------------------
+            'content__heading'   => [
+                'normalizer' => Layouts\ContentHeading::class,
+                'template'   => 'content-builder/content__heading.php',
+            ],
+            'content__links'     => [
+                'normalizer' => Layouts\ContentLinks::class,
+                'template'   => 'content-builder/content__links.php',
+            ],
+            'content__quote'     => [
+                'normalizer' => Layouts\ContentQuote::class,
+                'template'   => 'content-builder/content__quote.php',
+            ],
+            'content__twocolumn' => [
+                'normalizer' => Layouts\ContentTwoColumn::class,
+                'template'   => 'content-builder/content__twocolumn.php',
+            ],
+            'content__masthead'  => [
+                'normalizer' => Layouts\ContentMasthead::class,
+                'template'   => 'content-builder/content__masthead.php',
+            ],
+            'content__separator' => [
+                'normalizer' => Layouts\ContentSeparator::class,
+                'template'   => 'content-builder/content__separator.php',
+            ],
+            'content__text'      => [
+                'normalizer' => Layouts\ContentText::class,
+                'template'   => 'content-builder/content__text.php',
+            ],
+
+            // -------------------
+            // Files
+            // -------------------
+            'files__attachments' => [
+                'normalizer' => Layouts\FilesAttachments::class,
+                'template'   => 'content-builder/files__attachments.php',
+            ],
+
+            // -------------------
+            // Media
+            // -------------------
+            'media__embed'       => [
+                'normalizer' => Layouts\MediaEmbed::class,
+                'template'   => 'content-builder/media__embed.php',
+            ],
+            'media__gallery'     => [
+                'normalizer' => Layouts\MediaGallery::class,
+                'template'   => 'content-builder/media__gallery.php',
+            ],
+            'media__logos'       => [
+                'normalizer' => Layouts\MediaLogos::class,
+                'template'   => 'content-builder/media__logos.php',
+            ],
+            'media__photos'      => [
+                'normalizer' => Layouts\MediaPhotos::class,
+                'template'   => 'content-builder/media__photos.php',
+            ],
+            'media__slider'      => [
+                'normalizer' => Layouts\MediaSlider::class,
+                'template'   => 'content-builder/media__slider.php',
+            ],
+
+            // -------------------
+            // UI
+            // -------------------
+            'ui__accordion'      => [
+                'normalizer' => Layouts\UiAccordion::class,
+                'template'   => 'content-builder/ui__accordion.php',
+            ],
+        ];
+
+        /**
+         * Allow other packages to register additional layouts
+         *
+         * @param array<non-empty-string, Entry> $layouts
+         */
+        return apply_filters('zavyn/content-builder/layouts', $layouts);
+    }
+
+    /**
+     * @return array{normalizer: class-string, template?: non-empty-string}|null
+     */
+    public static function get(string $layout): ?array
+    {
+        $layout = trim($layout);
+        if ($layout === '') {
+            return null;
+        }
+
+        $all = self::all();
+        return $all[$layout] ?? null;
+    }
+
+    public static function template(string $layout): string
+    {
+        $entry = self::get($layout);
+        return isset($entry['template']) ? (string) $entry['template'] : '';
+    }
+}

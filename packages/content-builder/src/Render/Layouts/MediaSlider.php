@@ -7,6 +7,11 @@ use Zavyn\ContentBuilder\Render\Util\ImageItem;
 
 final class MediaSlider
 {
+    /**
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $base
+     * @param array<string,mixed> $raw
+     * @return array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null
+     */
     public static function normalize(array $base, array $raw): ?array
     {
         $slider = $raw['media__slider'] ?? null;
@@ -48,5 +53,48 @@ final class MediaSlider
         ];
 
         return $base;
+    }
+
+    /**
+     * @param array<string,mixed> $data
+     * @param array<string,mixed> $block
+     * @return list<string>
+     */
+    public static function validate(array $data, array $block = []): array
+    {
+        $errors = [];
+
+        if (!isset($data['items']) || !is_array($data['items']) || $data['items'] === []) {
+            $errors[] = 'media__slider.data.items must be non-empty array';
+            return $errors;
+        }
+
+        foreach ($data['items'] as $i => $item) {
+            if (!is_array($item)) {
+                $errors[] = "media__slider.data.items[$i] must be array";
+                continue;
+            }
+            if (empty($item['src']) || !is_string($item['src'])) {
+                $errors[] = "media__slider.data.items[$i].src must be non-empty string";
+            }
+            if (!array_key_exists('alt', $item) || (!is_string($item['alt']) && $item['alt'] !== null)) {
+                $errors[] = "media__slider.data.items[$i].alt must be string|null";
+            }
+            if (!array_key_exists('caption', $item) || !is_string($item['caption'])) {
+                $errors[] = "media__slider.data.items[$i].caption must be string";
+            }
+        }
+
+        foreach (['arrows', 'bullets', 'loop', 'peek'] as $k) {
+            if (array_key_exists($k, $data) && !is_bool($data[$k])) {
+                $errors[] = "media__slider.data.$k must be bool";
+            }
+        }
+
+        if (array_key_exists('speed', $data) && !is_int($data['speed'])) {
+            $errors[] = 'media__slider.data.speed must be int';
+        }
+
+        return $errors;
     }
 }

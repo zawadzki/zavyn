@@ -6,9 +6,9 @@ namespace Zavyn\ContentBuilder\Render\Layouts;
 final class ContentHeading
 {
     /**
-     * @param array{layout:string,id:string,index:int,data:array<string,mixed>} $base
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $base
      * @param array<string,mixed> $raw
-     * @return array{layout:string,id:string,index:int,data:array<string,mixed>}|null
+     * @return array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null
      */
     public static function normalize(array $base, array $raw): ?array
     {
@@ -28,5 +28,34 @@ final class ContentHeading
         ];
 
         return $base;
+    }
+
+    /**
+     * @param array<string,mixed> $data
+     * @param array<string,mixed> $block
+     * @return list<string>
+     */
+    public static function validate(array $data, array $block = []): array
+    {
+        $errors = [];
+
+        if (!isset($data['text']) || !is_string($data['text']) || trim($data['text']) === '') {
+            $errors[] = 'content__heading.data.text must be non-empty string';
+        }
+
+        if (!isset($data['tag']) || !is_string($data['tag'])) {
+            $errors[] = 'content__heading.data.tag must be string';
+        } else {
+            $allowed = ['h2', 'h3', 'h4', 'h5'];
+            if (!in_array($data['tag'], $allowed, true)) {
+                $errors[] = 'content__heading.data.tag must be one of: ' . implode(', ', $allowed);
+            }
+        }
+
+        if (!isset($data['id']) || !is_string($data['id'])) {
+            $errors[] = 'content__heading.data.id must be string';
+        }
+
+        return $errors;
     }
 }

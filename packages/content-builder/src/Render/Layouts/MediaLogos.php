@@ -7,6 +7,11 @@ use Zavyn\ContentBuilder\Render\Util\ImageItem;
 
 final class MediaLogos
 {
+    /**
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $base
+     * @param array<string,mixed> $raw
+     * @return array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null
+     */
     public static function normalize(array $base, array $raw): ?array
     {
         $logos = $raw['media__logos'] ?? null;
@@ -44,5 +49,41 @@ final class MediaLogos
         ];
 
         return $base;
+    }
+
+    /**
+     * @param array<string,mixed> $data
+     * @param array<string,mixed> $block
+     * @return list<string>
+     */
+    public static function validate(array $data, array $block = []): array
+    {
+        $errors = [];
+
+        if (!isset($data['items']) || !is_array($data['items']) || $data['items'] === []) {
+            $errors[] = 'media__logos.data.items must be non-empty array';
+            return $errors;
+        }
+
+        foreach ($data['items'] as $i => $item) {
+            if (!is_array($item)) {
+                $errors[] = "media__logos.data.items[$i] must be array";
+                continue;
+            }
+
+            if (empty($item['src']) || !is_string($item['src'])) {
+                $errors[] = "media__logos.data.items[$i].src must be non-empty string";
+            }
+
+            if (!array_key_exists('alt', $item) || (!is_string($item['alt']) && $item['alt'] !== null)) {
+                $errors[] = "media__logos.data.items[$i].alt must be string|null";
+            }
+
+            if (!array_key_exists('caption', $item) || !is_string($item['caption'])) {
+                $errors[] = "media__logos.data.items[$i].caption must be string";
+            }
+        }
+
+        return $errors;
     }
 }
