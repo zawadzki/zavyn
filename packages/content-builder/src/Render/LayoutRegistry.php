@@ -25,31 +25,31 @@ final class LayoutRegistry
             // -------------------
             'content__heading'   => [
                 'normalizer' => Layouts\ContentHeading::class,
-                'template'   => 'content-builder/content__heading.php',
+                'template'   => 'blocks/content-builder/content__heading.php',
             ],
             'content__links'     => [
                 'normalizer' => Layouts\ContentLinks::class,
-                'template'   => 'content-builder/content__links.php',
+                'template'   => 'blocks/content-builder/content__links.php',
             ],
             'content__quote'     => [
                 'normalizer' => Layouts\ContentQuote::class,
-                'template'   => 'content-builder/content__quote.php',
+                'template'   => 'blocks/content-builder/content__quote.php',
             ],
             'content__twocolumn' => [
                 'normalizer' => Layouts\ContentTwoColumn::class,
-                'template'   => 'content-builder/content__twocolumn.php',
+                'template'   => 'blocks/content-builder/content__twocolumn.php',
             ],
             'content__masthead'  => [
                 'normalizer' => Layouts\ContentMasthead::class,
-                'template'   => 'content-builder/content__masthead.php',
+                'template'   => 'blocks/content-builder/content__masthead.php',
             ],
             'content__separator' => [
                 'normalizer' => Layouts\ContentSeparator::class,
-                'template'   => 'content-builder/content__separator.php',
+                'template'   => 'blocks/content-builder/content__separator.php',
             ],
             'content__text'      => [
                 'normalizer' => Layouts\ContentText::class,
-                'template'   => 'content-builder/content__text.php',
+                'template'   => 'blocks/content-builder/content__text.php',
             ],
 
             // -------------------
@@ -57,7 +57,7 @@ final class LayoutRegistry
             // -------------------
             'files__attachments' => [
                 'normalizer' => Layouts\FilesAttachments::class,
-                'template'   => 'content-builder/files__attachments.php',
+                'template'   => 'blocks/content-builder/files__attachments.php',
             ],
 
             // -------------------
@@ -65,23 +65,23 @@ final class LayoutRegistry
             // -------------------
             'media__embed'       => [
                 'normalizer' => Layouts\MediaEmbed::class,
-                'template'   => 'content-builder/media__embed.php',
+                'template'   => 'blocks/content-builder/media__embed.php',
             ],
             'media__gallery'     => [
                 'normalizer' => Layouts\MediaGallery::class,
-                'template'   => 'content-builder/media__gallery.php',
+                'template'   => 'blocks/content-builder/media__gallery.php',
             ],
             'media__logos'       => [
                 'normalizer' => Layouts\MediaLogos::class,
-                'template'   => 'content-builder/media__logos.php',
+                'template'   => 'blocks/content-builder/media__logos.php',
             ],
             'media__photos'      => [
                 'normalizer' => Layouts\MediaPhotos::class,
-                'template'   => 'content-builder/media__photos.php',
+                'template'   => 'blocks/content-builder/media__photos.php',
             ],
             'media__slider'      => [
                 'normalizer' => Layouts\MediaSlider::class,
-                'template'   => 'content-builder/media__slider.php',
+                'template'   => 'blocks/content-builder/media__slider.php',
             ],
 
             // -------------------
@@ -89,7 +89,7 @@ final class LayoutRegistry
             // -------------------
             'ui__accordion'      => [
                 'normalizer' => Layouts\UiAccordion::class,
-                'template'   => 'content-builder/ui__accordion.php',
+                'template'   => 'blocks/content-builder/ui__accordion.php',
             ],
         ];
 

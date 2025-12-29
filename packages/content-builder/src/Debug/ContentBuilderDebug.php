@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\ContentBuilder\Debug;
 
 use Zavyn\ContentBuilder\Render\Normalizer;
+use Zavyn\ContentBuilder\Render\Source;
 
 final class ContentBuilderDebug
 {
@@ -11,7 +12,10 @@ final class ContentBuilderDebug
     /** @return array<string,mixed> */
     public static function collect(bool $includeRaw = false): array
     {
-        $postId = self::detectPostId();
+        $ctx = Source::rowsFromContext();
+        $postId = $ctx['post_id'];
+        $rawBlocks = $ctx['rows'];
+
         if ($postId <= 0) {
             return [
                 'post_id' => 0,
@@ -20,9 +24,9 @@ final class ContentBuilderDebug
             ];
         }
 
-        $rawBlocks = function_exists('get_field') ? get_field('content_builder', $postId) : null;
+        $rawBlocks = Source::rowsForPost($postId);
 
-        if (!is_array($rawBlocks) || $rawBlocks === []) {
+        if ($rawBlocks === []) {
             return [
                 'post_id' => $postId,
                 'reason'  => 'empty',
@@ -65,26 +69,8 @@ final class ContentBuilderDebug
         ];
     }
 
-    private static function detectPostId(): int
-    {
-        if (!is_admin()) return 0;
-
-        if (isset($_GET['post'])) {
-            $id = (int) $_GET['post'];
-            if ($id > 0) return $id;
-        }
-
-        if (isset($_POST['post_ID'])) {
-            $id = (int) $_POST['post_ID'];
-            if ($id > 0) return $id;
-        }
-
-        return 0;
-    }
-
     /**
-     * @param array{layout:string,id:string,index:int,data:array<string,mixed>} $b
-     * @return array<string,mixed>
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $b
      */
     private static function sanitizeForDebug(array $b): array
     {
