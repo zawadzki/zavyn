@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2025-12-21T01:49:33+00:00\n"
-"PO-Revision-Date: 2025-12-21 02:54+0100\n"
+"POT-Creation-Date: 2025-12-29T19:05:25+00:00\n"
+"PO-Revision-Date: 2025-12-29 20:08+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -57,6 +57,31 @@ msgstr "Dostępna jest aktualizacja WordPressa."
 msgid "WP_DEBUG is enabled in production."
 msgstr "WP_DEBUG jest włączony w środowisku produkcyjnym."
 
+#: src/Admin/Settings/ModulesProvider.php:34
+#: src/Admin/Settings/ModulesProvider.php:47
+msgid "Modules"
+msgstr "Moduły"
+
+#: src/Admin/Settings/ModulesProvider.php:48
+msgid ""
+"Enable or disable Zavyn modules. Dependency rules may keep required modules "
+"active."
+msgstr ""
+"Włącz lub wyłącz moduły. Zależności mogą wymuszać aktywność wymaganych "
+"modułów."
+
+#: src/Admin/Settings/ModulesProvider.php:63
+msgid "Module toggles"
+msgstr "Przełączniki modułów"
+
+#: src/Admin/Settings/ModulesProvider.php:69
+msgid ""
+"Changes apply on the next page load. Disabled modules remain installed but "
+"will not boot."
+msgstr ""
+"Zmiany zostaną zastosowane przy następnym załadowaniu strony. Wyłączone "
+"moduły pozostają zainstalowane, ale nie będą uruchamiane."
+
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
 msgid "Upload"
 msgstr "Prześlij"
@@ -91,23 +116,19 @@ msgstr "Ustawienia Zavyn"
 msgid "No provider registered for this tab."
 msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
 
-#: src/Support/PackageBootstrap.php:81
+#: src/Support/PackageBootstrap.php:83
 msgid "Zavyn Core (MU) is required."
 msgstr "Wymagany jest Zavyn Core."
 
-#: zavyn-core.php:57
+#: zavyn-core.php:79
 msgid "Composer autoload not found."
 msgstr "Nie znaleziono autoloadera Composera."
 
-#: zavyn-core.php:72
+#: zavyn-core.php:93
 msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
 
-#: zavyn-core.php:151
-#, fuzzy
-#| msgid ""
-#| "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\App). Run "
-#| "composer install."
+#: zavyn-core.php:163
 msgid ""
 "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run "
 "composer install."
