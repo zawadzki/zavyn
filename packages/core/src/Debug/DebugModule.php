@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Debug;
 
-use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Module\ModuleInterface;
 use Zavyn\Core\Environment;
 
-final class DebugModule implements ZavynModule
+final class DebugModule implements ModuleInterface
 {
     public static function register(): void
     {

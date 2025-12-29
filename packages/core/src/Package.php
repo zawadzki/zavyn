@@ -25,6 +25,6 @@ final class Package
 
     public static function version(): string
     {
-        return defined('ZAVYN_CORE_VERSION') ? (string) ZAVYN_CORE_VERSION : '0.0.0';
+        return defined('ZAVYN_CORE_VERSION') ? (string) ZAVYN_CORE_VERSION : '0.1.4';
     }
 }

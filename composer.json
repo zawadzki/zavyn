@@ -13,5 +13,8 @@
     "zavyn/core": "*",
     "zavyn/security": "dev-main",
     "zavyn/admin-theme": "*"
+  },
+  "require-dev": {
+    "php-stubs/wordpress-stubs": "^6.9"
   }
 }

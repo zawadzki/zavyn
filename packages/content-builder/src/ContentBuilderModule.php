@@ -11,12 +11,12 @@ use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\I18n\AcfTranslations;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
-use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Module\ModuleInterface;
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
 
-final class ContentBuilderModule implements ZavynModule
+final class ContentBuilderModule implements ModuleInterface
 {
     public static function register(): void
     {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Zavyn Security
  * Description:       Security module for Zavyn.
- * Version:           0.1.3
+ * Version:           0.1.4
  * Author:            Zawdam
  * Text Domain:       zavyn-security
  * Requires PHP:      8.1
@@ -37,7 +37,7 @@ if (!defined('ABSPATH')) {
 
         \Zavyn\Core\Support\PackageBootstrap::defineConstants(
             'ZAVYN_SECURITY',
-            '0.1.3',
+            '0.1.4',
             __FILE__,
             'zavyn-security',
             true

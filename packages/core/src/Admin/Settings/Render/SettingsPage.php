@@ -113,7 +113,10 @@ final class SettingsPage
 
                 echo '<table class="form-table" role="presentation">';
                 foreach ($fields as $f) {
-                    $value = array_key_exists($f->id, $opt) ? $opt[$f->id] : $f->default;
+                    $useRootValue = !empty($f->args['store_root']);
+                    $value = $useRootValue
+                        ? $opt
+                        : (array_key_exists($f->id, $opt) ? $opt[$f->id] : $f->default);
 
                     echo '<tr>';
                     echo '<th scope="row">';

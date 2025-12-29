@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Core\Services;
+namespace Zavyn\Core\Kernel;
 
-use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Module\ModuleInterface;
 
-final class Modules
+final class ModuleRegistry
 {
     private static bool $booted = false;
 
-    /** @param class-string<ZavynModule> $module */
+    /** @param class-string<ModuleInterface> $module */
     public static function add(string $module, int $priority = 50, ?string $id = null): void
     {
         if (self::$booted) {
@@ -19,8 +19,8 @@ final class Modules
             return;
         }
 
-        if (!is_subclass_of($module, ZavynModule::class)) {
-            throw new \InvalidArgumentException("Module must implement ZavynModule: {$module}");
+        if (!is_subclass_of($module, ModuleInterface::class)) {
+            throw new \InvalidArgumentException("Module must implement ModuleInterface: {$module}");
         }
 
         $id = $id ?: self::inferId($module);

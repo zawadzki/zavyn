@@ -6,12 +6,12 @@ namespace Zavyn\Core;
 use Closure;
 use ReflectionFunction;
 use Throwable;
-use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Module\ModuleInterface;
 use Zavyn\Core\Kernel\DependencyResolver;
 use Zavyn\Core\Kernel\Manifest;
 use Zavyn\Core\Kernel\ModuleState;
 use Zavyn\Core\Kernel\ModuleStatus;
-use Zavyn\Core\Services\Modules;
+use Zavyn\Core\Kernel\ModuleRegistry;
 
 final class Kernel
 {
@@ -28,7 +28,7 @@ final class Kernel
     /** @var array<string, Manifest> */
     private array $manifests = [];
 
-    /** @var array<string, class-string<ZavynModule>> */
+    /** @var array<string, class-string<ModuleInterface>> */
     private array $modules = [];
 
     /** @var array<string, string> */
@@ -70,7 +70,7 @@ final class Kernel
         // Back-compat: old registration hook.
         $this->transition(self::STATE_REGISTER);
         do_action('zavyn/kernel/register_modules');
-        Modules::markBooted();
+        ModuleRegistry::markBooted();
 
         $this->transition(self::STATE_BOOT);
         $this->resolveAndBoot();
@@ -86,7 +86,7 @@ final class Kernel
     /** @return array<string, Manifest> */
     public function manifests(): array { return $this->manifests; }
 
-    /** @return array<string, class-string<ZavynModule>> */
+    /** @return array<string, class-string<ModuleInterface>> */
     public function modules(): array { return $this->modules; }
 
     /** @return array<string, string> */
@@ -127,7 +127,7 @@ final class Kernel
 
     /**
      * Back-compat/manual registration.
-     * @param class-string<ZavynModule> $module
+     * @param class-string<ModuleInterface> $module
      */
     public function addModule(string $id, string $module, int $priority = 50): void
     {
@@ -135,8 +135,8 @@ final class Kernel
             $this->log('warn', 'Module registered after register phase', ['id' => $id, 'module' => $module]);
             return;
         }
-        if (!is_subclass_of($module, ZavynModule::class)) {
-            $this->log('error', 'Module must implement ZavynModule', ['id' => $id, 'module' => $module]);
+        if (!is_subclass_of($module, ModuleInterface::class)) {
+            $this->log('error', 'Module must implement ModuleInterface', ['id' => $id, 'module' => $module]);
             return;
         }
 
@@ -362,9 +362,9 @@ final class Kernel
                 continue;
             }
 
-            if (!is_subclass_of($m->moduleClass, ZavynModule::class)) {
+            if (!is_subclass_of($m->moduleClass, ModuleInterface::class)) {
                 $this->disable($id, 'invalid-module-interface');
-                $this->log('error', 'Module must implement ZavynModule', ['id' => $id, 'class' => $m->moduleClass]);
+                $this->log('error', 'Module must implement ModuleInterface', ['id' => $id, 'class' => $m->moduleClass]);
                 continue;
             }
 
@@ -403,6 +403,17 @@ final class Kernel
 
     private function applyDisableRules(): void
     {
+        // User toggles
+        $toggles = get_option('zavyn_modules', []);
+        if (is_array($toggles)) {
+            foreach ($toggles as $id => $enabled) {
+                if ($enabled === false) {
+                    $this->disable((string) $id, 'disabled-by-user');
+                }
+            }
+        }
+
+        // Dependency rules
         $resolver = new DependencyResolver();
         $this->statuses = $resolver->resolve($this->manifests);
         foreach ($this->statuses as $id => $st) {

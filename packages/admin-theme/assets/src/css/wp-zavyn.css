@@ -733,3 +733,14 @@
   font-weight: 700;
   margin: auto 0;
 }
+
+.z-checkbox__item__wrapper .z-checkbox__item {
+  margin-bottom: 0;
+}
+
+.z-modules-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 40px;
+}
