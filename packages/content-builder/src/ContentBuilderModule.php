@@ -8,6 +8,7 @@ use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderProvider;
 use Zavyn\ContentBuilder\Rest\ContentBuilderController;
+use Zavyn\ContentBuilder\Render\SourceCache;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\I18n\AcfTranslations;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
@@ -53,6 +54,7 @@ final class ContentBuilderModule implements ModuleInterface
 
         // Module wiring
         Setup::register($hooks);
+        SourceCache::register();
         NewsPostType::register($hooks);
         ContentBuilderShortcode::register($hooks);
         AcfTranslations::register($hooks);

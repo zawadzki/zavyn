@@ -16,10 +16,11 @@ final class Snapshot
     public static function collect(): array
     {
         $environment = [
-            'current'      => Environment::current(),
-            'wp_env'       => defined('WP_ENV') ? WP_ENV : null,
-            'wp_debug'     => defined('WP_DEBUG') && WP_DEBUG,
-            'script_debug' => defined('SCRIPT_DEBUG') && SCRIPT_DEBUG,
+            'current'        => Environment::current(),
+            'wp_env'         => defined('WP_ENV') ? WP_ENV : null,
+            'wp_debug'       => defined('WP_DEBUG') && WP_DEBUG,
+            'script_debug'   => defined('SCRIPT_DEBUG') && SCRIPT_DEBUG,
+            'zavyn_cb_cache' => defined('ZAVYN_CB_CACHE') && (bool)ZAVYN_CB_CACHE,
         ];
 
         $kernel = KernelSnapshot::collect();

@@ -549,6 +549,32 @@
   color: var(--latte-red);
 }
 
+.zavyn-debug .wp_debug.is-true span,
+.zavyn-debug .script_debug.is-true span {
+  border-color: rgb(from var(--latte-green) r g b / 0.35);
+  background: rgb(from var(--latte-green) r g b / 0.25);
+  color: var(--latte-green);
+}
+
+.zavyn-debug .wp_debug.is-false span,
+.zavyn-debug .script_debug.is-false span {
+  border-color: rgb(from var(--latte-red) r g b / 0.35);
+  background: rgb(from var(--latte-red) r g b / 0.25);
+  color: var(--latte-red);
+}
+
+.zavyn-debug .zavyn_cb_cache.is-true span {
+  border-color: rgb(from var(--latte-red) r g b / 0.35);
+  background: rgb(from var(--latte-red) r g b / 0.25);
+  color: var(--latte-red);
+}
+
+.zavyn-debug .zavyn_cb_cache.is-false span {
+  border-color: rgb(from var(--latte-green) r g b / 0.35);
+  background: rgb(from var(--latte-green) r g b / 0.25);
+  color: var(--latte-green);
+}
+
 .zavyn-debug .login_ok {
   background: rgb(from var(--latte-green) r g b / 0.3);
   color: var(--latte-green);

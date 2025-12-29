@@ -9,32 +9,88 @@ use Zavyn\ContentBuilder\Render\Source;
 final class ContentBuilderDebug
 {
     /** @return array<string,mixed> */
-    /** @return array<string,mixed> */
     public static function collect(bool $includeRaw = false): array
     {
         $ctx = Source::rowsFromContext();
         $postId = $ctx['post_id'];
         $rawBlocks = $ctx['rows'];
 
+        $cache = [
+            'stats' => Source::stats(),
+            'post'  => [
+                'rows'       => Source::peekRowsCache($postId),
+                'normalized' => Source::peekNormalizedCache($postId),
+            ],
+        ];
+
         if ($postId <= 0) {
             return [
                 'post_id' => 0,
                 'reason'  => 'no_post_context',
                 'blocks'  => [],
+                'cache'   => [
+                    'stats' => Source::stats(),
+                    'post'  => [
+                        'rows'       => Source::peekRowsCache(0),
+                        'normalized' => Source::peekNormalizedCache(0),
+                    ],
+                ],
             ];
         }
 
-        $rawBlocks = Source::rowsForPost($postId);
+        $maxBlocks = 80;
 
+        // Fast path: normalized only
+        if (!$includeRaw) {
+            $normalizedBlocks = Source::normalizedForPost($postId);
+
+            if ($normalizedBlocks === []) {
+                return [
+                    'post_id' => $postId,
+                    'reason'  => 'empty',
+                    'blocks'  => [],
+                    'cache'   => $cache,
+                ];
+            }
+
+            $blocks = [];
+
+            foreach ($normalizedBlocks as $b) {
+                if (!is_array($b)) continue;
+
+                $entry = [
+                    'index'      => (int) ($b['index'] ?? 0),
+                    'layout'     => (string) ($b['layout'] ?? ''),
+                    'id'         => (string) ($b['id'] ?? ''),
+                    'normalized' => self::sanitizeForDebug($b),
+                ];
+
+                $blocks[] = $entry;
+
+                if (count($blocks) >= $maxBlocks) {
+                    $blocks[] = ['_notice' => "Truncated to first {$maxBlocks} blocks."];
+                    break;
+                }
+            }
+
+            return [
+                'post_id' => $postId,
+                'count'   => count($blocks),
+                'blocks'  => $blocks,
+                'cache'   => $cache,
+            ];
+        }
+
+        // Slow path: raw requested
         if ($rawBlocks === []) {
             return [
                 'post_id' => $postId,
                 'reason'  => 'empty',
                 'blocks'  => [],
+                'cache'   => $cache,
             ];
         }
 
-        $maxBlocks = 80;
         $blocks = [];
 
         foreach ($rawBlocks as $i => $raw) {
@@ -48,11 +104,8 @@ final class ContentBuilderDebug
                 'layout'     => (string) ($normalized['layout'] ?? ''),
                 'id'         => (string) ($normalized['id'] ?? ''),
                 'normalized' => self::sanitizeForDebug($normalized),
+                'raw'        => self::sanitizeRawForDebug($raw),
             ];
-
-            if ($includeRaw) {
-                $entry['raw'] = self::sanitizeRawForDebug($raw);
-            }
 
             $blocks[] = $entry;
 
@@ -66,11 +119,13 @@ final class ContentBuilderDebug
             'post_id' => $postId,
             'count'   => count($blocks),
             'blocks'  => $blocks,
+            'cache'   => $cache,
         ];
     }
 
     /**
      * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $b
+     * @return array<string,mixed>
      */
     private static function sanitizeForDebug(array $b): array
     {
@@ -83,7 +138,6 @@ final class ContentBuilderDebug
     /** @param array<string,mixed> $raw @return array<string,mixed> */
     private static function sanitizeRawForDebug(array $raw): array
     {
-        // Remove the largest fields if you want; otherwise just truncate strings.
         return self::truncateStrings($raw, 400);
     }
 

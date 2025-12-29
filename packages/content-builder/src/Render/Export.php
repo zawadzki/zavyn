@@ -16,21 +16,17 @@ final class Export
      */
     public static function forPost(int $postId, bool $includeMeta = false): array
     {
-        $rows = Source::rowsForPost($postId);
+        $blocks = Source::normalizedForPost($postId);
 
-        $blocks = [];
-        foreach ($rows as $i => $raw) {
-            $b = Normalizer::normalizeBlock($raw, (int) $i);
-            if (!$b) continue;
-
-            if ($includeMeta) {
-                $tpl = LayoutRegistry::template($b['layout']);
+        // Attach meta per-request
+        if ($includeMeta) {
+            foreach ($blocks as $i => $b) {
+                $tpl = LayoutRegistry::template((string) ($b['layout'] ?? ''));
                 if ($tpl !== '') {
                     $b['meta'] = ['template' => $tpl];
                 }
+                $blocks[$i] = $b;
             }
-
-            $blocks[] = $b;
         }
 
         $payload = [
