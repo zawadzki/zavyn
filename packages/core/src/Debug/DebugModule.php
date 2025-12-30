@@ -5,6 +5,7 @@ namespace Zavyn\Core\Debug;
 
 use Zavyn\Core\Module\ModuleInterface;
 use Zavyn\Core\Environment;
+use Zavyn\Core\Services\Capabilities;
 
 final class DebugModule implements ModuleInterface
 {
@@ -24,7 +25,7 @@ final class DebugModule implements ModuleInterface
         }
 
         // production: only for managers and only if module toggle is enabled
-        if (!is_user_logged_in() || !current_user_can('canManageZavyn')) {
+        if (!is_user_logged_in() || !Capabilities::canManageZavyn()) {
             return;
         }
 

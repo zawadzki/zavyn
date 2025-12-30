@@ -9,6 +9,9 @@
   "devDependencies": {
     "chokidar": "^5.0.0",
     "esbuild": "^0.27.1",
+    "ovee.js": "^2.2.5",
+    "photoswipe": "^5.4.4",
+    "swiper": "^11.2.0",
     "typescript": "^5.9.3"
   }
 }

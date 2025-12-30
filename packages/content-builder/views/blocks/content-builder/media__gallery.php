@@ -6,7 +6,7 @@ $data = $block['data'] ?? [];
 $items = $data['items'] ?? [];
 if (!is_array($items) || $items === []) return;
 ?>
-<div class="l-article__gallery js-gallery" data-ui-pswp>
+<div class="l-article__gallery js-gallery" data-ui="lightbox-gallery" data-ui-lightbox-gallery>
     <?php foreach ($items as $it):
         if (!is_array($it)) continue;
         $href = (string)($it['href'] ?? '');
@@ -21,10 +21,14 @@ if (!is_array($items) || $items === []) return;
         <figure>
             <a class="js-gallery-item"
                href="<?= esc_url($href); ?>"
+               data-pswp-src="<?= esc_url($href); ?>"
                 <?php if ($w > 0 && $h > 0): ?>
-                    data-pswp-width="<?= esc_attr((string)$w); ?>"
-                    data-pswp-height="<?= esc_attr((string)$h); ?>"
+                    data-pswp-w="<?= esc_attr((string)$w); ?>"
+                    data-pswp-h="<?= esc_attr((string)$h); ?>"
                 <?php endif; ?>
+               <?php if ($caption !== ''): ?>
+                    data-pswp-caption="<?= esc_attr($caption); ?>"
+               <?php endif; ?>
                data-cropped="true"
                target="_blank" rel="noopener">
                 <img src="<?= esc_url($src); ?>" alt="<?= esc_attr($alt); ?>">

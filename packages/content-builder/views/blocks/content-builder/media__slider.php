@@ -9,20 +9,22 @@ $bullets = !empty($data['bullets']);
 
 if (!is_array($items) || $items === []) return;
 ?>
-<div class="c-news__slider js-slider is-peek">
-    <div class="swiper"
-         data-ui-content-builder-slider
-         data-speed="<?= esc_attr((string)($data['speed'] ?? 900)); ?>"
-         data-loop="<?= !empty($data['loop']) ? 'true' : 'false'; ?>">
+<div class="c-news__slider js-slider is-peek"
+     data-ui="slider"
+     data-ui-slider
+     data-slider="<?= !empty($data['loop']) ? 'loop' : ''; ?>"
+     data-loop="<?= !empty($data['loop']) ? 'true' : 'false'; ?>"
+     data-speed="<?= esc_attr((string)($data['speed'] ?? 900)); ?>">
+    <div class="swiper">
 
         <?php if ($arrows): ?>
             <div class="swiper__header">
                 <nav class="swiper__navigation">
-                    <button class="swiper__button swiper__button--prev" type="button">
+                    <button class="swiper__button swiper__button--prev" type="button" data-swiper-prev>
                         <span class="visually-hidden"><?= esc_html__('Previous slide'); ?></span>
                         <i class="icon icon-arrow-left"></i>
                     </button>
-                    <button class="swiper__button swiper__button--next" type="button">
+                    <button class="swiper__button swiper__button--next" type="button" data-swiper-next>
                         <span class="visually-hidden"><?= esc_html__('Next slide'); ?></span>
                         <i class="icon icon-arrow-right"></i>
                     </button>
@@ -53,7 +55,7 @@ if (!is_array($items) || $items === []) return;
 
         <?php if ($bullets): ?>
             <div class="swiper-footer">
-                <div class="swiper-pagination"></div>
+                <div class="swiper-pagination" data-swiper-pagination></div>
             </div>
         <?php endif; ?>
 

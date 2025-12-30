@@ -15,6 +15,7 @@ final class Setup
         $hooks->action(ContentBuilderPackage::ID, 'plugins_loaded', [self::class, 'loadTextdomain'], 20, 0);
         $hooks->action(ContentBuilderPackage::ID, 'change_locale', [self::class, 'loadTextdomain'], 20, 0);
         $hooks->action(ContentBuilderPackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueEditorAssets'], 20, 1);
+        $hooks->action(ContentBuilderPackage::ID, 'wp_enqueue_scripts', [self::class, 'enqueueFrontendAssets'], 20, 0);
     }
 
     public static function loadTextdomain(): void
@@ -70,6 +71,29 @@ final class Setup
             'postType'      => $postType,
             'enabledFields' => $fields,
         ]);
+    }
+
+    public static function enqueueFrontendAssets(): void
+    {
+        $scriptPath = ContentBuilderPackage::dir() . '/assets/dist/js/content-builder-ui.js';
+        if (!is_file($scriptPath)) {
+            return;
+        }
+
+        ContentBuilderAssets::enqueueScript(
+            'zavyn-content-builder-ui',
+            'assets/dist/js/content-builder-ui.js',
+            [],
+            true
+        );
+
+        $stylePath = ContentBuilderPackage::dir() . '/assets/dist/js/content-builder-ui.css';
+        if (is_file($stylePath)) {
+            ContentBuilderAssets::enqueueStyle(
+                'zavyn-content-builder-ui',
+                'assets/dist/js/content-builder-ui.css'
+            );
+        }
     }
 
     private static function currentEditorPostType(): ?string
