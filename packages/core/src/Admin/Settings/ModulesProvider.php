@@ -64,7 +64,7 @@ final class ModulesProvider implements SettingsProvider
                 type: 'modules_toggles',
                 default: [],
                 args: [
-                    'module_ids' => ['security', 'admin-theme', 'content-builder'],
+                    'module_ids' => ['security', 'admin-theme', 'content-builder', 'debug'],
                     'store_root' => true,
                     'help'       => esc_html__(
                         'Changes apply on the next page load. Disabled modules remain installed but will not boot.',

@@ -5,7 +5,8 @@ namespace Zavyn\Core;
 
 final class Package
 {
-    public const TD = 'zavyn-core';
+    public const TD          = 'zavyn-core';
+    public const OPTION      = 'zavyn_core';
     public const PARENT_SLUG = 'zavyn';
 
     public static function dir(): string

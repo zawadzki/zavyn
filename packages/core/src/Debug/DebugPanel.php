@@ -6,6 +6,7 @@ namespace Zavyn\Core\Debug;
 use WP_Admin_Bar;
 use Zavyn\ContentBuilder\Admin\Views;
 use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Environment;
 use Zavyn\Core\Kernel\ModuleState;
 
 final class DebugPanel
@@ -55,10 +56,15 @@ final class DebugPanel
 
     public static function render(): void
     {
+        $isDev = Environment::isDevelopment();
         $snap = Snapshot::collect();
 
         // Small helper renderers
         $h = static fn($s) => esc_html((string) $s);
+
+        $redact = static function (string $s): string {
+            return preg_replace('~([?&](?:token|key|api_key|secret|signature|sig|auth|password)=)[^&]+~i', '$1***', $s) ?? $s;
+        };
 
         $boolClassEnv = static function ($v): string {
             if ($v === true)  return 'is-false';
@@ -96,7 +102,7 @@ final class DebugPanel
 
             echo '<tr>';
             echo '<th style="width:240px;">' . $h($k) . '</th>';
-            echo '<td class="' . esc_attr($h($k)) . ' ' . esc_attr($cls) . '">' . $cell($h($val)) . '</td>';
+            echo '<td class="' . esc_attr($h($k)) . ' ' . esc_attr($cls) . '">' . $cell($h($redact($val))) . '</td>';
             echo '</tr>';
         }
 

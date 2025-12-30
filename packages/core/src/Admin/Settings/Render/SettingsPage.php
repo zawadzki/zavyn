@@ -7,6 +7,7 @@ use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
+use Zavyn\Core\Support\Asset;
 
 final class SettingsPage
 {
@@ -21,7 +22,7 @@ final class SettingsPage
             return;
         }
 
-        \Zavyn\Core\Support\Asset::enqueueCoreScript(
+        Asset::enqueueCoreScript(
             'zavyn-settings-hub',
             'assets/dist/js/settings-hub.js',
             [],

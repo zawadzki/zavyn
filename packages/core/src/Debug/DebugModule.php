@@ -8,18 +8,51 @@ use Zavyn\Core\Environment;
 
 final class DebugModule implements ModuleInterface
 {
+    private const DISABLE_CONST = 'ZAVYN_DEBUG_PANEL_DISABLED';
+    private const MODULES_OPTION = 'zavyn_modules';
+
     public static function register(): void
     {
-        if (!Environment::isDevelopment()) {
+        // hard kill-switch
+        if (defined(self::DISABLE_CONST) && constant(self::DISABLE_CONST)) {
             return;
         }
 
-        add_action('admin_bar_menu', [DebugPanel::class, 'registerAdminBar'], 100);
-        add_action('admin_menu', [DebugPanel::class, 'registerPage']);
+        if (Environment::isDevelopment()) {
+            self::hookUi();
+            return;
+        }
+
+        // production: only for managers and only if module toggle is enabled
+        if (!is_user_logged_in() || !current_user_can('canManageZavyn')) {
+            return;
+        }
+
+        if (!self::isDebugModuleEnabled()) {
+            return;
+        }
+
+        self::hookUi();
     }
 
     public static function boot(): void
     {
-        // no-op for now
+        // no-op
+    }
+
+    private static function hookUi(): void
+    {
+        add_action('admin_bar_menu', [DebugPanel::class, 'registerAdminBar'], 100);
+        add_action('admin_menu', [DebugPanel::class, 'registerPage']);
+    }
+
+    private static function isDebugModuleEnabled(): bool
+    {
+        $mods = get_option(self::MODULES_OPTION);
+        if (!is_array($mods)) {
+            return false;
+        }
+
+        return !empty($mods['debug']);
     }
 }
