@@ -961,3 +961,27 @@ body:not(.block-editor-page) .acf-more-layout-actions li a:focus {
   background-color: var(--latte-accent);
   color: var(--latte-base);
 }
+
+/* Fix ACF Clone Fields */
+.acf-field-clone[data-key^="field_cb_clone_"] > .acf-label {
+  display: none;
+}
+
+.acf-field-clone[data-key^="field_cb_clone_"] > .acf-input > .acf-clone-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.acf-field-clone[data-key^="field_cb_clone_"] {
+  padding-top: 0;
+}
+
+.acf-field.acf-field-clone {
+  padding: 0;
+}
+
+.acf-clone-fields > .acf-field > .acf-label label {
+  display: none;
+}

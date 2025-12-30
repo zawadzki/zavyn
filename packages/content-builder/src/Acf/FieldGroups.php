@@ -18,6 +18,9 @@ final class FieldGroups
         // ACF JSON paths
         $hooks->filter(ContentBuilderPackage::ID, 'acf/settings/load_json', [self::class, 'addJsonLoadPaths'], 10, 1);
         $hooks->filter(ContentBuilderPackage::ID, 'acf/settings/save_json', [self::class, 'setJsonSavePath'], 10, 1);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/json/save_file', [self::class, 'filterJsonSaveFile'], 10, 2);
+        $hooks->action(ContentBuilderPackage::ID, 'acf/init', [self::class, 'reregisterFieldGroupsDeterministic'], 99, 0);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field/type=clone', [self::class, 'normalizeCloneFieldForScf'], 9998, 1);
 
         // Group location + rule matching
         $hooks->filter(ContentBuilderPackage::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
@@ -30,6 +33,25 @@ final class FieldGroups
             10,
             1
         );
+    }
+
+    public static function normalizeCloneFieldForScf(array $field): array
+    {
+        // Only touch clones
+        $key = (string) ($field['key'] ?? '');
+        if (!str_starts_with($key, 'field_cb_clone_')) {
+            return $field;
+        }
+
+        if (!isset($field['layout']) || !is_string($field['layout']) || $field['layout'] === '') {
+            $field['layout'] = 'block';
+        }
+
+        $field['display'] = 'seamless';
+        $field['prefix_name'] = 0;
+        $field['prefix_label'] = 0;
+
+        return $field;
     }
 
     public static function filterFlexibleLayouts(array $field): array
@@ -118,30 +140,6 @@ final class FieldGroups
         return null;
     }
 
-    public static function applyContentBuilderLocation(array $group): array
-    {
-        if (($group['key'] ?? '') !== self::GROUP_KEY) {
-            return $group;
-        }
-
-        $enabled = ContentBuilderOptions::enabledPostTypes();
-        if ($enabled === []) {
-            $group['location'] = [];
-            return $group;
-        }
-
-        $group['location'] = array_map(
-            static fn(string $pt): array => [[
-                'param'    => 'post_type',
-                'operator' => '==',
-                'value'    => $pt,
-            ]],
-            $enabled
-        );
-
-        return $group;
-    }
-
     /**
      * Returns layout choices from ACF JSON for the Content Builder flexible field
      *
@@ -154,7 +152,7 @@ final class FieldGroups
             return $cache;
         }
 
-        $dir = self::jsonDir();
+        $dir = self::jsonShellDir();
         if ($dir === '') {
             return $cache = [];
         }
@@ -264,7 +262,7 @@ final class FieldGroups
         return null;
     }
 
-    private static function jsonDir(): string
+    private static function jsonBaseDir(): string
     {
         $dir = ContentBuilderPackage::dir();
         if ($dir === '') {
@@ -273,17 +271,180 @@ final class FieldGroups
         return rtrim($dir, '/') . '/acf-json';
     }
 
+    private static function jsonLayoutsDir(): string
+    {
+        $dir = self::jsonBaseDir();
+        if ($dir === '') {
+            return '';
+        }
+
+        return rtrim($dir, '/') . '/layouts';
+    }
+
+    private static function jsonShellDir(): string
+    {
+        $dir = self::jsonBaseDir();
+        if ($dir === '') {
+            return '';
+        }
+
+        return rtrim($dir, '/') . '/shell';
+    }
+
     public static function addJsonLoadPaths(array $paths): array
     {
-        $dir = self::jsonDir();
-        if ($dir !== '') {
-            $paths[] = $dir;
-        }
-        return $paths;
+        $layoutsDir = self::jsonLayoutsDir();
+        $shellDir   = self::jsonShellDir();
+
+        $paths = array_values(array_filter(
+            $paths,
+            static fn(string $path): bool => $path !== $layoutsDir && $path !== $shellDir
+        ));
+
+        $prepend = array_values(array_filter([$layoutsDir, $shellDir]));
+        return array_merge($prepend, $paths);
     }
 
     public static function setJsonSavePath(string $path): string
     {
-        return self::jsonDir() ?: $path;
+        self::ensureJsonDirsExist();
+        return self::jsonBaseDir() ?: $path;
+    }
+
+    public static function filterJsonSaveFile(string $path, ?array $group = null): string
+    {
+        self::ensureJsonDirsExist();
+        if (!is_array($group)) {
+            return $path;
+        }
+
+        $fileName = basename($path);
+        if ($fileName === '' || $fileName === '.' || $fileName === '..') {
+            return $path;
+        }
+
+        if (self::isShellGroup($group)) {
+            $dir = self::jsonShellDir();
+            if ($dir !== '') {
+                return rtrim($dir, '/') . '/' . $fileName;
+            }
+        }
+
+        if (self::isLayoutGroup($group)) {
+            $dir = self::jsonLayoutsDir();
+            if ($dir !== '') {
+                return rtrim($dir, '/') . '/' . $fileName;
+            }
+        }
+
+        return $path;
+    }
+
+    private static function isShellGroup(array $group): bool
+    {
+        return ($group['key'] ?? '') === self::GROUP_KEY;
+    }
+
+    private static function isLayoutGroup(array $group): bool
+    {
+        $key = $group['key'] ?? '';
+        if (is_string($key) && str_starts_with($key, 'group_cb_layout_')) {
+            return true;
+        }
+
+        $title = $group['title'] ?? '';
+        return is_string($title) && str_starts_with($title, 'CB / Layout /');
+    }
+
+    public static function reregisterFieldGroupsDeterministic(): void
+    {
+        static $done = false;
+        if ($done || !is_admin()) {
+            return;
+        }
+
+        if (!function_exists('acf_add_local_field_group')) {
+            return;
+        }
+
+        $layoutsDir = self::jsonLayoutsDir();
+        $shellDir   = self::jsonShellDir();
+
+        if (
+            $layoutsDir === '' ||
+            $shellDir === '' ||
+            !is_dir($layoutsDir) ||
+            !is_readable($layoutsDir) ||
+            !is_dir($shellDir) ||
+            !is_readable($shellDir)
+        ) {
+            return;
+        }
+
+        $layoutFiles = glob(rtrim($layoutsDir, '/') . '/*.json') ?: [];
+        sort($layoutFiles, SORT_STRING);
+
+        foreach ($layoutFiles as $file) {
+            if (!is_readable($file)) {
+                continue;
+            }
+
+            $raw = file_get_contents($file);
+            if (!is_string($raw) || $raw === '') {
+                continue;
+            }
+
+            $group = json_decode($raw, true);
+            if (!is_array($group)) {
+                continue;
+            }
+
+            $key = $group['key'] ?? '';
+            if (!is_string($key) || $key === '' || !str_starts_with($key, 'group_')) {
+                continue;
+            }
+
+            $fields = $group['fields'] ?? null;
+            if (!is_array($fields)) {
+                continue;
+            }
+
+            acf_add_local_field_group($group);
+        }
+
+        $shellFile = rtrim($shellDir, '/') . '/' . self::GROUP_JSON;
+        if (is_readable($shellFile)) {
+            $raw = file_get_contents($shellFile);
+            if (is_string($raw) && $raw !== '') {
+                $group = json_decode($raw, true);
+                if (is_array($group) && ($group['key'] ?? '') === self::GROUP_KEY) {
+                    acf_add_local_field_group($group);
+                }
+            }
+        }
+
+        $done = true;
+    }
+
+    private static function ensureJsonDirsExist(): void
+    {
+        $dirs = [
+            self::jsonBaseDir(),
+            self::jsonLayoutsDir(),
+            self::jsonShellDir(),
+        ];
+
+        foreach ($dirs as $dir) {
+            if ($dir === '' || is_dir($dir)) {
+                continue;
+            }
+
+            if (function_exists('wp_mkdir_p')) {
+                wp_mkdir_p($dir);
+                continue;
+            }
+
+            @mkdir($dir, 0775, true);
+        }
     }
 }

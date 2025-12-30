@@ -1,0 +1,53 @@
+{
+  "key": "group_cb_layout_files_attachments",
+  "title": "CB / Layout / Files",
+  "fields": [
+    {
+      "key": "field_5f9c0521123fc",
+      "label": "Files",
+      "name": "files__attachments",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Layout used to attach downloadable files (.pdf, .doc, etc.).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "layout": "table",
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Add file",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_5f9c0521123fd",
+          "label": "File",
+          "name": "files__attachments__file",
+          "aria-label": "",
+          "type": "file",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": { "width": "", "class": "", "id": "" },
+          "return_format": "array",
+          "library": "all",
+          "min_size": "",
+          "max_size": "",
+          "mime_types": "",
+          "allow_in_bindings": 1,
+          "parent_repeater": "field_5f9c0521123fc"
+        }
+      ]
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

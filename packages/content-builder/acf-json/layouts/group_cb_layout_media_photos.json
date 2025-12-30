@@ -1,0 +1,58 @@
+{
+  "key": "group_cb_layout_media_photos",
+  "title": "CB / Layout / Photos",
+  "fields": [
+    {
+      "key": "field_601c19fc6e6d4",
+      "label": "Photos",
+      "name": "media__photos",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "layout": "table",
+      "min": 1,
+      "max": 2,
+      "collapsed": "",
+      "button_label": "Add photo",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_601c1a636e6d5",
+          "label": "Photo",
+          "name": "media__photos__photo",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": { "width": "", "class": "", "id": "" },
+          "return_format": "array",
+          "library": "all",
+          "min_width": "",
+          "min_height": "",
+          "min_size": "",
+          "max_width": "",
+          "max_height": "",
+          "max_size": "",
+          "mime_types": "jpg,jpeg,png,webp",
+          "allow_in_bindings": 1,
+          "preview_size": "article-img-sm",
+          "parent_repeater": "field_601c19fc6e6d4"
+        }
+      ]
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

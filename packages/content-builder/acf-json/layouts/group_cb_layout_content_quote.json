@@ -1,0 +1,50 @@
+{
+  "key": "group_cb_layout_content_quote",
+  "title": "CB / Layout / Quote",
+  "fields": [
+    {
+      "key": "field_6461f1ab59269",
+      "label": "Text",
+      "name": "content__quote__text",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Treść",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 1,
+      "rows": 4,
+      "placeholder": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_6461f1c15926a",
+      "label": "Signature",
+      "name": "content__quote__sign",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "Podpis",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 1,
+      "placeholder": "",
+      "prepend": "—",
+      "append": ""
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

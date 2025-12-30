@@ -1,0 +1,49 @@
+{
+  "key": "group_cb_layout_content_links",
+  "title": "CB / Layout / Links",
+  "fields": [
+    {
+      "key": "field_5f88061dca809",
+      "label": "Links",
+      "name": "content__links",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Layout used for internal or external links.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "layout": "table",
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Add link",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_5f880627ca80a",
+          "label": "Link",
+          "name": "content__links__link",
+          "aria-label": "",
+          "type": "link",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": { "width": "", "class": "", "id": "" },
+          "return_format": "array",
+          "allow_in_bindings": 1,
+          "parent_repeater": "field_5f88061dca809"
+        }
+      ]
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

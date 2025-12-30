@@ -249,7 +249,7 @@ final class ContentBuilderOptions
 
             // Allow “no layout selected” submit
             printf(
-                '<input type="hidden" name="%s[cb_layouts_by_post_type][%s]" value="" />',
+                '<input type="hidden" name="%s[cb_layouts_by_post_type][%s][]" value="" />',
                 esc_attr(ContentBuilderPackage::OPTION),
                 esc_attr($pt)
             );

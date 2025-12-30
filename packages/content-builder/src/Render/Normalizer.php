@@ -23,6 +23,9 @@ final class Normalizer
             return null;
         }
 
+        // Normalize SCF clone storage quirks (flatten nested clone wrappers)
+        $raw = self::flattenScfCloneWrappers($raw);
+
         $base = [
             'layout' => $layout,
             'index'  => $index,
@@ -46,6 +49,49 @@ final class Normalizer
         }
 
         return $normalized;
+    }
+
+    /**
+     * SCF 6.7.1 clone fields inside Flexible Content are not reliably "seamless":
+     * some layouts store cloned subfields flat, others nest them under the clone field key.
+     *
+     * This makes the shape deterministic by lifting nested clone subfields up to the row level.
+     *
+     * @param array<string,mixed> $raw
+     * @return array<string,mixed>
+     */
+    private static function flattenScfCloneWrappers(array $raw): array
+    {
+        $changed = true;
+
+        while ($changed) {
+            $changed = false;
+
+            foreach ($raw as $k => $v) {
+                if (!is_string($k) || !is_array($v)) {
+                    continue;
+                }
+
+                $isCloneWrapper =
+                    str_starts_with($k, 'field_cb_clone_') ||
+                    str_starts_with($k, 'cb_clone__');
+
+                if (!$isCloneWrapper) {
+                    continue;
+                }
+
+                foreach ($v as $innerKey => $innerVal) {
+                    if (is_string($innerKey) && $innerKey !== '' && !array_key_exists($innerKey, $raw)) {
+                        $raw[$innerKey] = $innerVal;
+                    }
+                }
+
+                unset($raw[$k]);
+                $changed = true;
+            }
+        }
+
+        return $raw;
     }
 
     /** @param array<string,mixed> $raw */
