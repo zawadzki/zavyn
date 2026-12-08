@@ -2,7 +2,8 @@
 # Live WordPress smoke test: starts WordPress in Docker with @wordpress/env, loads all four Zavyn plugins,
 # runs scripts/smoke/checks.php against it and stops the env. Exits non-zero on any failure.
 # Needs Docker, Node and PHP (with curl) on the host. --keep leaves the site running at http://localhost:8890.
-# WordPress core is not pinned: wp-env installs the latest release, so the run also catches core changes.
+# The plugins and wp-content/vendor come from a Composer install of scripts/smoke/composer.json (path repositories,
+# copied, composer/installers), as on a customer site. WordPress is pinned in .wp-env.json ("core"); bump it there.
 set -euo pipefail
 cd "$(dirname "$0")/smoke"
 
@@ -18,6 +19,13 @@ trap cleanup EXIT
 # Stub licence server; WordPress reaches it as host.docker.internal:8899 (ZAVYN_LICENSE_SERVER in .wp-env.json).
 php -S 127.0.0.1:8899 ../stub-license-server.php >/dev/null 2>&1 &
 stub=$!
+
+echo "== smoke: composer install"
+# Fresh copies every run (path packages are copied, not linked). Stop first: a running env would keep mounts of
+# the folders deleted here.
+npx -y @wordpress/env@12.2.0 stop >/dev/null 2>&1 || true
+rm -rf site && mkdir site
+(cd site && COMPOSER=../composer.json composer install --no-interaction --no-progress --quiet) || { echo "FAIL composer install"; exit 1; }
 
 echo "== smoke: start WordPress"
 wpenv start

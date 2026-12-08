@@ -1,0 +1,30 @@
+{
+  "name": "zavyn/smoke-site",
+  "description": "Smoke test site: installs the Zavyn packages the way a customer's composer.json would, into site/plugins/ with site/vendor/ beside it; scripts/smoke.sh runs it from site/, which is mapped to wp-content/.",
+  "type": "project",
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "repositories": [
+    { "type": "path", "url": "../../../packages/core", "options": { "symlink": false } },
+    { "type": "path", "url": "../../../packages/security", "options": { "symlink": false } },
+    { "type": "path", "url": "../../../packages/admin-theme", "options": { "symlink": false } },
+    { "type": "path", "url": "../../../packages/content-builder", "options": { "symlink": false } }
+  ],
+  "require": {
+    "composer/installers": "2.3.0",
+    "zavyn/core": "*",
+    "zavyn/security": "*",
+    "zavyn/admin-theme": "*",
+    "zavyn/content-builder": "*"
+  },
+  "config": {
+    "vendor-dir": "vendor",
+    "lock": false,
+    "allow-plugins": { "composer/installers": true }
+  },
+  "extra": {
+    "installer-paths": {
+      "plugins/{$name}/": ["type:wordpress-plugin"]
+    }
+  }
+}

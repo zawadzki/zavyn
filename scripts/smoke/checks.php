@@ -81,6 +81,11 @@ function setPro(bool $on): string
 // --- All four plugins boot -----------------------------------------------------------------------------------
 $mods = wp("\$k = Zavyn\\Core\\Kernel::instance(); echo implode(',', array_keys(\$k->modules())) . '|' . implode(',', array_keys(\$k->disabledModules()));");
 check('kernel boots security, admin-theme and content-builder with none disabled', (bool) preg_match('/^(?=.*security)(?=.*admin-theme)(?=.*content-builder)[^|]*\|$/', $mods), $mods);
+// Composer install path: core found Composer's autoloader in wp-content/vendor, which maps every Zavyn namespace to
+// the copies Composer installed in wp-content/plugins.
+$composer = wp("\$l = require WP_CONTENT_DIR . '/vendor/composer/autoload_psr4.php'; echo ZAVYN_VENDOR_AUTOLOAD === WP_CONTENT_DIR . '/vendor/autoload.php' ? 'vendor' : ZAVYN_VENDOR_AUTOLOAD; foreach (['Core', 'Security', 'AdminTheme', 'ContentBuilder'] as \$ns) { echo '|', str_replace(WP_CONTENT_DIR, '', (string) (\$l['Zavyn\\\\' . \$ns . '\\\\'][0] ?? '')); }");
+check('Composer autoloader from wp-content/vendor serves all four packages from wp-content/plugins', $composer === 'vendor|/plugins/zavyn-core/src|/plugins/zavyn-security/src|/plugins/zavyn-admin-theme/src|/plugins/zavyn-content-builder/src', $composer);
+check('WordPress is the pinned version (7.2)', ($v = wp('echo get_bloginfo("version");')) === '7.2', $v);
 
 // --- Login (also an audit event) ----------------------------------------------------------------------------
 http('/wp-login.php');

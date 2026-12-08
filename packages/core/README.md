@@ -9,7 +9,7 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 
 ## Install
 
-1. **Copy the packages.** All four Zavyn packages are regular plugins. Put `zavyn-core`, and any of `zavyn-security`, `zavyn-admin-theme` and `zavyn-content-builder`, in `wp-content/plugins/`. That is where `composer install` puts them as `wordpress-plugin` packages.
+1. **Copy the packages.** All four Zavyn packages are regular plugins. Put `zavyn-core`, and any of `zavyn-security`, `zavyn-admin-theme` and `zavyn-content-builder`, in `wp-content/plugins/`. That is where `composer install` puts them as `wordpress-plugin` packages, with `composer/installers` and an `installer-paths` entry for `type:wordpress-plugin` (Bedrock has both). `scripts/smoke/composer.json` in this repository is a working example: it installs from path repositories into `plugins/`, with `vendor/` beside it in `wp-content/`.
 2. **Activate them** on the Plugins screen (or `wp plugin activate zavyn-core zavyn-security ...`). Activate Zavyn Core too: the other three show a notice and stay off without it. The load order does not matter.
 3. **Make an autoloader available.** Core needs a `vendor/autoload.php` that includes the Zavyn namespaces. It looks in these places, in order:
    - `<project root>/vendor/autoload.php` (Bedrock)

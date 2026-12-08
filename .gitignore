@@ -85,3 +85,4 @@ dev/
 # Smoke test scratch files
 scripts/smoke/.cookies
 scripts/smoke/.import.json
+scripts/smoke/site/
