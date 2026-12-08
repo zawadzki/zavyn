@@ -41,6 +41,7 @@ setPro(false);
 wp("update_option('zavyn_license_key', 'not-a-key');"); // present in the DB, must still never be exported
 $page = http('/wp-admin/admin.php?page=zavyn')['body'];
 check('settings page loads', str_contains($page, 'Export settings'));
+check('admin theme: one accent picker for the dark theme, one for the light theme', substr_count($page, 'For dark background') === 1 && substr_count($page, 'For light background') === 1);
 check('free: import form hidden', str_contains($page, 'Importing settings is a Zavyn Pro feature.') && !str_contains($page, 'name="zavyn_import"'));
 
 $export = http(href($page, 'action=zavyn_settings_export'));

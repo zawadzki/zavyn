@@ -77,6 +77,10 @@ is in brackets.
 - The readme states the GPL-2.0-or-later licence and discloses the Google Fonts the admin stylesheet loads (M4).
 - Accessibility: text, buttons and switches meet WCAG contrast (4.5:1 for text, 3:1 for switches); accent-coloured buttons and switches keep it with any custom accent in current browsers (CSS relative colours), and with the default accent everywhere, and field labels inside Content Builder layouts stay readable by screen readers (M4).
 
+### Fixed
+
+- The light-theme accent picker was labelled "For dark background"; it now says "For light background" (M4).
+
 ## [zavyn-content-builder 0.1.0] - 2026-12-08
 
 ### Added

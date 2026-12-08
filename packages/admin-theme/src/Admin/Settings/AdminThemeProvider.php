@@ -75,7 +75,7 @@ final class AdminThemeProvider implements SettingsProvider
             new Field(
                 id: 'latte_accent',
                 sectionId: AdminThemePackage::SECTION_ID,
-                label: esc_html__('For dark background', AdminThemePackage::TD),
+                label: esc_html__('For light background', AdminThemePackage::TD),
                 type: 'color_picker',
                 default: (string) AdminThemePackage::DEFAULTS['latte_accent'],
                 args: [

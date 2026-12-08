@@ -7,7 +7,7 @@ A restyled wp-admin and login screen for client sites, tuned for ACF and the Cla
 
 | Setting | Key | What it does |
 |---|---|---|
-| Accent colours (two pickers) | `accent`, `latte_accent` | Accent colour for dark backgrounds (`accent`) and for the light theme (`latte_accent`), exposed as CSS variables. Known issue: both pickers are labelled "For dark background"; the second one is the light-theme accent |
+| Accent colours: For dark background, For light background | `accent`, `latte_accent` | Accent colour for the dark theme (`accent`) and the light theme (`latte_accent`), exposed as CSS variables |
 | Admin screen logo | `login_logo_id` | Logo on the admin and login screens |
 | Default avatar | `default_avatar_id`, `default_avatar_force` | Used when a user has no avatar; with **Enabled**, used for every user |
 | Admin footer text | `default_admin_footer` | Text in the admin footer (HTML is cleaned) |

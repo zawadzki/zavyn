@@ -42,9 +42,12 @@ msgid "WP Admin changes for styles and other variables."
 msgstr "Zmiany wyglądu dla panelu administracyjnego."
 
 #: src/Admin/Settings/AdminThemeProvider.php:61
-#: src/Admin/Settings/AdminThemeProvider.php:78
 msgid "For dark background"
 msgstr "Dla ciemnego tła"
+
+#: src/Admin/Settings/AdminThemeProvider.php:78
+msgid "For light background"
+msgstr "Dla jasnego tła"
 
 #: src/Admin/Settings/AdminThemeProvider.php:68
 #: src/Admin/Settings/AdminThemeProvider.php:85
