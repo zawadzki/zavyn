@@ -5,6 +5,8 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 The shared core of the Zavyn suite: one settings hub, settings export and import, client handover and the Zavyn Pro licence.
 
@@ -80,3 +82,18 @@ No. The licence key, the audit log, the users allowed to upload SVG files and th
 
 = 0.1.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 0.1.0 =
+First release.
+
+== External services ==
+
+Zavyn Core connects to one external service, the Zavyn licence store: an Easy Digital Downloads Software Licensing server run by the plugin author. Nothing is sent before a site owner enters a licence key, and nothing at all while no licence store address is set (the `ZAVYN_LICENSE_SERVER` constant or the `zavyn/license/server_url` filter).
+
+* **Licence checks:** when you click Activate or Deactivate in the licence box, and once a day while a licence is active, core sends the licence key, the site URL and the product name to the licence store, to find out whether the licence is valid for this site.
+* **Updates:** when WordPress checks for plugin updates on a site with an active licence, core sends the licence key, the site URL and each Zavyn plugin's slug and name, to get the latest version. When WordPress installs an update, core downloads the zip from the licence store with the licence key and site URL. The key never appears in a URL that WordPress stores or shows.
+* WordPress adds its usual user agent to these requests, which includes the WordPress version and the site URL.
+
+The free features never contact the licence store.

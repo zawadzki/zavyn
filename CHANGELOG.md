@@ -32,6 +32,7 @@ is in brackets.
 
 - All four plugins install as regular plugins in `wp-content/plugins/`; must-use installs still work but get no store updates (M3).
 - Core loads the autoloader shipped in its own folder first (M4).
+- The readme lists the external service (the licence store and what is sent) and the GPL-2.0-or-later licence (M4).
 
 ### Fixed
 
@@ -49,6 +50,10 @@ is in brackets.
 
 - Login lockouts never stopped a correct password; they do now, with a per-IP cap across usernames (M2).
 - XML-RPC rate limits and CSP reports use the configured client IP rule, so sites behind a proxy no longer share one bucket (M3).
+
+### Changed
+
+- The readme states the GPL-2.0-or-later licence and that the plugin itself contacts no external service (M4).
 
 ### Security
 
@@ -68,12 +73,17 @@ is in brackets.
 ### Changed
 
 - Ships as a regular plugin with its own autoloader in the release zip (M3, M4).
+- The readme states the GPL-2.0-or-later licence and that the plugin itself contacts no external service (M4).
 
 ## [zavyn-content-builder 0.1.0] - 2026-12-08
 
 ### Added
 
 - Layout library (Pro): FAQ with FAQPage structured data, pricing table and call to action (M3).
+
+### Changed
+
+- The readme states the GPL-2.0-or-later licence and lists the YouTube and Vimeo players the Embed layout loads in visitors' browsers (M4).
 
 ### Fixed
 

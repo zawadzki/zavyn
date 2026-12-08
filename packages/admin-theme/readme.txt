@@ -5,6 +5,8 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.2
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A cleaner wp-admin for client sites, tuned for ACF and the Classic Editor, with your colours, logo and footer.
 
@@ -50,3 +52,12 @@ Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A
 
 = 0.1.2 =
 * Custom admin footer text, Pro white-label.
+
+== Upgrade Notice ==
+
+= 0.1.2 =
+First release.
+
+== External services ==
+
+This plugin does not contact any external service itself. With a Zavyn Pro licence, Zavyn Core checks the licence and offers updates for it through the Zavyn licence store, sending the licence key, the site URL and the plugin's name; see the External services section of Zavyn Core.

@@ -5,6 +5,8 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A flexible-content page builder on ACF Pro or Secure Custom Fields, with ready layouts and per-post-type settings.
 
@@ -50,3 +52,14 @@ With an active Zavyn Pro licence, from the Zavyn store. The download link carrie
 
 = 0.1.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 0.1.0 =
+First release.
+
+== External services ==
+
+The plugin's own server code does not contact any external service. With a Zavyn Pro licence, Zavyn Core checks the licence and offers updates for it through the Zavyn licence store, sending the licence key, the site URL and the plugin's name; see the External services section of Zavyn Core.
+
+The Embed layout shows YouTube and Vimeo videos that an editor adds. Visitors' browsers then load the player from `www.youtube-nocookie.com` (YouTube's privacy-enhanced mode, by Google; terms: https://www.youtube.com/t/terms, privacy: https://policies.google.com/privacy) or `player.vimeo.com` (Vimeo; terms: https://vimeo.com/terms, privacy: https://vimeo.com/privacy), which receive the visitor's IP address and browser details. Nothing is loaded from these services unless an editor adds an Embed block.

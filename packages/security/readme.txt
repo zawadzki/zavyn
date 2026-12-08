@@ -5,6 +5,8 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Practical WordPress hardening for client sites: XML-RPC, login throttling, user enumeration, security headers, safe SVG uploads and an audit log.
 
@@ -64,3 +66,12 @@ No. Audit events never leave the site, in a settings export or a handover profil
 
 = 0.1.1 =
 * DOM allow-list SVG sanitizer, audit log stored outside the settings option, case-insensitive users REST block, Pro audit history.
+
+== Upgrade Notice ==
+
+= 0.1.1 =
+First release.
+
+== External services ==
+
+This plugin does not contact any external service itself. With a Zavyn Pro licence, Zavyn Core checks the licence and offers updates for it through the Zavyn licence store, sending the licence key, the site URL and the plugin's name; see the External services section of Zavyn Core.
