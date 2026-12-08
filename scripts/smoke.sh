@@ -12,8 +12,12 @@ wpenv() { npx -y @wordpress/env@12.2.0 "$@" >"$log" 2>&1 || { echo "FAIL wp-env 
 
 keep=0
 [[ "${1:-}" == "--keep" ]] && keep=1
-cleanup() { [[ $keep -eq 1 ]] || npx -y @wordpress/env@12.2.0 stop >/dev/null 2>&1 || true; rm -f "$log"; }
+cleanup() { [[ $keep -eq 1 ]] || npx -y @wordpress/env@12.2.0 stop >/dev/null 2>&1 || true; { kill "${stub:-}" && wait "${stub:-}"; } 2>/dev/null || true; rm -f "$log"; }
 trap cleanup EXIT
+
+# Stub licence server; WordPress reaches it as host.docker.internal:8899 (ZAVYN_LICENSE_SERVER in .wp-env.json).
+php -S 127.0.0.1:8899 ../stub-license-server.php >/dev/null 2>&1 &
+stub=$!
 
 echo "== smoke: start WordPress"
 wpenv start

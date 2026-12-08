@@ -47,7 +47,15 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 
 `Zavyn\Core\Services\License::allows($feature)` decides whether a Pro feature can be used. A feature is Pro when its default is declared as `['default' => …, 'requires_pro' => true]`. Pro is decided by the `zavyn/license/is_pro` filter.
 
-> The licence check is local only for now: any well-formed key enables Pro. Remote activation is planned.
+Pro needs a licence that a licence server has activated for this site. The default server is an Easy Digital Downloads Software Licensing store:
+
+- **Server URL:** the `ZAVYN_LICENSE_SERVER` constant or the `zavyn/license/server_url` filter. With no URL, nothing is Pro.
+- **Product:** the `ZAVYN_LICENSE_ITEM_ID` constant or the `zavyn/license/item_id` filter. Without an ID, the request sends the item name `Zavyn Pro`.
+- **Calls:** `License::activate($key)`, `License::check()` and `License::deactivate()`. The last answer is kept in the `zavyn_license_state` option. Changing the key ends Pro until the new key is activated.
+- **Offline grace:** if the server cannot be reached, Pro continues for 7 days after the last successful check.
+- **Other providers:** return any `Zavyn\Core\Services\LicenseProvider` from the `zavyn/license/provider` filter.
+
+The admin screen for entering and activating the key is not built yet.
 
 ## Development
 

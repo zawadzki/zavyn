@@ -69,9 +69,11 @@ function href(string $html, string $needle): string
     return '';
 }
 
-function setPro(bool $on): void
+/** Activates or deactivates against the stub licence server that smoke.sh runs on the host. */
+function setPro(bool $on): string
 {
-    wp($on ? "update_option('zavyn_license_key', '" . PRO_KEY . "');" : "delete_option('zavyn_license_key');");
+    $lic = 'Zavyn\\Core\\Services\\License';
+    return wp($on ? "echo $lic::activate('" . PRO_KEY . "')['status'];" : "$lic::deactivate(); delete_option('zavyn_license_key');");
 }
 
 @unlink(__DIR__ . '/.cookies');
@@ -177,6 +179,14 @@ $rows = wp("for (\$i = 0; \$i < 60; \$i++) { Zavyn\\Security\\Audit\\AuditLog::a
 check('free: 60 events keep at most 50', $rows === '50', $rows);
 setPro(true);
 check('Pro: audit_max 200 kept', wp($setMax) === '200');
+setPro(false);
+
+// --- 6. Remote licence activation (stub EDD server) ----------------------------------------------------------
+$lic = 'Zavyn\\Core\\Services\\License';
+check('valid key activates over HTTP and grants Pro', setPro(true) === 'active' && wp("echo (int) $lic::isPro();") === '1');
+check('deactivate ends Pro', wp("$lic::deactivate(); echo (int) $lic::isPro();") === '0');
+check('expired key does not grant Pro', wp("echo $lic::activate('EXPIRED-0001')['status'], (int) $lic::isPro();") === 'expired0');
+check('well-formed key alone does not grant Pro', wp("update_option('zavyn_license_key', '" . PRO_KEY . "'); delete_option('zavyn_license_state'); echo (int) $lic::isPro();") === '0');
 setPro(false);
 
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------

@@ -1,0 +1,45 @@
+<?php
+// Stub EDD Software Licensing server for tests. Run: php -S 127.0.0.1:8899 scripts/stub-license-server.php
+// Answers by key: *EXPIRED* expired, *FULL* no activations left, *DISABLED* disabled, *DOWN* HTTP 503,
+// a well-formed key (XXXX-XXXX-XXXX-XXXX) valid, anything else invalid. No state is kept.
+declare(strict_types=1);
+
+$action = (string) ($_REQUEST['edd_action'] ?? '');
+$key = strtoupper((string) ($_REQUEST['license'] ?? ''));
+
+$verdict = match (true) {
+    str_contains($key, 'DOWN')     => 'down',
+    str_contains($key, 'EXPIRED')  => 'expired',
+    str_contains($key, 'FULL')     => 'full',
+    str_contains($key, 'DISABLED') => 'disabled',
+    preg_match('/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/', $key) === 1 => 'valid',
+    default                        => 'invalid',
+};
+
+if ($verdict === 'down') {
+    http_response_code(503);
+    exit;
+}
+
+$expires = $verdict === 'expired' ? '2020-01-01 23:59:59' : '2099-01-01 23:59:59';
+
+$body = match ($action) {
+    'activate_license' => $verdict === 'valid'
+        ? ['success' => true, 'license' => 'valid', 'expires' => $expires, 'license_limit' => 1, 'site_count' => 1, 'activations_left' => 0]
+        : ['success' => false, 'license' => 'invalid', 'expires' => $expires, 'error' => [
+            'expired' => 'expired', 'full' => 'no_activations_left', 'disabled' => 'disabled', 'invalid' => 'missing',
+        ][$verdict]],
+    'check_license' => ['success' => true, 'license' => [
+        'valid' => 'valid', 'expired' => 'expired', 'full' => 'site_inactive', 'disabled' => 'disabled', 'invalid' => 'invalid',
+    ][$verdict], 'expires' => $expires],
+    'deactivate_license' => ['success' => $verdict === 'valid', 'license' => $verdict === 'valid' ? 'deactivated' : 'failed'],
+    default => null,
+};
+
+if ($body === null) {
+    http_response_code(400);
+    $body = ['success' => false, 'error' => 'unknown_action'];
+}
+
+header('Content-Type: application/json');
+echo json_encode($body);

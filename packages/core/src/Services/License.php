@@ -3,9 +3,25 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Services;
 
+/**
+ * Pro licence: a key, a remote provider (EDD Software Licensing by default) and the last verdict stored in
+ * STATE_OPTION. Pro needs a licence server URL (ZAVYN_LICENSE_SERVER or zavyn/license/server_url), an active
+ * verdict for the current key, and a successful check within GRACE seconds.
+ */
 final class License
 {
     public const OPTION = 'zavyn_license_key';
+    public const STATE_OPTION = 'zavyn_license_state';
+    public const GRACE = 7 * 86400; // offline grace: Pro survives an unreachable server for 7 days after the last good check
+
+    public const ACTIVE = 'active';
+    public const EXPIRED = 'expired';
+    public const SITE_LIMIT = 'site_limit';
+    public const DISABLED = 'disabled';
+    public const INACTIVE = 'inactive';
+    public const INVALID = 'invalid';
+    public const UNREACHABLE = 'unreachable';
+    public const NO_SERVER = 'no_server';
 
     public static function key(): string
     {
@@ -13,10 +29,24 @@ final class License
         return is_string($key) ? trim($key) : '';
     }
 
+    /**
+     * Last stored verdict: status, expires, key_hash, checked_at, ok_at (last active answer), last_error.
+     *
+     * @return array<string,mixed>
+     */
+    public static function state(): array
+    {
+        $s = get_option(self::STATE_OPTION, []);
+        return is_array($s) ? $s : [];
+    }
+
     public static function isPro(): bool
     {
-        // shortcut: local key format check only, no activation server; upgrade when Milestone 2 adds remote activation.
-        $local = preg_match('/^[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3,7}$/i', self::key()) === 1;
+        $s = self::state();
+        $local = self::provider() !== null
+            && ($s['status'] ?? '') === self::ACTIVE
+            && hash_equals((string) ($s['key_hash'] ?? ''), self::keyHash())
+            && time() - (int) ($s['ok_at'] ?? 0) <= self::GRACE;
 
         return (bool) apply_filters('zavyn/license/is_pro', $local, self::key());
     }
@@ -31,5 +61,86 @@ final class License
         $requiresPro = is_array($def) && !empty($def['requires_pro']);
 
         return !$requiresPro || self::isPro();
+    }
+
+    public static function serverUrl(): string
+    {
+        $url = defined('ZAVYN_LICENSE_SERVER') ? (string) constant('ZAVYN_LICENSE_SERVER') : '';
+        return trim((string) apply_filters('zavyn/license/server_url', $url));
+    }
+
+    public static function provider(): ?LicenseProvider
+    {
+        $url = self::serverUrl();
+        $itemId = (int) apply_filters('zavyn/license/item_id', defined('ZAVYN_LICENSE_ITEM_ID') ? (int) constant('ZAVYN_LICENSE_ITEM_ID') : 0);
+        $provider = apply_filters('zavyn/license/provider', $url === '' ? null : new EddLicenseProvider($url, $itemId), $url);
+
+        return $provider instanceof LicenseProvider ? $provider : null;
+    }
+
+    /** Saves the key and activates this site with the provider. @return array<string,mixed> the new state */
+    public static function activate(string $key): array
+    {
+        update_option(self::OPTION, trim($key), false);
+        return self::remote('activate');
+    }
+
+    /** Re-checks the stored key (T-13 runs this daily). @return array<string,mixed> the new state */
+    public static function check(): array
+    {
+        return self::remote('check');
+    }
+
+    /**
+     * Frees this site's activation and clears the local verdict. The key stays stored. The local state is
+     * cleared even when the server cannot be reached, so Pro always stops here.
+     *
+     * @return array{status:string} the provider's answer
+     */
+    public static function deactivate(): array
+    {
+        $provider = self::provider();
+        $result = ($provider !== null && self::key() !== '')
+            ? $provider->deactivate(self::key(), home_url())
+            : ['status' => self::NO_SERVER];
+
+        delete_option(self::STATE_OPTION);
+        return $result;
+    }
+
+    /** @return array<string,mixed> */
+    private static function remote(string $action): array
+    {
+        $provider = self::provider();
+        if ($provider === null) {
+            return ['status' => self::NO_SERVER];
+        }
+
+        $key = self::key();
+        $result = $key === '' ? ['status' => self::INVALID] : $provider->{$action}($key, home_url());
+        $status = (string) ($result['status'] ?? self::UNREACHABLE);
+        $prev = self::state();
+
+        if ($status === self::UNREACHABLE && hash_equals((string) ($prev['key_hash'] ?? ''), self::keyHash())) {
+            // Offline: keep the last verdict and its ok_at, so the grace period counts from the last good answer.
+            $state = ['checked_at' => time(), 'last_error' => self::UNREACHABLE] + $prev;
+        } else {
+            $state = [
+                'status'     => $status,
+                'expires'    => (string) ($result['expires'] ?? ''),
+                'key_hash'   => self::keyHash(),
+                'checked_at' => time(),
+                'ok_at'      => $status === self::ACTIVE ? time() : 0,
+                'last_error' => $status === self::ACTIVE ? '' : $status,
+            ];
+        }
+
+        update_option(self::STATE_OPTION, $state, true);
+        return $state;
+    }
+
+    private static function keyHash(): string
+    {
+        return hash('sha256', self::key());
     }
 }
