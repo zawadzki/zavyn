@@ -5,7 +5,7 @@ Hardening module for the Zavyn suite. It needs **Zavyn Core**.
 ## Requirements
 
 - PHP 8.1 or newer, and Zavyn Core.
-- **MySQL or MariaDB.** The audit log takes its sequence numbers with MySQL's `LAST_INSERT_ID(expr)`. On SQLite-backed WordPress, for example Playground or the SQLite plugin, no events are recorded.
+- **MySQL or MariaDB.** The audit log takes its sequence numbers with MySQL's `LAST_INSERT_ID(expr)`. SQLite-backed WordPress, for example Playground or the SQLite plugin, is not supported. Audit events may not be recorded there (not tested).
 
 ## Options (Zavyn → Security)
 

@@ -5,7 +5,26 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 ## Requirements
 
 - WordPress 6.0 or newer, PHP 8.1 or newer.
-- Installed as a must-use plugin (`wp-content/mu-plugins/zavyn-core`), or through Composer as `zavyn/core` (`wordpress-muplugin`).
+- A Composer autoloader that covers the Zavyn packages (run `composer install`).
+
+## Install
+
+1. **Copy the packages.** Put `zavyn-core`, and optionally `zavyn-security` and `zavyn-admin-theme`, in `wp-content/mu-plugins/`. That is where `composer install` puts them as `wordpress-muplugin` packages. Zavyn Content Builder is a regular plugin: put it in `wp-content/plugins/` and activate it.
+2. **Add a loader file.** WordPress only loads PHP files at the top level of `mu-plugins`. Skip this step on Bedrock, whose mu-plugin autoloader already does it. Otherwise, add `wp-content/mu-plugins/zavyn-loader.php`, with one line for each package you installed, core first:
+
+   ```php
+   <?php
+   require_once __DIR__ . '/zavyn-core/zavyn-core.php';
+   require_once __DIR__ . '/zavyn-security/zavyn-security.php';
+   require_once __DIR__ . '/zavyn-admin-theme/zavyn-admin-theme.php';
+   ```
+
+3. **Make an autoloader available.** Core needs a `vendor/autoload.php` that includes the Zavyn namespaces. It looks in these places, in order:
+   - `<project root>/vendor/autoload.php` (Bedrock)
+   - `wp-content/vendor/autoload.php`
+   - `wp-content/mu-plugins/zavyn-core/vendor/autoload.php`
+
+   A plain copy without Composer has no autoloader. Either run `composer install` there, or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant or the `zavyn/core/autoload_candidates` filter. Without an autoloader, core shows an admin notice and does not start.
 
 ## What it provides
 
