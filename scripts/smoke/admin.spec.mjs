@@ -1,6 +1,7 @@
 // Admin screens in a real browser, in order, as one admin session. smoke.sh resets the state first: first-run
 // notice not dismissed, no licence, stub licence server on host.docker.internal:8899.
 import { test, expect } from '@playwright/test';
+import { expectAccessible } from './a11y.mjs';
 
 const PRO_KEY = 'ABCD-EFGH-IJKL-MNOP'; // the stub server answers "valid" for any well-formed key
 const SETTINGS = '/wp-admin/admin.php?page=zavyn';
@@ -27,12 +28,12 @@ async function uploadJson(input, button, data) {
 const headersToggle = () => page.locator('input[type=checkbox][name="zavyn_security[headers]"]');
 /** The switch the admin clicks: the label drawn over the visually hidden checkbox. */
 async function flipHeaders() {
-    await page.locator('label[for="headers"]').click();
+    await page.locator('td label[for="headers"]').click(); // the th has a label for it too
 }
 const saveSecurity = () => headersToggle().locator('xpath=ancestor::form').getByRole('button', { name: 'Save Changes' }).click();
 
 test.beforeAll(async ({ browser }) => {
-    page = await browser.newPage();
+    page = await (await browser.newContext()).newPage(); // axe needs a page from a context
     // Log in with the form POST (cookies are shared with the page): typing races wp-login.php's own script,
     // which clears and refocuses the username field shortly after load.
     await page.goto('/wp-login.php'); // sets the test cookie
@@ -44,6 +45,12 @@ test.beforeAll(async ({ browser }) => {
 
 test.afterAll(async () => {
     await page.close();
+});
+
+test('a11y: first-run notice', async () => {
+    await page.goto('/wp-admin/');
+    await expect(page.locator('.z-setup-notice')).toBeVisible();
+    await expectAccessible(page, '.z-setup-notice');
 });
 
 test('first-run notice shows on the dashboard and Dismiss hides it for good', async () => {
@@ -74,6 +81,11 @@ test('security settings save a toggle and keep it after reload', async () => {
     expect(await headersToggle().isChecked()).toBe(before);
 });
 
+test('a11y: settings page on a free site (security settings, licence box, export)', async () => {
+    await page.goto(SETTINGS);
+    await expectAccessible(page, '#wpbody-content');
+});
+
 test('free site: export works, import and handover apply are Pro', async () => {
     await page.goto(SETTINGS);
     await expect(page.locator('.z-settings-transfer')).toContainText('Importing settings is a Zavyn Pro feature.');
@@ -98,6 +110,12 @@ test('licence box activates a key against the stub store and never shows it', as
     await expect(page.locator('.z-license-status')).toHaveText(/^Active\./);
     await expect(page.locator('#zavyn-license-key')).toHaveAttribute('placeholder', '••••MNOP');
     expect(await page.content()).not.toContain(PRO_KEY);
+});
+
+test('a11y: settings page with Pro (licence box, import, handover apply, diagnostics download)', async () => {
+    await page.goto(SETTINGS);
+    await expect(page.locator('.z-diagnostics')).toBeVisible();
+    await expectAccessible(page, '#wpbody-content');
 });
 
 test('Pro: settings import goes through the sanitizer', async () => {
@@ -146,6 +164,22 @@ test('audit log page lists events, including the handover', async () => {
     await expect(page.locator('.z-audit table tbody tr').first()).toBeVisible();
     await expect(page.locator('.z-audit')).toContainText('Handover profile applied');
     await expect(page.locator('.z-audit')).toContainText('Login');
+});
+
+test('a11y: audit log page', async () => {
+    await page.goto('/wp-admin/admin.php?page=zavyn-audit');
+    await expectAccessible(page, '#wpbody-content');
+});
+
+test('a11y: Content Builder with the layout library in the editor (Pro)', async () => {
+    await page.goto('/wp-admin/edit.php?post_type=page&s=Layout+library');
+    await page.locator('a.row-title', { hasText: 'Layout library' }).first().click();
+    const field = page.locator('.acf-field-flexible-content').first();
+    await expect(field.locator('.layout[data-layout="content__cta"]').first()).toBeAttached();
+    await expectAccessible(page, '.acf-field-flexible-content');
+    await field.locator('a[data-name="add-layout"]').last().click(); // the Add block menu with the library layouts
+    await expect(page.locator('.acf-fc-popup a[data-layout="content__faq"]')).toBeVisible();
+    await expectAccessible(page, '.acf-fc-popup');
 });
 
 test('licence box deactivates and Pro features close again', async () => {

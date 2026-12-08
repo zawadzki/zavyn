@@ -179,7 +179,8 @@ final class SettingsTransfer
             echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(admin_url('admin-post.php')) . '">';
             echo '<input type="hidden" name="action" value="' . esc_attr(self::IMPORT) . '" />';
             wp_nonce_field(self::IMPORT);
-            echo '<input type="file" name="zavyn_import" accept="application/json,.json" required /> ';
+            echo '<label for="zavyn-import-file">' . esc_html__('Settings export file', Package::TD) . '</label> ';
+            echo '<input type="file" id="zavyn-import-file" name="zavyn_import" accept="application/json,.json" required /> ';
             submit_button(__('Import settings', Package::TD), 'secondary', 'submit', false);
             echo '</form>';
         }

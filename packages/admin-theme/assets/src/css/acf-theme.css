@@ -110,7 +110,7 @@
   display: flex;
   border-radius: 3px;
   color: var(--latte-text);
-  background-color: var(--latte-overlay0);
+  background-color: var(--latte-surface0); /* text contrast 5.2:1 */
   box-shadow: 0 2px 0 0 var(--latte-overlay2);
   border: 1px solid var(--latte-overlay2);
   width: 30px;
@@ -143,8 +143,14 @@
   right: 12px;
 }
 
+/* Visually hidden, not display:none, so each field keeps its label for screen readers. */
 .postbox.acf-postbox .layout > .acf-fields > .acf-field > .acf-label label {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .postbox.acf-postbox .layout > .acf-fields > .acf-field > .acf-label .description {
@@ -169,7 +175,8 @@
   font-family: var(--font-sans-serif), sans-serif;
   border-radius: 3px;
   color: var(--latte-base);
-  background-color: var(--latte-accent);
+  /* Darkened so light text keeps 4.5:1 on any light accent (the default gave 2.8:1). */
+  background-color: color-mix(in oklab, var(--latte-accent) 70%, black);
   box-shadow: 0 2px 0 0 color-mix(in oklab, var(--latte-accent) 80%, black);
   border: 1px solid color-mix(in oklab, var(--latte-accent) 85%, black);
   text-shadow: color-mix(in oklab, var(--latte-accent) 80%, black) 0 1px 0;
@@ -179,7 +186,7 @@
 
 #poststuff .postbox.acf-postbox .button.button-primary:hover {
   color: var(--latte-base);
-  background-color: color-mix(in oklab, var(--latte-accent) 95%, white);
+  background-color: color-mix(in oklab, var(--latte-accent) 78%, black);
 }
 
 #poststuff .postbox.acf-postbox .button.button-primary:active {
@@ -199,7 +206,7 @@
 
 #poststuff .postbox.acf-postbox .button.button-primary[data-name=add-layout]:hover {
   color: var(--latte-base);
-  background-color: color-mix(in oklab, var(--latte-accent) 95%, white);
+  background-color: color-mix(in oklab, var(--latte-accent) 78%, black);
   box-shadow: 0 2px 0 0 color-mix(in oklab, var(--latte-accent) 80%, black);
   border: 1px solid color-mix(in oklab, var(--latte-accent) 85%, black);
   text-shadow: color-mix(in oklab, var(--latte-accent) 80%, black) 0 1px 0;
@@ -544,7 +551,7 @@ textarea:focus {
 }
 
 .acf-gallery .acf-gallery-side-info a.acf-gallery-edit {
-  color: var(--latte-blue);
+  color: color-mix(in oklab, var(--latte-blue) 85%, black); /* 4.5:1 on base */
 }
 
 .acf-media-modal .attachment.acf-selected {
@@ -848,7 +855,7 @@ body:not(.block-editor-page) .acf-more-layout-actions li a:focus {
 }
 
 .acf-flexible-content > .acf-actions.acf-fc-top-actions .acf-btn-clear {
-  color: var(--latte-blue) !important;
+  color: color-mix(in oklab, var(--latte-blue) 85%, black) !important; /* 4.5:1 on base */
 }
 
 .acf-file-uploader .file-wrap:focus,
@@ -885,7 +892,7 @@ body:not(.block-editor-page) .acf-more-layout-actions li a:focus {
 }
 
 #acf-popup .acf-confirm-popup .acf-btn.acf-btn-secondary {
-  color: var(--latte-blue) !important;
+  color: color-mix(in oklab, var(--latte-blue) 85%, black) !important; /* 4.5:1 on base */
 }
 
 #acf-popup .acf-rename-layout-popup .inner .acf-actions .acf-confirm {

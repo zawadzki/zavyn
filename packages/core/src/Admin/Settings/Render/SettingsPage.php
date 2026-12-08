@@ -124,7 +124,9 @@ final class SettingsPage
                     echo '<tr>';
                     echo '<th scope="row">';
                     if ($f->label !== '') {
-                        echo '<label>' . esc_html($f->label) . '</label>';
+                        // Tie the row label to the control where the control's id is the field id (screen readers, click target).
+                        $for = in_array($f->type, ['text', 'number', 'toggle'], true) ? (string) ($f->args['id'] ?? $f->id) : '';
+                        echo '<label' . ($for !== '' ? ' for="' . esc_attr($for) . '"' : '') . '>' . esc_html($f->label) . '</label>';
                     }
                     echo '</th>';
                     echo '<td>';

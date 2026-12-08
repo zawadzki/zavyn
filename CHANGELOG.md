@@ -33,6 +33,7 @@ is in brackets.
 - All four plugins install as regular plugins in `wp-content/plugins/`; must-use installs still work but get no store updates (M3).
 - Core loads the autoloader shipped in its own folder first (M4).
 - The readme lists the external service (the licence store and what is sent) and the GPL-2.0-or-later licence (M4).
+- Accessibility: settings row labels are tied to their fields, and the import and handover file fields have labels (M4).
 
 ### Fixed
 
@@ -74,6 +75,7 @@ is in brackets.
 
 - Ships as a regular plugin with its own autoloader in the release zip (M3, M4).
 - The readme states the GPL-2.0-or-later licence and discloses the Google Fonts the admin stylesheet loads (M4).
+- Accessibility: text, buttons and switches meet WCAG contrast (4.5:1 for text, 3:1 for switches), including on custom accent colours, and field labels inside Content Builder layouts stay readable by screen readers (M4).
 
 ## [zavyn-content-builder 0.1.0] - 2026-12-08
 

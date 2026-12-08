@@ -22,6 +22,7 @@ final class TextField
         }
 
         echo '<input type="text"'
+            . ' id="' . esc_attr($f->id) . '"'
             . ' name="' . esc_attr($name) . '"'
             . ' value="' . esc_attr($val) . '"'
             . ' class="' . esc_attr($class) . '"'

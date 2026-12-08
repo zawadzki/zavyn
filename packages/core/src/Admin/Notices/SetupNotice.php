@@ -45,7 +45,7 @@ final class SetupNotice
             self::ACTION
         );
 
-        echo '<div class="notice notice-info"><p>';
+        echo '<div class="notice notice-info z-setup-notice"><p>';
         echo '<strong>' . esc_html__('Welcome to Zavyn.', Package::TD) . '</strong> ';
         echo esc_html__('Apply the recommended hardening now, or review each option in the settings.', Package::TD);
         echo '</p>';

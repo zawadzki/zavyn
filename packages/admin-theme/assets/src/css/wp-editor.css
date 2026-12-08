@@ -84,7 +84,7 @@
 .wp-editor-wrap .wp-switch-editor {
     float: left;
     color: var(--latte-text);
-    background: var(--latte-overlay0);
+    background: var(--latte-surface0); /* text contrast 5.2:1 (overlay0 gave 3.7:1) */
     border: 1px solid var(--latte-overlay2);
     border-radius: 3px 3px 0 0;
 }
@@ -135,7 +135,7 @@
 
 .wp-editor-wrap .mce-toolbar .mce-btn-group .mce-btn:hover {
     color: var(--latte-text);
-    background: var(--latte-overlay0);
+    background: var(--latte-surface0); /* text contrast 5.2:1 (overlay0 gave 3.7:1) */
     box-shadow: 0 2px 0 0 var(--latte-overlay2);
     border: 1px solid var(--latte-overlay2);
 }
@@ -188,14 +188,14 @@
 .wp-editor-wrap .quicktags-toolbar .button {
     border-radius: 6px;
     color: var(--latte-text);
-    background: var(--latte-overlay0);
+    background: var(--latte-surface0); /* text contrast 5.2:1 (overlay0 gave 3.7:1) */
     box-shadow: 0 2px 0 0 var(--latte-overlay2);
     border: 1px solid var(--latte-overlay2);
 }
 
 .wp-editor-wrap .quicktags-toolbar .button:hover {
     color: var(--latte-text);
-    background: var(--latte-overlay0);
+    background: var(--latte-surface0); /* text contrast 5.2:1 (overlay0 gave 3.7:1) */
     box-shadow: 0 2px 0 0 var(--latte-overlay2);
     border: 1px solid var(--latte-overlay2);
 }

@@ -91,7 +91,8 @@ final class HandoverProfile
             echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(admin_url('admin-post.php')) . '">';
             echo '<input type="hidden" name="action" value="' . esc_attr(self::APPLY) . '" />';
             wp_nonce_field(self::APPLY);
-            echo '<input type="file" name="zavyn_handover" accept="application/json,.json" required /> ';
+            echo '<label for="zavyn-handover-file">' . esc_html__('Handover profile file', Package::TD) . '</label> ';
+            echo '<input type="file" id="zavyn-handover-file" name="zavyn_handover" accept="application/json,.json" required /> ';
             submit_button(__('Apply handover profile', Package::TD), 'primary', 'submit', false);
             echo '</form>';
         }

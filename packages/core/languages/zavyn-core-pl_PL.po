@@ -343,6 +343,10 @@ msgstr "Ustawienia zostały zaimportowane."
 msgid "The file is not a valid settings export."
 msgstr "Ten plik nie jest prawidłowym eksportem ustawień."
 
+#: src/Admin/Settings/Store/SettingsTransfer.php
+msgid "Settings export file"
+msgstr "Plik eksportu ustawień"
+
 #: src/Admin/Settings/Store/SettingsTransfer.php:161
 msgid "Importing settings requires Zavyn Pro."
 msgstr "Import ustawień wymaga Zavyn Pro."

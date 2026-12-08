@@ -93,7 +93,7 @@
 }
 
 .z-checkbox__item input[type=checkbox]:checked + label{
-  background: var(--latte-accent);
+  background: color-mix(in oklab, var(--latte-accent) 70%, black); /* 3:1 or more against the page for an on switch */
   border-color: color-mix(in oklab, var(--latte-accent) 85%, black);
 }
 
@@ -196,7 +196,7 @@
 }
 
 .z-wrap p.description {
-  color: var(--latte-subtext0);
+  color: var(--latte-subtext1); /* 4.5:1 or more on base, mantle and crust */
   font-weight: 400;
 }
 
@@ -237,7 +237,7 @@
   font-family: var(--font-sans-serif), sans-serif;
   border-radius: 3px;
   color: var(--latte-base);
-  background-color: var(--latte-accent);
+  background-color: color-mix(in oklab, var(--latte-accent) 70%, black); /* light text keeps 4.5:1 */
   box-shadow: 0 2px 0 0 color-mix(in oklab, var(--latte-accent) 80%, black);
   border: 1px solid color-mix(in oklab, var(--latte-accent) 85%, black);
   text-shadow: color-mix(in oklab, var(--latte-accent) 80%, black) 0 1px 0;
@@ -247,7 +247,7 @@
 
 .z-wrap #submit:hover {
   color: var(--latte-base);
-  background-color: color-mix(in oklab, var(--latte-accent) 95%, white);
+  background-color: color-mix(in oklab, var(--latte-accent) 78%, black);
 }
 
 .z-wrap #submit:active {
@@ -397,7 +397,7 @@
 }
 
 .z-user-picker__result:hover {
-  background: var(--latte-accent);
+  background: color-mix(in oklab, var(--latte-accent) 70%, black);
   color: var(--latte-base);
 }
 
@@ -477,7 +477,7 @@
 
 .z-tab {
   appearance: none;
-  color: var(--latte-subtext0);
+  color: var(--latte-text); /* 5.2:1 on surface0; subtext0 gave 3.2:1 */
   background: var(--latte-surface0);
   padding: 10px;
   border: 1px solid var(--latte-surface1);

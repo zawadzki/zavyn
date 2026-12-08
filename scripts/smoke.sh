@@ -78,7 +78,7 @@ pw=../../node_modules/.bin/playwright
 $pw install chromium >"$log" 2>&1 || { echo "FAIL playwright install chromium"; cat "$log"; exit 1; }
 # Start state the browser test expects: first-run notice not dismissed, no licence.
 wpenv run cli wp eval "delete_option('zavyn_setup_done'); delete_option('zavyn_license_state'); delete_option('zavyn_license_key');"
-(cd ../.. && node_modules/.bin/playwright test -c scripts/smoke/playwright.config.mjs) || { echo "FAIL Playwright admin checks (traces in scripts/smoke/.playwright/)"; exit 1; }
+(cd ../.. && node_modules/.bin/playwright test -c scripts/smoke/playwright.config.mjs scripts/smoke/admin.spec.mjs) || { echo "FAIL Playwright admin checks (traces in scripts/smoke/.playwright/)"; exit 1; }
 
 # Release zips (scripts/release.sh): swap each plugin folder's contents for its zip (the folders are wp-env mounts, so
 # they stay), check with wp-content/vendor still present, then put the Composer copies back.
@@ -95,3 +95,5 @@ swap site/composer-plugins
 # Last, because it converts the site into a multisite network (undone at the start of the next run).
 echo "== smoke: multisite"
 php checks-multisite.php
+echo "== smoke: network admin screens (Playwright)"
+(cd ../.. && node_modules/.bin/playwright test -c scripts/smoke/playwright.config.mjs scripts/smoke/network.spec.mjs) || { echo "FAIL Playwright network admin checks (traces in scripts/smoke/.playwright/)"; exit 1; }

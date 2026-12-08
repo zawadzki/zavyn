@@ -305,6 +305,10 @@ msgstr ""
 msgid "The file is not a valid settings export."
 msgstr ""
 
+#: src/Admin/Settings/Store/SettingsTransfer.php
+msgid "Settings export file"
+msgstr ""
+
 #: src/Admin/Settings/Store/SettingsTransfer.php:161
 msgid "Importing settings requires Zavyn Pro."
 msgstr ""

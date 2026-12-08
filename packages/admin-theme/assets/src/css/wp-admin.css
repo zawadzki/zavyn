@@ -77,6 +77,12 @@ a:focus .plugin-icon,
     color: var(--latte-accent);
 }
 
+/* WordPress grey (#646970) is 4.2:1 on this theme's backgrounds; subtext1 keeps 4.5:1 or more. */
+p.description,
+.description {
+    color: var(--latte-subtext1);
+}
+
 /* Buttons */
 #set-post-thumbnail {
     display: block;
