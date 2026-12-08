@@ -84,11 +84,9 @@ final class UserEnumeration
 
         $route = (string) $request->get_route();
 
-        // Blocks:
-        // /wp/v2/users
-        // /wp/v2/users/<id>
-        // /wp/v2/users/me
-        if (str_starts_with($route, '/wp/v2/users')) {
+        // Blocks /wp/v2/users, /users/<id>, /users/me. Case-insensitive because WP matches routes with /i;
+        // ?rest_route= requests reach this filter with the same route, so they are covered too.
+        if (preg_match('#^/+wp/v2/users(?:/|$)#i', $route) === 1) {
             return new WP_Error(
                 'rest_forbidden',
                 __('REST users endpoint is disabled.', SecurityPackage::TD),
