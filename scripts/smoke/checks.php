@@ -193,20 +193,31 @@ setPro(false);
 $r = http($link);
 check('diagnostics: endpoint refuses a free site even with a valid nonce', $r['code'] === 403 && !str_contains($r['body'], 'zavyn_diagnostics'), "HTTP {$r['code']}");
 
-// --- 8d. Layout library (Pro add-on): editor gate and rendering with Secure Custom Fields -------------------------
-$layouts = static fn(): string => wp("echo implode(',', array_column(acf_get_field('field_5ee6ab5b7f5de')['layouts'], 'name'));");
-$l = $layouts();
-check('layout library: free editor offers no FAQ, pricing or call to action', !str_contains($l, 'content__faq') && !str_contains($l, 'content__pricing') && !str_contains($l, 'content__cta') && str_contains($l, 'content__text'), $l);
+// --- 8d. Layout library (Pro add-on): saved while Pro, kept after Pro ends (Secure Custom Fields) ------------------
 setPro(true);
-$l = $layouts();
-check('layout library: Pro editor offers all three', str_contains($l, 'content__faq') && str_contains($l, 'content__pricing') && str_contains($l, 'content__cta'), $l);
 $rows = "[['acf_fc_layout' => 'content__faq', 'content__faq' => [['content__faq__question' => 'Smoke question?', 'content__faq__answer' => '<p>Smoke answer.</p>']]],"
-    . " ['acf_fc_layout' => 'content__pricing', 'content__pricing' => [['content__pricing__name' => 'Smoke plan', 'content__pricing__price' => '9', 'content__pricing__features' => \"One\\nTwo\",'content__pricing__link' => ['url' => 'https://store.test', 'title' => 'Buy', 'target' => '']]]],"
+    . " ['acf_fc_layout' => 'content__pricing', 'content__pricing' => [['content__pricing__name' => 'Smoke plan', 'content__pricing__price' => '9', 'content__pricing__features' => \"One\\nTwo\", 'content__pricing__link' => ['url' => 'https://store.test', 'title' => 'Buy', 'target' => '']]]],"
     . " ['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'Smoke CTA', 'content__cta__text' => 'Go', 'content__cta__link' => ['url' => '/contact', 'title' => 'Contact', 'target' => '']]]";
-$html = wp(SAVE . "update_option('zavyn_content_builder', ['cb_enabled_post_types' => ['page']]); \$id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Layout library']); update_field('field_5ee6ab5b7f5de', $rows, \$id); echo do_shortcode('[content_builder id=' . \$id . ']');");
-check('layout library: FAQ renders with FAQPage structured data', str_contains($html, 'Smoke question?') && str_contains($html, '"@type":"FAQPage"') && str_contains($html, 'Smoke answer.'), substr($html, 0, 300));
-check('layout library: pricing table and call to action render', str_contains($html, 'l-pricing__plan') && str_contains($html, '<li>Two</li>') && str_contains($html, 'l-cta__heading">Smoke CTA<'), substr($html, 0, 300));
+$pageId = wp(SAVE . "update_option('zavyn_content_builder', ['cb_enabled_post_types' => ['page'], 'cb_layouts_by_post_type' => ['page' => array_keys(Zavyn\\ContentBuilder\\Acf\\FieldGroups::getLayoutChoicesFromJson())]]); \$id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Layout library']); update_field('field_5ee6ab5b7f5de', $rows, \$id); echo \$id;");
+$render = static fn(): string => wp("echo do_shortcode('[content_builder id=$pageId]');");
+$rendered = static fn(string $html): bool => str_contains($html, 'Smoke question?') && str_contains($html, '"@type":"FAQPage"') && str_contains($html, '<li>Two</li>') && str_contains($html, 'l-cta__heading">Smoke CTA<');
+$editor = static fn(): string => http("/wp-admin/post.php?post=$pageId&action=edit")['body'];
+
+$html = $render();
+check('layout library: Pro page renders FAQ (with FAQPage data), pricing table and call to action', $rendered($html), substr($html, 0, 300));
+$edit = $editor();
+check('layout library: Pro editor offers the three layouts in the add menu', str_contains($edit, 'data-layout="content__cta"') && !str_contains($edit, 'zavyn-layout-library-lock'));
+
 setPro(false);
+$html = $render();
+check('layout library: after Pro ends, the saved blocks still render', $rendered($html), substr($html, 0, 300));
+$edit = $editor();
+// Saved rows are div.layout; ACF also prints one hidden div.layout.acf-clone template per layout.
+$saved = preg_match_all('/<div[^>]*class="layout(?![^"]*acf-clone)[^"]*"[^>]*data-layout="content__(faq|pricing|cta)"/', $edit);
+check('layout library: after Pro ends, the editor still shows the saved blocks', $saved === 3, "$saved of 3");
+check('layout library: after Pro ends, the add menu hides the three layouts', (bool) preg_match('#<style id="zavyn-layout-library-lock">[^<]*a\[data-layout="content__faq"\][^<]*a\[data-layout="content__pricing"\][^<]*a\[data-layout="content__cta"\]#', $edit));
+$kept = wp("\$v = get_field('field_5ee6ab5b7f5de', $pageId, false); update_field('field_5ee6ab5b7f5de', \$v, $pageId); echo implode(',', array_column((array) get_field('content_builder', $pageId), 'acf_fc_layout'));");
+check('layout library: after Pro ends, saving the page keeps the blocks', $kept === 'content__faq,content__pricing,content__cta', $kept);
 
 // --- 9. Handover profile ---------------------------------------------------------------------------------------
 setPro(true);

@@ -81,25 +81,40 @@ final class LayoutLibraryTest extends TestCase
         self::assertSame('', $this->render(['acf_fc_layout' => 'content__cta', 'content__cta__link' => ['url' => '/x', 'title' => 'No heading']]));
     }
 
-    /** @return list<string> layout names of the shipped flexible field after the editor filter */
-    private function editorLayouts(): array
+    /** @return list<string> layout names of the shipped flexible field after the content_builder load filter */
+    private function loadedLayouts(): array
     {
         $group = json_decode((string) file_get_contents(self::JSON), true);
         $flex = array_values(array_filter($group['fields'], static fn(array $f): bool => $f['name'] === 'content_builder'))[0];
-        return array_values(array_map(static fn(array $l): string => $l['name'], FieldGroups::withoutLockedLayouts($flex)['layouts']));
+        return array_values(array_map(static fn(array $l): string => $l['name'], FieldGroups::filterFlexibleLayouts($flex)['layouts']));
     }
 
-    public function testEditorOffersTheLibraryOnlyWhenTheLicenceAllowsIt(): void
+    public function testAFreeSiteKeepsTheLayoutDefinitionsSoSavedBlocksLoadAndSave(): void
     {
         $this->pro(false, FieldGroups::PRO_FEATURE);
-        $free = $this->editorLayouts();
-        self::assertCount(12, $free);
-        self::assertSame([], array_intersect(FieldGroups::PRO_LAYOUTS, $free));
+
+        $layouts = $this->loadedLayouts();
+        self::assertCount(15, $layouts);
+        self::assertSame(FieldGroups::PRO_LAYOUTS, array_values(array_intersect($layouts, FieldGroups::PRO_LAYOUTS)));
+    }
+
+    public function testTheAddMenuHidesTheLibraryOnlyWithoutTheLicence(): void
+    {
+        $this->pro(false, FieldGroups::PRO_FEATURE);
+        self::assertSame(FieldGroups::PRO_LAYOUTS, FieldGroups::lockedLayouts());
+        ob_start();
+        FieldGroups::hideLockedLayouts();
+        $css = (string) ob_get_clean();
+        foreach (FieldGroups::PRO_LAYOUTS as $name) {
+            self::assertStringContainsString('a[data-layout="' . $name . '"]', $css);
+        }
+        self::assertStringNotContainsString('div', $css, 'saved blocks (div.layout) are never hidden');
 
         $this->pro(true, FieldGroups::PRO_FEATURE);
-        $pro = $this->editorLayouts();
-        self::assertCount(15, $pro);
-        self::assertSame(FieldGroups::PRO_LAYOUTS, array_values(array_intersect($pro, FieldGroups::PRO_LAYOUTS)));
+        self::assertSame([], FieldGroups::lockedLayouts());
+        ob_start();
+        FieldGroups::hideLockedLayouts();
+        self::assertSame('', ob_get_clean());
     }
 
     public function testSavedLibraryBlocksStillRenderOnAFreeSite(): void

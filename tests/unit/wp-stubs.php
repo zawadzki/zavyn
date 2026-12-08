@@ -197,3 +197,10 @@ if (!function_exists('wp_json_encode')) {
         return json_encode($data, $flags);
     }
 }
+
+if (!function_exists('is_admin')) {
+    function is_admin(): bool
+    {
+        return false;
+    }
+}

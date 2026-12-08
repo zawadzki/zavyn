@@ -27,6 +27,9 @@ final class FieldGroups
         $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999, 1);
         $hooks->filter(ContentBuilderPackage::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
 
+        // Layout library (Pro): not offered for new blocks without the licence
+        $hooks->action(ContentBuilderPackage::ID, 'acf/input/admin_head', [self::class, 'hideLockedLayouts'], 10, 0);
+
         // Filter layouts shown inside the flexible field
         $hooks->filter(
             ContentBuilderPackage::ID,
@@ -45,8 +48,6 @@ final class FieldGroups
                 return $field;
             }
         }
-
-        $field = self::withoutLockedLayouts($field);
 
         $postType = self::currentPostTypeForAcf();
         if ($postType === null || $postType === '') {
@@ -83,23 +84,26 @@ final class FieldGroups
         return $field;
     }
 
-    /**
-     * Drops the layout library layouts unless the licence allows them. Blocks already saved keep rendering on the
-     * site, so a lapsed licence never removes published content; they just cannot be added or edited.
-     *
-     * @param array<string,mixed> $field
-     * @return array<string,mixed>
-     */
-    public static function withoutLockedLayouts(array $field): array
+    /** Layout library layouts this site may not add: all of them without the licence, none with it. @return list<string> */
+    public static function lockedLayouts(): array
     {
-        if (License::allows(self::PRO_FEATURE) || !is_array($field['layouts'] ?? null)) {
-            return $field;
+        return License::allows(self::PRO_FEATURE) ? [] : self::PRO_LAYOUTS;
+    }
+
+    /**
+     * Hides locked layouts in the "Add block" menu of ACF edit screens (acf/input/admin_head). The layout
+     * definitions stay: ACF needs them to load, show, save and render blocks saved while the licence was active,
+     * so a lapsed licence never removes content. Only the menu links are hidden (a[data-layout]); saved blocks are
+     * div.layout[data-layout] and stay visible and editable.
+     */
+    public static function hideLockedLayouts(): void
+    {
+        $locked = self::lockedLayouts();
+        if ($locked === []) {
+            return;
         }
-        $field['layouts'] = array_filter(
-            $field['layouts'],
-            static fn($layout): bool => !is_array($layout) || !in_array((string) ($layout['name'] ?? ''), self::PRO_LAYOUTS, true)
-        );
-        return $field;
+        $selectors = array_map(static fn(string $name): string => 'a[data-layout="' . $name . '"]', $locked);
+        echo '<style id="zavyn-layout-library-lock">' . implode(',', $selectors) . '{display:none!important}</style>' . "\n";
     }
 
     private static function currentPostTypeForAcf(): ?string
