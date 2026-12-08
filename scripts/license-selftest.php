@@ -10,7 +10,22 @@ namespace {
     function get_option(string $name, mixed $default = false): mixed { return $GLOBALS['zt_options'][$name] ?? $default; }
     function update_option(string $name, mixed $value, mixed $autoload = null): bool { $GLOBALS['zt_options'][$name] = $value; return true; }
     function delete_option(string $name): bool { unset($GLOBALS['zt_options'][$name]); return true; }
-    function home_url(): string { return 'https://site.test'; }
+    function home_url(string $path = ''): string { return 'https://site.test' . $path; }
+    function wp_salt(string $scheme = 'auth'): string { return 'selftest-auth-salt'; }
+    function __(string $text, string $domain = ''): string { return $text; }
+    class WP_Error { public function __construct(public string $code = '', public string $message = '') {} }
+    // Fetches like WordPress would and returns the temp file path; remembers the URL it was given.
+    function download_url(string $url): string|WP_Error
+    {
+        $GLOBALS['zt_downloads'][] = $url;
+        $body = @file_get_contents($url);
+        if ($body === false) {
+            return new WP_Error('http_404', 'Forbidden');
+        }
+        $file = (string) tempnam(sys_get_temp_dir(), 'zt');
+        file_put_contents($file, $body);
+        return $file;
+    }
     function esc_url_raw(string $url): string { return preg_match('#^https?://#i', $url) === 1 ? $url : ''; }
     $GLOBALS['zt_actions'] = [];
     $GLOBALS['zt_cron'] = [];
@@ -184,7 +199,23 @@ namespace ZavynSelfTest {
     $t = $inject();
     $a = $t->response['zavyn-a/zavyn-a.php'] ?? null;
     $check('updates: Pro site offered 9.9.0 for an older Zavyn plugin', $a !== null && $a->new_version === '9.9.0' && $a->slug === 'zavyn-a');
-    $check('updates: package on the store host carries key and site URL', $a !== null && str_starts_with($a->package, $stubUrl . 'package/zavyn-a.zip?') && str_contains($a->package, 'license=ABCD-1234-EFGH-5678') && str_contains($a->package, 'url=https%3A%2F%2Fsite.test'));
+    $check('updates: package URL is a signed site URL without the key', $a !== null && str_starts_with($a->package, 'https://site.test/?zavyn_package=zavyn-a&') && !str_contains($a->package, 'ABCD') && Updates::verify($a->package) === 'zavyn-a');
+    $check('updates: store URL (server-side only) carries key and site URL', str_contains(Updates::package($stubUrl . 'package/zavyn-a.zip'), 'license=ABCD-1234-EFGH-5678') && str_contains(Updates::package($stubUrl . 'package/zavyn-a.zip'), 'url=https%3A%2F%2Fsite.test'));
+
+    // Download through upgrader_pre_download: token, plugin and licence checked, zip fetched with the key.
+    $GLOBALS['zt_downloads'] = [];
+    $zip = Updates::preDownload(false, $a->package, null, ['plugin' => 'zavyn-a/zavyn-a.php']);
+    $check('download: valid token fetches the zip from the store server-side', is_string($zip) && file_get_contents($zip) === 'ZAVYN-STUB-ZIP zavyn-a' && str_contains($GLOBALS['zt_downloads'][0] ?? '', 'license=ABCD-1234-EFGH-5678'));
+    $check('download: bulk update without hook plugin works', is_string(Updates::preDownload(false, $a->package, null, [])));
+    $err = static fn(mixed $r): string => $r instanceof \WP_Error ? $r->code : 'no error';
+    $check('download: expired token refused', $err(Updates::preDownload(false, Updates::signedUrl('zavyn-a', time() - Updates::TOKEN_TTL - 1), null, ['plugin' => 'zavyn-a/zavyn-a.php'])) === 'zavyn_package_token');
+    $check('download: token too far in the future refused', Updates::verify(Updates::signedUrl('zavyn-a', time() + 60)) === '');
+    $check('download: altered slug refused', $err(Updates::preDownload(false, str_replace('zavyn_package=zavyn-a', 'zavyn_package=zavyn-b', $a->package), null, [])) === 'zavyn_package_token');
+    $check('download: token for another plugin refused', $err(Updates::preDownload(false, $a->package, null, ['plugin' => 'zavyn-b/zavyn-b.php'])) === 'zavyn_package_plugin');
+    $check('download: token for a non-Zavyn plugin refused', $err(Updates::preDownload(false, Updates::signedUrl('other'), null, [])) === 'zavyn_package_plugin');
+    $check('download: other packages left to WordPress', Updates::preDownload(false, 'https://downloads.wordpress.org/x.zip', null, []) === false && Updates::preDownload('done', $a->package, null, []) === 'done');
+    $stale = (object) ['response' => ['zavyn-a/zavyn-a.php' => (object) ['slug' => 'zavyn-a', 'package' => Updates::signedUrl('zavyn-a', time() - 3600)]]];
+    $check('download: reading the transient re-signs stale package URLs', Updates::verify(Updates::resign($stale)->response['zavyn-a/zavyn-a.php']->package) === 'zavyn-a');
     $check('updates: current Zavyn plugin listed as up to date', isset($t->no_update['zavyn-b/zavyn-b.php']) && !isset($t->response['zavyn-b/zavyn-b.php']));
     $sets = $GLOBALS['zt_sets'];
     Updates::inject((object) ['response' => [], 'no_update' => []]);
@@ -200,6 +231,7 @@ namespace ZavynSelfTest {
     $check('updates: unreachable server, no offer', $t->response === [] && $t->no_update === []);
     $url = $stubUrl;
     License::deactivate();
+    $check('download: valid token without a licence refused', $err(Updates::preDownload(false, Updates::signedUrl('zavyn-a'), null, [])) === 'zavyn_package_licence');
 
     // Swappable provider: no URL, custom provider.
     $url = '';

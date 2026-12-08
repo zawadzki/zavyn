@@ -4,6 +4,7 @@
 // *MAINT* HTTP 200 JSON without a licence field,
 // a well-formed key (XXXX-XXXX-XXXX-XXXX) valid, anything else invalid. No state is kept.
 // get_version answers 9.9.0 for any slug, with a package URL on this host for a valid key only.
+// GET /package/<slug>.zip?license=<key> answers "ZAVYN-STUB-ZIP <slug>" for a valid key, HTTP 403 otherwise.
 declare(strict_types=1);
 
 $action = (string) ($_REQUEST['edd_action'] ?? '');
@@ -17,6 +18,15 @@ $verdict = match (true) {
     preg_match('/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/', $key) === 1 => 'valid',
     default                        => 'invalid',
 };
+
+if (preg_match('#^/package/([a-z0-9-]+)\.zip$#', (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH), $m) === 1) {
+    if ($verdict !== 'valid') {
+        http_response_code(403);
+        exit;
+    }
+    echo 'ZAVYN-STUB-ZIP ' . $m[1];
+    exit;
+}
 
 if ($verdict === 'down') {
     http_response_code(503);

@@ -215,12 +215,17 @@ $offered = [];
 foreach (explode("\n", $o) as $line) {
     [$plugin, $version, $package] = array_pad(explode(' ', $line, 3), 3, '');
     $slug = dirname($plugin);
-    if ($version === '9.9.0' && str_starts_with($package, "http://host.docker.internal:8899/package/$slug.zip?") && str_contains($package, 'license=' . PRO_KEY)) {
+    if ($version === '9.9.0' && str_starts_with($package, SITE . "/?zavyn_package=$slug&") && !str_contains($package, PRO_KEY)) {
         $offered[] = $plugin;
     }
 }
 $all = ['zavyn-admin-theme/zavyn-admin-theme.php', 'zavyn-content-builder/zavyn-content-builder.php', 'zavyn-core/zavyn-core.php', 'zavyn-security/zavyn-security.php'];
-check('updates: Pro site offered 9.9.0 with an authorised package for all four plugins', $offered === $all, $o);
+check('updates: Pro site offered 9.9.0 for all four plugins, package URL without the licence key', $offered === $all, $o);
+// What the upgrader does with that package: upgrader_pre_download fetches the zip from the store with the key.
+$download = static fn(string $plugin, string $hookPlugin): string => wp("require_once ABSPATH . 'wp-admin/includes/file.php'; \$p = get_site_transient('update_plugins')->response['$plugin']->package; \$f = apply_filters('upgrader_pre_download', false, \$p, null, ['plugin' => '$hookPlugin']); echo is_string(\$f) ? file_get_contents(\$f) : (is_wp_error(\$f) ? \$f->get_error_code() : 'none');");
+$d = $download('zavyn-core/zavyn-core.php', 'zavyn-core/zavyn-core.php');
+check('updates: download fetches the package from the store server-side', $d === 'ZAVYN-STUB-ZIP zavyn-core', $d);
+check('updates: token for another plugin refused', $download('zavyn-core/zavyn-core.php', 'zavyn-security/zavyn-security.php') === 'zavyn_package_plugin');
 check('updates: server-less site gets no offer', $offer("add_filter('zavyn/license/server_url', '__return_empty_string'); ") === 'none');
 
 $page = $licenceForm(null, true);

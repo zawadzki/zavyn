@@ -278,3 +278,19 @@ msgstr ""
 #: src/Admin/LicensePanel.php:57
 msgid "Get Zavyn Pro"
 msgstr ""
+
+#: src/Services/Updates.php
+msgid "This Zavyn update link has expired. Reload the page and try again."
+msgstr ""
+
+#: src/Services/Updates.php
+msgid "This Zavyn update link is for another plugin."
+msgstr ""
+
+#: src/Services/Updates.php
+msgid "Zavyn updates need an active Pro licence."
+msgstr ""
+
+#: src/Services/Updates.php
+msgid "The Zavyn store did not offer this update."
+msgstr ""
