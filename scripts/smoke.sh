@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Live WordPress smoke test: starts WordPress in Docker with @wordpress/env, loads all four Zavyn plugins,
 # runs scripts/smoke/checks.php against it and stops the env. Exits non-zero on any failure.
-# Needs Docker, Node and PHP (with curl) on the host. --keep leaves the site running at http://localhost:8890.
+# Needs Docker, Node, Composer and PHP (with curl) on the host. --keep leaves the site running at http://localhost:8890.
 # The plugins and wp-content/vendor come from a Composer install of scripts/smoke/composer.json (path repositories,
 # copied, composer/installers), as on a customer site. WordPress is pinned in .wp-env.json ("core"); bump it there.
 set -euo pipefail

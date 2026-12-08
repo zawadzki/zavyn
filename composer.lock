@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d3b650ed0a1dfdb9ce46ea8ec741be25",
+    "content-hash": "81335eefe8bf88d9078be7eea1cf38be",
     "packages": [
         {
             "name": "zavyn/admin-theme",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/admin-theme",
-                "reference": "b4349b316f871686f6ce6a2094b58a0fcb497c72"
+                "reference": "de314f5be9bc328e0e6587c8cf7a122bfe445750"
             },
             "require": {
                 "php": ">=8.1",
@@ -63,7 +63,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/core",
-                "reference": "322aa4cb92b542981470a689603800fd02e94a41"
+                "reference": "156ddb4cd61b9a5d02dac527298e169dbb404094"
             },
             "require": {
                 "php": ">=8.1"
@@ -88,7 +88,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/security",
-                "reference": "6b0609863631b2d280e84a2ef6d857a5db6353dd"
+                "reference": "94c10c4642c5731244ed1ffa09a2ee6aabf1d5cb"
             },
             "require": {
                 "php": ">=8.1",
@@ -112,9 +112,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "zavyn/security": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {},
