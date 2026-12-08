@@ -9,7 +9,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 {
     protected function setUp(): void
     {
-        $GLOBALS['wp_test'] = ['options' => [], 'filters' => [], 'mimes' => [], 'post_types' => []];
+        $GLOBALS['wp_test'] = ['options' => [], 'filters' => [], 'actions' => [], 'mimes' => [], 'post_types' => []];
         Features::resetCache();
     }
 

@@ -3,7 +3,7 @@
 // They mirror what the sanitizers rely on (type and shape), not WordPress's full behaviour.
 declare(strict_types=1);
 
-$GLOBALS['wp_test'] = ['options' => [], 'filters' => [], 'mimes' => [], 'post_types' => []];
+$GLOBALS['wp_test'] = ['options' => [], 'filters' => [], 'actions' => [], 'mimes' => [], 'post_types' => []];
 
 if (!function_exists('get_option')) {
     function get_option(string $name, mixed $default = false): mixed
@@ -12,11 +12,62 @@ if (!function_exists('get_option')) {
     }
 }
 
+// register_setting() callbacks outlive a test, like SettingsRegistrar's once-per-request flag does.
+$GLOBALS['wp_settings'] = [];
+
+if (!function_exists('register_setting')) {
+    function register_setting(string $group, string $name, array $args = []): void
+    {
+        $GLOBALS['wp_settings'][$name] = $args + ['group' => $group];
+    }
+}
+
 if (!function_exists('update_option')) {
+    /** Runs the registered sanitize_callback first, as sanitize_option() does in WordPress. */
     function update_option(string $name, mixed $value, mixed $autoload = null): bool
     {
-        $GLOBALS['wp_test']['options'][$name] = $value;
+        $cb = $GLOBALS['wp_settings'][$name]['sanitize_callback'] ?? null;
+        $GLOBALS['wp_test']['options'][$name] = is_callable($cb) ? $cb($value) : $value;
         return true;
+    }
+}
+
+if (!function_exists('delete_option')) {
+    function delete_option(string $name): bool
+    {
+        unset($GLOBALS['wp_test']['options'][$name]);
+        return true;
+    }
+}
+
+if (!function_exists('add_action')) {
+    function add_action(string $hook, callable $cb, int $priority = 10, int $args = 1): bool
+    {
+        $GLOBALS['wp_test']['actions'][$hook][] = $cb;
+        return true;
+    }
+}
+
+if (!function_exists('do_action')) {
+    function do_action(string $hook, mixed ...$args): void
+    {
+        foreach ($GLOBALS['wp_test']['actions'][$hook] ?? [] as $cb) {
+            $cb(...$args);
+        }
+    }
+}
+
+if (!function_exists('home_url')) {
+    function home_url(string $path = ''): string
+    {
+        return 'https://site.test' . $path;
+    }
+}
+
+if (!function_exists('wp_clear_scheduled_hook')) {
+    function wp_clear_scheduled_hook(string $hook): int
+    {
+        return 0;
     }
 }
 
