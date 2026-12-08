@@ -31,6 +31,8 @@ trap cleanup EXIT
 # can call it while another request waits. Up to 3 starts, each given 10 s to answer. Only our own process counts: a
 # port held by something else (an older stub with older code) fails the run here, with the stub log.
 stub_up() { kill -0 "$stub" 2>/dev/null && curl -s -o /dev/null --max-time 1 "http://127.0.0.1:8899/?edd_action=check_license&license=PING"; }
+# Something already answering on the port (an older stub) would answer for ours before ours fails to bind.
+if curl -s -o /dev/null --max-time 1 "http://127.0.0.1:8899/"; then echo "FAIL port 8899 already answers HTTP (an older stub? lsof -iTCP:8899)"; exit 1; fi
 for try in 1 2 3; do
   PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8899 ../stub-license-server.php >>"$stublog" 2>&1 &
   stub=$!
