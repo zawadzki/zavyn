@@ -49,8 +49,12 @@ foreach (array_unique(array_merge($old, $oldAttachments)) as $id) {
 SettingsRegistrar::registerOptions();
 $cb = (array) get_option(ContentBuilder::OPTION, []);
 $enabled = (array) ($cb['cb_enabled_post_types'] ?? []);
-if (!in_array('page', $enabled, true)) {
-    $cb['cb_enabled_post_types'] = array_merge($enabled, ['page']);
+$layouts = (array) ($cb['cb_layouts_by_post_type'] ?? []);
+if (!in_array('page', $enabled, true) || !array_key_exists('page', $layouts)) {
+    $cb['cb_enabled_post_types'] = array_values(array_unique(array_merge($enabled, ['page'])));
+    // Without an entry the sanitizer stores page => [] (configured to none), so the Add block menu would be empty.
+    $layouts['page'] ??= array_keys(FieldGroups::getLayoutChoicesFromJson());
+    $cb['cb_layouts_by_post_type'] = $layouts;
     update_option(ContentBuilder::OPTION, $cb);
 }
 
@@ -60,7 +64,8 @@ if (function_exists('imagecreatetruecolor')) {
     $img = imagecreatetruecolor(800, 450);
     imagefill($img, 0, 0, imagecolorallocate($img, 114, 135, 253));
     imagefilledrectangle($img, 40, 40, 760, 410, imagecolorallocate($img, 239, 241, 245));
-    $file = wp_upload_dir()['path'] . '/zavyn-demo.png';
+    $dir = wp_upload_dir()['path'];
+    $file = $dir . '/' . wp_unique_filename($dir, 'zavyn-demo.png');
     imagepng($img, $file);
     $image = wp_insert_attachment(['post_mime_type' => 'image/png', 'post_title' => 'Zavyn demo image', 'post_status' => 'inherit'], $file);
     require_once ABSPATH . 'wp-admin/includes/image.php';

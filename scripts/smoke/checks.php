@@ -361,9 +361,14 @@ $demo = static function (string $arg = ''): array {
 $demoIds = static fn(): string => wp("echo implode(',', get_posts(['post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1, 'meta_key' => '_zavyn_demo', 'fields' => 'ids'])), '|', count(get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => -1, 'meta_key' => '_zavyn_demo']));");
 setPro(true);
 wp(SAVE . "update_option('zavyn_security', array_merge((array) get_option('zavyn_security', []), ['headers' => 0]));");
+wp("delete_option('zavyn_content_builder');"); // a fresh site: Content Builder never configured
 [$status, $out] = $demo();
 check('demo import: runs with Pro and includes the Pro layouts', $status === 0 && str_contains($out, 'Pro layouts included'), $out);
 [$pageIds, $images] = explode('|', $demoIds());
+$cbState = wp("\$o = get_option('zavyn_content_builder'); echo in_array('page', \$o['cb_enabled_post_types'], true) ? 'on' : 'off', '|', count(\$o['cb_layouts_by_post_type']['page'] ?? []), '|', count(Zavyn\\ContentBuilder\\Acf\\FieldGroups::getLayoutChoicesFromJson());");
+[$cbOn, $cbPage, $cbAll] = explode('|', $cbState);
+$editScreen = http("/wp-admin/post.php?post=$pageIds&action=edit")['body'];
+check('demo import: on a fresh site it enables pages with every layout, so the Add block menu hides none', $cbOn === 'on' && $cbPage === $cbAll && (int) $cbAll > 0 && str_contains($editScreen, 'data-layout="content__text"') && !str_contains($editScreen, 'zavyn-layout-unticked'), $cbState);
 $url = wp("echo get_permalink($pageIds);");
 $html = http($url)['body'];
 check('demo import: the demo page renders on the front end with free and Pro layouts', str_contains($html, 'Zavyn Content Builder demo') && str_contains($html, 'l-accordion') && (bool) preg_match('#zavyn-demo[-0-9x]*\.png#', $html) && str_contains($html, '"@type":"FAQPage"') && str_contains($html, 'l-pricing') && str_contains($html, 'l-cta'), $url . ' ' . substr(strip_tags($html), 0, 200));
