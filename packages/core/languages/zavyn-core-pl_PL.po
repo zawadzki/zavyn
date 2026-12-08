@@ -239,3 +239,35 @@ msgstr "Nie udało się połączyć z serwerem licencji. Spróbuj ponownie póź
 #: src/Admin/LicensePanel.php:107
 msgid "This licence key is not valid."
 msgstr "Ten klucz licencyjny jest nieprawidłowy."
+
+#: src/Admin/Settings/Store/HandoverProfile.php:76
+msgid "Handover profile applied."
+msgstr "Zastosowano profil przekazania."
+
+#: src/Admin/Settings/Store/HandoverProfile.php:77
+msgid "The file is not a Zavyn handover profile."
+msgstr "Ten plik nie jest profilem przekazania Zavyn."
+
+#: src/Admin/Settings/Store/HandoverProfile.php:78
+msgid "Applying a handover profile requires Zavyn Pro."
+msgstr "Zastosowanie profilu przekazania wymaga Zavyn Pro."
+
+#: src/Admin/Settings/Store/HandoverProfile.php:83
+msgid "Handover profile"
+msgstr "Profil przekazania"
+
+#: src/Admin/Settings/Store/HandoverProfile.php:87
+msgid "Set up client sites in one step. The profile holds this site's admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users, the licence key and the audit log are not included."
+msgstr "Skonfiguruj witryny klientów w jednym kroku. Profil zawiera branding panelu i ustawienia bezpieczeństwa tej witryny. Zastosowanie profilu zapisuje je i włącza zalecane zabezpieczenia. Obrazy, użytkownicy z prawem do wgrywania SVG, klucz licencyjny i dziennik audytu nie są uwzględniane."
+
+#: src/Admin/Settings/Store/HandoverProfile.php:89
+msgid "Export handover profile"
+msgstr "Eksportuj profil przekazania"
+
+#: src/Admin/Settings/Store/HandoverProfile.php:92
+msgid "Applying a handover profile is a Zavyn Pro feature."
+msgstr "Zastosowanie profilu przekazania to funkcja Zavyn Pro."
+
+#: src/Admin/Settings/Store/HandoverProfile.php:98
+msgid "Apply handover profile"
+msgstr "Zastosuj profil przekazania"

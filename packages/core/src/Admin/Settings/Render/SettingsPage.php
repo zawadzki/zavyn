@@ -6,6 +6,7 @@ namespace Zavyn\Core\Admin\Settings\Render;
 use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
+use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
@@ -141,6 +142,7 @@ final class SettingsPage
 
         LicensePanel::render();
         SettingsTransfer::render();
+        HandoverProfile::render();
 
         echo '</div>';
     }

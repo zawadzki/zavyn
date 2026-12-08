@@ -217,6 +217,37 @@ $page = $licenceForm(null, true);
 check('updates: free site gets no offer', $offer() === 'none');
 check('licence box: Deactivate ends Pro and the schedule', !str_contains($page, 'name="deactivate"') && wp("echo (int) $lic::isPro(), (int) (bool) wp_next_scheduled($lic::CRON);") === '00');
 
+// --- 9. Handover profile ---------------------------------------------------------------------------------------
+setPro(true);
+wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Built by Agency']));");
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+$profile = json_decode(http(href($page, 'action=zavyn_handover_export'))['body'], true);
+$names = array_keys($profile['options'] ?? []);
+sort($names);
+check('handover export: branding and hardening only, with preset', ($profile['profile'] ?? '') === 'handover' && ($profile['hardening'] ?? '') === 'recommended' && $names === ['zavyn_admin_theme', 'zavyn_security'], implode(',', $names));
+
+// Client site state: different footer, a hardening toggle off, first-run notice not yet dismissed.
+wp(SAVE . "update_option('zavyn_admin_theme', array_merge(get_option('zavyn_admin_theme'), ['default_admin_footer' => 'Client'])); update_option('zavyn_security', array_merge(get_option('zavyn_security'), ['headers' => 0, 'svg_allowed_users_csv' => '1'])); delete_option('zavyn_setup_done');");
+$profile['options']['zavyn_admin_theme']['default_admin_footer'] = 'Built by Agency<script>alert(1)</script>';
+$profile['options']['zavyn_security']['headers'] = 0;
+file_put_contents($file, json_encode($profile));
+preg_match('/name="_wpnonce" value="([^"]+)"/', substr($page, (int) strpos($page, 'value="zavyn_handover_apply"')), $m);
+$applyProfile = static fn(): array => http('/wp-admin/admin-post.php', [
+    'action' => 'zavyn_handover_apply',
+    '_wpnonce' => $m[1] ?? '',
+    'zavyn_handover' => new CURLFile($file, 'application/json', 'handover.json'),
+], ['Referer: ' . SITE . '/wp-admin/admin.php?page=zavyn']);
+$r = $applyProfile();
+check('handover apply accepted for Pro', str_contains($r['location'], 'zavyn_handover=ok'), $r['location']);
+$after = wp("echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', get_option('zavyn_security')['headers'], '|', (int) get_option('zavyn_setup_done');");
+check('handover apply: footer sanitized, recommended hardening on, setup done', $after === 'Built by Agency|1|1', $after);
+$types = wp("echo implode(',', array_column(Zavyn\\Security\\Audit\\AuditLog::recent(5), 'type'));");
+check('handover apply logged to the audit log', str_contains($types, 'handover_applied'), $types);
+setPro(false);
+$r = $applyProfile();
+check('handover apply refused for free', str_contains($r['location'], 'zavyn_handover=pro'), $r['location']);
+@unlink($file);
+
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
 check('no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));

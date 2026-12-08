@@ -57,21 +57,7 @@ final class SettingsTransfer
     {
         self::guard(self::EXPORT);
 
-        $options = [];
-        foreach (self::optionNames() as $name) {
-            $value = get_option($name, null);
-            if (is_array($value)) {
-                $options[$name] = self::withSiteValues($name, $value, []);
-            }
-        }
-
-        $file = 'zavyn-settings-' . sanitize_file_name((string) wp_parse_url(home_url(), PHP_URL_HOST)) . '-' . gmdate('Y-m-d') . '.json';
-
-        nocache_headers();
-        header('Content-Type: application/json; charset=utf-8');
-        header('Content-Disposition: attachment; filename="' . $file . '"');
-        echo wp_json_encode(['zavyn_export' => 1, 'options' => $options], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-        exit;
+        self::download('zavyn-settings', ['zavyn_export' => 1, 'options' => self::exportOptions(self::optionNames())]);
     }
 
     public static function import(): void
@@ -79,35 +65,89 @@ final class SettingsTransfer
         self::guard(self::IMPORT);
 
         $result = 'ok';
-        $file = $_FILES['zavyn_import'] ?? null;
-        $tmp = is_array($file) ? (string) ($file['tmp_name'] ?? '') : '';
-
         if (!License::allows(self::PRO_FEATURE)) {
             $result = 'pro';
-        } elseif ($tmp === '' || !is_uploaded_file($tmp) || (int) ($file['size'] ?? 0) > self::MAX_BYTES) {
-            $result = 'invalid';
         } else {
-            $data = json_decode((string) file_get_contents($tmp), true, 32);
-            $options = is_array($data) && ($data['zavyn_export'] ?? null) === 1 && is_array($data['options'] ?? null)
-                ? $data['options']
-                : null;
-
-            if ($options === null) {
+            $data = self::readUpload('zavyn_import');
+            if ($data === null) {
                 $result = 'invalid';
             } else {
-                SettingsRegistrar::registerOptions(); // idempotent; attaches each provider's sanitize callback
-                foreach (self::optionNames() as $name) {
-                    if (is_array($options[$name] ?? null)) {
-                        $current = get_option($name, []);
-                        $value = self::withSiteValues($name, $options[$name], is_array($current) ? $current : []);
-                        update_option($name, $value); // sanitized by the provider via sanitize_option_{$name}
-                    }
-                }
+                self::importOptions($data['options'], self::optionNames());
             }
         }
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
         wp_safe_redirect(add_query_arg('zavyn_import', $result, $back));
+        exit;
+    }
+
+    /**
+     * Stored values of the given options, without site-specific keys. Never-saved options are left out.
+     *
+     * @param list<string> $names
+     * @return array<string,array<string,mixed>>
+     */
+    public static function exportOptions(array $names): array
+    {
+        $options = [];
+        foreach (array_intersect($names, self::optionNames()) as $name) {
+            $value = get_option($name, null);
+            if (is_array($value)) {
+                $options[$name] = self::withSiteValues($name, $value, []);
+            }
+        }
+        return $options;
+    }
+
+    /**
+     * Saves the given options from an export, each through its provider sanitizer. Only provider-registered
+     * options in $names are written; site-specific keys keep this site's values.
+     *
+     * @param array<string,mixed> $options
+     * @param list<string> $names
+     * @return list<string> the options written
+     */
+    public static function importOptions(array $options, array $names): array
+    {
+        SettingsRegistrar::registerOptions(); // idempotent; attaches each provider's sanitize callback
+        $written = [];
+        foreach (array_intersect($names, self::optionNames()) as $name) {
+            if (is_array($options[$name] ?? null)) {
+                $current = get_option($name, []);
+                $value = self::withSiteValues($name, $options[$name], is_array($current) ? $current : []);
+                update_option($name, $value); // sanitized by the provider via sanitize_option_{$name}
+                $written[] = $name;
+            }
+        }
+        return $written;
+    }
+
+    /**
+     * The uploaded export in $_FILES[$field], or null when it is missing, too large or not a Zavyn export.
+     *
+     * @return array{zavyn_export:int, options:array<string,mixed>}|null plus any other top-level keys
+     */
+    public static function readUpload(string $field): ?array
+    {
+        $file = $_FILES[$field] ?? null;
+        $tmp = is_array($file) ? (string) ($file['tmp_name'] ?? '') : '';
+        if ($tmp === '' || !is_uploaded_file($tmp) || (int) ($file['size'] ?? 0) > self::MAX_BYTES) {
+            return null;
+        }
+
+        $data = json_decode((string) file_get_contents($tmp), true, 32);
+        return is_array($data) && ($data['zavyn_export'] ?? null) === 1 && is_array($data['options'] ?? null) ? $data : null;
+    }
+
+    /** Sends $data as a JSON attachment named {$prefix}-{host}-{date}.json and ends the request. @param array<string,mixed> $data */
+    public static function download(string $prefix, array $data): void
+    {
+        $file = $prefix . '-' . sanitize_file_name((string) wp_parse_url(home_url(), PHP_URL_HOST)) . '-' . gmdate('Y-m-d') . '.json';
+
+        nocache_headers();
+        header('Content-Type: application/json; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . $file . '"');
+        echo wp_json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
         exit;
     }
 

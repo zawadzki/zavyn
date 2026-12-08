@@ -28,8 +28,19 @@ final class AuditHooks
             ]);
         }, 10, 1);
 
+        // Handover profile applied (core, Settings page)
+        add_action('zavyn/handover/applied', static function (array $written, bool $hardening): void {
+            AuditLog::add(AuditLog::TYPE_HANDOVER, [
+                'user' => wp_get_current_user()->user_login,
+                'meta' => [
+                    'options'   => implode(',', array_map('strval', $written)),
+                    'hardening' => $hardening ? 'recommended' : 'none',
+                ],
+            ]);
+        }, 10, 2);
+
         // Successful login
-        add_action('wp_login', static function (string $user_login, $user): void {
+        add_action('wp_login',static function (string $user_login, $user): void {
             AuditLog::add(AuditLog::TYPE_LOGIN_OK, [
                 'user' => $user_login,
                 'meta' => [

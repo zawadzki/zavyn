@@ -43,6 +43,14 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 - **Settings that were never saved** on the source site are not in the export. Import leaves the target site's values for them unchanged.
 - **Whole replacement:** import replaces each module's settings in full. There is no preview of the changes yet.
 
+## Handover profile
+
+For agencies that set up many client sites the same way.
+
+- **Export handover profile (free)** downloads this site's admin branding (Admin Theme) and security settings as a profile file. It uses the same format as the settings export, limited to those two modules.
+- **Apply handover profile (Zavyn Pro)** reads that file on a client site. It saves both settings through each module's sanitizer and turns on the recommended hardening, as the first-run **Apply** does. It also marks the site as set up, so the first-run notice is not shown, and writes a `handover_applied` event to the audit log.
+- **Not included:** images (login logo, default avatar), users allowed to upload SVG files, the licence key, the audit log and other modules' settings.
+
 ## Pro features
 
 `Zavyn\Core\Services\License::allows($feature)` decides whether a Pro feature can be used. A feature is Pro when its default is declared as `['default' => …, 'requires_pro' => true]`. Pro is decided by the `zavyn/license/is_pro` filter.

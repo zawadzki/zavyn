@@ -238,3 +238,35 @@ msgstr ""
 #: src/Admin/LicensePanel.php:107
 msgid "This licence key is not valid."
 msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:76
+msgid "Handover profile applied."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:77
+msgid "The file is not a Zavyn handover profile."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:78
+msgid "Applying a handover profile requires Zavyn Pro."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:83
+msgid "Handover profile"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:87
+msgid "Set up client sites in one step. The profile holds this site's admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users, the licence key and the audit log are not included."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:89
+msgid "Export handover profile"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:92
+msgid "Applying a handover profile is a Zavyn Pro feature."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverProfile.php:98
+msgid "Apply handover profile"
+msgstr ""

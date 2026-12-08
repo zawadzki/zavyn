@@ -12,6 +12,7 @@ final class AuditLog
     public const TYPE_LOGIN_OK     = 'login_ok';
     public const TYPE_XMLRPC_HIT   = 'xmlrpc_hit';
     public const TYPE_BLOCKED      = 'blocked';
+    public const TYPE_HANDOVER     = 'handover_applied';
 
     /** Pro feature: keep more than FREE_MAX events. */
     public const PRO_FEATURE = 'audit_history_extended';

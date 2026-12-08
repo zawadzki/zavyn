@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Core\Modules;
 
 use Zavyn\Core\Admin\Settings\Store\SettingsStore;
+use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\LicensePanel;
@@ -27,6 +28,7 @@ final class CoreAdminModule implements ZavynModule
         LicensePanel::register();
         SettingsStore::register();
         SettingsTransfer::register();
+        HandoverProfile::register();
         Header::register();
         Menu::register();
         IntegrityNotices::register();
