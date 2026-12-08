@@ -193,6 +193,21 @@ setPro(false);
 $r = http($link);
 check('diagnostics: endpoint refuses a free site even with a valid nonce', $r['code'] === 403 && !str_contains($r['body'], 'zavyn_diagnostics'), "HTTP {$r['code']}");
 
+// --- 8d. Layout library (Pro add-on): editor gate and rendering with Secure Custom Fields -------------------------
+$layouts = static fn(): string => wp("echo implode(',', array_column(acf_get_field('field_5ee6ab5b7f5de')['layouts'], 'name'));");
+$l = $layouts();
+check('layout library: free editor offers no FAQ, pricing or call to action', !str_contains($l, 'content__faq') && !str_contains($l, 'content__pricing') && !str_contains($l, 'content__cta') && str_contains($l, 'content__text'), $l);
+setPro(true);
+$l = $layouts();
+check('layout library: Pro editor offers all three', str_contains($l, 'content__faq') && str_contains($l, 'content__pricing') && str_contains($l, 'content__cta'), $l);
+$rows = "[['acf_fc_layout' => 'content__faq', 'content__faq' => [['content__faq__question' => 'Smoke question?', 'content__faq__answer' => '<p>Smoke answer.</p>']]],"
+    . " ['acf_fc_layout' => 'content__pricing', 'content__pricing' => [['content__pricing__name' => 'Smoke plan', 'content__pricing__price' => '9', 'content__pricing__features' => \"One\\nTwo\",'content__pricing__link' => ['url' => 'https://store.test', 'title' => 'Buy', 'target' => '']]]],"
+    . " ['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'Smoke CTA', 'content__cta__text' => 'Go', 'content__cta__link' => ['url' => '/contact', 'title' => 'Contact', 'target' => '']]]";
+$html = wp(SAVE . "update_option('zavyn_content_builder', ['cb_enabled_post_types' => ['page']]); \$id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Layout library']); update_field('field_5ee6ab5b7f5de', $rows, \$id); echo do_shortcode('[content_builder id=' . \$id . ']');");
+check('layout library: FAQ renders with FAQPage structured data', str_contains($html, 'Smoke question?') && str_contains($html, '"@type":"FAQPage"') && str_contains($html, 'Smoke answer.'), substr($html, 0, 300));
+check('layout library: pricing table and call to action render', str_contains($html, 'l-pricing__plan') && str_contains($html, '<li>Two</li>') && str_contains($html, 'l-cta__heading">Smoke CTA<'), substr($html, 0, 300));
+setPro(false);
+
 // --- 9. Handover profile ---------------------------------------------------------------------------------------
 setPro(true);
 wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Built by Agency']));");

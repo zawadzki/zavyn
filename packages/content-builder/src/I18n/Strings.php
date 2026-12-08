@@ -38,6 +38,28 @@ final class Strings
         __('Title', ContentBuilderPackage::TD);
         __('Signature', ContentBuilderPackage::TD);
 
+        // Layout library (Pro)
+        __('FAQ', ContentBuilderPackage::TD);
+        __('Questions', ContentBuilderPackage::TD);
+        __('Question', ContentBuilderPackage::TD);
+        __('Answer', ContentBuilderPackage::TD);
+        __('Add question', ContentBuilderPackage::TD);
+        __('Pricing table', ContentBuilderPackage::TD);
+        __('Plans', ContentBuilderPackage::TD);
+        __('Plan name', ContentBuilderPackage::TD);
+        __('Price', ContentBuilderPackage::TD);
+        __('Billing period', ContentBuilderPackage::TD);
+        __('Features', ContentBuilderPackage::TD);
+        __('One feature per line.', ContentBuilderPackage::TD);
+        __('Button', ContentBuilderPackage::TD);
+        __('Highlight', ContentBuilderPackage::TD);
+        __('Highlight this plan', ContentBuilderPackage::TD);
+        __('Add plan', ContentBuilderPackage::TD);
+        __('Call to action', ContentBuilderPackage::TD);
+        __('Questions and answers, shown as an accordion and published as FAQ structured data for search engines (Pro).', ContentBuilderPackage::TD);
+        __('Compare plans side by side (Pro).', ContentBuilderPackage::TD);
+        __('A highlighted box with a heading, a short text and one button (Pro).', ContentBuilderPackage::TD);
+
         // Button labels
         __('Add block', ContentBuilderPackage::TD);
         __('Add link', ContentBuilderPackage::TD);

@@ -89,6 +89,7 @@ final class ContentBuilderModule implements ZavynModule
     {
         return $defaults + [
                 'content_builder_enabled' => true,
+                FieldGroups::PRO_FEATURE  => ['default' => true, 'requires_pro' => true],
             ];
     }
 

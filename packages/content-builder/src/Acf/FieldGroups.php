@@ -5,11 +5,15 @@ namespace Zavyn\ContentBuilder\Acf;
 
 use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
+use Zavyn\Core\Services\License;
 use Zavyn\Core\Support\Hooks;
 
 final class FieldGroups
 {
     private const FLEX_FIELD_NAME = 'content_builder';
+    /** Layout library: Pro add-on layouts, offered in the editor only while License::allows() says so. */
+    public const PRO_FEATURE = 'layout_library';
+    public const PRO_LAYOUTS = ['content__faq', 'content__pricing', 'content__cta'];
     private const GROUP_KEY       = 'group_5ee6ab4ba9c70';
     private const GROUP_JSON      = 'group_5ee6ab4ba9c70.json';
 
@@ -41,6 +45,8 @@ final class FieldGroups
                 return $field;
             }
         }
+
+        $field = self::withoutLockedLayouts($field);
 
         $postType = self::currentPostTypeForAcf();
         if ($postType === null || $postType === '') {
@@ -74,6 +80,25 @@ final class FieldGroups
                 is_array($layout) && in_array((string) ($layout['name'] ?? ''), $selection, true)
         ));
 
+        return $field;
+    }
+
+    /**
+     * Drops the layout library layouts unless the licence allows them. Blocks already saved keep rendering on the
+     * site, so a lapsed licence never removes published content; they just cannot be added or edited.
+     *
+     * @param array<string,mixed> $field
+     * @return array<string,mixed>
+     */
+    public static function withoutLockedLayouts(array $field): array
+    {
+        if (License::allows(self::PRO_FEATURE) || !is_array($field['layouts'] ?? null)) {
+            return $field;
+        }
+        $field['layouts'] = array_filter(
+            $field['layouts'],
+            static fn($layout): bool => !is_array($layout) || !in_array((string) ($layout['name'] ?? ''), self::PRO_LAYOUTS, true)
+        );
         return $field;
     }
 

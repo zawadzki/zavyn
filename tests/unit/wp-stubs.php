@@ -155,3 +155,45 @@ if (!function_exists('restore_current_blog')) {
         return true;
     }
 }
+
+// Views: escaping and JSON as WordPress does them, close enough to test markup and output safety.
+if (!defined('ABSPATH')) {
+    define('ABSPATH', '/tmp/wordpress/');
+}
+
+if (!function_exists('esc_html')) {
+    function esc_html(string $s): string
+    {
+        return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('esc_attr')) {
+    function esc_attr(string $s): string
+    {
+        return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('esc_url')) {
+    /** Like WordPress: only allowed protocols survive (javascript: and data: give an empty string). */
+    function esc_url(string $url): string
+    {
+        $url = trim($url);
+        return preg_match('#^(https?:|mailto:|/|\#)#i', $url) === 1 ? htmlspecialchars($url, ENT_QUOTES, 'UTF-8') : '';
+    }
+}
+
+if (!function_exists('wp_strip_all_tags')) {
+    function wp_strip_all_tags(string $s): string
+    {
+        return trim(strip_tags((string) preg_replace('#<(script|style)[^>]*?>.*?</\1>#si', '', $s)));
+    }
+}
+
+if (!function_exists('wp_json_encode')) {
+    function wp_json_encode(mixed $data, int $flags = 0): string|false
+    {
+        return json_encode($data, $flags);
+    }
+}

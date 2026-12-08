@@ -21,6 +21,7 @@ Zavyn Content Builder is a module of the Zavyn suite and needs Zavyn Core, plus 
 
 = Zavyn Pro =
 
+* **Layout library:** FAQ (with FAQ structured data for search engines), pricing table and call to action. Pages that already use them keep showing them if the licence ends.
 * **Updates from the Zavyn store.** Content Builder is a regular plugin, so WordPress offers its new versions in Dashboard → Updates while the Pro licence is active.
 
 == Installation ==
