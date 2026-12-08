@@ -30,6 +30,7 @@ final class Features
          *
          * Each module should return an associative array:
          *   [ 'some_feature_key' => true/false, ... ]
+         * A Pro feature uses [ 'key' => [ 'default' => bool, 'requires_pro' => true ] ] (see License::allows()).
          */
         $defaults = apply_filters('zavyn/features/defaults', []);
         return is_array($defaults) ? $defaults : [];
@@ -47,8 +48,7 @@ final class Features
             return $default;
         }
 
-        $defaults = self::defaults();
-        return (bool) ($defaults[$key] ?? false);
+        return (bool) self::defaultOf(self::defaults()[$key] ?? false);
     }
 
     public static function value(string $key, mixed $default = null): mixed
@@ -59,7 +59,13 @@ final class Features
         }
 
         $defaults = self::defaults();
-        return array_key_exists($key, $defaults) ? $defaults[$key] : $default;
+        return array_key_exists($key, $defaults) ? self::defaultOf($defaults[$key]) : $default;
+    }
+
+    /** Unwraps the array form used by Pro features. */
+    private static function defaultOf(mixed $def): mixed
+    {
+        return is_array($def) ? ($def['default'] ?? false) : $def;
     }
 
     public static function update(array $values): bool
