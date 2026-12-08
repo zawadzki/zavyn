@@ -93,7 +93,8 @@
 }
 
 .z-checkbox__item input[type=checkbox]:checked + label{
-  background: color-mix(in oklab, var(--latte-accent) 70%, black); /* 3:1 or more against the page for an on switch */
+  background: color-mix(in oklab, var(--latte-accent) 70%, black);
+  background: oklch(from var(--latte-accent) min(l, 0.47) c h); /* lightness cap: light text 4.5:1 or more on any accent (checked in Chromium on pale, neon and default accents); browsers without relative colours use the line above, which passes for the default accent */
   border-color: color-mix(in oklab, var(--latte-accent) 85%, black);
 }
 
@@ -237,7 +238,8 @@
   font-family: var(--font-sans-serif), sans-serif;
   border-radius: 3px;
   color: var(--latte-base);
-  background-color: color-mix(in oklab, var(--latte-accent) 70%, black); /* light text keeps 4.5:1 */
+  background-color: color-mix(in oklab, var(--latte-accent) 70%, black);
+  background-color: oklch(from var(--latte-accent) min(l, 0.47) c h); /* lightness cap: light text 4.5:1 or more on any accent (checked in Chromium on pale, neon and default accents); browsers without relative colours use the line above, which passes for the default accent */
   box-shadow: 0 2px 0 0 color-mix(in oklab, var(--latte-accent) 80%, black);
   border: 1px solid color-mix(in oklab, var(--latte-accent) 85%, black);
   text-shadow: color-mix(in oklab, var(--latte-accent) 80%, black) 0 1px 0;
@@ -248,6 +250,7 @@
 .z-wrap #submit:hover {
   color: var(--latte-base);
   background-color: color-mix(in oklab, var(--latte-accent) 78%, black);
+  background-color: oklch(from var(--latte-accent) min(l, 0.42) c h); /* lightness cap: light text 4.5:1 or more on any accent (checked in Chromium on pale, neon and default accents); browsers without relative colours use the line above, which passes for the default accent */
 }
 
 .z-wrap #submit:active {
@@ -398,6 +401,7 @@
 
 .z-user-picker__result:hover {
   background: color-mix(in oklab, var(--latte-accent) 70%, black);
+  background: oklch(from var(--latte-accent) min(l, 0.47) c h); /* lightness cap: light text 4.5:1 or more on any accent (checked in Chromium on pale, neon and default accents); browsers without relative colours use the line above, which passes for the default accent */
   color: var(--latte-base);
 }
 

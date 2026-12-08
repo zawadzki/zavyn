@@ -75,7 +75,7 @@ is in brackets.
 
 - Ships as a regular plugin with its own autoloader in the release zip (M3, M4).
 - The readme states the GPL-2.0-or-later licence and discloses the Google Fonts the admin stylesheet loads (M4).
-- Accessibility: text, buttons and switches meet WCAG contrast (4.5:1 for text, 3:1 for switches), including on custom accent colours, and field labels inside Content Builder layouts stay readable by screen readers (M4).
+- Accessibility: text, buttons and switches meet WCAG contrast (4.5:1 for text, 3:1 for switches); accent-coloured buttons and switches keep it with any custom accent in current browsers (CSS relative colours), and with the default accent everywhere, and field labels inside Content Builder layouts stay readable by screen readers (M4).
 
 ## [zavyn-content-builder 0.1.0] - 2026-12-08
 

@@ -175,8 +175,9 @@
   font-family: var(--font-sans-serif), sans-serif;
   border-radius: 3px;
   color: var(--latte-base);
-  /* Darkened so light text keeps 4.5:1 on any light accent (the default gave 2.8:1). */
+  /* Lightness-capped below so light text keeps 4.5:1 (the plain default accent gave 2.8:1). */
   background-color: color-mix(in oklab, var(--latte-accent) 70%, black);
+  background-color: oklch(from var(--latte-accent) min(l, 0.47) c h); /* lightness cap: light text 4.5:1 or more on any accent (checked in Chromium on pale, neon and default accents); browsers without relative colours use the line above, which passes for the default accent */
   box-shadow: 0 2px 0 0 color-mix(in oklab, var(--latte-accent) 80%, black);
   border: 1px solid color-mix(in oklab, var(--latte-accent) 85%, black);
   text-shadow: color-mix(in oklab, var(--latte-accent) 80%, black) 0 1px 0;
@@ -187,6 +188,7 @@
 #poststuff .postbox.acf-postbox .button.button-primary:hover {
   color: var(--latte-base);
   background-color: color-mix(in oklab, var(--latte-accent) 78%, black);
+  background-color: oklch(from var(--latte-accent) min(l, 0.42) c h); /* lightness cap: light text 4.5:1 or more on any accent (checked in Chromium on pale, neon and default accents); browsers without relative colours use the line above, which passes for the default accent */
 }
 
 #poststuff .postbox.acf-postbox .button.button-primary:active {
@@ -207,6 +209,7 @@
 #poststuff .postbox.acf-postbox .button.button-primary[data-name=add-layout]:hover {
   color: var(--latte-base);
   background-color: color-mix(in oklab, var(--latte-accent) 78%, black);
+  background-color: oklch(from var(--latte-accent) min(l, 0.42) c h); /* lightness cap: light text 4.5:1 or more on any accent (checked in Chromium on pale, neon and default accents); browsers without relative colours use the line above, which passes for the default accent */
   box-shadow: 0 2px 0 0 color-mix(in oklab, var(--latte-accent) 80%, black);
   border: 1px solid color-mix(in oklab, var(--latte-accent) 85%, black);
   text-shadow: color-mix(in oklab, var(--latte-accent) 80%, black) 0 1px 0;
