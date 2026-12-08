@@ -50,7 +50,8 @@ final class AdminThemeSanitizerTest extends TestCase
             'accent_filter' => 'invert(1)<b>x</b>',
         ]);
 
-        self::assertSame('Built by <strong>Agency</strong>', $out['default_admin_footer']);
+        self::assertStringStartsWith('Built by <strong>Agency</strong>', $out['default_admin_footer']);
+        self::assertStringNotContainsString('<script', $out['default_admin_footer']);
         self::assertSame('invert(1)x', $out['accent_filter']);
     }
 

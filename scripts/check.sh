@@ -37,6 +37,8 @@ done
 if [[ -x vendor/bin/phpunit ]]; then
   echo "== phpunit"
   vendor/bin/phpunit --no-progress --colors=never
+else
+  echo "== phpunit: skipped (vendor/bin/phpunit missing; run composer install)"
 fi
 
 if [[ " $* " == *" --smoke "* ]]; then

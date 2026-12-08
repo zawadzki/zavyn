@@ -53,7 +53,7 @@ if (!function_exists('sanitize_key')) {
 if (!function_exists('wp_kses_post')) {
     function wp_kses_post(string $html): string
     {
-        $html = (string) preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', '', $html);
+        // Like kses: disallowed tags go, their text stays.
         return strip_tags($html, '<a><strong><em><b><i><br><span>');
     }
 }

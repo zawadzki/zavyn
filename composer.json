@@ -16,7 +16,10 @@
     "zavyn/content-builder": "*"
   },
   "require-dev": {
-    "phpunit/phpunit": "^13.5"
+    "phpunit/phpunit": "^10.5"
+  },
+  "config": {
+    "platform": { "php": "8.1.31" }
   },
   "autoload-dev": {
     "psr-4": { "Zavyn\\Tests\\": "tests/unit/" }
