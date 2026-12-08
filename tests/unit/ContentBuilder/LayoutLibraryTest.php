@@ -81,21 +81,45 @@ final class LayoutLibraryTest extends TestCase
         self::assertSame('', $this->render(['acf_fc_layout' => 'content__cta', 'content__cta__link' => ['url' => '/x', 'title' => 'No heading']]));
     }
 
-    /** @return list<string> layout names of the shipped flexible field after the content_builder load filter */
-    private function loadedLayouts(): array
+    public function testNoFilterRemovesLayoutDefinitionsSoSavedBlocksLoadAndSave(): void
     {
-        $group = json_decode((string) file_get_contents(self::JSON), true);
-        $flex = array_values(array_filter($group['fields'], static fn(array $f): bool => $f['name'] === 'content_builder'))[0];
-        return array_values(array_map(static fn(array $l): string => $l['name'], FieldGroups::filterFlexibleLayouts($flex)['layouts']));
+        // Registering needs the kernel, so read the source: ACF needs every layout definition to keep stored rows.
+        $src = (string) file_get_contents((new \ReflectionClass(FieldGroups::class))->getFileName());
+        self::assertStringNotContainsString('acf/load_field/', $src);
+        self::assertCount(15, FieldGroups::getLayoutChoicesFromJson());
     }
 
-    public function testAFreeSiteKeepsTheLayoutDefinitionsSoSavedBlocksLoadAndSave(): void
+    public function testUntickedLayoutsFollowTheSettingsPerPostType(): void
     {
-        $this->pro(false, FieldGroups::PRO_FEATURE);
+        $GLOBALS['wp_test']['post_types'] = ['post' => 'post', 'page' => 'page'];
+        $all = array_keys(FieldGroups::getLayoutChoicesFromJson());
 
-        $layouts = $this->loadedLayouts();
-        self::assertCount(15, $layouts);
-        self::assertSame(FieldGroups::PRO_LAYOUTS, array_values(array_intersect($layouts, FieldGroups::PRO_LAYOUTS)));
+        $this->option('zavyn_content_builder', ['cb_enabled_post_types' => ['page', 'post'], 'cb_layouts_by_post_type' => ['page' => ['content__text', 'content__faq']]]);
+        self::assertSame(array_values(array_diff($all, ['content__text', 'content__faq'])), FieldGroups::untickedLayouts('page'));
+        self::assertSame([], FieldGroups::untickedLayouts('post'), 'not configured yet offers all layouts');
+
+        $this->option('zavyn_content_builder', ['cb_enabled_post_types' => ['page'], 'cb_layouts_by_post_type' => ['page' => []]]);
+        self::assertSame($all, FieldGroups::untickedLayouts('page'), 'configured to none');
+        self::assertSame($all, FieldGroups::untickedLayouts('post'), 'disabled post type');
+    }
+
+    public function testTheAddMenuHidesUntickedLayoutsOnTheEditScreenOnly(): void
+    {
+        $GLOBALS['wp_test']['post_types'] = ['page' => 'page'];
+        $this->option('zavyn_content_builder', ['cb_enabled_post_types' => ['page'], 'cb_layouts_by_post_type' => ['page' => ['content__text']]]);
+
+        ob_start();
+        FieldGroups::hideUntickedLayouts();
+        self::assertSame('', ob_get_clean(), 'no screen, nothing hidden');
+
+        $GLOBALS['wp_test']['screen'] = (object) ['post_type' => 'page'];
+        ob_start();
+        FieldGroups::hideUntickedLayouts();
+        $css = (string) ob_get_clean();
+        self::assertStringContainsString('<style id="zavyn-layout-unticked">', $css);
+        self::assertStringContainsString('a[data-layout="content__faq"]', $css);
+        self::assertStringNotContainsString('a[data-layout="content__text"]', $css);
+        self::assertStringNotContainsString('div', $css, 'saved blocks (div.layout) are never hidden');
     }
 
     public function testTheAddMenuHidesTheLibraryOnlyWithoutTheLicence(): void

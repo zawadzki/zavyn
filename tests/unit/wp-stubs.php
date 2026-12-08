@@ -204,3 +204,11 @@ if (!function_exists('is_admin')) {
         return false;
     }
 }
+
+if (!function_exists('get_current_screen')) {
+    /** The edit screen set by a test in $GLOBALS['wp_test']['screen'], or null. */
+    function get_current_screen(): ?object
+    {
+        return $GLOBALS['wp_test']['screen'] ?? null;
+    }
+}

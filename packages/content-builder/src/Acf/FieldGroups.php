@@ -27,61 +27,37 @@ final class FieldGroups
         $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999, 1);
         $hooks->filter(ContentBuilderPackage::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
 
-        // Layout library (Pro): not offered for new blocks without the licence
+        // Layout library (Pro) and layouts unticked for the post type: not offered for new blocks. The field
+        // definition always keeps every layout: ACF needs it to load, show, save and render stored blocks.
         $hooks->action(ContentBuilderPackage::ID, 'acf/input/admin_head', [self::class, 'hideLockedLayouts'], 10, 0);
-
-        // Filter layouts shown inside the flexible field
-        $hooks->filter(
-            ContentBuilderPackage::ID,
-            'acf/load_field/name=' . self::FLEX_FIELD_NAME,
-            [self::class, 'filterFlexibleLayouts'],
-            10,
-            1
-        );
+        $hooks->action(ContentBuilderPackage::ID, 'acf/input/admin_head', [self::class, 'hideUntickedLayouts'], 10, 0);
     }
 
-    public static function filterFlexibleLayouts(array $field): array
+    /**
+     * Layouts the settings do not offer for new blocks on $postType: all of them when the post type is disabled or
+     * configured to none, none while not configured yet, otherwise the ones not ticked. @return list<string>
+     */
+    public static function untickedLayouts(string $postType): array
     {
-        if (is_admin() && function_exists('get_current_screen')) {
-            $s = get_current_screen();
-            if ($s && in_array($s->id, ['acf-field-group', 'edit-acf-field-group'], true)) {
-                return $field;
-            }
-        }
-
-        $postType = self::currentPostTypeForAcf();
-        if ($postType === null || $postType === '') {
-            return $field;
-        }
-
-        // If post type is not enabled at all, hide the field layouts
+        $all = array_keys(self::getLayoutChoicesFromJson());
         if (!ContentBuilderOptions::isEnabledForPostType($postType)) {
-            $field['layouts'] = [];
-            return $field;
+            return $all;
         }
-
-        // Null = not configured yet, show all layouts
         $selection = ContentBuilderOptions::layoutsSelectionForPostType($postType);
-        if ($selection === null) {
-            return $field;
+        return $selection === null ? [] : array_values(array_diff($all, $selection));
+    }
+
+    /** Hides unticked layouts in the "Add block" menu only (a[data-layout]); saved blocks (div.layout) stay. */
+    public static function hideUntickedLayouts(): void
+    {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        $postType = is_object($screen) ? (string) ($screen->post_type ?? '') : '';
+        $hidden = $postType === '' ? [] : self::untickedLayouts($postType);
+        if ($hidden === []) {
+            return;
         }
-
-        // Configured explicitly
-        if ($selection === []) {
-            $field['layouts'] = [];
-            return $field;
-        }
-
-        $layouts = $field['layouts'] ?? [];
-        $layouts = is_array($layouts) ? $layouts : [];
-
-        $field['layouts'] = array_values(array_filter(
-            $layouts,
-            static fn($layout): bool =>
-                is_array($layout) && in_array((string) ($layout['name'] ?? ''), $selection, true)
-        ));
-
-        return $field;
+        $selectors = array_map(static fn(string $name): string => 'a[data-layout="' . $name . '"]', $hidden);
+        echo '<style id="zavyn-layout-unticked">' . implode(',', $selectors) . '{display:none!important}</style>' . "\n";
     }
 
     /** Layout library layouts this site may not add: all of them without the licence, none with it. @return list<string> */
@@ -104,48 +80,6 @@ final class FieldGroups
         }
         $selectors = array_map(static fn(string $name): string => 'a[data-layout="' . $name . '"]', $locked);
         echo '<style id="zavyn-layout-library-lock">' . implode(',', $selectors) . '{display:none!important}</style>' . "\n";
-    }
-
-    private static function currentPostTypeForAcf(): ?string
-    {
-        $screen = function_exists('acf_get_form_data') ? acf_get_form_data('screen') : null;
-        if (is_array($screen) && !empty($screen['post_type'])) {
-            $pt = (string) $screen['post_type'];
-
-            if (in_array($pt, ['acf-field-group', 'acf-field'], true)) {
-                return null;
-            }
-
-            return $pt;
-        }
-
-        if (!is_admin()) {
-            return null;
-        }
-
-        $pt = $_GET['post_type'] ?? '';
-        if (is_string($pt) && $pt !== '') {
-            $pt = sanitize_key($pt);
-
-            if (in_array($pt, ['acf-field-group', 'acf-field'], true)) {
-                return null;
-            }
-
-            return $pt;
-        }
-
-        $postId = isset($_GET['post']) ? (int) $_GET['post'] : 0;
-        if ($postId > 0) {
-            $pt = get_post_type($postId);
-            if ($pt) {
-                if (in_array((string) $pt, ['acf-field-group', 'acf-field'], true)) {
-                    return null;
-                }
-                return (string) $pt;
-            }
-        }
-
-        return null;
     }
 
     public static function applyContentBuilderLocation(array $group): array

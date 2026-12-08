@@ -219,6 +219,19 @@ check('layout library: after Pro ends, the add menu hides the three layouts', (b
 $kept = wp("\$v = get_field('field_5ee6ab5b7f5de', $pageId, false); update_field('field_5ee6ab5b7f5de', \$v, $pageId); echo implode(',', array_column((array) get_field('content_builder', $pageId), 'acf_fc_layout'));");
 check('layout library: after Pro ends, saving the page keeps the blocks', $kept === 'content__faq,content__pricing,content__cta', $kept);
 
+// --- 8e. A layout unticked for the post type keeps its saved blocks (T-32) -----------------------------------------
+// The page above was saved with content__cta ticked. Untick it, then save the way the page editor does: ACF form data
+// says the screen is a page edit screen, which is what made the old acf/load_field filter drop the layout.
+wp(SAVE . "update_option('zavyn_content_builder', ['cb_enabled_post_types' => ['page'], 'cb_layouts_by_post_type' => ['page' => array_values(array_diff(array_keys(Zavyn\\ContentBuilder\\Acf\\FieldGroups::getLayoutChoicesFromJson()), ['content__cta']))]]);");
+$kept = wp("acf_set_form_data('screen', ['post_type' => 'page']); \$_GET['post'] = $pageId; \$v = get_field('field_5ee6ab5b7f5de', $pageId, false); update_field('field_5ee6ab5b7f5de', \$v, $pageId); echo implode(',', (array) get_post_meta($pageId, 'content_builder', true));");
+check('unticked layout: saving the page in the editor keeps the stored block', $kept === 'content__faq,content__pricing,content__cta', $kept);
+$html = $render();
+check('unticked layout: the saved block still renders', str_contains($html, 'l-cta__heading">Smoke CTA<'), substr($html, 0, 300));
+$edit = $editor();
+check('unticked layout: the editor still shows the saved block', preg_match_all('/<div[^>]*class="layout(?![^"]*acf-clone)[^"]*"[^>]*data-layout="content__cta"/', $edit) === 1);
+check('unticked layout: the add menu does not offer it, ticked ones stay', (bool) preg_match('#<style id="zavyn-layout-unticked">[^<]*a\[data-layout="content__cta"\]#', $edit) && !preg_match('#<style id="zavyn-layout-unticked">[^<]*a\[data-layout="content__faq"\]#', $edit));
+wp(SAVE . "update_option('zavyn_content_builder', ['cb_enabled_post_types' => ['page'], 'cb_layouts_by_post_type' => ['page' => array_keys(Zavyn\\ContentBuilder\\Acf\\FieldGroups::getLayoutChoicesFromJson())]]);");
+
 // --- 9. Handover profile ---------------------------------------------------------------------------------------
 setPro(true);
 wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Built by Agency']));");
