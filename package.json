@@ -7,6 +7,7 @@
     "watch": "node packages/core/build/esbuild.mjs --watch"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "chokidar": "^5.0.0",
     "esbuild": "^0.27.1",
     "typescript": "^5.9.3"

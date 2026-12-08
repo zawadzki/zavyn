@@ -1,0 +1,157 @@
+// Admin screens in a real browser, in order, as one admin session. smoke.sh resets the state first: first-run
+// notice not dismissed, no licence, stub licence server on host.docker.internal:8899.
+import { test, expect } from '@playwright/test';
+
+const PRO_KEY = 'ABCD-EFGH-IJKL-MNOP'; // the stub server answers "valid" for any well-formed key
+const SETTINGS = '/wp-admin/admin.php?page=zavyn';
+
+test.describe.configure({ mode: 'serial' });
+
+/** @type {import('@playwright/test').Page} */
+let page;
+
+/** Clicks a link that sends a file and returns the parsed JSON. */
+async function downloadJson(name) {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name }).click()]);
+    const chunks = [];
+    for await (const chunk of await download.createReadStream()) chunks.push(chunk);
+    return { file: download.suggestedFilename(), json: JSON.parse(Buffer.concat(chunks).toString('utf8')) };
+}
+
+/** Uploads JSON through the file input of the form named by its submit button. */
+async function uploadJson(input, button, data) {
+    await page.locator(`input[type=file][name=${input}]`).setInputFiles({ name: 'upload.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) });
+    await page.getByRole('button', { name: button }).click();
+}
+
+const headersToggle = () => page.locator('input[type=checkbox][name="zavyn_security[headers]"]');
+/** The switch the admin clicks: the label drawn over the visually hidden checkbox. */
+async function flipHeaders() {
+    await page.locator('label[for="headers"]').click();
+}
+const saveSecurity = () => headersToggle().locator('xpath=ancestor::form').getByRole('button', { name: 'Save Changes' }).click();
+
+test.beforeAll(async ({ browser }) => {
+    page = await browser.newPage();
+    // Log in with the form POST (cookies are shared with the page): typing races wp-login.php's own script,
+    // which clears and refocuses the username field shortly after load.
+    await page.goto('/wp-login.php'); // sets the test cookie
+    const r = await page.request.post('/wp-login.php', { form: { log: 'admin', pwd: 'password', testcookie: '1', 'wp-submit': 'Log In' } });
+    expect(r.ok()).toBeTruthy();
+    await page.goto('/wp-admin/');
+    await expect(page.locator('#wpadminbar')).toBeVisible();
+});
+
+test.afterAll(async () => {
+    await page.close();
+});
+
+test('first-run notice shows on the dashboard and Dismiss hides it for good', async () => {
+    await page.goto('/wp-admin/');
+    const notice = page.locator('.notice', { hasText: 'Welcome to Zavyn.' });
+    await expect(notice).toBeVisible();
+    await expect(notice.getByRole('link', { name: 'Apply recommended hardening' })).toBeVisible();
+
+    await notice.getByRole('link', { name: 'Dismiss' }).click();
+    await page.goto('/wp-admin/');
+    await expect(page.locator('.notice', { hasText: 'Welcome to Zavyn.' })).toHaveCount(0);
+});
+
+test('security settings save a toggle and keep it after reload', async () => {
+    await page.goto(SETTINGS);
+    const before = await headersToggle().isChecked();
+
+    await flipHeaders();
+    expect(await headersToggle().isChecked()).toBe(!before);
+    await saveSecurity();
+    await expect(page.locator('#setting-error-settings_updated')).toContainText('Settings saved.');
+    await page.goto(SETTINGS);
+    expect(await headersToggle().isChecked()).toBe(!before);
+
+    await flipHeaders();
+    await saveSecurity();
+    await page.goto(SETTINGS);
+    expect(await headersToggle().isChecked()).toBe(before);
+});
+
+test('free site: export works, import and handover apply are Pro', async () => {
+    await page.goto(SETTINGS);
+    await expect(page.locator('.z-settings-transfer')).toContainText('Importing settings is a Zavyn Pro feature.');
+    await expect(page.locator('input[type=file][name=zavyn_import]')).toHaveCount(0);
+    await expect(page.locator('input[type=file][name=zavyn_handover]')).toHaveCount(0);
+
+    const { file, json } = await downloadJson('Export settings');
+    expect(file).toMatch(/^zavyn-settings-localhost-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(json.zavyn_export).toBe(1);
+    expect(Object.keys(json.options)).toContain('zavyn_security');
+    expect(JSON.stringify(json)).not.toContain('zavyn_license_key');
+});
+
+test('licence box activates a key against the stub store and never shows it', async () => {
+    await page.goto(SETTINGS);
+    const box = page.locator('.z-license');
+    await expect(box).toContainText('Enter your licence key');
+
+    await box.locator('#zavyn-license-key').fill(PRO_KEY);
+    await box.getByRole('button', { name: 'Activate' }).click();
+
+    await expect(page.locator('.z-license-status')).toHaveText(/^Active\./);
+    await expect(page.locator('#zavyn-license-key')).toHaveAttribute('placeholder', '••••MNOP');
+    expect(await page.content()).not.toContain(PRO_KEY);
+});
+
+test('Pro: settings import goes through the sanitizer', async () => {
+    await page.goto(SETTINGS);
+    const { json } = await downloadJson('Export settings');
+    json.options.zavyn_security.headers = 0;
+    json.options.zavyn_security.audit_max = 9999;
+
+    await uploadJson('zavyn_import', 'Import settings', json);
+    await expect(page.locator('.z-settings-transfer .notice-success')).toHaveText('Settings imported.');
+    await expect(headersToggle()).not.toBeChecked();
+    await expect(page.locator('input[name="zavyn_security[audit_max]"]')).toHaveValue('200'); // Pro maximum
+
+    json.options.zavyn_security.headers = 1;
+    json.options.zavyn_security.audit_max = 50;
+    await uploadJson('zavyn_import', 'Import settings', json);
+    await expect(headersToggle()).toBeChecked();
+});
+
+test('Pro: a file that is not an export is refused', async () => {
+    await page.goto(SETTINGS);
+    await uploadJson('zavyn_import', 'Import settings', { hello: 'world' });
+    await expect(page.locator('.z-settings-transfer .notice-error')).toHaveText('The file is not a valid settings export.');
+});
+
+test('Pro: handover profile exports and applies branding and hardening', async () => {
+    await page.goto(SETTINGS);
+    const { json } = await downloadJson('Export handover profile');
+    expect(json.profile).toBe('handover');
+    expect(Object.keys(json.options).sort()).toEqual(['zavyn_admin_theme', 'zavyn_security']);
+
+    json.options.zavyn_admin_theme = { ...json.options.zavyn_admin_theme, default_admin_footer: 'Built by Playwright Agency<script>alert(1)</script>' };
+    json.options.zavyn_security = { ...json.options.zavyn_security, headers: 0 };
+    await uploadJson('zavyn_handover', 'Apply handover profile', json);
+
+    await expect(page.locator('.z-handover .notice-success')).toHaveText('Handover profile applied.');
+    await expect(page.locator('#footer-left')).toContainText('Built by Playwright Agency');
+    expect(await page.locator('#footer-left').innerHTML()).not.toContain('<script');
+    await expect(headersToggle()).toBeChecked(); // the recommended hardening is applied on top of the profile
+});
+
+test('audit log page lists events, including the handover', async () => {
+    await page.goto(SETTINGS);
+    await page.getByRole('link', { name: 'View the audit log' }).click();
+    await expect(page.locator('h1')).toHaveText('Audit log');
+    await expect(page.locator('.z-audit table tbody tr').first()).toBeVisible();
+    await expect(page.locator('.z-audit')).toContainText('Handover profile applied');
+    await expect(page.locator('.z-audit')).toContainText('Login');
+});
+
+test('licence box deactivates and Pro features close again', async () => {
+    await page.goto(SETTINGS);
+    await page.locator('.z-license').getByRole('button', { name: 'Deactivate' }).click();
+    await expect(page.locator('.z-license-status')).not.toHaveText(/^Active\./);
+    await expect(page.locator('.z-license').getByRole('button', { name: 'Deactivate' })).toHaveCount(0);
+    await expect(page.locator('input[type=file][name=zavyn_import]')).toHaveCount(0);
+});

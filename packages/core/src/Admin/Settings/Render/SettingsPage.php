@@ -53,6 +53,7 @@ final class SettingsPage
         echo '<div class="z-wrap-header">';
         echo '<h2 class="z-title">' . esc_html__('Settings', Package::TD) . '</h2>';
         echo '</div>';
+        settings_errors(); // "Settings saved.": WordPress only prints it by itself on Settings menu pages
 
         // Tabs
         echo '<nav class="z-tabs" role="tablist" aria-label="' . esc_attr(sprintf(/* translators: %s: menu name, "Zavyn" or the agency's white-label name */ __('%s settings', Package::TD), Branding::name())) . '">';

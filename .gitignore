@@ -87,3 +87,5 @@ dev/
 scripts/smoke/.cookies
 scripts/smoke/.import.json
 scripts/smoke/site/
+scripts/smoke/.playwright/
+test-results/

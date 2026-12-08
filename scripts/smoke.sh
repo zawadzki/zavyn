@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Live WordPress smoke test: starts WordPress in Docker with @wordpress/env, loads all four Zavyn plugins,
-# runs scripts/smoke/checks.php against it and stops the env. Exits non-zero on any failure.
+# runs scripts/smoke/checks.php and the Playwright admin checks (scripts/smoke/admin.spec.mjs) against it and stops the env. Exits non-zero on any failure.
 # Needs Docker, Node, Composer and PHP (with curl) on the host. --keep leaves the site running at http://localhost:8890.
 # The plugins and wp-content/vendor come from a Composer install of scripts/smoke/composer.json (path repositories,
 # copied, composer/installers), as on a customer site. WordPress is pinned in .wp-env.json ("core"); bump it there.
@@ -34,3 +34,13 @@ wpenv run cli wp plugin activate zavyn-core zavyn-security zavyn-admin-theme zav
 
 echo "== smoke: checks"
 php checks.php
+
+# Admin screens in Chromium (Playwright, scripts/smoke/admin.spec.mjs). Needs the root dev dependencies
+# (npx pnpm@9 install); the first run downloads Chromium (~100 MB) into the Playwright cache.
+echo "== smoke: admin screens (Playwright)"
+pw=../../node_modules/.bin/playwright
+[[ -x $pw ]] || { echo "FAIL Playwright missing: run npx pnpm@9 install"; exit 1; }
+$pw install chromium >"$log" 2>&1 || { echo "FAIL playwright install chromium"; cat "$log"; exit 1; }
+# Start state the browser test expects: first-run notice not dismissed, no licence.
+wpenv run cli wp eval "delete_option('zavyn_setup_done'); delete_option('zavyn_license_state'); delete_option('zavyn_license_key');"
+(cd ../.. && node_modules/.bin/playwright test -c scripts/smoke/playwright.config.mjs) || { echo "FAIL Playwright admin checks (traces in scripts/smoke/.playwright/)"; exit 1; }
