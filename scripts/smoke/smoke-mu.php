@@ -16,3 +16,9 @@ add_filter('zavyn/security/client_ip', static fn(string $ip): string => (string)
 // The stub licence store runs on the Docker host (private address, port 8899), which download_url() refuses by default.
 add_filter('http_request_host_is_external', static fn(bool $external, string $host): bool => $external || $host === 'host.docker.internal', 10, 2);
 add_filter('http_allowed_safe_ports', static fn(array $ports): array => [...$ports, 8899]);
+
+// zavyn_smoke_release = 1 while the plugin folders hold the release zips (checks-release.php): core must not see
+// wp-content/vendor, as on a site without Composer.
+if (get_option('zavyn_smoke_release')) {
+    add_filter('zavyn/core/autoload_candidates', static fn(array $c): array => array_values(array_diff($c, [WP_CONTENT_DIR . '/vendor/autoload.php'])));
+}

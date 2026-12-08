@@ -20,6 +20,9 @@ vendor/
 dist-cache/
 *.tsbuildinfo
 
+# Release zips (scripts/release.sh)
+/dist/
+
 # Optional temp build dirs
 .tmp/
 .cache/

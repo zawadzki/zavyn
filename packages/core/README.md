@@ -16,9 +16,7 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
    - `wp-content/vendor/autoload.php`
    - `wp-content/plugins/zavyn-core/vendor/autoload.php`
 
-   A plain copy without Composer has no autoloader. Either run `composer install` there, or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant or the `zavyn/core/autoload_candidates` filter. Without an autoloader, core shows an admin notice and does not start.
-
-   A store update replaces the whole `zavyn-core` folder, including `zavyn-core/vendor/`. Keep the autoloader outside the plugin folder (the first two places, or `ZAVYN_VENDOR_AUTOLOAD`), unless the update zip ships its own `vendor/`.
+   The release zips need none of this (`scripts/release.sh` builds `dist/<plugin>-<version>.zip` for all four; two runs give byte-identical zips): each zip ships its own `vendor/` for its own namespace, and Security, Admin Theme and Content Builder load theirs from their main file. A store update replaces the folder together with its `vendor/`. A plain copy of the source without Composer has no autoloader: run `composer install`, or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant or the `zavyn/core/autoload_candidates` filter. Without an autoloader, core shows an admin notice and does not start.
 
 **Must-use plugins (Bedrock and older installs).** Core, Security and Admin Theme can still run from `wp-content/mu-plugins/` with a loader file that requires each main file, core first (Bedrock's mu-plugin autoloader does this for you). WordPress never updates must-use plugins, so these copies get **no updates from the Zavyn store**; update them with Composer or by copying the new version.
 

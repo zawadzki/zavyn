@@ -35,7 +35,7 @@ Pro needs a licence key, entered and activated in the **Zavyn Pro licence** box 
 == Installation ==
 
 1. Upload `zavyn-core` (and any other Zavyn modules) to `wp-content/plugins/` and activate them. Composer installs put them there. Sites that run them as must-use plugins: see README.md for the move.
-2. Make a Composer autoloader available (`composer install`), or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant.
+2. The plugin zips ship their own autoloader. A copy of the source needs a Composer autoloader (`composer install`), or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant.
 3. Open **Zavyn** in wp-admin. Apply the recommended hardening or review each tab.
 4. For Pro, enter your licence key in the **Zavyn Pro licence** box and click **Activate**.
 

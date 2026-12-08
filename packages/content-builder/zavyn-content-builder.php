@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Release zip (scripts/release.sh) ships this plugin's own autoloader; a Composer install uses the project vendor/ instead.
+if (is_readable(__DIR__ . '/vendor/autoload.php')) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
 add_action('admin_init', static function (): void {
     if (!class_exists(\Zavyn\Core\Support\PackageBootstrap::class)) {
         if (is_admin() && current_user_can('activate_plugins')) {
