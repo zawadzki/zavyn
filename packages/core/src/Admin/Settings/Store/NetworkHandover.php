@@ -1,0 +1,150 @@
+<?php
+declare(strict_types=1);
+
+namespace Zavyn\Core\Admin\Settings\Store;
+
+use Zavyn\Core\Package;
+use Zavyn\Core\Services\Features;
+use Zavyn\Core\Services\License;
+
+/**
+ * Multisite: the network admin applies one handover profile to chosen sites (or all) from Network Admin →
+ * Settings → Handover profile. Each site is switched to in turn, so its own licence is checked (the licence is
+ * stored per site), its own provider sanitizers clean the values, and its own audit log gets the event.
+ * Single sites never see this. The Zavyn plugins must be network-activated, so their hooks run here.
+ */
+final class NetworkHandover
+{
+    public const SLUG = 'zavyn-network-handover';
+    private const ACTION = 'zavyn_network_handover';
+    private const MAX_SITES = 10000;
+
+    public static function register(): void
+    {
+        if (!is_multisite()) {
+            return;
+        }
+        add_action('network_admin_menu', [self::class, 'addPage']);
+        add_action('network_admin_edit_' . self::ACTION, [self::class, 'handle']);
+    }
+
+    public static function addPage(): void
+    {
+        add_submenu_page('settings.php', __('Handover profile', Package::TD), __('Handover profile', Package::TD), 'manage_network_options', self::SLUG, [self::class, 'render']);
+    }
+
+    /**
+     * Applies $data to each site in $siteIds that is Pro on its own licence.
+     *
+     * @param array<string,mixed> $data a profile from HandoverProfile::readUpload()
+     * @param list<int> $siteIds
+     * @return array{applied:list<int>, skipped:list<int>} skipped: no Pro licence on that site
+     */
+    public static function applyToSites(array $data, array $siteIds): array
+    {
+        $out = ['applied' => [], 'skipped' => []];
+        foreach ($siteIds as $id) {
+            switch_to_blog($id);
+            Features::resetCache(); // flags are per site
+            try {
+                if (License::allows(HandoverProfile::PRO_FEATURE)) {
+                    HandoverProfile::applyProfile($data);
+                    $out['applied'][] = $id;
+                } else {
+                    $out['skipped'][] = $id;
+                }
+            } finally {
+                restore_current_blog();
+                Features::resetCache();
+            }
+        }
+        return $out;
+    }
+
+    public static function handle(): void
+    {
+        if (!current_user_can('manage_network_options')) {
+            wp_die(esc_html__('You do not have permission to do this.', Package::TD), 403);
+        }
+        check_admin_referer(self::ACTION);
+
+        $all = self::siteIds();
+        $chosen = !empty($_POST['all_sites'])
+            ? $all
+            : array_values(array_intersect($all, array_map('intval', (array) ($_POST['sites'] ?? []))));
+
+        $args = ['zavyn_network_handover' => 'invalid'];
+        if (($data = HandoverProfile::readUpload()) !== null) {
+            if ($chosen === []) {
+                $args['zavyn_network_handover'] = 'none';
+            } else {
+                $result = self::applyToSites($data, $chosen);
+                $args = [
+                    'zavyn_network_handover' => 'done',
+                    'applied' => count($result['applied']),
+                    'skipped' => implode(',', $result['skipped']),
+                ];
+            }
+        }
+
+        wp_safe_redirect(add_query_arg($args, network_admin_url('settings.php?page=' . self::SLUG)));
+        exit;
+    }
+
+    public static function render(): void
+    {
+        if (!current_user_can('manage_network_options')) {
+            return;
+        }
+
+        echo '<div class="wrap"><h1>' . esc_html__('Handover profile', Package::TD) . '</h1>';
+        self::notice();
+
+        $export = wp_nonce_url(get_admin_url(get_main_site_id(), 'admin-post.php?action=zavyn_handover_export'), 'zavyn_handover_export');
+        echo '<p>' . esc_html__('Apply one handover profile (admin branding and security settings, plus the recommended hardening) to several sites at once. Each site needs its own active Pro licence; sites without one are skipped. Values are checked by each site\'s own settings rules, and each site records the handover in its audit log.', Package::TD) . '</p>';
+        echo '<p><a class="button" href="' . esc_url($export) . '">' . esc_html__('Export the main site\'s handover profile', Package::TD) . '</a></p>';
+
+        echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(network_admin_url('edit.php?action=' . self::ACTION)) . '">';
+        wp_nonce_field(self::ACTION);
+        echo '<p><label for="zavyn-network-handover-file">' . esc_html__('Handover profile file', Package::TD) . '</label><br />';
+        echo '<input type="file" id="zavyn-network-handover-file" name="zavyn_handover" accept="application/json,.json" required /></p>';
+        echo '<fieldset><legend>' . esc_html__('Sites', Package::TD) . '</legend>';
+        echo '<p><label><input type="checkbox" name="all_sites" value="1" /> ' . esc_html__('All sites', Package::TD) . '</label></p>';
+        foreach (get_sites(['number' => self::MAX_SITES]) as $site) {
+            $label = $site->domain . $site->path;
+            echo '<p><label><input type="checkbox" name="sites[]" value="' . esc_attr((string) $site->blog_id) . '" /> ' . esc_html($label) . '</label></p>';
+        }
+        echo '</fieldset>';
+        submit_button(__('Apply to the selected sites', Package::TD), 'primary', 'submit', false);
+        echo '</form></div>';
+    }
+
+    private static function notice(): void
+    {
+        $status = isset($_GET['zavyn_network_handover']) && is_string($_GET['zavyn_network_handover']) ? $_GET['zavyn_network_handover'] : '';
+        if ($status === 'invalid') {
+            echo '<div class="notice notice-error"><p>' . esc_html__('The file is not a handover profile.', Package::TD) . '</p></div>';
+        } elseif ($status === 'none') {
+            echo '<div class="notice notice-error"><p>' . esc_html__('Choose at least one site.', Package::TD) . '</p></div>';
+        } elseif ($status === 'done') {
+            $applied = absint($_GET['applied'] ?? 0);
+            /* translators: %d: number of sites */
+            echo '<div class="notice notice-success"><p>' . esc_html(sprintf(_n('Handover profile applied to %d site.', 'Handover profile applied to %d sites.', $applied, Package::TD), $applied)) . '</p></div>';
+            $skipped = array_filter(array_map('absint', explode(',', (string) ($_GET['skipped'] ?? ''))));
+            if ($skipped !== []) {
+                $names = array_map(static fn(int $id): string => (string) (get_site($id)?->domain . get_site($id)?->path), $skipped);
+                echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(
+                    /* translators: %s: comma-separated list of sites */
+                    __('Skipped, no active Pro licence on the site: %s', Package::TD),
+                    implode(', ', $names)
+                )) . '</p></div>';
+            }
+        }
+    }
+
+    /** @return list<int> */
+    private static function siteIds(): array
+    {
+        return array_map('intval', get_sites(['number' => self::MAX_SITES, 'fields' => 'ids']));
+    }
+}

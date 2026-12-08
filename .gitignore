@@ -86,6 +86,7 @@ dev/
 # Smoke test scratch files
 scripts/smoke/.cookies
 scripts/smoke/.import.json
+scripts/smoke/.network-handover.json
 scripts/smoke/site/
 scripts/smoke/.playwright/
 test-results/

@@ -48,17 +48,10 @@ final class HandoverProfile
 
         if (!License::allows(self::PRO_FEATURE)) {
             $result = 'pro';
-        } elseif (($data = SettingsTransfer::readUpload('zavyn_handover')) === null || ($data['profile'] ?? '') !== 'handover') {
+        } elseif (($data = self::readUpload()) === null) {
             $result = 'invalid';
         } else {
-            $written = SettingsTransfer::importOptions($data['options'], self::OPTIONS);
-            $hardening = ($data['hardening'] ?? '') === 'recommended';
-            if ($hardening) {
-                do_action('zavyn/setup/apply_recommended');
-            }
-            update_option(SetupNotice::OPTION, 1, false); // the site is set up; no first-run notice for the client
-            /** Security logs this to the audit log. */
-            do_action('zavyn/handover/applied', $written, $hardening);
+            self::applyProfile($data);
         }
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
@@ -103,6 +96,33 @@ final class HandoverProfile
             echo '</form>';
         }
         echo '</section>';
+    }
+
+    /** The uploaded handover profile, or null when the file is missing or not a handover profile. @return array<string,mixed>|null */
+    public static function readUpload(): ?array
+    {
+        $data = SettingsTransfer::readUpload('zavyn_handover');
+        return $data !== null && ($data['profile'] ?? '') === 'handover' ? $data : null;
+    }
+
+    /**
+     * Applies a profile to the current site (on multisite: the site switched to). Each value goes through this
+     * site's provider sanitizers; the caller checks the licence.
+     *
+     * @param array<string,mixed> $data a profile from readUpload()
+     * @return list<string> the options written
+     */
+    public static function applyProfile(array $data): array
+    {
+        $written = SettingsTransfer::importOptions((array) ($data['options'] ?? []), self::OPTIONS);
+        $hardening = ($data['hardening'] ?? '') === 'recommended';
+        if ($hardening) {
+            do_action('zavyn/setup/apply_recommended');
+        }
+        update_option(SetupNotice::OPTION, 1, false); // the site is set up; no first-run notice for the client
+        /** Security logs this to the audit log. */
+        do_action('zavyn/handover/applied', $written, $hardening);
+        return $written;
     }
 
     private static function guard(string $action): void

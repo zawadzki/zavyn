@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2026-12-08T19:55:02+00:00\n"
+"POT-Creation-Date: 2026-12-08T20:06:54+00:00\n"
 "PO-Revision-Date: 2025-12-21 02:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 "
+"|| n%100>14) ? 1 : 2);\n"
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
@@ -44,7 +46,8 @@ msgid "Site settings"
 msgstr "Ustawienia witryny"
 
 #: src/Admin/LicensePanel.php:24 src/Admin/Notices/SetupNotice.php:71
-#: src/Admin/Settings/Store/HandoverProfile.php:111
+#: src/Admin/Settings/Store/HandoverProfile.php:131
+#: src/Admin/Settings/Store/NetworkHandover.php:67
 #: src/Admin/Settings/Store/SettingsTransfer.php:213
 #: src/Debug/Diagnostics.php:70
 msgid "You do not have permission to do this."
@@ -218,23 +221,26 @@ msgstr "Ustawienia: %s"
 msgid "No provider registered for this tab."
 msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
 
-#: src/Admin/Settings/Store/HandoverProfile.php:76
+#: src/Admin/Settings/Store/HandoverProfile.php:69
 msgid "Handover profile applied."
 msgstr "Zastosowano profil przekazania."
 
-#: src/Admin/Settings/Store/HandoverProfile.php:77
+#: src/Admin/Settings/Store/HandoverProfile.php:70
+#: src/Admin/Settings/Store/NetworkHandover.php:126
 msgid "The file is not a handover profile."
 msgstr "Ten plik nie jest profilem przekazania."
 
-#: src/Admin/Settings/Store/HandoverProfile.php:78
+#: src/Admin/Settings/Store/HandoverProfile.php:71
 msgid "Applying a handover profile requires Zavyn Pro."
 msgstr "Zastosowanie profilu przekazania wymaga Zavyn Pro."
 
-#: src/Admin/Settings/Store/HandoverProfile.php:83
+#: src/Admin/Settings/Store/HandoverProfile.php:76
+#: src/Admin/Settings/Store/NetworkHandover.php:33
+#: src/Admin/Settings/Store/NetworkHandover.php:100
 msgid "Handover profile"
 msgstr "Profil przekazania"
 
-#: src/Admin/Settings/Store/HandoverProfile.php:87
+#: src/Admin/Settings/Store/HandoverProfile.php:80
 msgid ""
 "Set up client sites in one step. The profile holds this site's admin "
 "branding and security settings. Applying it saves them and turns on the "
@@ -246,17 +252,68 @@ msgstr ""
 "włącza zalecane zabezpieczenia. Obrazy, użytkownicy z prawem do wgrywania "
 "SVG, klucz licencyjny i dziennik audytu nie są uwzględniane."
 
-#: src/Admin/Settings/Store/HandoverProfile.php:89
+#: src/Admin/Settings/Store/HandoverProfile.php:82
 msgid "Export handover profile"
 msgstr "Eksportuj profil przekazania"
 
-#: src/Admin/Settings/Store/HandoverProfile.php:92
+#: src/Admin/Settings/Store/HandoverProfile.php:85
 msgid "Applying a handover profile is a Zavyn Pro feature."
 msgstr "Zastosowanie profilu przekazania to funkcja Zavyn Pro."
 
-#: src/Admin/Settings/Store/HandoverProfile.php:102
+#: src/Admin/Settings/Store/HandoverProfile.php:95
 msgid "Apply handover profile"
 msgstr "Zastosuj profil przekazania"
+
+#: src/Admin/Settings/Store/NetworkHandover.php:104
+msgid ""
+"Apply one handover profile (admin branding and security settings, plus the "
+"recommended hardening) to several sites at once. Each site needs its own "
+"active Pro licence; sites without one are skipped. Values are checked by "
+"each site's own settings rules, and each site records the handover in its "
+"audit log."
+msgstr ""
+"Zastosuj jeden profil przekazania (oznaczenia panelu i ustawienia "
+"bezpieczeństwa oraz zalecane zabezpieczenia) do wielu witryn naraz. Każda "
+"witryna potrzebuje własnej aktywnej licencji Pro; witryny bez niej są "
+"pomijane. Wartości sprawdzają reguły ustawień każdej witryny, a każda "
+"witryna zapisuje przekazanie w swoim dzienniku audytu."
+
+#: src/Admin/Settings/Store/NetworkHandover.php:105
+msgid "Export the main site's handover profile"
+msgstr "Eksportuj profil przekazania witryny głównej"
+
+#: src/Admin/Settings/Store/NetworkHandover.php:109
+msgid "Handover profile file"
+msgstr "Plik profilu przekazania"
+
+#: src/Admin/Settings/Store/NetworkHandover.php:111
+msgid "Sites"
+msgstr "Witryny"
+
+#: src/Admin/Settings/Store/NetworkHandover.php:112
+msgid "All sites"
+msgstr "Wszystkie witryny"
+
+#: src/Admin/Settings/Store/NetworkHandover.php:118
+msgid "Apply to the selected sites"
+msgstr "Zastosuj do wybranych witryn"
+
+#: src/Admin/Settings/Store/NetworkHandover.php:128
+msgid "Choose at least one site."
+msgstr "Wybierz co najmniej jedną witrynę."
+
+#. translators: %d: number of sites
+#: src/Admin/Settings/Store/NetworkHandover.php:132
+msgid "Handover profile applied to %d site."
+msgid_plural "Handover profile applied to %d sites."
+msgstr[0] "Profil przekazania zastosowano do %d witryny."
+msgstr[1] "Profil przekazania zastosowano do %d witryn."
+msgstr[2] "Profil przekazania zastosowano do %d witryn."
+
+#. translators: %s: comma-separated list of sites
+#: src/Admin/Settings/Store/NetworkHandover.php:138
+msgid "Skipped, no active Pro licence on the site: %s"
+msgstr "Pominięto, brak aktywnej licencji Pro na witrynie: %s"
 
 #: src/Admin/Settings/Store/SettingsTransfer.php:159
 msgid "Settings imported."

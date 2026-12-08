@@ -1,0 +1,77 @@
+<?php
+// Multisite smoke checks, run by scripts/smoke.sh last: it converts the wp-env site into a subdirectory network,
+// network-activates Zavyn, adds a Pro and a free client site, and applies a handover profile to both from the
+// network admin. smoke.sh removes the multisite constants again before the next run.
+declare(strict_types=1);
+
+require __DIR__ . '/lib.php';
+
+/** Runs a WP-CLI command (not eval). Stops the run when it fails. */
+function cli(string $args): string
+{
+    exec(WPENV . ' run cli wp ' . $args . ' 2>&1', $out, $status);
+    if ($status !== 0) {
+        fwrite(STDERR, "FAIL wp $args exited $status:\n" . implode("\n", $out) . PHP_EOL);
+        exit(1);
+    }
+    return trim(implode("\n", preg_replace('/(ℹ|✔|✖) .*$/u', '', preg_grep('/^npm warn/', $out, PREG_GREP_INVERT))));
+}
+
+@unlink(__DIR__ . '/.cookies');
+
+cli('core multisite-convert --title=Network');
+cli('plugin activate --network zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder');
+cli('site create --slug=clientpro --title=ClientPro');
+cli('site create --slug=clientfree --title=ClientFree');
+$pro = SITE . '/clientpro/';
+$free = SITE . '/clientfree/';
+$ids = explode(',', wp("echo get_id_from_blogname('clientpro'), ',', get_id_from_blogname('clientfree');"));
+check('multisite: network with two client sites', count($ids) === 2 && (int) $ids[0] > 1 && (int) $ids[1] > 1 && wp('echo (int) is_multisite();') === '1', implode(',', $ids));
+
+// The licence is per site: only the Pro client activates one. Both clients start with their own footer.
+$licence = wp("echo Zavyn\\Core\\Services\\License::activate('" . PRO_KEY . "')['status'];", $pro);
+foreach ([$pro, $free] as $url) {
+    wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Client own footer'])); update_option('zavyn_security', array_merge((array) get_option('zavyn_security', []), ['headers' => 0]));", $url);
+}
+check('multisite: Pro client licence active, free client and main site without one', $licence === 'active' && wp('echo (int) Zavyn\\Core\\Services\\License::isPro();', $free) === '0' && wp('echo (int) Zavyn\\Core\\Services\\License::isPro();') === '0');
+
+http('/wp-login.php');
+$login = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1', 'redirect_to' => SITE . '/wp-admin/network/']);
+check('multisite: network admin can log in', $login['code'] === 302, "HTTP {$login['code']}");
+
+$page = http('/wp-admin/network/settings.php?page=zavyn-network-handover');
+check('multisite: Network Admin → Settings → Handover profile lists the sites', $page['code'] === 200 && str_contains($page['body'], 'name="sites[]" value="' . $ids[0] . '"') && str_contains($page['body'], 'name="sites[]" value="' . $ids[1] . '"'), "HTTP {$page['code']}");
+preg_match('/name="_wpnonce" value="([^"]+)"/', $page['body'], $m);
+
+$file = __DIR__ . '/.network-handover.json';
+file_put_contents($file, json_encode(['zavyn_export' => 1, 'profile' => 'handover', 'hardening' => 'recommended', 'options' => [
+    'zavyn_admin_theme' => ['default_admin_footer' => 'Built by Network Agency<script>alert(1)</script>'],
+    'zavyn_security'    => ['headers' => 0, 'audit_max' => 500],
+]]));
+$r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', [
+    '_wpnonce' => $m[1] ?? '',
+    'sites[0]' => $ids[0],
+    'sites[1]' => $ids[1],
+    'zavyn_handover' => new CURLFile($file, 'application/json', 'handover.json'),
+], ['Referer: ' . SITE . '/wp-admin/network/settings.php?page=zavyn-network-handover']);
+@unlink($file);
+check('multisite: applied to the Pro client, free client skipped', str_contains($r['location'], 'zavyn_network_handover=done') && str_contains($r['location'], 'applied=1') && str_contains($r['location'], 'skipped=' . $ids[1]), $r['location']);
+$notice = http($r['location'])['body'];
+check('multisite: result notice names the skipped site', str_contains($notice, 'Handover profile applied to 1 site.') && str_contains($notice, 'clientfree'));
+
+$state = static fn(string $url): string => wp("echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', get_option('zavyn_security')['headers'], '|', get_option('zavyn_security')['audit_max'], '|', (int) get_option('zavyn_setup_done'), '|', implode(',', array_column(Zavyn\\Security\\Audit\\AuditLog::recent(5), 'type'));", $url);
+$p = $state($pro);
+check('multisite: Pro client got the profile through its own sanitizers, hardening and audit event', str_starts_with($p, 'Built by Network Agency') && !str_contains($p, '<script') && str_contains($p, '|1|200|1|') && str_contains($p, 'handover_applied'), $p);
+$f = $state($free);
+check('multisite: free client untouched', str_starts_with($f, 'Client own footer|0|') && !str_contains($f, 'handover_applied'), $f);
+check('multisite: main site untouched', !str_contains(wp("echo (string) (get_option('zavyn_admin_theme')['default_admin_footer'] ?? '');"), 'Network Agency'));
+
+$r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', ['_wpnonce' => 'bad', 'all_sites' => '1']);
+check('multisite: apply without a valid nonce is refused', $r['code'] === 403 || str_contains($r['body'], 'link you followed has expired'), "HTTP {$r['code']}");
+
+$log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
+check('multisite: no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));
+
+@unlink(__DIR__ . '/.cookies');
+echo $fail > 0 ? "$fail multisite check(s) failed." . PHP_EOL : 'All multisite checks passed.' . PHP_EOL;
+exit($fail > 0 ? 1 : 0);

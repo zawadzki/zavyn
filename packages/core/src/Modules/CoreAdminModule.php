@@ -6,6 +6,7 @@ namespace Zavyn\Core\Modules;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar;
 use Zavyn\Core\Admin\Settings\Store\SettingsStore;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
+use Zavyn\Core\Admin\Settings\Store\NetworkHandover;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Header;
@@ -36,6 +37,7 @@ final class CoreAdminModule implements ZavynModule
         SettingsStore::register();
         SettingsTransfer::register();
         HandoverProfile::register();
+        NetworkHandover::register();
         Diagnostics::register();
         Header::register();
         Menu::register();

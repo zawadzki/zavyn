@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T19:55:02+00:00\n"
+"POT-Creation-Date: 2026-12-08T20:06:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 
@@ -44,7 +44,8 @@ msgstr ""
 
 #: src/Admin/LicensePanel.php:24
 #: src/Admin/Notices/SetupNotice.php:71
-#: src/Admin/Settings/Store/HandoverProfile.php:111
+#: src/Admin/Settings/Store/HandoverProfile.php:131
+#: src/Admin/Settings/Store/NetworkHandover.php:67
 #: src/Admin/Settings/Store/SettingsTransfer.php:213
 #: src/Debug/Diagnostics.php:70
 msgid "You do not have permission to do this."
@@ -207,36 +208,79 @@ msgstr ""
 msgid "No provider registered for this tab."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:76
+#: src/Admin/Settings/Store/HandoverProfile.php:69
 msgid "Handover profile applied."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:77
+#: src/Admin/Settings/Store/HandoverProfile.php:70
+#: src/Admin/Settings/Store/NetworkHandover.php:126
 msgid "The file is not a handover profile."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:78
+#: src/Admin/Settings/Store/HandoverProfile.php:71
 msgid "Applying a handover profile requires Zavyn Pro."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:83
+#: src/Admin/Settings/Store/HandoverProfile.php:76
+#: src/Admin/Settings/Store/NetworkHandover.php:33
+#: src/Admin/Settings/Store/NetworkHandover.php:100
 msgid "Handover profile"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:87
+#: src/Admin/Settings/Store/HandoverProfile.php:80
 msgid "Set up client sites in one step. The profile holds this site's admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users, the licence key and the audit log are not included."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:89
+#: src/Admin/Settings/Store/HandoverProfile.php:82
 msgid "Export handover profile"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:92
+#: src/Admin/Settings/Store/HandoverProfile.php:85
 msgid "Applying a handover profile is a Zavyn Pro feature."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:102
+#: src/Admin/Settings/Store/HandoverProfile.php:95
 msgid "Apply handover profile"
+msgstr ""
+
+#: src/Admin/Settings/Store/NetworkHandover.php:104
+msgid "Apply one handover profile (admin branding and security settings, plus the recommended hardening) to several sites at once. Each site needs its own active Pro licence; sites without one are skipped. Values are checked by each site's own settings rules, and each site records the handover in its audit log."
+msgstr ""
+
+#: src/Admin/Settings/Store/NetworkHandover.php:105
+msgid "Export the main site's handover profile"
+msgstr ""
+
+#: src/Admin/Settings/Store/NetworkHandover.php:109
+msgid "Handover profile file"
+msgstr ""
+
+#: src/Admin/Settings/Store/NetworkHandover.php:111
+msgid "Sites"
+msgstr ""
+
+#: src/Admin/Settings/Store/NetworkHandover.php:112
+msgid "All sites"
+msgstr ""
+
+#: src/Admin/Settings/Store/NetworkHandover.php:118
+msgid "Apply to the selected sites"
+msgstr ""
+
+#: src/Admin/Settings/Store/NetworkHandover.php:128
+msgid "Choose at least one site."
+msgstr ""
+
+#. translators: %d: number of sites
+#: src/Admin/Settings/Store/NetworkHandover.php:132
+msgid "Handover profile applied to %d site."
+msgid_plural "Handover profile applied to %d sites."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: comma-separated list of sites
+#: src/Admin/Settings/Store/NetworkHandover.php:138
+msgid "Skipped, no active Pro licence on the site: %s"
 msgstr ""
 
 #: src/Admin/Settings/Store/SettingsTransfer.php:159

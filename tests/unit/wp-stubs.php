@@ -130,3 +130,28 @@ if (!function_exists('__')) {
         return $text;
     }
 }
+
+if (!function_exists('switch_to_blog')) {
+    /** Each site keeps its own option store in $GLOBALS['wp_test']['blogs'][id]; the current one is 'options'. */
+    function switch_to_blog(int $id): bool
+    {
+        $t = &$GLOBALS['wp_test'];
+        $cur = $t['blog'] ?? 1;
+        $t['blogs'][$cur] = $t['options'];
+        $t['stack'][] = $cur;
+        $t['blog'] = $id;
+        $t['options'] = $t['blogs'][$id] ?? [];
+        return true;
+    }
+}
+
+if (!function_exists('restore_current_blog')) {
+    function restore_current_blog(): bool
+    {
+        $t = &$GLOBALS['wp_test'];
+        $t['blogs'][$t['blog'] ?? 1] = $t['options'];
+        $t['blog'] = array_pop($t['stack']) ?? 1;
+        $t['options'] = $t['blogs'][$t['blog']] ?? [];
+        return true;
+    }
+}

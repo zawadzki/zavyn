@@ -24,6 +24,7 @@ Zavyn is a set of WordPress plugins for agencies that build and hand over client
 
 * **Settings import** from an export file. Every value goes through the module's own checks.
 * **Apply handover profile:** set up a client site in one step. Applying a profile saves branding and security settings, turns on the recommended hardening (including turning off login with an email address) and records the handover in the audit log.
+* **Network handover (multisite):** apply one handover profile to many sites from Network Admin → Settings → Handover profile. The licence is per site, so only sites with their own active Pro licence get the profile; the others are skipped and listed.
 * **White-label** (with Zavyn Admin Theme): your own name in the menu and header, with no Zavyn logo, footer credit or first-run notice.
 * **Longer audit history** (up to 200 events instead of 50) in Zavyn Security.
 * **Diagnostics bundle** for support: one JSON file from the settings page (and the Debug panel) with versions, module states, flags and settings. The licence key, passwords, salts and IP addresses are removed.

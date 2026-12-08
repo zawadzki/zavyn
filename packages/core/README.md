@@ -63,6 +63,7 @@ For agencies that set up many client sites the same way.
 - **Export handover profile (free)** downloads this site's admin branding (Admin Theme) and security settings as a profile file. It uses the same format as the settings export, limited to those two modules.
 - **Apply handover profile (Zavyn Pro)** reads that file on a client site. It saves both settings through each module's sanitizer and turns on the recommended hardening, as the first-run **Apply** does. It also marks the site as set up, so the first-run notice is not shown, and writes a `handover_applied` event to the audit log.
 - **Not included:** images (login logo, default avatar), users allowed to upload SVG files, the licence key, the audit log and other modules' settings.
+- **Multisite (Zavyn Pro):** network-activate the Zavyn plugins, then open **Network Admin → Settings → Handover profile**. Upload one profile (export it from any site, for example with the link on that screen for the main site) and choose the sites, or **All sites**. Each chosen site is switched to in turn: the profile is applied only if **that site** has an active Pro licence, because licences are stored per site; other sites are skipped and listed. Each site's own sanitizers clean the values, and each site records its own `handover_applied` audit event. Single sites are unchanged.
 
 ## Pro features
 

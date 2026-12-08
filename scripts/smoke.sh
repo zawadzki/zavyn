@@ -29,6 +29,10 @@ rm -rf site && mkdir site
 
 echo "== smoke: start WordPress"
 wpenv start
+# checks-multisite.php turns the site into a network: drop its wp-config constants before the database reset.
+for c in WP_ALLOW_MULTISITE MULTISITE SUBDOMAIN_INSTALL DOMAIN_CURRENT_SITE PATH_CURRENT_SITE SITE_ID_CURRENT_SITE BLOG_ID_CURRENT_SITE; do
+  npx -y @wordpress/env@12.2.0 run cli wp config delete "$c" --type=constant >/dev/null 2>&1 || true
+done
 wpenv clean development # fresh database every run
 wpenv run cli wp plugin activate zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder
 
@@ -44,3 +48,7 @@ $pw install chromium >"$log" 2>&1 || { echo "FAIL playwright install chromium"; 
 # Start state the browser test expects: first-run notice not dismissed, no licence.
 wpenv run cli wp eval "delete_option('zavyn_setup_done'); delete_option('zavyn_license_state'); delete_option('zavyn_license_key');"
 (cd ../.. && node_modules/.bin/playwright test -c scripts/smoke/playwright.config.mjs) || { echo "FAIL Playwright admin checks (traces in scripts/smoke/.playwright/)"; exit 1; }
+
+# Last, because it converts the site into a multisite network (undone at the start of the next run).
+echo "== smoke: multisite"
+php checks-multisite.php
