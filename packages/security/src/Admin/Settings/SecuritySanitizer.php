@@ -49,7 +49,8 @@ final class SecuritySanitizer
         $out['audit_max'] = AuditLog::clampMax((int) $rawMax);
 
         // CSV -> ids (supports either "1,2,3" or ["1","2"])
-        $raw = $input['svg_allowed_users_csv'] ?? '';
+        // Form posts the CSV field; a stored/imported option (and WP's second sanitize pass on add_option) has the id list.
+        $raw = $input['svg_allowed_users_csv'] ?? $input['svg_allowed_users'] ?? '';
         if (is_array($raw)) {
             $raw = implode(',', array_map('strval', $raw));
         }

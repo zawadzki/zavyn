@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Core\Modules;
 
 use Zavyn\Core\Admin\Settings\Store\SettingsStore;
+use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
@@ -17,6 +18,7 @@ final class CoreAdminModule implements ZavynModule
         if (!is_admin()) return;
 
         SettingsStore::register();
+        SettingsTransfer::register();
         Header::register();
         Menu::register();
         IntegrityNotices::register();
