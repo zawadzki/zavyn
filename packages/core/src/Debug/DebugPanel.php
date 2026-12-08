@@ -508,12 +508,12 @@ final class DebugPanel
         $styles  = (array) ($assets['styles'] ?? []);
 
         $renderAssetTable((array) ($scripts['queued_details'] ?? []), 'Queued scripts');
-        echo '<details><summary>Zavyn scripts (filtered)</summary>';
+        echo '<details><summary>' . esc_html(Branding::name()) . ' scripts (filtered)</summary>';
         $pre($scripts['zavyn'] ?? []);
         echo '</details>';
 
         $renderAssetTable((array) ($styles['queued_details'] ?? []), 'Queued styles');
-        echo '<details><summary>Zavyn styles (filtered)</summary>';
+        echo '<details><summary>' . esc_html(Branding::name()) . ' styles (filtered)</summary>';
         $pre($styles['zavyn'] ?? []);
         echo '</details>';
 

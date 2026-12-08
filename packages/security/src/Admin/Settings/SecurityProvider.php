@@ -46,7 +46,7 @@ final class SecurityProvider implements SettingsProvider
                 id: SecurityPackage::SECTION_ID,
                 tabId: 'security',
                 title: esc_html__('Security', SecurityPackage::TD),
-                description: esc_html__('Security-related options for the Zavyn stack.', SecurityPackage::TD),
+                description: esc_html__('Security options for this site.', SecurityPackage::TD),
                 priority: 10
             ),
         ];

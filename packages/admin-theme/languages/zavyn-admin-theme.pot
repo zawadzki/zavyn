@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Zawdam
+# Copyright (C) 2026 Zawdam
 # This file is distributed under the same license as the Zavyn Admin Theme plugin.
 msgid ""
 msgstr ""
@@ -9,12 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-21T18:49:27+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:09:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.10.0\n"
 
 #. Plugin Name of the plugin
-#: zavyn-admin-theme.php zavyn-admin-theme.php:23
+#: zavyn-admin-theme.php
+#: zavyn-admin-theme.php:28
 msgid "Zavyn Admin Theme"
 msgstr ""
 
@@ -107,35 +108,13 @@ msgstr ""
 msgid "Custom footer HTML. Leave empty to keep WordPress default."
 msgstr ""
 
-#: src/Setup.php:296
-msgid "FCG APPS"
-msgstr ""
-
-#. translators: %s: current version of Admin Theme module
-#: src/Setup.php:308
-#, php-format
-msgid "Theme version %s"
-msgstr ""
-
-#: src/Setup.php:335
-msgid "Word count:"
-msgstr ""
-
-#: src/Setup.php:336
-msgid "Characters:"
-msgstr ""
-
-#: zavyn-admin-theme.php:24
-msgid "Zavyn Core is required."
-msgstr ""
-
 #: src/Admin/Settings/AdminThemeProvider.php:147
 msgid "White-label (Pro)"
 msgstr ""
 
 #: src/Admin/Settings/AdminThemeProvider.php:151
 #: src/Admin/Settings/AdminThemeProvider.php:152
-msgid "Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer credit and the first-run notice. Needs an active Zavyn Pro licence."
+msgid "Hides the plugin branding in wp-admin: the menu and page names, the logo link, the footer credit and the first-run notice. Needs an active Pro licence."
 msgstr ""
 
 #: src/Admin/Settings/AdminThemeProvider.php:160
@@ -143,5 +122,26 @@ msgid "White-label menu name"
 msgstr ""
 
 #: src/Admin/Settings/AdminThemeProvider.php:164
-msgid "Shown instead of \"Zavyn\" while white-label is on. Leave empty for \"Site settings\"."
+msgid "The menu and page name while white-label is on. Leave empty for \"Site settings\"."
+msgstr ""
+
+#: src/Setup.php:304
+msgid "FCG APPS"
+msgstr ""
+
+#. translators: %s: current version of Admin Theme module
+#: src/Setup.php:320
+msgid "Theme version %s"
+msgstr ""
+
+#: src/Setup.php:347
+msgid "Word count:"
+msgstr ""
+
+#: src/Setup.php:348
+msgid "Characters:"
+msgstr ""
+
+#: zavyn-admin-theme.php:29
+msgid "Zavyn Core is required."
 msgstr ""

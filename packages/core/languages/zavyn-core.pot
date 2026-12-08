@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T16:30:38+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:09:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 
@@ -34,55 +34,140 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Admin/Header.php:23 src/Admin/Menu.php:26 src/Admin/Menu.php:27
+#: src/Admin/Branding.php:34
 msgid "Zavyn"
 msgstr ""
 
-#: src/Admin/Menu.php:37 src/Admin/Menu.php:38
-#: src/Admin/Settings/Render/SettingsPage.php:51
+#: src/Admin/Branding.php:37
+msgid "Site settings"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:24
+#: src/Admin/Notices/SetupNotice.php:71
+#: src/Admin/Settings/Store/HandoverProfile.php:111
+#: src/Admin/Settings/Store/SettingsTransfer.php:211
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:51
+msgid "Licence"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:51
+msgid "Zavyn Pro licence"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:57
+msgid "Get Zavyn Pro"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:63
+msgid "Licence key"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:68
+msgid "Activate"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:71
+msgid "Deactivate"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:83
+msgid "No licence server is configured, so Pro features are off."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:86
+msgid "Enter your licence key to turn on Pro features."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:86
+msgid "Not activated on this site."
+msgstr ""
+
+#. translators: %s: date the offline grace period ends
+#: src/Admin/LicensePanel.php:94
+msgid "Active, but the licence server could not be reached. Pro stays on until %s unless a check succeeds."
+msgstr ""
+
+#. translators: %s: licence expiry date
+#: src/Admin/LicensePanel.php:101
+msgid "Active. Renews or expires on %s."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:102
+msgid "Active."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:107
+msgid "Pro features are off. Click Activate to check this licence again."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:108
+msgid "This licence has expired. Renew it to turn Pro features back on."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:109
+msgid "This licence is already active on its maximum number of sites. Deactivate it on another site first."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:110
+msgid "This licence has been disabled."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:111
+msgid "This licence is not active on this site. Click Activate."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:112
+msgid "The licence server could not be reached. Try again later."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:113
+msgid "This licence key is not valid."
+msgstr ""
+
+#: src/Admin/Menu.php:37
+#: src/Admin/Menu.php:38
+#: src/Admin/Settings/Render/SettingsPage.php:54
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Notices/IntegrityNotices.php:28
-#: src/Admin/Notices/IntegrityNotices.php:39
+#: src/Admin/Notices/IntegrityNotices.php:29
+#: src/Admin/Notices/IntegrityNotices.php:40
 msgid "Zavyn Core:"
 msgstr ""
 
-#: src/Admin/Notices/IntegrityNotices.php:29
+#: src/Admin/Notices/IntegrityNotices.php:30
 msgid "WordPress core update is available."
 msgstr ""
 
-#: src/Admin/Notices/IntegrityNotices.php:40
+#: src/Admin/Notices/IntegrityNotices.php:41
 msgid "WP_DEBUG is enabled in production."
 msgstr ""
 
-#: src/Admin/Notices/SetupNotice.php:32
+#: src/Admin/Notices/SetupNotice.php:34
 msgid "Zavyn: recommended hardening applied."
 msgstr ""
 
-#: src/Admin/Notices/SetupNotice.php:47
+#: src/Admin/Notices/SetupNotice.php:49
 msgid "Welcome to Zavyn."
 msgstr ""
 
-#: src/Admin/Notices/SetupNotice.php:48
+#: src/Admin/Notices/SetupNotice.php:50
 msgid "Apply the recommended hardening now, or review each option in the settings."
 msgstr ""
 
-#: src/Admin/Notices/SetupNotice.php:57
+#: src/Admin/Notices/SetupNotice.php:59
 msgid "Apply recommended hardening"
 msgstr ""
 
-#: src/Admin/Notices/SetupNotice.php:60
+#: src/Admin/Notices/SetupNotice.php:62
 msgid "Open settings"
 msgstr ""
 
-#: src/Admin/Notices/SetupNotice.php:62
+#: src/Admin/Notices/SetupNotice.php:64
 msgid "Dismiss"
-msgstr ""
-
-#: src/Admin/Notices/SetupNotice.php:69
-#: src/Admin/Settings/Store/SettingsTransfer.php:171
-msgid "You do not have permission to do this."
 msgstr ""
 
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
@@ -107,136 +192,18 @@ msgstr ""
 msgid "Search users…"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:43
-msgid "You do not have permission to manage Zavyn settings."
+#. translators: %s: menu name, "Zavyn" or the agency's white-label name
+#: src/Admin/Settings/Render/SettingsPage.php:46
+msgid "You do not have permission to manage %s settings."
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:55
-msgid "Zavyn settings"
+#. translators: %s: menu name, "Zavyn" or the agency's white-label name
+#: src/Admin/Settings/Render/SettingsPage.php:58
+msgid "%s settings"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:81
+#: src/Admin/Settings/Render/SettingsPage.php:84
 msgid "No provider registered for this tab."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:117
-msgid "Settings imported."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:118
-msgid "The file is not a valid Zavyn settings export."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:119
-msgid "Importing settings requires Zavyn Pro."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:124
-msgid "Export and import"
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:130
-msgid "Copy Zavyn settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:132
-msgid "Export settings"
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:135
-msgid "Importing settings is a Zavyn Pro feature."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:141
-msgid "Import settings"
-msgstr ""
-
-#: src/Support/PackageBootstrap.php:83
-msgid "Zavyn Core is required."
-msgstr ""
-
-#: zavyn-core.php:91
-msgid "Composer autoload not found."
-msgstr ""
-
-#: zavyn-core.php:107
-msgid "Zavyn Core requires PHP 8.1 or newer."
-msgstr ""
-
-#: zavyn-core.php:177
-msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:51
-msgid "Zavyn Pro licence"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:57
-msgid "Licence key"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:62
-msgid "Activate"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:65
-msgid "Deactivate"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:77
-msgid "No licence server is configured, so Pro features are off."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:80
-msgid "Enter your licence key to turn on Pro features."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:80
-msgid "Not activated on this site."
-msgstr ""
-
-#. translators: %s: date the offline grace period ends
-#: src/Admin/LicensePanel.php:88
-#, php-format
-msgid "Active, but the licence server could not be reached. Pro stays on until %s unless a check succeeds."
-msgstr ""
-
-#. translators: %s: licence expiry date
-#: src/Admin/LicensePanel.php:95
-#, php-format
-msgid "Active. Renews or expires on %s."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:96
-msgid "Active."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:101
-msgid "Pro features are off. Click Activate to check this licence again."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:102
-msgid "This licence has expired. Renew it to turn Pro features back on."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:103
-msgid "This licence is already active on its maximum number of sites. Deactivate it on another site first."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:104
-msgid "This licence has been disabled."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:105
-msgid "This licence is not active on this site. Click Activate."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:106
-msgid "The licence server could not be reached. Try again later."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:107
-msgid "This licence key is not valid."
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverProfile.php:76
@@ -244,7 +211,7 @@ msgid "Handover profile applied."
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverProfile.php:77
-msgid "The file is not a Zavyn handover profile."
+msgid "The file is not a handover profile."
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverProfile.php:78
@@ -267,30 +234,70 @@ msgstr ""
 msgid "Applying a handover profile is a Zavyn Pro feature."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:98
+#: src/Admin/Settings/Store/HandoverProfile.php:102
 msgid "Apply handover profile"
 msgstr ""
 
-#: src/Admin/Branding.php:37
-msgid "Site settings"
+#: src/Admin/Settings/Store/SettingsTransfer.php:157
+msgid "Settings imported."
 msgstr ""
 
-#: src/Admin/LicensePanel.php:57
-msgid "Get Zavyn Pro"
+#: src/Admin/Settings/Store/SettingsTransfer.php:158
+msgid "The file is not a valid settings export."
 msgstr ""
 
-#: src/Services/Updates.php
-msgid "This Zavyn update link has expired. Reload the page and try again."
+#: src/Admin/Settings/Store/SettingsTransfer.php:159
+msgid "Importing settings requires Zavyn Pro."
 msgstr ""
 
-#: src/Services/Updates.php
-msgid "This Zavyn update link is for another plugin."
+#: src/Admin/Settings/Store/SettingsTransfer.php:164
+msgid "Export and import"
 msgstr ""
 
-#: src/Services/Updates.php
-msgid "Zavyn updates need an active Pro licence."
+#: src/Admin/Settings/Store/SettingsTransfer.php:170
+msgid "Copy these settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included."
 msgstr ""
 
-#: src/Services/Updates.php
-msgid "The Zavyn store did not offer this update."
+#: src/Admin/Settings/Store/SettingsTransfer.php:172
+msgid "Export settings"
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:175
+msgid "Importing settings is a Zavyn Pro feature."
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:181
+msgid "Import settings"
+msgstr ""
+
+#: src/Services/Updates.php:117
+msgid "This update link has expired. Reload the page and try again."
+msgstr ""
+
+#: src/Services/Updates.php:123
+msgid "This update link is for another plugin."
+msgstr ""
+
+#: src/Services/Updates.php:128
+msgid "These updates need an active Pro licence."
+msgstr ""
+
+#: src/Services/Updates.php:135
+msgid "The licence store did not offer this update."
+msgstr ""
+
+#: src/Support/PackageBootstrap.php:83
+msgid "Zavyn Core is required."
+msgstr ""
+
+#: zavyn-core.php:94
+msgid "Composer autoload not found."
+msgstr ""
+
+#: zavyn-core.php:110
+msgid "Zavyn Core requires PHP 8.1 or newer."
+msgstr ""
+
+#: zavyn-core.php:180
+msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
 msgstr ""

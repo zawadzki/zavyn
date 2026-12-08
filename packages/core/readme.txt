@@ -59,7 +59,7 @@ All four Zavyn plugins, when they are installed in `wp-content/plugins`. WordPre
 
 = What does white-label hide, and what does it not hide? =
 
-It hides the Zavyn name in the admin menu, the Debug menu and the admin bar, the Zavyn logo and link in the page header, the Admin Theme footer credit and version, and the first-run notice. The settings page panels (licence, export and import, handover) and their notices still say Zavyn, as do the security help texts, the integrity notices, the Debug panel contents and the plugins list.
+It hides the Zavyn name everywhere in the Zavyn admin screens: the admin menu, the Debug menu and page, the admin bar, the page header and logo link, the settings panels and their notices (the licence box is titled "Licence"), the audit log page, the security help texts, the integrity notices, the Admin Theme footer credit and version, and the first-run notice. WordPress shows plugin names from each plugin's own header, so the Plugins screen, the update screens and Zavyn Content Builder's "requires ACF" notice still say Zavyn; white-label cannot rename them. Technical PHP class names in the Debug panel tables also stay.
 
 = Is the licence key part of an export or a handover profile? =
 

@@ -48,7 +48,7 @@ final class LicensePanel
         [$type, $text] = self::status($key, $state);
 
         echo '<section class="z-panel z-license">';
-        echo '<h2>' . esc_html__('Zavyn Pro licence', Package::TD) . '</h2>';
+        echo '<h2>' . (Branding::whiteLabel() ? esc_html__('Licence', Package::TD) : esc_html__('Zavyn Pro licence', Package::TD)) . '</h2>';
         echo '<div class="notice notice-' . esc_attr($type) . ' inline"><p class="z-license-status">' . esc_html($text) . '</p></div>';
 
         $upgrade = License::upgradeUrl();

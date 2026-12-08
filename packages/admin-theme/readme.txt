@@ -34,7 +34,7 @@ Zavyn Admin Theme is a module of the Zavyn suite and needs Zavyn Core.
 
 = What does white-label not hide? =
 
-The settings page panels (licence, export and import, handover) and their notices still say Zavyn, as do the security help texts, the integrity notices, the Debug panel contents and the plugins list.
+WordPress shows plugin names from each plugin's own header, so the Plugins screen, the update screens and Zavyn Content Builder's "requires ACF" notice still say Zavyn; white-label cannot rename them. Technical PHP class names in the Debug panel tables also stay.
 
 = Does it update itself from the Zavyn store? =
 

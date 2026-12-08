@@ -278,6 +278,19 @@ $page = http('/wp-admin/admin.php?page=zavyn')['body'];
 check('white-label on (Pro): agency name in menu and header', str_contains($page, "wp-menu-name'>Agency Tools<") && str_contains($page, '<h1>Agency Tools</h1>'));
 check('white-label on (Pro): no Zavyn menu, logo link, setup notice or footer credit', !$branded($page) && !str_contains($page, "wp-menu-name'>Zavyn<") && !str_contains($page, 'Welcome to Zavyn.') && !str_contains($page, 'FCG APPS') && !str_contains($page, 'Theme version'));
 check('white-label on (Pro): debug menu and admin bar renamed', str_contains($page, 'Agency Tools Debug') && str_contains($page, 'ab-label">Agency Tools<'));
+// Visible text and labels of every Zavyn admin screen: no "Zavyn" left (class names, ids and scripts are not text).
+$visible = static function (string $html): string {
+    $html = (string) preg_replace('#<(script|style)\b.*?</\1>#is', '', $html);
+    preg_match_all('#(?:aria-label|title|placeholder|alt)="([^"]*)"#i', $html, $attrs);
+    return strip_tags($html) . ' ' . implode(' ', $attrs[1]);
+};
+foreach (['/wp-admin/admin.php?page=zavyn', '/wp-admin/admin.php?page=zavyn-audit', '/wp-admin/tools.php?page=zavyn-debug', '/wp-admin/index.php'] as $path) {
+    $text = $visible(http($path)['body']);
+    // PHP class and method names in the Debug panel tables (Zavyn\Security\..., enqueueZavynStyles) are code, not branding.
+    preg_match_all('#.{0,40}(?<![A-Za-z\\\\])Zavyn(?![A-Za-z\\\\]).{0,40}#u', html_entity_decode($text), $hits);
+    check("white-label on (Pro): no Zavyn in the visible text of $path", $hits[0] === [], implode(' | ', array_map('trim', $hits[0])));
+}
+check('white-label on (Pro): licence box keeps working under a neutral title', str_contains($page, '<h2>Licence</h2>') && str_contains($page, 'name="deactivate"'));
 setPro(false);
 check('white-label on but free: branded', $branded(http('/wp-admin/admin.php?page=zavyn')['body']));
 $whiteLabel(0);

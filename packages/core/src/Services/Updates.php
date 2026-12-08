@@ -114,25 +114,25 @@ final class Updates
 
         $slug = self::verify($package);
         if ($slug === '') {
-            return new \WP_Error('zavyn_package_token', __('This Zavyn update link has expired. Reload the page and try again.', 'zavyn-core'));
+            return new \WP_Error('zavyn_package_token', __('This update link has expired. Reload the page and try again.', 'zavyn-core'));
         }
         $plugins = self::plugins();
         $file = self::fileFor($plugins, $slug);
         $updating = (string) ($hookExtra['plugin'] ?? ''); // one plugin per token: it must be the one being updated
         if ($file === '' || ($updating !== '' && $updating !== $file)) {
-            return new \WP_Error('zavyn_package_plugin', __('This Zavyn update link is for another plugin.', 'zavyn-core'));
+            return new \WP_Error('zavyn_package_plugin', __('This update link is for another plugin.', 'zavyn-core'));
         }
 
         $provider = License::provider();
         if ($provider === null || !License::allows(self::PRO_FEATURE)) {
-            return new \WP_Error('zavyn_package_licence', __('Zavyn updates need an active Pro licence.', 'zavyn-core'));
+            return new \WP_Error('zavyn_package_licence', __('These updates need an active Pro licence.', 'zavyn-core'));
         }
 
         $cache = self::cache();
         $latest = $cache[$slug] ?? $provider->latest(License::key(), home_url(), $slug, (string) $plugins[$file]['Name']);
         $url = is_array($latest) ? self::package((string) $latest['package']) : '';
         if ($url === '') {
-            return new \WP_Error('zavyn_package_store', __('The Zavyn store did not offer this update.', 'zavyn-core'));
+            return new \WP_Error('zavyn_package_store', __('The licence store did not offer this update.', 'zavyn-core'));
         }
 
         return download_url($url);

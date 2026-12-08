@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Admin Theme 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-theme\n"
-"POT-Creation-Date: 2025-12-21T18:49:27+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:09:32+00:00\n"
 "PO-Revision-Date: 2025-12-21 19:51+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
-#: zavyn-admin-theme.php zavyn-admin-theme.php:23
+#: zavyn-admin-theme.php zavyn-admin-theme.php:28
 msgid "Zavyn Admin Theme"
 msgstr "Zavyn – Motyw panelu administracyjnego"
 
@@ -94,7 +94,9 @@ msgstr "Wybierz avatar"
 
 #: src/Admin/Settings/AdminThemeProvider.php:121
 msgid "Used when a user has no avatar (or forced for all users if enabled)."
-msgstr "Używany, gdy użytkownik nie ma avatara (lub wymuszony dla wszystkich, jeśli włączone)."
+msgstr ""
+"Używany, gdy użytkownik nie ma avatara (lub wymuszony dla wszystkich, jeśli "
+"włączone)."
 
 #: src/Admin/Settings/AdminThemeProvider.php:125
 msgid "Enabled"
@@ -106,30 +108,9 @@ msgstr "Tekst stopki panelu administracyjnego"
 
 #: src/Admin/Settings/AdminThemeProvider.php:139
 msgid "Custom footer HTML. Leave empty to keep WordPress default."
-msgstr "Własny kod HTML stopki. Pozostaw puste, aby zachować domyślną stopkę WordPressa."
-
-#: src/Setup.php:296
-msgid "FCG APPS"
-msgstr "FCG APPS"
-
-#. translators: %s: current version of Admin Theme module
-#: src/Setup.php:308
-#, php-format
-msgid "Theme version %s"
-msgstr "Wersja motywu %s"
-
-#: src/Setup.php:335
-msgid "Word count:"
-msgstr "Liczba słów:"
-
-#: src/Setup.php:336
-msgid "Characters:"
-msgstr "Znaki:"
-
-#: zavyn-admin-theme.php:24
-#, fuzzy
-msgid "Zavyn Core is required."
-msgstr "Wymagany jest Zavyn Core."
+msgstr ""
+"Własny kod HTML stopki. Pozostaw puste, aby zachować domyślną stopkę "
+"WordPressa."
 
 #: src/Admin/Settings/AdminThemeProvider.php:147
 msgid "White-label (Pro)"
@@ -137,16 +118,63 @@ msgstr "White-label (Pro)"
 
 #: src/Admin/Settings/AdminThemeProvider.php:151
 #: src/Admin/Settings/AdminThemeProvider.php:152
-msgid "Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer credit and the first-run notice. Needs an active Zavyn Pro licence."
-msgstr "Ukrywa oznaczenia Zavyn w panelu: nazwę menu, pasek z logo, stopkę z autorem i powiadomienie przy pierwszym uruchomieniu. Wymaga aktywnej licencji Zavyn Pro."
+msgid ""
+"Hides the plugin branding in wp-admin: the menu and page names, the logo "
+"link, the footer credit and the first-run notice. Needs an active Pro "
+"licence."
+msgstr ""
+"Ukrywa oznaczenia wtyczki w panelu: nazwy menu i stron, link z logo, stopkę "
+"z autorem i powiadomienie przy pierwszym uruchomieniu. Wymaga aktywnej "
+"licencji Pro."
 
 #: src/Admin/Settings/AdminThemeProvider.php:160
 msgid "White-label menu name"
 msgstr "Nazwa menu white-label"
 
 #: src/Admin/Settings/AdminThemeProvider.php:164
-msgid "Shown instead of \"Zavyn\" while white-label is on. Leave empty for \"Site settings\"."
-msgstr "Wyświetlana zamiast „Zavyn”, gdy white-label jest włączony. Zostaw puste, aby użyć „Ustawienia witryny”."
+msgid ""
+"The menu and page name while white-label is on. Leave empty for \"Site "
+"settings\"."
+msgstr ""
+"Nazwa menu i stron, gdy white-label jest włączony. Zostaw puste, aby użyć "
+"„Ustawienia witryny”."
+
+#: src/Setup.php:304
+msgid "FCG APPS"
+msgstr "FCG APPS"
+
+#. translators: %s: current version of Admin Theme module
+#: src/Setup.php:320
+msgid "Theme version %s"
+msgstr "Wersja motywu %s"
+
+#: src/Setup.php:347
+msgid "Word count:"
+msgstr "Liczba słów:"
+
+#: src/Setup.php:348
+msgid "Characters:"
+msgstr "Znaki:"
+
+#: zavyn-admin-theme.php:29
+#, fuzzy
+msgid "Zavyn Core is required."
+msgstr "Wymagany jest Zavyn Core."
+
+#~ msgid ""
+#~ "Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer "
+#~ "credit and the first-run notice. Needs an active Zavyn Pro licence."
+#~ msgstr ""
+#~ "Ukrywa oznaczenia Zavyn w panelu: nazwę menu, pasek z logo, stopkę z "
+#~ "autorem i powiadomienie przy pierwszym uruchomieniu. Wymaga aktywnej "
+#~ "licencji Zavyn Pro."
+
+#~ msgid ""
+#~ "Shown instead of \"Zavyn\" while white-label is on. Leave empty for "
+#~ "\"Site settings\"."
+#~ msgstr ""
+#~ "Wyświetlana zamiast „Zavyn”, gdy white-label jest włączony. Zostaw puste, "
+#~ "aby użyć „Ustawienia witryny”."
 
 #~ msgid "For light background color"
 #~ msgstr "Dla jasnego tła"

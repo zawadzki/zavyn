@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Notices;
 
+use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
 
@@ -25,7 +26,7 @@ final class IntegrityNotices
 
         if ($hasUpdate) {
             echo '<div class="notice notice-warning"><p>';
-            echo '<strong>' . esc_html__('Zavyn Core:', Package::TD) . '</strong> ';
+            echo '<strong>' . (Branding::whiteLabel() ? esc_html(Branding::name() . ':') : esc_html__('Zavyn Core:', Package::TD)) . '</strong> ';
             echo esc_html__('WordPress core update is available.', Package::TD);
             echo '</p></div>';
         }
@@ -36,7 +37,7 @@ final class IntegrityNotices
 
         if ($env === 'production' && $dbg) {
             echo '<div class="notice notice-error"><p>';
-            echo '<strong>' . esc_html__('Zavyn Core:', Package::TD) . '</strong> ';
+            echo '<strong>' . (Branding::whiteLabel() ? esc_html(Branding::name() . ':') : esc_html__('Zavyn Core:', Package::TD)) . '</strong> ';
             echo esc_html__('WP_DEBUG is enabled in production.', Package::TD);
             echo '</p></div>';
         }

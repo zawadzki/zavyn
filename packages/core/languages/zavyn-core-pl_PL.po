@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2026-12-08T16:30:38+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:09:32+00:00\n"
 "PO-Revision-Date: 2025-12-21 02:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -35,56 +35,151 @@ msgstr "Główny framework dla pakietu Zavyn."
 msgid "Zawdam"
 msgstr "Zawdam"
 
-#: src/Admin/Header.php:23 src/Admin/Menu.php:26 src/Admin/Menu.php:27
+#: src/Admin/Branding.php:34
 msgid "Zavyn"
 msgstr "Zavyn"
 
+#: src/Admin/Branding.php:37
+msgid "Site settings"
+msgstr "Ustawienia witryny"
+
+#: src/Admin/LicensePanel.php:24 src/Admin/Notices/SetupNotice.php:71
+#: src/Admin/Settings/Store/HandoverProfile.php:111
+#: src/Admin/Settings/Store/SettingsTransfer.php:211
+msgid "You do not have permission to do this."
+msgstr "Nie masz uprawnień do wykonania tej operacji."
+
+#: src/Admin/LicensePanel.php:51
+msgid "Licence"
+msgstr "Licencja"
+
+#: src/Admin/LicensePanel.php:51
+msgid "Zavyn Pro licence"
+msgstr "Licencja Zavyn Pro"
+
+#: src/Admin/LicensePanel.php:57
+msgid "Get Zavyn Pro"
+msgstr "Kup Zavyn Pro"
+
+#: src/Admin/LicensePanel.php:63
+msgid "Licence key"
+msgstr "Klucz licencyjny"
+
+#: src/Admin/LicensePanel.php:68
+msgid "Activate"
+msgstr "Aktywuj"
+
+#: src/Admin/LicensePanel.php:71
+msgid "Deactivate"
+msgstr "Dezaktywuj"
+
+#: src/Admin/LicensePanel.php:83
+msgid "No licence server is configured, so Pro features are off."
+msgstr "Nie skonfigurowano serwera licencji, więc funkcje Pro są wyłączone."
+
+#: src/Admin/LicensePanel.php:86
+msgid "Enter your licence key to turn on Pro features."
+msgstr "Wpisz klucz licencyjny, aby włączyć funkcje Pro."
+
+#: src/Admin/LicensePanel.php:86
+msgid "Not activated on this site."
+msgstr "Nie aktywowano na tej witrynie."
+
+#. translators: %s: date the offline grace period ends
+#: src/Admin/LicensePanel.php:94
+msgid ""
+"Active, but the licence server could not be reached. Pro stays on until %s "
+"unless a check succeeds."
+msgstr ""
+"Aktywna, ale nie udało się połączyć z serwerem licencji. Pro pozostanie "
+"włączone do %s, chyba że sprawdzenie się powiedzie."
+
+#. translators: %s: licence expiry date
+#: src/Admin/LicensePanel.php:101
+msgid "Active. Renews or expires on %s."
+msgstr "Aktywna. Odnawia się lub wygasa %s."
+
+#: src/Admin/LicensePanel.php:102
+msgid "Active."
+msgstr "Aktywna."
+
+#: src/Admin/LicensePanel.php:107
+msgid "Pro features are off. Click Activate to check this licence again."
+msgstr ""
+"Funkcje Pro są wyłączone. Kliknij Aktywuj, aby ponownie sprawdzić licencję."
+
+#: src/Admin/LicensePanel.php:108
+msgid "This licence has expired. Renew it to turn Pro features back on."
+msgstr "Ta licencja wygasła. Odnów ją, aby ponownie włączyć funkcje Pro."
+
+#: src/Admin/LicensePanel.php:109
+msgid ""
+"This licence is already active on its maximum number of sites. Deactivate it "
+"on another site first."
+msgstr ""
+"Ta licencja jest już aktywna na maksymalnej liczbie witryn. Najpierw "
+"dezaktywuj ją na innej witrynie."
+
+#: src/Admin/LicensePanel.php:110
+msgid "This licence has been disabled."
+msgstr "Ta licencja została wyłączona."
+
+#: src/Admin/LicensePanel.php:111
+msgid "This licence is not active on this site. Click Activate."
+msgstr "Ta licencja nie jest aktywna na tej witrynie. Kliknij Aktywuj."
+
+#: src/Admin/LicensePanel.php:112
+msgid "The licence server could not be reached. Try again later."
+msgstr "Nie udało się połączyć z serwerem licencji. Spróbuj ponownie później."
+
+#: src/Admin/LicensePanel.php:113
+msgid "This licence key is not valid."
+msgstr "Ten klucz licencyjny jest nieprawidłowy."
+
 #: src/Admin/Menu.php:37 src/Admin/Menu.php:38
-#: src/Admin/Settings/Render/SettingsPage.php:51
+#: src/Admin/Settings/Render/SettingsPage.php:54
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: src/Admin/Notices/IntegrityNotices.php:28
-#: src/Admin/Notices/IntegrityNotices.php:39
+#: src/Admin/Notices/IntegrityNotices.php:29
+#: src/Admin/Notices/IntegrityNotices.php:40
 msgid "Zavyn Core:"
 msgstr "Zavyn Core:"
 
-#: src/Admin/Notices/IntegrityNotices.php:29
+#: src/Admin/Notices/IntegrityNotices.php:30
 msgid "WordPress core update is available."
 msgstr "Dostępna jest aktualizacja WordPressa."
 
-#: src/Admin/Notices/IntegrityNotices.php:40
+#: src/Admin/Notices/IntegrityNotices.php:41
 msgid "WP_DEBUG is enabled in production."
 msgstr "WP_DEBUG jest włączony w środowisku produkcyjnym."
 
-#: src/Admin/Notices/SetupNotice.php:32
+#: src/Admin/Notices/SetupNotice.php:34
 msgid "Zavyn: recommended hardening applied."
 msgstr "Zavyn: zastosowano zalecane zabezpieczenia."
 
-#: src/Admin/Notices/SetupNotice.php:47
+#: src/Admin/Notices/SetupNotice.php:49
 msgid "Welcome to Zavyn."
 msgstr "Witaj w Zavyn."
 
-#: src/Admin/Notices/SetupNotice.php:48
-msgid "Apply the recommended hardening now, or review each option in the settings."
-msgstr "Zastosuj teraz zalecane zabezpieczenia albo przejrzyj każdą opcję w ustawieniach."
+#: src/Admin/Notices/SetupNotice.php:50
+msgid ""
+"Apply the recommended hardening now, or review each option in the settings."
+msgstr ""
+"Zastosuj teraz zalecane zabezpieczenia albo przejrzyj każdą opcję w "
+"ustawieniach."
 
-#: src/Admin/Notices/SetupNotice.php:57
+#: src/Admin/Notices/SetupNotice.php:59
 msgid "Apply recommended hardening"
 msgstr "Zastosuj zalecane zabezpieczenia"
 
-#: src/Admin/Notices/SetupNotice.php:60
+#: src/Admin/Notices/SetupNotice.php:62
 msgid "Open settings"
 msgstr "Otwórz ustawienia"
 
-#: src/Admin/Notices/SetupNotice.php:62
+#: src/Admin/Notices/SetupNotice.php:64
 msgid "Dismiss"
 msgstr "Odrzuć"
-
-#: src/Admin/Notices/SetupNotice.php:69
-#: src/Admin/Settings/Store/SettingsTransfer.php:171
-msgid "You do not have permission to do this."
-msgstr "Nie masz uprawnień do wykonania tej operacji."
 
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
 msgid "Upload"
@@ -108,145 +203,27 @@ msgstr "Nie wybrano żadnych użytkowników"
 msgid "Search users…"
 msgstr "Szukaj użytkowników…"
 
-#: src/Admin/Settings/Render/SettingsPage.php:43
-msgid "You do not have permission to manage Zavyn settings."
-msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
+#. translators: %s: menu name, "Zavyn" or the agency's white-label name
+#: src/Admin/Settings/Render/SettingsPage.php:46
+msgid "You do not have permission to manage %s settings."
+msgstr "Nie masz uprawnień do zarządzania ustawieniami: %s."
 
-#: src/Admin/Settings/Render/SettingsPage.php:55
-msgid "Zavyn settings"
-msgstr "Ustawienia Zavyn"
+#. translators: %s: menu name, "Zavyn" or the agency's white-label name
+#: src/Admin/Settings/Render/SettingsPage.php:58
+msgid "%s settings"
+msgstr "Ustawienia: %s"
 
-#: src/Admin/Settings/Render/SettingsPage.php:81
+#: src/Admin/Settings/Render/SettingsPage.php:84
 msgid "No provider registered for this tab."
 msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:117
-msgid "Settings imported."
-msgstr "Ustawienia zostały zaimportowane."
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:118
-msgid "The file is not a valid Zavyn settings export."
-msgstr "Ten plik nie jest prawidłowym eksportem ustawień Zavyn."
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:119
-msgid "Importing settings requires Zavyn Pro."
-msgstr "Import ustawień wymaga Zavyn Pro."
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:124
-msgid "Export and import"
-msgstr "Eksport i import"
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:130
-msgid "Copy Zavyn settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included."
-msgstr "Skopiuj ustawienia Zavyn na inną witrynę. Klucz licencji, dziennik audytu, użytkownicy z prawem przesyłania SVG oraz obrazy logo logowania i domyślnego awatara nie są dołączane."
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:132
-msgid "Export settings"
-msgstr "Eksportuj ustawienia"
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:135
-msgid "Importing settings is a Zavyn Pro feature."
-msgstr "Import ustawień to funkcja Zavyn Pro."
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:141
-msgid "Import settings"
-msgstr "Importuj ustawienia"
-
-#: src/Support/PackageBootstrap.php:83
-msgid "Zavyn Core is required."
-msgstr "Wymagany jest Zavyn Core."
-
-#: zavyn-core.php:91
-msgid "Composer autoload not found."
-msgstr "Nie znaleziono autoloadera Composera."
-
-#: zavyn-core.php:107
-msgid "Zavyn Core requires PHP 8.1 or newer."
-msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
-
-#: zavyn-core.php:177
-msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
-msgstr "Nie udało się uruchomić Zavyn Core (brak autoloadera lub Zavyn\\Core\\Kernel). Uruchom composer install."
-
-#: src/Admin/LicensePanel.php:51
-msgid "Zavyn Pro licence"
-msgstr "Licencja Zavyn Pro"
-
-#: src/Admin/LicensePanel.php:57
-msgid "Licence key"
-msgstr "Klucz licencyjny"
-
-#: src/Admin/LicensePanel.php:62
-msgid "Activate"
-msgstr "Aktywuj"
-
-#: src/Admin/LicensePanel.php:65
-msgid "Deactivate"
-msgstr "Dezaktywuj"
-
-#: src/Admin/LicensePanel.php:77
-msgid "No licence server is configured, so Pro features are off."
-msgstr "Nie skonfigurowano serwera licencji, więc funkcje Pro są wyłączone."
-
-#: src/Admin/LicensePanel.php:80
-msgid "Enter your licence key to turn on Pro features."
-msgstr "Wpisz klucz licencyjny, aby włączyć funkcje Pro."
-
-#: src/Admin/LicensePanel.php:80
-msgid "Not activated on this site."
-msgstr "Nie aktywowano na tej witrynie."
-
-#. translators: %s: date the offline grace period ends
-#: src/Admin/LicensePanel.php:88
-#, php-format
-msgid "Active, but the licence server could not be reached. Pro stays on until %s unless a check succeeds."
-msgstr "Aktywna, ale nie udało się połączyć z serwerem licencji. Pro pozostanie włączone do %s, chyba że sprawdzenie się powiedzie."
-
-#. translators: %s: licence expiry date
-#: src/Admin/LicensePanel.php:95
-#, php-format
-msgid "Active. Renews or expires on %s."
-msgstr "Aktywna. Odnawia się lub wygasa %s."
-
-#: src/Admin/LicensePanel.php:96
-msgid "Active."
-msgstr "Aktywna."
-
-#: src/Admin/LicensePanel.php:101
-msgid "Pro features are off. Click Activate to check this licence again."
-msgstr "Funkcje Pro są wyłączone. Kliknij Aktywuj, aby ponownie sprawdzić licencję."
-
-#: src/Admin/LicensePanel.php:102
-msgid "This licence has expired. Renew it to turn Pro features back on."
-msgstr "Ta licencja wygasła. Odnów ją, aby ponownie włączyć funkcje Pro."
-
-#: src/Admin/LicensePanel.php:103
-msgid "This licence is already active on its maximum number of sites. Deactivate it on another site first."
-msgstr "Ta licencja jest już aktywna na maksymalnej liczbie witryn. Najpierw dezaktywuj ją na innej witrynie."
-
-#: src/Admin/LicensePanel.php:104
-msgid "This licence has been disabled."
-msgstr "Ta licencja została wyłączona."
-
-#: src/Admin/LicensePanel.php:105
-msgid "This licence is not active on this site. Click Activate."
-msgstr "Ta licencja nie jest aktywna na tej witrynie. Kliknij Aktywuj."
-
-#: src/Admin/LicensePanel.php:106
-msgid "The licence server could not be reached. Try again later."
-msgstr "Nie udało się połączyć z serwerem licencji. Spróbuj ponownie później."
-
-#: src/Admin/LicensePanel.php:107
-msgid "This licence key is not valid."
-msgstr "Ten klucz licencyjny jest nieprawidłowy."
 
 #: src/Admin/Settings/Store/HandoverProfile.php:76
 msgid "Handover profile applied."
 msgstr "Zastosowano profil przekazania."
 
 #: src/Admin/Settings/Store/HandoverProfile.php:77
-msgid "The file is not a Zavyn handover profile."
-msgstr "Ten plik nie jest profilem przekazania Zavyn."
+msgid "The file is not a handover profile."
+msgstr "Ten plik nie jest profilem przekazania."
 
 #: src/Admin/Settings/Store/HandoverProfile.php:78
 msgid "Applying a handover profile requires Zavyn Pro."
@@ -257,8 +234,16 @@ msgid "Handover profile"
 msgstr "Profil przekazania"
 
 #: src/Admin/Settings/Store/HandoverProfile.php:87
-msgid "Set up client sites in one step. The profile holds this site's admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users, the licence key and the audit log are not included."
-msgstr "Skonfiguruj witryny klientów w jednym kroku. Profil zawiera branding panelu i ustawienia bezpieczeństwa tej witryny. Zastosowanie profilu zapisuje je i włącza zalecane zabezpieczenia. Obrazy, użytkownicy z prawem do wgrywania SVG, klucz licencyjny i dziennik audytu nie są uwzględniane."
+msgid ""
+"Set up client sites in one step. The profile holds this site's admin "
+"branding and security settings. Applying it saves them and turns on the "
+"recommended hardening. Images, SVG upload users, the licence key and the "
+"audit log are not included."
+msgstr ""
+"Skonfiguruj witryny klientów w jednym kroku. Profil zawiera branding panelu "
+"i ustawienia bezpieczeństwa tej witryny. Zastosowanie profilu zapisuje je i "
+"włącza zalecane zabezpieczenia. Obrazy, użytkownicy z prawem do wgrywania "
+"SVG, klucz licencyjny i dziennik audytu nie są uwzględniane."
 
 #: src/Admin/Settings/Store/HandoverProfile.php:89
 msgid "Export handover profile"
@@ -268,30 +253,113 @@ msgstr "Eksportuj profil przekazania"
 msgid "Applying a handover profile is a Zavyn Pro feature."
 msgstr "Zastosowanie profilu przekazania to funkcja Zavyn Pro."
 
-#: src/Admin/Settings/Store/HandoverProfile.php:98
+#: src/Admin/Settings/Store/HandoverProfile.php:102
 msgid "Apply handover profile"
 msgstr "Zastosuj profil przekazania"
 
-#: src/Admin/Branding.php:37
-msgid "Site settings"
-msgstr "Ustawienia witryny"
+#: src/Admin/Settings/Store/SettingsTransfer.php:157
+msgid "Settings imported."
+msgstr "Ustawienia zostały zaimportowane."
 
-#: src/Admin/LicensePanel.php:57
-msgid "Get Zavyn Pro"
-msgstr "Kup Zavyn Pro"
+#: src/Admin/Settings/Store/SettingsTransfer.php:158
+msgid "The file is not a valid settings export."
+msgstr "Ten plik nie jest prawidłowym eksportem ustawień."
 
-#: src/Services/Updates.php
-msgid "This Zavyn update link has expired. Reload the page and try again."
-msgstr "Ten link do aktualizacji Zavyn wygasł. Odśwież stronę i spróbuj ponownie."
+#: src/Admin/Settings/Store/SettingsTransfer.php:159
+msgid "Importing settings requires Zavyn Pro."
+msgstr "Import ustawień wymaga Zavyn Pro."
 
-#: src/Services/Updates.php
-msgid "This Zavyn update link is for another plugin."
-msgstr "Ten link do aktualizacji Zavyn dotyczy innej wtyczki."
+#: src/Admin/Settings/Store/SettingsTransfer.php:164
+msgid "Export and import"
+msgstr "Eksport i import"
 
-#: src/Services/Updates.php
-msgid "Zavyn updates need an active Pro licence."
-msgstr "Aktualizacje Zavyn wymagają aktywnej licencji Pro."
+#: src/Admin/Settings/Store/SettingsTransfer.php:170
+msgid ""
+"Copy these settings to another site. The licence key, the audit log, SVG "
+"upload users and the login logo and default avatar images are not included."
+msgstr ""
+"Skopiuj te ustawienia na inną witrynę. Klucz licencji, dziennik audytu, "
+"użytkownicy z prawem przesyłania SVG oraz obrazy logo logowania i domyślnego "
+"awatara nie są dołączane."
 
-#: src/Services/Updates.php
-msgid "The Zavyn store did not offer this update."
-msgstr "Sklep Zavyn nie udostępnił tej aktualizacji."
+#: src/Admin/Settings/Store/SettingsTransfer.php:172
+msgid "Export settings"
+msgstr "Eksportuj ustawienia"
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:175
+msgid "Importing settings is a Zavyn Pro feature."
+msgstr "Import ustawień to funkcja Zavyn Pro."
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:181
+msgid "Import settings"
+msgstr "Importuj ustawienia"
+
+#: src/Services/Updates.php:117
+msgid "This update link has expired. Reload the page and try again."
+msgstr "Ten link do aktualizacji wygasł. Odśwież stronę i spróbuj ponownie."
+
+#: src/Services/Updates.php:123
+msgid "This update link is for another plugin."
+msgstr "Ten link do aktualizacji dotyczy innej wtyczki."
+
+#: src/Services/Updates.php:128
+msgid "These updates need an active Pro licence."
+msgstr "Te aktualizacje wymagają aktywnej licencji Pro."
+
+#: src/Services/Updates.php:135
+msgid "The licence store did not offer this update."
+msgstr "Sklep licencji nie udostępnił tej aktualizacji."
+
+#: src/Support/PackageBootstrap.php:83
+msgid "Zavyn Core is required."
+msgstr "Wymagany jest Zavyn Core."
+
+#: zavyn-core.php:94
+msgid "Composer autoload not found."
+msgstr "Nie znaleziono autoloadera Composera."
+
+#: zavyn-core.php:110
+msgid "Zavyn Core requires PHP 8.1 or newer."
+msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
+
+#: zavyn-core.php:180
+msgid ""
+"Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run "
+"composer install."
+msgstr ""
+"Nie udało się uruchomić Zavyn Core (brak autoloadera lub "
+"Zavyn\\Core\\Kernel). Uruchom composer install."
+
+#~ msgid "You do not have permission to manage Zavyn settings."
+#~ msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
+
+#~ msgid "Zavyn settings"
+#~ msgstr "Ustawienia Zavyn"
+
+#~ msgid "The file is not a valid Zavyn settings export."
+#~ msgstr "Ten plik nie jest prawidłowym eksportem ustawień Zavyn."
+
+#~ msgid ""
+#~ "Copy Zavyn settings to another site. The licence key, the audit log, SVG "
+#~ "upload users and the login logo and default avatar images are not "
+#~ "included."
+#~ msgstr ""
+#~ "Skopiuj ustawienia Zavyn na inną witrynę. Klucz licencji, dziennik "
+#~ "audytu, użytkownicy z prawem przesyłania SVG oraz obrazy logo logowania i "
+#~ "domyślnego awatara nie są dołączane."
+
+#~ msgid "The file is not a Zavyn handover profile."
+#~ msgstr "Ten plik nie jest profilem przekazania Zavyn."
+
+#~ msgid "This Zavyn update link has expired. Reload the page and try again."
+#~ msgstr ""
+#~ "Ten link do aktualizacji Zavyn wygasł. Odśwież stronę i spróbuj ponownie."
+
+#~ msgid "This Zavyn update link is for another plugin."
+#~ msgstr "Ten link do aktualizacji Zavyn dotyczy innej wtyczki."
+
+#~ msgid "Zavyn updates need an active Pro licence."
+#~ msgstr "Aktualizacje Zavyn wymagają aktywnej licencji Pro."
+
+#~ msgid "The Zavyn store did not offer this update."
+#~ msgstr "Sklep Zavyn nie udostępnił tej aktualizacji."

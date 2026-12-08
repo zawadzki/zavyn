@@ -74,7 +74,7 @@ final class HandoverProfile
 
         $messages = [
             'ok'      => ['success', __('Handover profile applied.', Package::TD)],
-            'invalid' => ['error', __('The file is not a Zavyn handover profile.', Package::TD)],
+            'invalid' => ['error', __('The file is not a handover profile.', Package::TD)],
             'pro'     => ['error', __('Applying a handover profile requires Zavyn Pro.', Package::TD)],
         ];
         $status = isset($_GET['zavyn_handover']) && is_string($_GET['zavyn_handover']) ? $_GET['zavyn_handover'] : '';

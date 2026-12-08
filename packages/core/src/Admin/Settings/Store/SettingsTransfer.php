@@ -155,7 +155,7 @@ final class SettingsTransfer
     {
         $messages = [
             'ok'      => ['success', __('Settings imported.', Package::TD)],
-            'invalid' => ['error', __('The file is not a valid Zavyn settings export.', Package::TD)],
+            'invalid' => ['error', __('The file is not a valid settings export.', Package::TD)],
             'pro'     => ['error', __('Importing settings requires Zavyn Pro.', Package::TD)],
         ];
         $status = isset($_GET['zavyn_import']) && is_string($_GET['zavyn_import']) ? $_GET['zavyn_import'] : '';
@@ -167,7 +167,7 @@ final class SettingsTransfer
             echo '<div class="notice notice-' . esc_attr($messages[$status][0]) . ' inline"><p>' . esc_html($messages[$status][1]) . '</p></div>';
         }
 
-        echo '<p class="description">' . esc_html__('Copy Zavyn settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included.', Package::TD) . '</p>';
+        echo '<p class="description">' . esc_html__('Copy these settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included.', Package::TD) . '</p>';
         echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=' . self::EXPORT), self::EXPORT)) . '">'
             . esc_html__('Export settings', Package::TD) . '</a></p>';
 

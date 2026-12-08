@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Admin;
 
+use Zavyn\Core\Admin\Branding;
 use Zavyn\Security\Audit\AuditLog;
 use Zavyn\Security\Package as SecurityPackage;
 
@@ -60,9 +61,10 @@ final class AuditPage
         echo '<div class="wrap z-audit">';
         echo '<h1>' . esc_html__('Audit log', SecurityPackage::TD) . '</h1>';
         echo '<p class="description">' . esc_html(sprintf(
-            /* translators: %d: number of events shown */
-            __('Showing the latest %d events. Change how many are kept under Zavyn → Security.', SecurityPackage::TD),
-            count($events)
+            /* translators: 1: number of events shown, 2: menu name, "Zavyn" or the agency's white-label name */
+            __('Showing the latest %1$d events. Change how many are kept under %2$s → Security.', SecurityPackage::TD),
+            count($events),
+            Branding::name()
         ));
         if (AuditLog::maxAllowed() <= AuditLog::FREE_MAX) {
             echo ' ' . esc_html(sprintf(

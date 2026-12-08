@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Settings\Render;
 
+use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
@@ -42,7 +43,7 @@ final class SettingsPage
     public static function render(): void
     {
         if (!Capabilities::canManageZavyn()) {
-            echo '<div class="wrap"><p>' . esc_html__('You do not have permission to manage Zavyn settings.', Package::TD) . '</p></div>';
+            echo '<div class="wrap"><p>' . esc_html(sprintf(/* translators: %s: menu name, "Zavyn" or the agency's white-label name */ __('You do not have permission to manage %s settings.', Package::TD), Branding::name())) . '</p></div>';
             return;
         }
 
@@ -54,7 +55,7 @@ final class SettingsPage
         echo '</div>';
 
         // Tabs
-        echo '<nav class="z-tabs" role="tablist" aria-label="' . esc_attr__('Zavyn settings', Package::TD) . '">';
+        echo '<nav class="z-tabs" role="tablist" aria-label="' . esc_attr(sprintf(/* translators: %s: menu name, "Zavyn" or the agency's white-label name */ __('%s settings', Package::TD), Branding::name())) . '">';
         $first = true;
         foreach ($tabs as $t) {
             $panelId = $t->panelId ?: ('zavyn-panel-' . $t->id);
