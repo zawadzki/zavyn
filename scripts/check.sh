@@ -44,6 +44,9 @@ fi
 echo "== WordPress.org readme check (scripts/wporg-check.sh)"
 scripts/wporg-check.sh | grep -E '^FAIL|^wporg check'
 
+echo "== docs check (scripts/docs-check.php)"
+php scripts/docs-check.php
+
 echo "== release zips reproducible (two runs of scripts/release.sh)"
 first=$(scripts/release.sh)
 [[ "$(scripts/release.sh)" == "$first" ]] || { echo "FAIL release zips differ between two runs"; exit 1; }
