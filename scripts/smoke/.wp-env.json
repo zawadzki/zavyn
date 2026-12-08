@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "phpVersion": "8.3",
+  "port": 8890,
+  "testsEnvironment": false,
+  "plugins": ["https://downloads.wordpress.org/plugin/secure-custom-fields.zip"],
+  "mappings": {
+    "wp-content/vendor/autoload.php": "./autoload.php",
+    "wp-content/mu-plugins/zavyn-loader.php": "./zavyn-loader.php",
+    "wp-content/mu-plugins/zavyn-core": "../../packages/core",
+    "wp-content/mu-plugins/zavyn-security": "../../packages/security",
+    "wp-content/mu-plugins/zavyn-admin-theme": "../../packages/admin-theme",
+    "wp-content/plugins/zavyn-content-builder": "../../packages/content-builder"
+  },
+  "config": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "WP_DEBUG_DISPLAY": false
+  }
+}

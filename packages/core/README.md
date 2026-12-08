@@ -55,3 +55,4 @@ From the repository root:
 
 - `scripts/check.sh` lints changed PHP files, type-checks, builds the assets, and runs the self-tests.
 - `scripts/check.sh --all` lints every PHP file.
+- `scripts/check.sh --smoke` (or `scripts/smoke.sh`) also starts WordPress in Docker with `@wordpress/env`, loads all four plugins and checks the settings transfer, setup notice, SVG uploads, audit log and licence gate. Needs Docker. `scripts/smoke.sh --keep` leaves the site at http://localhost:8890 (admin / password).

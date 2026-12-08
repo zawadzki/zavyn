@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Quality gate: php -l on PHP files changed since main (or every file with --all), TypeScript check,
 # asset build, and the assert-based self-tests in scripts/*-selftest.php. Exits non-zero on the first failure.
+# --smoke also runs the live WordPress smoke test (scripts/smoke.sh, needs Docker).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if [[ "${1:-}" == "--all" ]]; then
+if [[ " $* " == *" --all "* ]]; then
   files=$(git ls-files '*.php')
 else
   base=$(git merge-base main HEAD 2>/dev/null || git rev-parse HEAD)
@@ -31,5 +32,9 @@ for t in scripts/*-selftest.php; do
   echo "== $t"
   php "$t"
 done
+
+if [[ " $* " == *" --smoke "* ]]; then
+  scripts/smoke.sh
+fi
 
 echo "All checks passed."

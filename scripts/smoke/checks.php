@@ -1,0 +1,184 @@
+<?php
+// Live smoke checks against the wp-env site. Run by scripts/smoke.sh on the host: php scripts/smoke/checks.php
+// Drives the site over HTTP as the admin and reads state with WP-CLI. Exits 1 when any check fails.
+declare(strict_types=1);
+
+const SITE = 'http://localhost:8890';
+const WPENV = 'npx -y @wordpress/env@12.2.0';
+const PRO_KEY = 'ABCD-EFGH-IJKL-MNOP';
+// WP-CLI never runs admin_init, so attach the provider sanitizers the way the plugin does before update_option.
+const SAVE = 'Zavyn\\Core\\Admin\\Settings\\Kernel\\SettingsRegistrar::registerOptions(); ';
+
+$fail = 0;
+function check(string $label, bool $ok, string $detail = ''): void
+{
+    global $fail;
+    echo ($ok ? 'ok   ' : 'FAIL ') . $label . ($ok || $detail === '' ? '' : " ($detail)") . PHP_EOL;
+    $fail += $ok ? 0 : 1;
+}
+
+/** Runs PHP inside WordPress with WP-CLI and returns what it echoes. */
+function wp(string $php): string
+{
+    $out = shell_exec(WPENV . ' run cli wp eval ' . escapeshellarg($php) . ' 2>/dev/null');
+    // wp-env wraps the command output in its own status lines.
+    $lines = array_filter(explode("\n", (string) $out), static fn(string $l): bool => !preg_match('/^(ℹ|✔|✖)/u', $l));
+    return trim(implode("\n", $lines));
+}
+
+/** @return array{code:int, body:string, location:string} */
+function http(string $path, ?array $post = null, array $headers = [], ?string $rawBody = null): array
+{
+    $ch = curl_init(str_starts_with($path, 'http') ? $path : SITE . $path);
+    $jar = __DIR__ . '/.cookies';
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_COOKIEJAR => $jar,
+        CURLOPT_COOKIEFILE => $jar,
+        CURLOPT_HEADER => true,
+        CURLOPT_HTTPHEADER => $headers,
+        CURLOPT_TIMEOUT => 60,
+    ]);
+    if ($post !== null) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+    } elseif ($rawBody !== null) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $rawBody);
+    }
+    $res = (string) curl_exec($ch);
+    $size = (int) curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $head = substr($res, 0, $size);
+    preg_match('/^Location:\s*(\S+)/mi', $head, $m);
+    return ['code' => $code, 'body' => substr($res, $size), 'location' => $m[1] ?? ''];
+}
+
+/** First href whose URL contains $needle, HTML-decoded. */
+function href(string $html, string $needle): string
+{
+    preg_match_all('/href="([^"]+)"/', $html, $m);
+    foreach ($m[1] as $href) {
+        $href = html_entity_decode($href);
+        if (str_contains($href, $needle)) {
+            return $href;
+        }
+    }
+    return '';
+}
+
+function setPro(bool $on): void
+{
+    wp($on ? "update_option('zavyn_license_key', '" . PRO_KEY . "');" : "delete_option('zavyn_license_key');");
+}
+
+@unlink(__DIR__ . '/.cookies');
+
+// --- All four plugins boot -----------------------------------------------------------------------------------
+$mods = wp("\$k = Zavyn\\Core\\Kernel::instance(); echo implode(',', array_keys(\$k->modules())) . '|' . implode(',', array_keys(\$k->disabledModules()));");
+check('kernel boots security, admin-theme and content-builder with none disabled', (bool) preg_match('/^(?=.*security)(?=.*admin-theme)(?=.*content-builder)[^|]*\|$/', $mods), $mods);
+
+// --- Login (also an audit event) ----------------------------------------------------------------------------
+http('/wp-login.php');
+$login = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1', 'redirect_to' => SITE . '/wp-admin/']);
+check('admin can log in', $login['code'] === 302 && str_contains($login['location'], '/wp-admin/'), "HTTP {$login['code']}");
+
+// --- 1. First-run notice ------------------------------------------------------------------------------------
+$dash = http('/wp-admin/')['body'];
+check('setup notice shows on first run', str_contains($dash, 'Welcome to Zavyn.'));
+$apply = href($dash, 'action=zavyn_setup&do=apply');
+$r = http($apply);
+check('Apply recommended hardening redirects with applied', str_contains($r['location'], 'zavyn_setup=applied'), $r['location']);
+check('setup notice gone after Apply', !str_contains(http('/wp-admin/')['body'], 'Welcome to Zavyn.'));
+
+wp("delete_option('zavyn_setup_done');");
+$dash = http('/wp-admin/')['body'];
+check('setup notice back after reset', str_contains($dash, 'Welcome to Zavyn.'));
+http(href($dash, 'action=zavyn_setup&do=dismiss'));
+check('setup notice gone after Dismiss', !str_contains(http('/wp-admin/')['body'], 'Welcome to Zavyn.'));
+check('dismiss stored', wp("echo (int) get_option('zavyn_setup_done');") === '1');
+
+// --- 2. Settings export (free) and import (Pro) -------------------------------------------------------------
+setPro(false);
+wp("update_option('zavyn_license_key', 'not-a-key');"); // present in the DB, must still never be exported
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('settings page loads', str_contains($page, 'Export settings'));
+check('free: import form hidden', str_contains($page, 'Importing settings is a Zavyn Pro feature.') && !str_contains($page, 'name="zavyn_import"'));
+
+$export = http(href($page, 'action=zavyn_settings_export'));
+$json = json_decode($export['body'], true);
+$names = array_keys($json['options'] ?? []);
+check('export returns JSON with zavyn_security', ($json['zavyn_export'] ?? null) === 1 && in_array('zavyn_security', $names, true), substr($export['body'], 0, 200));
+check('export excludes licence key and audit options', !array_filter($names, static fn(string $n): bool => $n === 'zavyn_license_key' || str_starts_with($n, 'zavyn_security_audit')), implode(',', $names));
+
+setPro(true);
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+preg_match('/name="_wpnonce" value="([^"]+)"/', substr($page, (int) strpos($page, 'zavyn_settings_import')), $m);
+$nonce = $m[1] ?? '';
+check('Pro: import form shown', $nonce !== '' && str_contains($page, 'name="zavyn_import"'));
+
+$json['options']['zavyn_security']['headers'] = 0;
+$file = __DIR__ . '/.import.json';
+file_put_contents($file, json_encode($json));
+$import = static fn(): array => http('/wp-admin/admin-post.php', [
+    'action' => 'zavyn_settings_import',
+    '_wpnonce' => $nonce,
+    'zavyn_import' => new CURLFile($file, 'application/json', 'export.json'),
+], ['Referer: ' . SITE . '/wp-admin/admin.php?page=zavyn']);
+$r = $import();
+check('Pro: import accepted', str_contains($r['location'], 'zavyn_import=ok'), $r['location']);
+check('Pro: imported value saved', wp("echo (int) get_option('zavyn_security')['headers'];") === '0');
+
+setPro(false);
+$r = $import();
+check('free: import refused', str_contains($r['location'], 'zavyn_import=pro'), $r['location']);
+@unlink($file);
+
+// --- 3. SVG uploads (REST /wp/v2/media, the sideload path) --------------------------------------------------
+$rest = trim(http('/wp-admin/admin-ajax.php?action=rest-nonce')['body']);
+$upload = static fn(string $name, string $svg): array => http('/wp-json/wp/v2/media', null, [
+    'X-WP-Nonce: ' . $rest,
+    'Content-Type: image/svg+xml',
+    'Content-Disposition: attachment; filename="' . $name . '"',
+], $svg);
+$clean = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="red"/></svg>';
+$evil = '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(2)</script><rect width="1" height="1"/></svg>';
+$xxe = '<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg">&x;</svg>';
+
+check('SVG refused while SVG uploads are off', $upload('off.svg', $clean)['code'] >= 400);
+
+wp(SAVE . "update_option('zavyn_security', array_merge(get_option('zavyn_security'), ['svg_uploads' => 1, 'svg_allowed_users_csv' => '1']));");
+$r = $upload('clean.svg', $clean);
+check('clean SVG accepted', $r['code'] === 201, "HTTP {$r['code']} " . substr($r['body'], 0, 200));
+
+$r = $upload('evil.svg', $evil);
+$src = (string) (json_decode($r['body'], true)['source_url'] ?? '');
+$stored = $src !== '' ? http($src)['body'] : '';
+check('script-bearing SVG stored without script or handlers', $r['code'] === 201 && $stored !== '' && stripos($stored, '<script') === false && stripos($stored, 'onload') === false, "HTTP {$r['code']} " . substr($stored ?: $r['body'], 0, 200));
+
+$r = $upload('xxe.svg', $xxe);
+check('SVG with entity declarations rejected', $r['code'] >= 400, "HTTP {$r['code']}");
+
+// --- 4. Audit log and Debug Panel ---------------------------------------------------------------------------
+http('/wp-login.php', ['log' => 'admin', 'pwd' => 'wrong', 'testcookie' => '1']);
+$types = wp("echo implode(',', array_column(Zavyn\\Security\\Audit\\AuditLog::recent(), 'type'));");
+check('audit log has login_ok and login_failed rows', str_contains($types, 'login_ok') && str_contains($types, 'login_failed'), $types);
+
+$debug = http('/wp-admin/tools.php?page=zavyn-debug');
+check('Debug Panel loads', $debug['code'] === 200 && str_contains($debug['body'], 'Zavyn Debug') && !str_contains($debug['body'], 'critical error'), "HTTP {$debug['code']}");
+
+// --- 5. Licence gate on audit history -----------------------------------------------------------------------
+$setMax = SAVE . "update_option('zavyn_security', array_merge(get_option('zavyn_security'), ['audit_max' => 200, 'svg_allowed_users_csv' => '1'])); echo get_option('zavyn_security')['audit_max'];";
+setPro(false);
+check('free: audit_max clamped to 50', wp($setMax) === '50');
+$rows = wp("for (\$i = 0; \$i < 60; \$i++) { Zavyn\\Security\\Audit\\AuditLog::add('blocked', ['i' => \$i]); } echo count(Zavyn\\Security\\Audit\\AuditLog::recent());");
+check('free: 60 events keep at most 50', $rows === '50', $rows);
+setPro(true);
+check('Pro: audit_max 200 kept', wp($setMax) === '200');
+setPro(false);
+
+// --- PHP notices from Zavyn code during the run --------------------------------------------------------------
+$log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
+check('no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));
+
+@unlink(__DIR__ . '/.cookies');
+echo $fail > 0 ? "$fail smoke check(s) failed." . PHP_EOL : 'All smoke checks passed.' . PHP_EOL;
+exit($fail > 0 ? 1 : 0);
