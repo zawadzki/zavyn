@@ -20,6 +20,12 @@ final class SettingsTransfer
     private const IMPORT = 'zavyn_settings_import';
     private const MAX_BYTES = 1048576;
 
+    /** User and attachment IDs only mean something on the site they came from: never exported, kept on import. */
+    private const SITE_SPECIFIC = [
+        'zavyn_security'    => ['svg_allowed_users', 'svg_allowed_users_csv'],
+        'zavyn_admin_theme' => ['login_logo_id', 'default_avatar_id'],
+    ];
+
     public static function register(): void
     {
         add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
@@ -55,7 +61,7 @@ final class SettingsTransfer
         foreach (self::optionNames() as $name) {
             $value = get_option($name, null);
             if (is_array($value)) {
-                $options[$name] = $value;
+                $options[$name] = self::withSiteValues($name, $value, []);
             }
         }
 
@@ -92,7 +98,9 @@ final class SettingsTransfer
                 SettingsRegistrar::registerOptions(); // idempotent; attaches each provider's sanitize callback
                 foreach (self::optionNames() as $name) {
                     if (is_array($options[$name] ?? null)) {
-                        update_option($name, $options[$name]); // sanitized by the provider via sanitize_option_{$name}
+                        $current = get_option($name, []);
+                        $value = self::withSiteValues($name, $options[$name], is_array($current) ? $current : []);
+                        update_option($name, $value); // sanitized by the provider via sanitize_option_{$name}
                     }
                 }
             }
@@ -119,7 +127,7 @@ final class SettingsTransfer
             echo '<div class="notice notice-' . esc_attr($messages[$status][0]) . ' inline"><p>' . esc_html($messages[$status][1]) . '</p></div>';
         }
 
-        echo '<p class="description">' . esc_html__('Copy Zavyn settings to another site. The licence key and the audit log are not included.', Package::TD) . '</p>';
+        echo '<p class="description">' . esc_html__('Copy Zavyn settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included.', Package::TD) . '</p>';
         echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=' . self::EXPORT), self::EXPORT)) . '">'
             . esc_html__('Export settings', Package::TD) . '</a></p>';
 
@@ -135,6 +143,26 @@ final class SettingsTransfer
         }
 
         echo '</section>';
+    }
+
+    /**
+     * Replaces site-specific keys with this site's stored values (dropped when it has none). Unsetting alone
+     * is not enough on import: the sanitizers would then save empty or 0 over the current values.
+     *
+     * @param array<string,mixed> $value
+     * @param array<string,mixed> $current
+     * @return array<string,mixed>
+     */
+    private static function withSiteValues(string $name, array $value, array $current): array
+    {
+        foreach (self::SITE_SPECIFIC[$name] ?? [] as $key) {
+            if (array_key_exists($key, $current)) {
+                $value[$key] = $current[$key];
+            } else {
+                unset($value[$key]);
+            }
+        }
+        return $value;
     }
 
     private static function guard(string $action): void
