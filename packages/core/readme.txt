@@ -18,7 +18,7 @@ Zavyn is a set of WordPress plugins for agencies that build and hand over client
 * **First-run notice** with a one-click "Apply recommended hardening".
 * **Settings export:** download every Zavyn module's settings as one JSON file.
 * **Handover profile export:** download this site's admin branding and security settings as a profile.
-* **Debug panel** under Tools, with the module list, feature flags and the security audit log.
+* **Debug panel** under Tools, with the module list, feature flags and the security audit log. It only appears on development sites (`WP_ENVIRONMENT_TYPE` set to `local` or `development`).
 
 = Zavyn Pro =
 
@@ -43,7 +43,7 @@ The full steps are in README.md.
 
 = What does the licence check send? =
 
-Activation and the daily check send the licence key and the site URL to the Zavyn licence store. Nothing else is sent.
+Activation, the daily check and the update check send the licence key, the site URL and the product name to the Zavyn licence store. WordPress adds its usual user agent, which includes the WordPress version.
 
 = What happens if the licence server is down? =
 
@@ -63,7 +63,7 @@ It hides the Zavyn name in the admin menu, the Debug menu and the admin bar, the
 
 = Is the licence key part of an export or a handover profile? =
 
-No. The licence key, the audit log, the users allowed to upload SVG files and the login logo and avatar images never leave the site.
+No. The licence key, the audit log, the users allowed to upload SVG files and the login logo and avatar images are never part of an export or a handover profile.
 
 == Screenshots ==
 
@@ -72,7 +72,7 @@ No. The licence key, the audit log, the users allowed to upload SVG files and th
 3. Export and import, and the handover profile.
 4. The first-run notice with "Apply recommended hardening".
 5. A white-labelled admin menu and header.
-6. The Debug panel with the audit log.
+6. The Debug panel with the audit log (development sites only).
 
 == Changelog ==
 
