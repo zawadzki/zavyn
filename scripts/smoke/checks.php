@@ -241,6 +241,24 @@ check('licence box: Deactivate ends Pro and the schedule', !str_contains($page, 
 $raw = wp("update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'CLI<script>alert(1)</script>'])); update_option('zavyn_security', array_merge((array) get_option('zavyn_security', []), ['audit_max' => '50abc'])); echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', var_export(get_option('zavyn_security')['audit_max'], true);");
 check('update_option from WP-CLI is sanitized (footer HTML, audit_max type)', str_starts_with($raw, 'CLI') && !str_contains($raw, '<script') && str_ends_with($raw, '|50'), $raw);
 
+// --- 8c. Diagnostics bundle (Pro, Debug panel) -----------------------------------------------------------------
+$debug = http('/wp-admin/tools.php?page=zavyn-debug')['body'];
+check('diagnostics: free Debug panel offers no download', str_contains($debug, 'is a Pro feature') && !str_contains($debug, 'zavyn_diagnostics_export'));
+setPro(true);
+preg_match('#href="([^"]*action=zavyn_diagnostics_export[^"]*)"#', http('/wp-admin/tools.php?page=zavyn-debug')['body'], $m);
+$link = html_entity_decode($m[1] ?? '');
+$r = http($link);
+$bundle = json_decode($r['body'], true);
+check('diagnostics: Pro downloads one JSON bundle with versions, kernel, flags, settings and audit',
+    $r['code'] === 200 && is_array($bundle) && ($bundle['versions']['wordpress'] ?? '') === '7.2' && isset($bundle['versions']['php'], $bundle['kernel']['statuses'], $bundle['flags']['enabled'], $bundle['settings']['security'], $bundle['audit'][0]) && ($bundle['licence']['status'] ?? '') === 'active',
+    "HTTP {$r['code']} " . substr($r['body'], 0, 200));
+$ips = array_unique(array_column((array) ($bundle['audit'] ?? []), 'ip'));
+check('diagnostics: no licence key, key hash or IP address in the bundle', !str_contains($r['body'], PRO_KEY) && !str_contains($r['body'], hash('sha256', PRO_KEY)) && $ips === ['[redacted]'], implode(',', $ips));
+check('diagnostics: download logged to the audit log', wp("echo Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]['type'];") === 'diagnostics_exported');
+setPro(false);
+$r = http($link);
+check('diagnostics: endpoint refuses a free site even with a valid nonce', $r['code'] === 403 && !str_contains($r['body'], 'zavyn_diagnostics'), "HTTP {$r['code']}");
+
 // --- 9. Handover profile ---------------------------------------------------------------------------------------
 setPro(true);
 wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Built by Agency']));");

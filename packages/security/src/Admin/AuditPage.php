@@ -46,6 +46,7 @@ final class AuditPage
             AuditLog::TYPE_XMLRPC_HIT   => __('XML-RPC call', SecurityPackage::TD),
             AuditLog::TYPE_BLOCKED      => __('Blocked request', SecurityPackage::TD),
             AuditLog::TYPE_HANDOVER     => __('Handover profile applied', SecurityPackage::TD),
+            AuditLog::TYPE_DIAGNOSTICS  => __('Diagnostics bundle downloaded', SecurityPackage::TD),
             default                     => $type,
         };
     }

@@ -9,6 +9,8 @@ use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Kernel\ModuleState;
+use Zavyn\Core\Package;
+use Zavyn\Core\Services\License;
 
 final class DebugPanel
 {
@@ -80,6 +82,16 @@ final class DebugPanel
         };
 
         echo '<div class="z-wrap z-wrap--full-width zavyn-debug">';
+
+        // Support bundle (Pro): the data below as one redacted JSON file.
+        echo '<p class="z-diagnostics">';
+        if (License::allows(Diagnostics::PRO_FEATURE)) {
+            echo '<a class="button button-primary" href="' . esc_url(Diagnostics::url()) . '">' . esc_html__('Download diagnostics bundle', Package::TD) . '</a> ';
+            echo '<span class="description">' . esc_html__('One JSON file for support. Licence key, passwords, salts and IP addresses are removed.', Package::TD) . '</span>';
+        } else {
+            echo '<span class="description">' . esc_html__('The diagnostics bundle for support is a Pro feature.', Package::TD) . '</span>';
+        }
+        echo '</p>';
 
         /* =======================
          * ENVIRONMENT

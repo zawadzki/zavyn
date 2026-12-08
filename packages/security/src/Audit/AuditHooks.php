@@ -28,6 +28,17 @@ final class AuditHooks
             ]);
         }, 10, 1);
 
+        // Diagnostics bundle downloaded (core, Debug panel): who took a copy of the site's configuration
+        add_action('zavyn/diagnostics/exported', static function (): void {
+            AuditLog::add(AuditLog::TYPE_DIAGNOSTICS, ['user' => wp_get_current_user()->user_login]);
+        }, 10, 0);
+
+        // The last 20 audit events go into the bundle; core redacts their IP addresses.
+        add_filter('zavyn/diagnostics/bundle', static function (array $bundle): array {
+            $bundle['audit'] = AuditLog::recent(20);
+            return $bundle;
+        });
+
         // Handover profile applied (core, Settings page)
         add_action('zavyn/handover/applied', static function (array $written, bool $hardening): void {
             AuditLog::add(AuditLog::TYPE_HANDOVER, [

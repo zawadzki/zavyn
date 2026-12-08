@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2026-12-08T19:09:32+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:52:43+00:00\n"
 "PO-Revision-Date: 2025-12-21 02:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -45,7 +45,8 @@ msgstr "Ustawienia witryny"
 
 #: src/Admin/LicensePanel.php:24 src/Admin/Notices/SetupNotice.php:71
 #: src/Admin/Settings/Store/HandoverProfile.php:111
-#: src/Admin/Settings/Store/SettingsTransfer.php:211
+#: src/Admin/Settings/Store/SettingsTransfer.php:213
+#: src/Debug/Diagnostics.php:47
 msgid "You do not have permission to do this."
 msgstr "Nie masz uprawnień do wykonania tej operacji."
 
@@ -209,11 +210,11 @@ msgid "You do not have permission to manage %s settings."
 msgstr "Nie masz uprawnień do zarządzania ustawieniami: %s."
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:58
+#: src/Admin/Settings/Render/SettingsPage.php:59
 msgid "%s settings"
 msgstr "Ustawienia: %s"
 
-#: src/Admin/Settings/Render/SettingsPage.php:84
+#: src/Admin/Settings/Render/SettingsPage.php:85
 msgid "No provider registered for this tab."
 msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
 
@@ -257,23 +258,23 @@ msgstr "Zastosowanie profilu przekazania to funkcja Zavyn Pro."
 msgid "Apply handover profile"
 msgstr "Zastosuj profil przekazania"
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:157
+#: src/Admin/Settings/Store/SettingsTransfer.php:159
 msgid "Settings imported."
 msgstr "Ustawienia zostały zaimportowane."
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:158
+#: src/Admin/Settings/Store/SettingsTransfer.php:160
 msgid "The file is not a valid settings export."
 msgstr "Ten plik nie jest prawidłowym eksportem ustawień."
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:159
+#: src/Admin/Settings/Store/SettingsTransfer.php:161
 msgid "Importing settings requires Zavyn Pro."
 msgstr "Import ustawień wymaga Zavyn Pro."
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:164
+#: src/Admin/Settings/Store/SettingsTransfer.php:166
 msgid "Export and import"
 msgstr "Eksport i import"
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:170
+#: src/Admin/Settings/Store/SettingsTransfer.php:172
 msgid ""
 "Copy these settings to another site. The licence key, the audit log, SVG "
 "upload users and the login logo and default avatar images are not included."
@@ -282,17 +283,37 @@ msgstr ""
 "użytkownicy z prawem przesyłania SVG oraz obrazy logo logowania i domyślnego "
 "awatara nie są dołączane."
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:172
+#: src/Admin/Settings/Store/SettingsTransfer.php:174
 msgid "Export settings"
 msgstr "Eksportuj ustawienia"
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:175
+#: src/Admin/Settings/Store/SettingsTransfer.php:177
 msgid "Importing settings is a Zavyn Pro feature."
 msgstr "Import ustawień to funkcja Zavyn Pro."
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:181
+#: src/Admin/Settings/Store/SettingsTransfer.php:183
 msgid "Import settings"
 msgstr "Importuj ustawienia"
+
+#: src/Debug/DebugPanel.php:89
+msgid "Download diagnostics bundle"
+msgstr "Pobierz pakiet diagnostyczny"
+
+#: src/Debug/DebugPanel.php:90
+msgid ""
+"One JSON file for support. Licence key, passwords, salts and IP addresses "
+"are removed."
+msgstr ""
+"Jeden plik JSON dla wsparcia. Klucz licencji, hasła, klucze soli i adresy IP "
+"są usuwane."
+
+#: src/Debug/DebugPanel.php:92
+msgid "The diagnostics bundle for support is a Pro feature."
+msgstr "Pakiet diagnostyczny dla wsparcia to funkcja Pro."
+
+#: src/Debug/Diagnostics.php:51
+msgid "The diagnostics bundle needs an active Pro licence."
+msgstr "Pakiet diagnostyczny wymaga aktywnej licencji Pro."
 
 #: src/Services/Updates.php:117
 msgid "This update link has expired. Reload the page and try again."

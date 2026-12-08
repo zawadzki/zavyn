@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T19:09:32+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:52:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 
@@ -31,7 +31,7 @@ msgstr ""
 
 #: src/Admin/AuditPage.php:27
 #: src/Admin/AuditPage.php:28
-#: src/Admin/AuditPage.php:62
+#: src/Admin/AuditPage.php:63
 #: src/Admin/Settings/SecurityProvider.php:145
 msgid "Audit log"
 msgstr ""
@@ -56,46 +56,50 @@ msgstr ""
 msgid "Handover profile applied"
 msgstr ""
 
-#: src/Admin/AuditPage.php:56
+#: src/Admin/AuditPage.php:49
+msgid "Diagnostics bundle downloaded"
+msgstr ""
+
+#: src/Admin/AuditPage.php:57
 #: src/Audit/AuditAdminActions.php:19
 msgid "You do not have permission to do this."
 msgstr ""
 
 #. translators: 1: number of events shown, 2: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/AuditPage.php:65
+#: src/Admin/AuditPage.php:66
 msgid "Showing the latest %1$d events. Change how many are kept under %2$s → Security."
 msgstr ""
 
 #. translators: 1: free maximum, 2: Pro maximum
-#: src/Admin/AuditPage.php:72
+#: src/Admin/AuditPage.php:73
 msgid "Free sites keep up to %1$d events; Zavyn Pro keeps up to %2$d."
 msgstr ""
 
-#: src/Admin/AuditPage.php:80
+#: src/Admin/AuditPage.php:81
 msgid "No audit events recorded."
 msgstr ""
 
-#: src/Admin/AuditPage.php:85
+#: src/Admin/AuditPage.php:86
 msgid "Time"
 msgstr ""
 
-#: src/Admin/AuditPage.php:85
+#: src/Admin/AuditPage.php:86
 msgid "Event"
 msgstr ""
 
-#: src/Admin/AuditPage.php:85
+#: src/Admin/AuditPage.php:86
 msgid "User"
 msgstr ""
 
-#: src/Admin/AuditPage.php:85
+#: src/Admin/AuditPage.php:86
 msgid "IP address"
 msgstr ""
 
-#: src/Admin/AuditPage.php:85
+#: src/Admin/AuditPage.php:86
 msgid "Address"
 msgstr ""
 
-#: src/Admin/AuditPage.php:85
+#: src/Admin/AuditPage.php:86
 msgid "Details"
 msgstr ""
 

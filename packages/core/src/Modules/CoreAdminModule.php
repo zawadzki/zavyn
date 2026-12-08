@@ -16,6 +16,7 @@ use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
 use Zavyn\Core\Admin\Notices\SetupNotice;
 use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Debug\Diagnostics;
 
 final class CoreAdminModule implements ZavynModule
 {
@@ -35,6 +36,7 @@ final class CoreAdminModule implements ZavynModule
         SettingsStore::register();
         SettingsTransfer::register();
         HandoverProfile::register();
+        Diagnostics::register();
         Header::register();
         Menu::register();
         IntegrityNotices::register();
