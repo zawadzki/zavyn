@@ -91,6 +91,10 @@ final class HandoverProfile
         if (!License::allows(self::PRO_FEATURE)) {
             echo '<p class="description">' . esc_html__('Applying a handover profile is a Zavyn Pro feature.', Package::TD) . '</p>';
         } else {
+            // Applying runs the recommended hardening: say what it changes, as the first-run notice does.
+            foreach ((array) apply_filters('zavyn/setup/apply_description', []) as $line) {
+                echo '<p class="description">' . esc_html((string) $line) . '</p>';
+            }
             echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(admin_url('admin-post.php')) . '">';
             echo '<input type="hidden" name="action" value="' . esc_attr(self::APPLY) . '" />';
             wp_nonce_field(self::APPLY);

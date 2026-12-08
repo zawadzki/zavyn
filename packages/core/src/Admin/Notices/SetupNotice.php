@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Notices;
 
+use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
 
@@ -23,7 +24,8 @@ final class SetupNotice
 
     public static function render(): void
     {
-        if (!Capabilities::canManageZavyn()) {
+        // White-labelled sites are set up by the agency: no Zavyn-branded first-run notice.
+        if (!Capabilities::canManageZavyn() || Branding::whiteLabel()) {
             return;
         }
 

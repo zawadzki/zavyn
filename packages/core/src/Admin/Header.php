@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin;
 
-use Zavyn\Core\Package;
-
 final class Header
 {
     public static function register(): void
@@ -18,9 +16,19 @@ final class Header
             return;
         }
 
-        echo '<div class="z-header" role="region" aria-label="Zavyn bar">';
+        self::bar(Branding::name());
+    }
+
+    /** The bar above Zavyn screens. White-labelled: the title only, no Zavyn logo or link. */
+    public static function bar(string $title): void
+    {
+        echo '<div class="z-header" role="region" aria-label="' . esc_attr($title) . '">';
         echo '  <div class="z-header__inner">';
-        echo '    <a href="https://zawdam.dev" target="_blank" rel="nofollow" class="z-header__brand"><i class="z-icon z-icon-zavyn-brand"></i> <h1>' . esc_html__('Zavyn', Package::TD) . '</h1></a>';
+        if (Branding::whiteLabel()) {
+            echo '    <span class="z-header__brand"><h1>' . esc_html($title) . '</h1></span>';
+        } else {
+            echo '    <a href="https://zawdam.dev" target="_blank" rel="nofollow" class="z-header__brand"><i class="z-icon z-icon-zavyn-brand"></i> <h1>' . esc_html($title) . '</h1></a>';
+        }
         echo '  </div>';
         echo '</div>';
     }

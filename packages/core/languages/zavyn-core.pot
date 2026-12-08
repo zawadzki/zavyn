@@ -270,3 +270,7 @@ msgstr ""
 #: src/Admin/Settings/Store/HandoverProfile.php:98
 msgid "Apply handover profile"
 msgstr ""
+
+#: src/Admin/Branding.php:37
+msgid "Site settings"
+msgstr ""

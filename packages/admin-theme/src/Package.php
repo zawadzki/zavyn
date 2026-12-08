@@ -23,6 +23,8 @@ final class Package
         'default_avatar_id'    => 0,
         'default_avatar_force' => 0,
         'default_admin_footer' => '',
+        'white_label'          => 0,
+        'white_label_name'     => '',
     ];
 
     public static function dir(): string

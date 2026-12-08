@@ -271,3 +271,7 @@ msgstr "Zastosowanie profilu przekazania to funkcja Zavyn Pro."
 #: src/Admin/Settings/Store/HandoverProfile.php:98
 msgid "Apply handover profile"
 msgstr "Zastosuj profil przekazania"
+
+#: src/Admin/Branding.php:37
+msgid "Site settings"
+msgstr "Ustawienia witryny"

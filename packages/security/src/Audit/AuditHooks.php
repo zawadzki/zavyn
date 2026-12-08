@@ -40,7 +40,7 @@ final class AuditHooks
         }, 10, 2);
 
         // Successful login
-        add_action('wp_login',static function (string $user_login, $user): void {
+        add_action('wp_login', static function (string $user_login, $user): void {
             AuditLog::add(AuditLog::TYPE_LOGIN_OK, [
                 'user' => $user_login,
                 'meta' => [

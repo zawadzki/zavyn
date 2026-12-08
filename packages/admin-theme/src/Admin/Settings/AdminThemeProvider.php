@@ -140,6 +140,31 @@ final class AdminThemeProvider implements SettingsProvider
                 ],
                 priority: 50
             ),
+
+            new Field(
+                id: 'white_label',
+                sectionId: AdminThemePackage::SECTION_ID,
+                label: __('White-label (Pro)', AdminThemePackage::TD),
+                type: 'toggle',
+                default: (int) AdminThemePackage::DEFAULTS['white_label'],
+                args: [
+                    'help' => __('Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer credit and the first-run notice. Needs an active Zavyn Pro licence.', AdminThemePackage::TD),
+                    'desc' => __('Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer credit and the first-run notice. Needs an active Zavyn Pro licence.', AdminThemePackage::TD),
+                ],
+                priority: 60
+            ),
+
+            new Field(
+                id: 'white_label_name',
+                sectionId: AdminThemePackage::SECTION_ID,
+                label: __('White-label menu name', AdminThemePackage::TD),
+                type: 'text',
+                default: (string) AdminThemePackage::DEFAULTS['white_label_name'],
+                args: [
+                    'help' => __('Shown instead of "Zavyn" while white-label is on. Leave empty for "Site settings".', AdminThemePackage::TD),
+                ],
+                priority: 70
+            ),
         ];
     }
 

@@ -23,8 +23,8 @@ final class Menu
         }
 
         add_menu_page(
-            __('Zavyn', Package::TD),
-            __('Zavyn', Package::TD),
+            Branding::name(),
+            Branding::name(),
             'administrator',
             Package::PARENT_SLUG,
             [SettingsPage::class, 'render'],

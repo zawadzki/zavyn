@@ -94,9 +94,7 @@ msgstr "Wybierz avatar"
 
 #: src/Admin/Settings/AdminThemeProvider.php:121
 msgid "Used when a user has no avatar (or forced for all users if enabled)."
-msgstr ""
-"Używany, gdy użytkownik nie ma avatara (lub wymuszony dla wszystkich, jeśli "
-"włączone)."
+msgstr "Używany, gdy użytkownik nie ma avatara (lub wymuszony dla wszystkich, jeśli włączone)."
 
 #: src/Admin/Settings/AdminThemeProvider.php:125
 msgid "Enabled"
@@ -108,9 +106,7 @@ msgstr "Tekst stopki panelu administracyjnego"
 
 #: src/Admin/Settings/AdminThemeProvider.php:139
 msgid "Custom footer HTML. Leave empty to keep WordPress default."
-msgstr ""
-"Własny kod HTML stopki. Pozostaw puste, aby zachować domyślną stopkę "
-"WordPressa."
+msgstr "Własny kod HTML stopki. Pozostaw puste, aby zachować domyślną stopkę WordPressa."
 
 #: src/Setup.php:296
 msgid "FCG APPS"
@@ -132,9 +128,25 @@ msgstr "Znaki:"
 
 #: zavyn-admin-theme.php:24
 #, fuzzy
-#| msgid "Zavyn Core is required."
 msgid "Zavyn Core (MU) is required."
 msgstr "Wymagany jest Zavyn Core."
+
+#: src/Admin/Settings/AdminThemeProvider.php:147
+msgid "White-label (Pro)"
+msgstr "White-label (Pro)"
+
+#: src/Admin/Settings/AdminThemeProvider.php:151
+#: src/Admin/Settings/AdminThemeProvider.php:152
+msgid "Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer credit and the first-run notice. Needs an active Zavyn Pro licence."
+msgstr "Ukrywa oznaczenia Zavyn w panelu: nazwę menu, pasek z logo, stopkę z autorem i powiadomienie przy pierwszym uruchomieniu. Wymaga aktywnej licencji Zavyn Pro."
+
+#: src/Admin/Settings/AdminThemeProvider.php:160
+msgid "White-label menu name"
+msgstr "Nazwa menu white-label"
+
+#: src/Admin/Settings/AdminThemeProvider.php:164
+msgid "Shown instead of \"Zavyn\" while white-label is on. Leave empty for \"Site settings\"."
+msgstr "Wyświetlana zamiast „Zavyn”, gdy white-label jest włączony. Zostaw puste, aby użyć „Ustawienia witryny”."
 
 #~ msgid "For light background color"
 #~ msgstr "Dla jasnego tła"

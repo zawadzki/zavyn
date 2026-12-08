@@ -14,8 +14,7 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: zavyn-admin-theme.php
-#: zavyn-admin-theme.php:23
+#: zavyn-admin-theme.php zavyn-admin-theme.php:23
 msgid "Zavyn Admin Theme"
 msgstr ""
 
@@ -128,4 +127,21 @@ msgstr ""
 
 #: zavyn-admin-theme.php:24
 msgid "Zavyn Core (MU) is required."
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:147
+msgid "White-label (Pro)"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:151
+#: src/Admin/Settings/AdminThemeProvider.php:152
+msgid "Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer credit and the first-run notice. Needs an active Zavyn Pro licence."
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:160
+msgid "White-label menu name"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php:164
+msgid "Shown instead of \"Zavyn\" while white-label is on. Leave empty for \"Site settings\"."
 msgstr ""

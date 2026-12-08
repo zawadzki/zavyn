@@ -5,6 +5,8 @@ namespace Zavyn\Core\Debug;
 
 use WP_Admin_Bar;
 use Zavyn\ContentBuilder\Admin\Views;
+use Zavyn\Core\Admin\Branding;
+use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Kernel\ModuleState;
 
@@ -18,7 +20,7 @@ final class DebugPanel
 
         $bar->add_node([
             'id'    => 'zavyn-debug',
-            'title' => '<span class="ab-icon dashicons dashicons-admin-tools"></span><span class="ab-label">Zavyn</span>',
+            'title' => '<span class="ab-icon dashicons dashicons-admin-tools"></span><span class="ab-label">' . esc_html(Branding::name()) . '</span>',
             'href'  => admin_url('tools.php?page=zavyn-debug'),
         ]);
     }
@@ -30,8 +32,8 @@ final class DebugPanel
         }
 
         add_management_page(
-            'Zavyn Debug',
-            'Zavyn Debug',
+            Branding::name() . ' Debug',
+            Branding::name() . ' Debug',
             'manage_options',
             'zavyn-debug',
             [self::class, 'render']
@@ -46,11 +48,7 @@ final class DebugPanel
             return;
         }
 
-        echo '<div class="z-header" role="region" aria-label="Zavyn bar">';
-        echo '  <div class="z-header__inner">';
-        echo '    <a href="https://zawdam.dev" target="_blank" rel="nofollow" class="z-header__brand"><i class="z-icon z-icon-zavyn-brand"></i> <h1>Debug panel</h1></a>';
-        echo '  </div>';
-        echo '</div>';
+        Header::bar('Debug panel');
     }
 
     public static function render(): void

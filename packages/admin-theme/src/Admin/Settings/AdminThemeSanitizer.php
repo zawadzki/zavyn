@@ -58,6 +58,8 @@ final class AdminThemeSanitizer
             'default_avatar_id'    => $avatar,
             'default_avatar_force' => $force,
             'default_admin_footer' => $footer,
+            'white_label'          => !empty($input['white_label']) ? 1 : 0,
+            'white_label_name'     => mb_substr(sanitize_text_field((string) ($input['white_label_name'] ?? '')), 0, 40),
         ];
 
         return array_merge($existing, $out);

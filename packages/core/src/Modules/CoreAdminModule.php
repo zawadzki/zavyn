@@ -6,6 +6,7 @@ namespace Zavyn\Core\Modules;
 use Zavyn\Core\Admin\Settings\Store\SettingsStore;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
+use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Services\License;
@@ -22,6 +23,7 @@ final class CoreAdminModule implements ZavynModule
         // Before the guard: wp-cron requests are not admin requests, and WordPress checks for updates from cron.
         License::registerCron();
         Updates::register();
+        Branding::register(); // declares white_label as Pro wherever Branding is read
 
         if (!is_admin()) return;
 

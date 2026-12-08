@@ -5,6 +5,7 @@ namespace Zavyn\AdminTheme;
 
 use Zavyn\AdminTheme\Package as AdminThemePackage;
 use Zavyn\AdminTheme\Support\Assets as AdminThemeAssets;
+use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Core\Support\I18n;
@@ -34,6 +35,10 @@ final class Setup
         $hooks->action(AdminThemePackage::ID, 'admin_enqueue_scripts', [self::class, 'enqueueAdminbarAssets'], 5, 0);
 
         $hooks->action(AdminThemePackage::ID, 'after_setup_theme', [self::class, 'setupEditorStyles'], 10, 0);
+
+        // White-label setting (Pro): core's Branding decides with License::allows('white_label').
+        $hooks->filter(AdminThemePackage::ID, 'zavyn/white_label', static fn(bool $on): bool => $on || (int) self::opt()['white_label'] === 1, 10, 1);
+        $hooks->filter(AdminThemePackage::ID, 'zavyn/white_label/name', static fn(string $name): string => $name !== '' ? $name : (string) self::opt()['white_label_name'], 10, 1);
 
         $hooks->filter(AdminThemePackage::ID, 'admin_footer_text', [self::class, 'leftAdminFooter'], 10, 1);
         $hooks->filter(AdminThemePackage::ID, 'update_footer', [self::class, 'rightAdminFooter'], 11, 1);
@@ -290,6 +295,9 @@ final class Setup
         $opt = is_array($opt) ? $opt : [];
 
         $custom = trim((string) ($opt['default_admin_footer'] ?? ''));
+        if ($custom === '' && Branding::whiteLabel()) {
+            return (string) $text; // WordPress default instead of the vendor credit
+        }
         if ($custom === '') {
             return sprintf(
                 '%s &copy; %s',
@@ -303,6 +311,10 @@ final class Setup
 
     public static function rightAdminFooter(?string $text): string
     {
+        if (Branding::whiteLabel()) {
+            return (string) $text; // WordPress version
+        }
+
         return sprintf(
             /* translators: %s: current version of Admin Theme module  */
             esc_html__('Theme version %s', AdminThemePackage::TD),

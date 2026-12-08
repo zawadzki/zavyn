@@ -225,6 +225,7 @@ $profile = json_decode(http(href($page, 'action=zavyn_handover_export'))['body']
 $names = array_keys($profile['options'] ?? []);
 sort($names);
 check('handover export: branding and hardening only, with preset', ($profile['profile'] ?? '') === 'handover' && ($profile['hardening'] ?? '') === 'recommended' && $names === ['zavyn_admin_theme', 'zavyn_security'], implode(',', $names));
+check('handover apply box says what the hardening changes', str_contains(substr($page, (int) strpos($page, 'z-handover')), 'disables login with an email address'));
 
 // Client site state: different footer, a hardening toggle off, first-run notice not yet dismissed.
 wp(SAVE . "update_option('zavyn_admin_theme', array_merge(get_option('zavyn_admin_theme'), ['default_admin_footer' => 'Client'])); update_option('zavyn_security', array_merge(get_option('zavyn_security'), ['headers' => 0, 'svg_allowed_users_csv' => '1'])); delete_option('zavyn_setup_done');");
@@ -247,6 +248,21 @@ setPro(false);
 $r = $applyProfile();
 check('handover apply refused for free', str_contains($r['location'], 'zavyn_handover=pro'), $r['location']);
 @unlink($file);
+
+// --- 10. Agency white-label ----------------------------------------------------------------------------------------
+$branded = static fn(string $html): bool => str_contains($html, "wp-menu-name'>Zavyn<") && str_contains($html, 'https://zawdam.dev');
+$whiteLabel = static fn(int $on): string => wp(SAVE . "update_option('zavyn_admin_theme', array_merge(get_option('zavyn_admin_theme'), ['white_label' => $on, 'white_label_name' => 'Agency Tools'])); delete_option('zavyn_setup_done');");
+setPro(true);
+check('white-label off by default on Pro: branded', $branded(http('/wp-admin/admin.php?page=zavyn')['body']));
+$whiteLabel(1);
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('white-label on (Pro): agency name in menu and header', str_contains($page, "wp-menu-name'>Agency Tools<") && str_contains($page, '<h1>Agency Tools</h1>'));
+check('white-label on (Pro): no Zavyn menu, logo link, setup notice or footer credit', !$branded($page) && !str_contains($page, "wp-menu-name'>Zavyn<") && !str_contains($page, 'Welcome to Zavyn.') && !str_contains($page, 'FCG APPS') && !str_contains($page, 'Theme version'));
+check('white-label on (Pro): debug menu and admin bar renamed', str_contains($page, 'Agency Tools Debug') && str_contains($page, 'ab-label">Agency Tools<'));
+setPro(false);
+check('white-label on but free: branded', $branded(http('/wp-admin/admin.php?page=zavyn')['body']));
+$whiteLabel(0);
+wp("update_option('zavyn_setup_done', 1);");
 
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
