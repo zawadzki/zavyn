@@ -14,8 +14,7 @@ msgstr ""
 "X-Generator: WP-CLI 2.10.0\n"
 
 #. Plugin Name of the plugin
-#: zavyn-security.php
-#: zavyn-security.php:27
+#: zavyn-security.php zavyn-security.php:27
 msgid "Zavyn Security"
 msgstr ""
 
@@ -143,10 +142,6 @@ msgstr ""
 msgid "Audit log"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:145
-msgid "Stores the last events (login failures/success, XML-RPC hits, blocked requests) and shows them in Zavyn Debug."
-msgstr ""
-
 #: src/Admin/Settings/SecurityProvider.php:151
 msgid "Audit log size"
 msgstr ""
@@ -198,4 +193,72 @@ msgstr ""
 
 #: zavyn-security.php:28
 msgid "Zavyn Core (MU) is required."
+msgstr ""
+
+#: src/Admin/AuditPage.php:43
+msgid "Failed login"
+msgstr ""
+
+#: src/Admin/AuditPage.php:44
+msgid "Login"
+msgstr ""
+
+#: src/Admin/AuditPage.php:45
+msgid "XML-RPC call"
+msgstr ""
+
+#: src/Admin/AuditPage.php:46
+msgid "Blocked request"
+msgstr ""
+
+#: src/Admin/AuditPage.php:47
+msgid "Handover profile applied"
+msgstr ""
+
+#. translators: %d: number of events shown
+#: src/Admin/AuditPage.php:64
+#, php-format
+msgid "Showing the latest %d events. Change how many are kept under Zavyn → Security."
+msgstr ""
+
+#. translators: 1: free maximum, 2: Pro maximum
+#: src/Admin/AuditPage.php:70
+#, php-format
+msgid "Free sites keep up to %1$d events; Zavyn Pro keeps up to %2$d."
+msgstr ""
+
+#: src/Admin/AuditPage.php:78
+msgid "No audit events recorded."
+msgstr ""
+
+#: src/Admin/AuditPage.php:83
+msgid "Time"
+msgstr ""
+
+#: src/Admin/AuditPage.php:83
+msgid "Event"
+msgstr ""
+
+#: src/Admin/AuditPage.php:83
+msgid "User"
+msgstr ""
+
+#: src/Admin/AuditPage.php:83
+msgid "IP address"
+msgstr ""
+
+#: src/Admin/AuditPage.php:83
+msgid "Address"
+msgstr ""
+
+#: src/Admin/AuditPage.php:83
+msgid "Details"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:146
+msgid "Stores the last events (login failures/success, XML-RPC hits, blocked requests)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:147
+msgid "View the audit log"
 msgstr ""

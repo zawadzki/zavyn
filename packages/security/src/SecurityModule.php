@@ -12,6 +12,7 @@ use Zavyn\Core\Contracts\ZavynModule;
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
+use Zavyn\Security\Admin\AuditPage;
 use Zavyn\Security\Admin\Ajax\UserSearch;
 use Zavyn\Security\Admin\Settings\SecurityOptions;
 use Zavyn\Security\Admin\Settings\SecurityProvider;
@@ -51,6 +52,7 @@ final class SecurityModule implements ZavynModule
         AuditHooks::register();
 
         if (is_admin()) {
+            AuditPage::register(); // read-only audit log on every environment
             add_action('plugins_loaded', static function (): void {
                 AuditAdminActions::register();
             });

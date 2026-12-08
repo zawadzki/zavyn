@@ -19,7 +19,7 @@ Zavyn Security is a module of the Zavyn suite and needs Zavyn Core. Every option
 * **User enumeration protection:** blocks `?author=N` scans, author archives for visitors and the public users REST route.
 * **Security headers** and a CSP report endpoint.
 * **Safe SVG uploads** for the users you choose. Every file is cleaned against an allow-list; scripts, event handlers and external references are removed, and unsafe files are rejected.
-* **Audit log** of logins, XML-RPC calls and blocked requests, kept for the last 50 events. The events are recorded on every site; you can view them in the Zavyn Debug panel, which only appears on development sites (`WP_ENVIRONMENT_TYPE` set to `local` or `development`).
+* **Audit log** of logins, XML-RPC calls and blocked requests, kept for the last 50 events. Read it under **Zavyn → Audit log** on any site.
 
 = Zavyn Pro =
 
@@ -53,7 +53,7 @@ No. Audit events never leave the site, in a settings export or a handover profil
 == Screenshots ==
 
 1. The Security tab with the hardening switches.
-2. The audit log in the Zavyn Debug panel (development sites only).
+2. The Zavyn → Audit log page.
 3. Choosing the users who may upload SVG files.
 
 == Changelog ==

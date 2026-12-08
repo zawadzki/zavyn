@@ -33,7 +33,7 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 - **First-run notice:** shown to admins until they dismiss it or click **Apply recommended hardening**. Apply asks each module to switch on its recommended options. With Zavyn Security, this includes **disabling login with an email address**. The notice lists what Apply changes, and options that are already on stay on.
 - **Settings export and import:** at the bottom of the settings page.
 - **Licence:** the Zavyn Pro licence box on the settings page. See *Pro features* below.
-- **Debug panel:** under Tools, only on development sites (`WP_ENVIRONMENT_TYPE` is `local` or `development`).
+- **Debug panel:** under Tools, only on development sites: `WP_ENV` is `development`, `dev` or `local`, or, when `WP_ENV` is not set, `WP_DEBUG` is on.
 
 ## Settings export and import
 

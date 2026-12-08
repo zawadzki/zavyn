@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Zavyn\Security\Admin\Settings;
 
 use Zavyn\Security\Audit\AuditLog;
+use Zavyn\Security\Admin\AuditPage;
 use Zavyn\Security\Package as SecurityPackage;
 
 use Zavyn\Core\Admin\Settings\Contracts\SettingsProvider;
@@ -142,7 +143,8 @@ final class SecurityProvider implements SettingsProvider
                 'audit_enabled',
                 110,
                 esc_html__('Audit log', SecurityPackage::TD),
-                esc_html__('Stores the last events (login failures/success, XML-RPC hits, blocked requests) and shows them in Zavyn Debug.', SecurityPackage::TD)
+                esc_html__('Stores the last events (login failures/success, XML-RPC hits, blocked requests).', SecurityPackage::TD)
+                    . ' <a href="' . esc_url(AuditPage::url()) . '">' . esc_html__('View the audit log', SecurityPackage::TD) . '</a>'
             ),
 
             new Field(

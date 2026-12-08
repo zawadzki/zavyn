@@ -20,7 +20,7 @@ Hardening module for the Zavyn suite. It needs **Zavyn Core**.
 | CSP report endpoint | on | `POST /wp-json/zavyn/v1/csp-report` (logged only with `WP_DEBUG`, fields cleaned and shortened) |
 | User enumeration protection | on | Blocks `?author=N` redirects, hides author archives from visitors, blocks `/wp/v2/users` for visitors |
 | SVG uploads | off | Lets the listed users upload `.svg` files |
-| Audit log | on | Keeps the latest login, XML-RPC and blocked-request events. They are shown in the Zavyn Debug panel, which only appears on development sites (`WP_ENVIRONMENT_TYPE` is `local` or `development`) |
+| Audit log | on | Keeps the latest login, XML-RPC and blocked-request events. Read them under **Zavyn → Audit log** (any site, `manage_options`) |
 | Audit log size | 50 | Up to 50 events, or up to 200 with Zavyn Pro |
 
 The first-run notice's **Apply recommended hardening** button turns on every option whose default is on, including **Disable email login**. It does not change SVG uploads.
@@ -42,4 +42,4 @@ Events are stored outside the settings option:
 - `zavyn_security_audit_seq` holds the sequence counter.
 - `zavyn_security_audit_ev_{slot}` options hold the events, as a ring buffer that reuses the oldest slot.
 - None of these options load on every request, and they are never included in a settings export.
-- The **Clear** button in the debug panel deletes them.
+- The **Clear** button in the Debug panel deletes them (development sites only; the Audit log page is read-only).

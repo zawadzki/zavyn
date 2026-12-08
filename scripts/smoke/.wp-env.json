@@ -7,7 +7,7 @@
   "mappings": {
     "wp-content/vendor/autoload.php": "./autoload.php",
     "wp-content/mu-plugins/zavyn-loader.php": "./zavyn-loader.php",
-    "wp-content/mu-plugins/zavyn-smoke-filters.php": "./smoke-filters.php",
+    "wp-content/mu-plugins/00-smoke.php": "./smoke-mu.php",
     "wp-content/mu-plugins/zavyn-core": "../../packages/core",
     "wp-content/mu-plugins/zavyn-security": "../../packages/security",
     "wp-content/mu-plugins/zavyn-admin-theme": "../../packages/admin-theme",

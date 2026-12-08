@@ -18,7 +18,7 @@ Zavyn is a set of WordPress plugins for agencies that build and hand over client
 * **First-run notice** with a one-click "Apply recommended hardening".
 * **Settings export:** download every Zavyn module's settings as one JSON file.
 * **Handover profile export:** download this site's admin branding and security settings as a profile.
-* **Debug panel** under Tools, with the module list, feature flags and the security audit log. It only appears on development sites (`WP_ENVIRONMENT_TYPE` set to `local` or `development`).
+* **Debug panel** under Tools, with the module list and feature flags. It only appears on development sites: `WP_ENV` is `development`, `dev` or `local`, or, when `WP_ENV` is not set, `WP_DEBUG` is on.
 
 = Zavyn Pro =
 
@@ -72,7 +72,7 @@ No. The licence key, the audit log, the users allowed to upload SVG files and th
 3. Export and import, and the handover profile.
 4. The first-run notice with "Apply recommended hardening".
 5. A white-labelled admin menu and header.
-6. The Debug panel with the audit log (development sites only).
+6. The Debug panel (development sites).
 
 == Changelog ==
 

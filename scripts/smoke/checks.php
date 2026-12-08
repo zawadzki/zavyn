@@ -264,7 +264,7 @@ check('white-label on but free: branded', $branded(http('/wp-admin/admin.php?pag
 $whiteLabel(0);
 wp("update_option('zavyn_setup_done', 1);");
 
-// --- 11. Pro upgrade link (checkout URL from zavyn/pro/checkout_url, set here through smoke-filters.php) ----------
+// --- 11. Pro upgrade link (checkout URL from zavyn/pro/checkout_url, set here through smoke-mu.php) ---------------
 $upgrade = static fn(): bool => str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'href="https://store.test/zavyn-pro"');
 check('upgrade link hidden when no checkout URL is set', !$upgrade() && !str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'Get Zavyn Pro'));
 wp("update_option('zavyn_smoke_checkout_url', 'https://store.test/zavyn-pro');");
@@ -273,6 +273,25 @@ setPro(true);
 check('upgrade link hidden on Pro', !$upgrade());
 setPro(false);
 wp("delete_option('zavyn_smoke_checkout_url');");
+
+// --- 12. Audit log page on a production site (WP_ENV=production through smoke-mu.php) ----------------------------
+wp("update_option('zavyn_smoke_env', 'production');");
+$auditRows = static fn(string $html): int => substr_count(substr($html, (int) strpos($html, '<tbody>')), '<tr>');
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('production: Security tab links to the audit log', str_contains($page, 'page=zavyn-audit') && str_contains($page, 'View the audit log'));
+$debug = http('/wp-admin/tools.php?page=zavyn-debug');
+check('production: Debug panel is not offered', $debug['code'] !== 200 || !str_contains($debug['body'], 'z-debug'));
+$audit = http('/wp-admin/admin.php?page=zavyn-audit');
+check('production: audit log page loads with readable events', $audit['code'] === 200 && str_contains($audit['body'], '<h1>Audit log</h1>') && str_contains($audit['body'], 'Blocked request'), "HTTP {$audit['code']}");
+check('production free: at most 50 events shown', $auditRows($audit['body']) === 50, (string) $auditRows($audit['body']));
+setPro(true);
+wp(SAVE . "update_option('zavyn_security', array_merge(get_option('zavyn_security'), ['audit_max' => 200, 'svg_allowed_users_csv' => '1'])); for (\$i = 0; \$i < 70; \$i++) { Zavyn\\Security\\Audit\\AuditLog::add('blocked', ['i' => \$i]); }");
+$n = $auditRows(http('/wp-admin/admin.php?page=zavyn-audit')['body']);
+check('production Pro: longer history shown', $n > 50 && $n <= 200, (string) $n);
+setPro(false);
+$n = $auditRows(http('/wp-admin/admin.php?page=zavyn-audit')['body']);
+check('production: back to free shows 50 again', $n === 50, (string) $n);
+wp("delete_option('zavyn_smoke_env');");
 
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
