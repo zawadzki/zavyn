@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T19:52:43+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:55:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 
@@ -46,7 +46,7 @@ msgstr ""
 #: src/Admin/Notices/SetupNotice.php:71
 #: src/Admin/Settings/Store/HandoverProfile.php:111
 #: src/Admin/Settings/Store/SettingsTransfer.php:213
-#: src/Debug/Diagnostics.php:47
+#: src/Debug/Diagnostics.php:70
 msgid "You do not have permission to do this."
 msgstr ""
 
@@ -130,7 +130,7 @@ msgstr ""
 
 #: src/Admin/Menu.php:37
 #: src/Admin/Menu.php:38
-#: src/Admin/Settings/Render/SettingsPage.php:54
+#: src/Admin/Settings/Render/SettingsPage.php:55
 msgid "Settings"
 msgstr ""
 
@@ -194,16 +194,16 @@ msgid "Search users…"
 msgstr ""
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:46
+#: src/Admin/Settings/Render/SettingsPage.php:47
 msgid "You do not have permission to manage %s settings."
 msgstr ""
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:59
+#: src/Admin/Settings/Render/SettingsPage.php:60
 msgid "%s settings"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:85
+#: src/Admin/Settings/Render/SettingsPage.php:86
 msgid "No provider registered for this tab."
 msgstr ""
 
@@ -271,19 +271,23 @@ msgstr ""
 msgid "Import settings"
 msgstr ""
 
-#: src/Debug/DebugPanel.php:89
+#: src/Debug/Diagnostics.php:48
 msgid "Download diagnostics bundle"
 msgstr ""
 
-#: src/Debug/DebugPanel.php:90
+#: src/Debug/Diagnostics.php:49
 msgid "One JSON file for support. Licence key, passwords, salts and IP addresses are removed."
 msgstr ""
 
-#: src/Debug/DebugPanel.php:92
+#: src/Debug/Diagnostics.php:51
 msgid "The diagnostics bundle for support is a Pro feature."
 msgstr ""
 
-#: src/Debug/Diagnostics.php:51
+#: src/Debug/Diagnostics.php:62
+msgid "Support diagnostics"
+msgstr ""
+
+#: src/Debug/Diagnostics.php:74
 msgid "The diagnostics bundle needs an active Pro licence."
 msgstr ""
 

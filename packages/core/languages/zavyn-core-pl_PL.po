@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2026-12-08T19:52:43+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:55:02+00:00\n"
 "PO-Revision-Date: 2025-12-21 02:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -46,7 +46,7 @@ msgstr "Ustawienia witryny"
 #: src/Admin/LicensePanel.php:24 src/Admin/Notices/SetupNotice.php:71
 #: src/Admin/Settings/Store/HandoverProfile.php:111
 #: src/Admin/Settings/Store/SettingsTransfer.php:213
-#: src/Debug/Diagnostics.php:47
+#: src/Debug/Diagnostics.php:70
 msgid "You do not have permission to do this."
 msgstr "Nie masz uprawnień do wykonania tej operacji."
 
@@ -138,7 +138,7 @@ msgid "This licence key is not valid."
 msgstr "Ten klucz licencyjny jest nieprawidłowy."
 
 #: src/Admin/Menu.php:37 src/Admin/Menu.php:38
-#: src/Admin/Settings/Render/SettingsPage.php:54
+#: src/Admin/Settings/Render/SettingsPage.php:55
 msgid "Settings"
 msgstr "Ustawienia"
 
@@ -205,16 +205,16 @@ msgid "Search users…"
 msgstr "Szukaj użytkowników…"
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:46
+#: src/Admin/Settings/Render/SettingsPage.php:47
 msgid "You do not have permission to manage %s settings."
 msgstr "Nie masz uprawnień do zarządzania ustawieniami: %s."
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:59
+#: src/Admin/Settings/Render/SettingsPage.php:60
 msgid "%s settings"
 msgstr "Ustawienia: %s"
 
-#: src/Admin/Settings/Render/SettingsPage.php:85
+#: src/Admin/Settings/Render/SettingsPage.php:86
 msgid "No provider registered for this tab."
 msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
 
@@ -295,11 +295,11 @@ msgstr "Import ustawień to funkcja Zavyn Pro."
 msgid "Import settings"
 msgstr "Importuj ustawienia"
 
-#: src/Debug/DebugPanel.php:89
+#: src/Debug/Diagnostics.php:48
 msgid "Download diagnostics bundle"
 msgstr "Pobierz pakiet diagnostyczny"
 
-#: src/Debug/DebugPanel.php:90
+#: src/Debug/Diagnostics.php:49
 msgid ""
 "One JSON file for support. Licence key, passwords, salts and IP addresses "
 "are removed."
@@ -307,11 +307,15 @@ msgstr ""
 "Jeden plik JSON dla wsparcia. Klucz licencji, hasła, klucze soli i adresy IP "
 "są usuwane."
 
-#: src/Debug/DebugPanel.php:92
+#: src/Debug/Diagnostics.php:51
 msgid "The diagnostics bundle for support is a Pro feature."
 msgstr "Pakiet diagnostyczny dla wsparcia to funkcja Pro."
 
-#: src/Debug/Diagnostics.php:51
+#: src/Debug/Diagnostics.php:62
+msgid "Support diagnostics"
+msgstr "Diagnostyka dla wsparcia"
+
+#: src/Debug/Diagnostics.php:74
 msgid "The diagnostics bundle needs an active Pro licence."
 msgstr "Pakiet diagnostyczny wymaga aktywnej licencji Pro."
 

@@ -108,6 +108,26 @@ final class AuditLog
         update_option(SecurityPackage::AUDIT_OPTION . '_ev_' . ($seq % self::maxEvents()), $row, false);
     }
 
+    /**
+     * Rows for the diagnostics bundle: failed logins keep no username, since people type passwords and emails
+     * into that box, and attempted usernames in meta are dropped too. Core redacts the IPs.
+     *
+     * @param array<int,array<string,mixed>> $rows
+     * @return array<int,array<string,mixed>>
+     */
+    public static function forDiagnostics(array $rows): array
+    {
+        foreach ($rows as $i => $row) {
+            if (($row['type'] ?? '') === self::TYPE_LOGIN_FAILED) {
+                $rows[$i]['user'] = '[redacted]';
+            }
+            if (is_array($row['meta'] ?? null) && array_key_exists('username', $row['meta'])) {
+                $rows[$i]['meta']['username'] = '[redacted]';
+            }
+        }
+        return $rows;
+    }
+
     public static function clear(): void
     {
         global $wpdb;

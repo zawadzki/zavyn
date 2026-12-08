@@ -35,7 +35,7 @@ final class AuditHooks
 
         // The last 20 audit events go into the bundle; core redacts their IP addresses.
         add_filter('zavyn/diagnostics/bundle', static function (array $bundle): array {
-            $bundle['audit'] = AuditLog::recent(20);
+            $bundle['audit'] = AuditLog::forDiagnostics(AuditLog::recent(20));
             return $bundle;
         });
 

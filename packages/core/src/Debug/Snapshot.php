@@ -10,6 +10,7 @@ use Zavyn\Core\Debug\Collectors\SettingsCollector;
 use Zavyn\Core\Environment;
 use Zavyn\Security\Package as SecurityPackage;
 use Zavyn\AdminTheme\Package as AdminThemePackage;
+use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 
 final class Snapshot
 {
@@ -27,18 +28,14 @@ final class Snapshot
         $settings = SettingsCollector::collect();
         $flags    = FlagsCollector::collect();
 
-        $options = OptionsCollector::collect([
-            [
-                'module'   => 'security',
-                'option'   => SecurityPackage::OPTION,
-                'defaults' => SecurityPackage::DEFAULTS,
-            ],
-            [
-                'module'   => 'admin-theme',
-                'option'   => AdminThemePackage::OPTION,
-                'defaults' => AdminThemePackage::DEFAULTS,
-            ],
-        ]);
+        // Only modules that are installed: their Package classes are absent otherwise.
+        $specs = [];
+        foreach (['security' => SecurityPackage::class, 'admin-theme' => AdminThemePackage::class, 'content-builder' => ContentBuilderPackage::class] as $module => $package) {
+            if (class_exists($package)) {
+                $specs[] = ['module' => $module, 'option' => $package::OPTION, 'defaults' => $package::DEFAULTS];
+            }
+        }
+        $options = OptionsCollector::collect($specs);
 
         $assets = AssetsCollector::collect();
 

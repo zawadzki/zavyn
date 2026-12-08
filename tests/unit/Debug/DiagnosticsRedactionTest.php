@@ -18,7 +18,7 @@ final class DiagnosticsRedactionTest extends TestCase
         return array_map(static fn(string $k): array => [$k], array_combine($k = [
             'password', 'db_password', 'user_pass', 'pwd', 'api_key', 'license_key', 'key', 'key_hash', 'auth_salt',
             'secure_auth_key', 'nonce', 'access_token', 'client_secret', 'logged_in_cookie', 'ip', 'remote_addr', 'ip_address',
-            'Smtp-Password',
+            'Smtp-Password', 'apiKey', 'dbPassword', 'clientIp', 'authToken',
         ], $k));
     }
 

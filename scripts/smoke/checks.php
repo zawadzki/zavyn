@@ -243,6 +243,8 @@ check('update_option from WP-CLI is sanitized (footer HTML, audit_max type)', st
 
 // --- 8c. Diagnostics bundle (Pro, Debug panel) -----------------------------------------------------------------
 $debug = http('/wp-admin/tools.php?page=zavyn-debug')['body'];
+$settings = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('diagnostics: free settings page shows the Pro line, not a download', str_contains($settings, 'Support diagnostics') && str_contains($settings, 'is a Pro feature') && !str_contains($settings, 'zavyn_diagnostics_export'));
 check('diagnostics: free Debug panel offers no download', str_contains($debug, 'is a Pro feature') && !str_contains($debug, 'zavyn_diagnostics_export'));
 setPro(true);
 preg_match('#href="([^"]*action=zavyn_diagnostics_export[^"]*)"#', http('/wp-admin/tools.php?page=zavyn-debug')['body'], $m);
@@ -254,6 +256,9 @@ check('diagnostics: Pro downloads one JSON bundle with versions, kernel, flags, 
     "HTTP {$r['code']} " . substr($r['body'], 0, 200));
 $ips = array_unique(array_column((array) ($bundle['audit'] ?? []), 'ip'));
 check('diagnostics: no licence key, key hash or IP address in the bundle', !str_contains($r['body'], PRO_KEY) && !str_contains($r['body'], hash('sha256', PRO_KEY)) && $ips === ['[redacted]'], implode(',', $ips));
+check('diagnostics: Content Builder settings included; failed-login usernames not', isset($bundle['settings']['content-builder']) && !in_array(false, array_map(static fn(array $e): bool => ($e['type'] ?? '') !== 'login_failed' || $e['user'] === '[redacted]', (array) ($bundle['audit'] ?? [])), true));
+$settings = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('diagnostics: Pro settings page offers the download too (production has no Debug panel)', str_contains($settings, 'Support diagnostics') && str_contains($settings, 'action=zavyn_diagnostics_export'));
 check('diagnostics: download logged to the audit log', wp("echo Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]['type'];") === 'diagnostics_exported');
 setPro(false);
 $r = http($link);

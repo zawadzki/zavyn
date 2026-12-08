@@ -41,6 +41,29 @@ final class Diagnostics
         return wp_nonce_url(admin_url('admin-post.php?action=' . self::ACTION), self::ACTION);
     }
 
+    /** The download button (Pro) or the Pro line (free), as shown on the settings page and the Debug panel. */
+    public static function button(): void
+    {
+        if (License::allows(self::PRO_FEATURE)) {
+            echo '<p><a class="button" href="' . esc_url(self::url()) . '">' . esc_html__('Download diagnostics bundle', Package::TD) . '</a></p>';
+            echo '<p class="description">' . esc_html__('One JSON file for support. Licence key, passwords, salts and IP addresses are removed.', Package::TD) . '</p>';
+        } else {
+            echo '<p class="description">' . esc_html__('The diagnostics bundle for support is a Pro feature.', Package::TD) . '</p>';
+        }
+    }
+
+    /** Settings page panel: production sites have no Debug panel, and support needs the bundle most there. */
+    public static function render(): void
+    {
+        if (!Capabilities::canManageZavyn()) {
+            return;
+        }
+        echo '<section class="z-panel z-diagnostics">';
+        echo '<h2>' . esc_html__('Support diagnostics', Package::TD) . '</h2>';
+        self::button();
+        echo '</section>';
+    }
+
     public static function export(): void
     {
         if (!Capabilities::canManageZavyn()) {
@@ -113,7 +136,7 @@ final class Diagnostics
 
         $walk = static function (array $data) use (&$walk, $secrets): array {
             foreach ($data as $k => $v) {
-                if (is_string($k) && preg_match(self::SECRET_KEYS, $k) === 1) {
+                if (is_string($k) && preg_match(self::SECRET_KEYS, (string) preg_replace('/([a-z0-9])([A-Z])/', '$1_$2', $k)) === 1) {
                     $data[$k] = self::REDACTED;
                 } elseif (is_array($v)) {
                     $data[$k] = $walk($v);
