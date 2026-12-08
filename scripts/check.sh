@@ -18,11 +18,14 @@ for f in $files; do
 done
 echo "ok   $(echo "$files" | grep -c . || true) file(s)"
 
+# One command per line: set -e ignores a failure on the left of &&.
 echo "== tsc"
-./node_modules/.bin/tsc -p . && echo "ok"
+./node_modules/.bin/tsc -p .
+echo "ok"
 
 echo "== build"
-npx -y pnpm@9 build >/dev/null && echo "ok"
+npx -y pnpm@9 build >/dev/null
+echo "ok"
 
 for t in scripts/*-selftest.php; do
   echo "== $t"
