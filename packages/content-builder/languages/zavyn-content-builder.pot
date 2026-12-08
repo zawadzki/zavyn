@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Zawdam
+# Copyright (C) 2026 Zawdam
 # This file is distributed under the same license as the Zavyn Content Builder plugin.
 msgid ""
 msgstr ""
@@ -9,9 +9,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-21T20:38:26+00:00\n"
+"POT-Creation-Date: 2026-12-08T16:30:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.10.0\n"
 
 #. Plugin Name of the plugin
 #: zavyn-content-builder.php
@@ -84,7 +84,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: src/ContentBuilderModule.php:91
+#: src/ContentBuilderModule.php:114
 msgid "Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields."
 msgstr ""
 
@@ -295,6 +295,14 @@ msgstr ""
 
 #: src/I18n/Strings.php:60
 msgid "Helps separate blocks to improve content readability."
+msgstr ""
+
+#: views/blocks/content-builder/media__slider.php:37
+msgid "Previous slide"
+msgstr ""
+
+#: views/blocks/content-builder/media__slider.php:41
+msgid "Next slide"
 msgstr ""
 
 #: zavyn-content-builder.php:24

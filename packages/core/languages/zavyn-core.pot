@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Zawdam
+# Copyright (C) 2026 Zawdam
 # This file is distributed under the same license as the Zavyn Core plugin.
 msgid ""
 msgstr ""
@@ -9,9 +9,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-21T01:49:33+00:00\n"
+"POT-Creation-Date: 2026-12-08T16:30:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.10.0\n"
 
 #. Plugin Name of the plugin
 #: zavyn-core.php
@@ -42,7 +42,7 @@ msgstr ""
 
 #: src/Admin/Menu.php:37
 #: src/Admin/Menu.php:38
-#: src/Admin/Settings/Render/SettingsPage.php:50
+#: src/Admin/Settings/Render/SettingsPage.php:51
 msgid "Settings"
 msgstr ""
 
@@ -57,6 +57,35 @@ msgstr ""
 
 #: src/Admin/Notices/IntegrityNotices.php:40
 msgid "WP_DEBUG is enabled in production."
+msgstr ""
+
+#: src/Admin/Notices/SetupNotice.php:32
+msgid "Zavyn: recommended hardening applied."
+msgstr ""
+
+#: src/Admin/Notices/SetupNotice.php:47
+msgid "Welcome to Zavyn."
+msgstr ""
+
+#: src/Admin/Notices/SetupNotice.php:48
+msgid "Apply the recommended hardening now, or review each option in the settings."
+msgstr ""
+
+#: src/Admin/Notices/SetupNotice.php:57
+msgid "Apply recommended hardening"
+msgstr ""
+
+#: src/Admin/Notices/SetupNotice.php:60
+msgid "Open settings"
+msgstr ""
+
+#: src/Admin/Notices/SetupNotice.php:62
+msgid "Dismiss"
+msgstr ""
+
+#: src/Admin/Notices/SetupNotice.php:69
+#: src/Admin/Settings/Store/SettingsTransfer.php:171
+msgid "You do not have permission to do this."
 msgstr ""
 
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
@@ -81,30 +110,62 @@ msgstr ""
 msgid "Search users…"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:42
+#: src/Admin/Settings/Render/SettingsPage.php:43
 msgid "You do not have permission to manage Zavyn settings."
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:54
+#: src/Admin/Settings/Render/SettingsPage.php:55
 msgid "Zavyn settings"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:80
+#: src/Admin/Settings/Render/SettingsPage.php:81
 msgid "No provider registered for this tab."
 msgstr ""
 
-#: src/Support/PackageBootstrap.php:81
+#: src/Admin/Settings/Store/SettingsTransfer.php:117
+msgid "Settings imported."
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:118
+msgid "The file is not a valid Zavyn settings export."
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:119
+msgid "Importing settings requires Zavyn Pro."
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:124
+msgid "Export and import"
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:130
+msgid "Copy Zavyn settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included."
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:132
+msgid "Export settings"
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:135
+msgid "Importing settings is a Zavyn Pro feature."
+msgstr ""
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:141
+msgid "Import settings"
+msgstr ""
+
+#: src/Support/PackageBootstrap.php:83
 msgid "Zavyn Core (MU) is required."
 msgstr ""
 
-#: zavyn-core.php:57
+#: zavyn-core.php:91
 msgid "Composer autoload not found."
 msgstr ""
 
-#: zavyn-core.php:72
+#: zavyn-core.php:107
 msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr ""
 
-#: zavyn-core.php:151
+#: zavyn-core.php:177
 msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
 msgstr ""

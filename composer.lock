@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1ac1613634300edc0779ae0c1356d3f8",
+    "content-hash": "d3b650ed0a1dfdb9ce46ea8ec741be25",
     "packages": [
         {
             "name": "zavyn/admin-theme",
@@ -25,6 +25,31 @@
             "autoload": {
                 "psr-4": {
                     "Zavyn\\AdminTheme\\": "src/"
+                }
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "zavyn/content-builder",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/content-builder",
+                "reference": "c6e90e12a3c06fd9c4e3c28359778307ca7b1f14"
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "type": "wordpress-plugin",
+            "extra": {
+                "installer-name": "zavyn-content-builder"
+            },
+            "autoload": {
+                "psr-4": {
+                    "Zavyn\\ContentBuilder\\": "src/"
                 }
             },
             "transport-options": {
@@ -94,5 +119,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

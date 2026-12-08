@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2025-12-21T01:49:33+00:00\n"
+"POT-Creation-Date: 2026-12-08T16:30:38+00:00\n"
 "PO-Revision-Date: 2025-12-21 02:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -40,7 +40,7 @@ msgid "Zavyn"
 msgstr "Zavyn"
 
 #: src/Admin/Menu.php:37 src/Admin/Menu.php:38
-#: src/Admin/Settings/Render/SettingsPage.php:50
+#: src/Admin/Settings/Render/SettingsPage.php:51
 msgid "Settings"
 msgstr "Ustawienia"
 
@@ -56,6 +56,35 @@ msgstr "Dostępna jest aktualizacja WordPressa."
 #: src/Admin/Notices/IntegrityNotices.php:40
 msgid "WP_DEBUG is enabled in production."
 msgstr "WP_DEBUG jest włączony w środowisku produkcyjnym."
+
+#: src/Admin/Notices/SetupNotice.php:32
+msgid "Zavyn: recommended hardening applied."
+msgstr "Zavyn: zastosowano zalecane zabezpieczenia."
+
+#: src/Admin/Notices/SetupNotice.php:47
+msgid "Welcome to Zavyn."
+msgstr "Witaj w Zavyn."
+
+#: src/Admin/Notices/SetupNotice.php:48
+msgid "Apply the recommended hardening now, or review each option in the settings."
+msgstr "Zastosuj teraz zalecane zabezpieczenia albo przejrzyj każdą opcję w ustawieniach."
+
+#: src/Admin/Notices/SetupNotice.php:57
+msgid "Apply recommended hardening"
+msgstr "Zastosuj zalecane zabezpieczenia"
+
+#: src/Admin/Notices/SetupNotice.php:60
+msgid "Open settings"
+msgstr "Otwórz ustawienia"
+
+#: src/Admin/Notices/SetupNotice.php:62
+msgid "Dismiss"
+msgstr "Odrzuć"
+
+#: src/Admin/Notices/SetupNotice.php:69
+#: src/Admin/Settings/Store/SettingsTransfer.php:171
+msgid "You do not have permission to do this."
+msgstr "Nie masz uprawnień do wykonania tej operacji."
 
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
 msgid "Upload"
@@ -79,38 +108,62 @@ msgstr "Nie wybrano żadnych użytkowników"
 msgid "Search users…"
 msgstr "Szukaj użytkowników…"
 
-#: src/Admin/Settings/Render/SettingsPage.php:42
+#: src/Admin/Settings/Render/SettingsPage.php:43
 msgid "You do not have permission to manage Zavyn settings."
 msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
 
-#: src/Admin/Settings/Render/SettingsPage.php:54
+#: src/Admin/Settings/Render/SettingsPage.php:55
 msgid "Zavyn settings"
 msgstr "Ustawienia Zavyn"
 
-#: src/Admin/Settings/Render/SettingsPage.php:80
+#: src/Admin/Settings/Render/SettingsPage.php:81
 msgid "No provider registered for this tab."
 msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
 
-#: src/Support/PackageBootstrap.php:81
+#: src/Admin/Settings/Store/SettingsTransfer.php:117
+msgid "Settings imported."
+msgstr "Ustawienia zostały zaimportowane."
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:118
+msgid "The file is not a valid Zavyn settings export."
+msgstr "Ten plik nie jest prawidłowym eksportem ustawień Zavyn."
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:119
+msgid "Importing settings requires Zavyn Pro."
+msgstr "Import ustawień wymaga Zavyn Pro."
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:124
+msgid "Export and import"
+msgstr "Eksport i import"
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:130
+msgid "Copy Zavyn settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included."
+msgstr "Skopiuj ustawienia Zavyn na inną witrynę. Klucz licencji, dziennik audytu, użytkownicy z prawem przesyłania SVG oraz obrazy logo logowania i domyślnego awatara nie są dołączane."
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:132
+msgid "Export settings"
+msgstr "Eksportuj ustawienia"
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:135
+msgid "Importing settings is a Zavyn Pro feature."
+msgstr "Import ustawień to funkcja Zavyn Pro."
+
+#: src/Admin/Settings/Store/SettingsTransfer.php:141
+msgid "Import settings"
+msgstr "Importuj ustawienia"
+
+#: src/Support/PackageBootstrap.php:83
 msgid "Zavyn Core (MU) is required."
 msgstr "Wymagany jest Zavyn Core."
 
-#: zavyn-core.php:57
+#: zavyn-core.php:91
 msgid "Composer autoload not found."
 msgstr "Nie znaleziono autoloadera Composera."
 
-#: zavyn-core.php:72
+#: zavyn-core.php:107
 msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
 
-#: zavyn-core.php:151
-#, fuzzy
-#| msgid ""
-#| "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\App). Run "
-#| "composer install."
-msgid ""
-"Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run "
-"composer install."
-msgstr ""
-"Nie udało się uruchomić Zavyn Core (brak autoloadera lub Zavyn\\Core\\App). "
-"Uruchom composer install."
+#: zavyn-core.php:177
+msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
+msgstr "Nie udało się uruchomić Zavyn Core (brak autoloadera lub Zavyn\\Core\\Kernel). Uruchom composer install."

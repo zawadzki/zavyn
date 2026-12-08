@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Content Builder 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/content-builder\n"
-"POT-Creation-Date: 2025-12-21T20:38:26+00:00\n"
+"POT-Creation-Date: 2026-12-08T16:30:39+00:00\n"
 "PO-Revision-Date: 2025-12-21 21:38+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -80,13 +80,9 @@ msgstr "Pliki"
 msgid "Other"
 msgstr "Pozostałe"
 
-#: src/ContentBuilderModule.php:91
-msgid ""
-"Zavyn Content Builder requires Advanced Custom Fields or Secure Custom "
-"Fields."
-msgstr ""
-"Zavyn Content Builder wymaga wtyczki Advanced Custom Fields lub Secure "
-"Custom Fields."
+#: src/ContentBuilderModule.php:114
+msgid "Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields."
+msgstr "Zavyn Content Builder wymaga wtyczki Advanced Custom Fields lub Secure Custom Fields."
 
 #: src/Cpt/NewsPostType.php:31
 msgctxt "Post type general name"
@@ -249,12 +245,8 @@ msgid "Add another item"
 msgstr "Dodaj kolejny element"
 
 #: src/I18n/Strings.php:49
-msgid ""
-"A short text encouraging the user to visit the <strong>Post</strong>/"
-"<strong>Page</strong>."
-msgstr ""
-"Krótki tekst zachęcający użytkownika do odwiedzenia <strong>wpisu</strong> "
-"lub <strong>strony</strong>."
+msgid "A short text encouraging the user to visit the <strong>Post</strong>/<strong>Page</strong>."
+msgstr "Krótki tekst zachęcający użytkownika do odwiedzenia <strong>wpisu</strong> lub <strong>strony</strong>."
 
 #: src/I18n/Strings.php:50
 msgid "Used as a subtitle for the <strong>Text</strong> block."
@@ -273,19 +265,12 @@ msgid "Layout used to attach downloadable files (.pdf, .doc, etc.)."
 msgstr "Układ służący do dołączania plików do pobrania (.pdf, .doc itp.)."
 
 #: src/I18n/Strings.php:54
-msgid ""
-"Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
-msgstr ""
-"Układ do wyświetlania 1–2 zdjęć. Dla większej liczby użyj <strong>Galerii</"
-"strong>."
+msgid "Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
+msgstr "Układ do wyświetlania 1–2 zdjęć. Dla większej liczby użyj <strong>Galerii</strong>."
 
 #: src/I18n/Strings.php:55
-msgid ""
-"Layout used to display more than 2 photos (best with an <strong>even</"
-"strong> number of photos)."
-msgstr ""
-"Układ do wyświetlania więcej niż 2 zdjęć (najlepiej przy <strong>parzystej</"
-"strong> liczbie)."
+msgid "Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos)."
+msgstr "Układ do wyświetlania więcej niż 2 zdjęć (najlepiej przy <strong>parzystej</strong> liczbie)."
 
 #: src/I18n/Strings.php:56
 msgid "Show navigation arrows"
@@ -296,23 +281,24 @@ msgid "Show navigation dots"
 msgstr "Pokaż kropki nawigacji"
 
 #: src/I18n/Strings.php:58
-msgid ""
-"Layout used to display YouTube videos. Provide the video <strong>URL</"
-"strong>."
-msgstr ""
-"Układ służący do wyświetlania filmów z YouTube. Podaj <strong>adres URL</"
-"strong> filmu."
+msgid "Layout used to display YouTube videos. Provide the video <strong>URL</strong>."
+msgstr "Układ służący do wyświetlania filmów z YouTube. Podaj <strong>adres URL</strong> filmu."
 
 #: src/I18n/Strings.php:59
-msgid ""
-"Layout used to display Vimeo videos. Provide the video <strong>URL</strong>."
-msgstr ""
-"Układ służący do wyświetlania filmów z Vimeo. Podaj <strong>adres URL</"
-"strong> filmu."
+msgid "Layout used to display Vimeo videos. Provide the video <strong>URL</strong>."
+msgstr "Układ służący do wyświetlania filmów z Vimeo. Podaj <strong>adres URL</strong> filmu."
 
 #: src/I18n/Strings.php:60
 msgid "Helps separate blocks to improve content readability."
 msgstr "Pomaga oddzielać bloki i poprawia czytelność treści."
+
+#: views/blocks/content-builder/media__slider.php:37
+msgid "Previous slide"
+msgstr "Poprzedni slajd"
+
+#: views/blocks/content-builder/media__slider.php:41
+msgid "Next slide"
+msgstr "Następny slajd"
 
 #: zavyn-content-builder.php:24
 msgid "Zavyn Core (MU) is required."
@@ -324,18 +310,11 @@ msgstr "Wymagany jest Zavyn Core."
 #~ msgid "YouTube ID"
 #~ msgstr "YouTube ID"
 
-#~ msgid ""
-#~ "Layout used to display YouTube videos. Provide the video <strong>ID</"
-#~ "strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</"
-#~ "strong>)."
-#~ msgstr ""
-#~ "Układ do wyświetlania filmów YouTube. Podaj <strong>ID</strong> filmu "
-#~ "(np. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
+#~ msgid "Layout used to display YouTube videos. Provide the video <strong>ID</strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
+#~ msgstr "Układ do wyświetlania filmów YouTube. Podaj <strong>ID</strong> filmu (np. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
 
 #~ msgid "Control panel for blocks availability customizable per post type."
-#~ msgstr ""
-#~ "Panel sterowania dostępnością bloków konfigurowaną osobno dla każdego "
-#~ "typu treści."
+#~ msgstr "Panel sterowania dostępnością bloków konfigurowaną osobno dla każdego typu treści."
 
 #~ msgid "You do not have permission to manage Zavyn settings."
 #~ msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."

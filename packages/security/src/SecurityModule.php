@@ -38,6 +38,10 @@ final class SecurityModule implements ZavynModule
         Setup::register($hooks);
 
         $hooks->action(SecurityPackage::ID, 'zavyn/setup/apply_recommended', [SecurityOptions::class, 'applyRecommended'], 10, 0);
+        $hooks->filter(SecurityPackage::ID, 'zavyn/setup/apply_description', static fn(array $lines): array => [
+            ...$lines,
+            __('Apply turns on XML-RPC hardening and pingback blocking, login throttling, user enumeration protection, security headers, CSP reports and the audit log. It also disables login with an email address, so users must log in with their username. Options that are already on stay on; SVG uploads are not changed.', SecurityPackage::TD),
+        ], 10, 1);
 
         Defaults::register();
 

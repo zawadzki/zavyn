@@ -46,7 +46,12 @@ final class SetupNotice
         echo '<div class="notice notice-info"><p>';
         echo '<strong>' . esc_html__('Welcome to Zavyn.', Package::TD) . '</strong> ';
         echo esc_html__('Apply the recommended hardening now, or review each option in the settings.', Package::TD);
-        echo '</p><p>';
+        echo '</p>';
+        // Modules that hook apply_recommended describe what it changes.
+        foreach ((array) apply_filters('zavyn/setup/apply_description', []) as $line) {
+            echo '<p>' . esc_html((string) $line) . '</p>';
+        }
+        echo '<p>';
         if (has_action('zavyn/setup/apply_recommended')) {
             echo '<a class="button button-primary" href="' . esc_url($url('apply')) . '">'
                 . esc_html__('Apply recommended hardening', Package::TD) . '</a> ';

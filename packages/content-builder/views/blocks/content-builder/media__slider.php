@@ -34,11 +34,11 @@ if (!is_array($items) || $items === []) return;
             <div class="swiper__header">
                 <nav class="swiper__navigation">
                     <button class="swiper__button swiper__button--prev" type="button">
-                        <span class="visually-hidden">Poprzedni slide</span>
+                        <span class="visually-hidden"><?= esc_html__('Previous slide', 'zavyn-content-builder'); ?></span>
                         <i class="icon icon-arrow-left"></i>
                     </button>
                     <button class="swiper__button swiper__button--next" type="button">
-                        <span class="visually-hidden">Następny slide</span>
+                        <span class="visually-hidden"><?= esc_html__('Next slide', 'zavyn-content-builder'); ?></span>
                         <i class="icon icon-arrow-right"></i>
                     </button>
                 </nav>

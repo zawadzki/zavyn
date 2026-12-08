@@ -12,6 +12,7 @@
   "require": {
     "zavyn/core": "*",
     "zavyn/security": "dev-main",
-    "zavyn/admin-theme": "*"
+    "zavyn/admin-theme": "*",
+    "zavyn/content-builder": "*"
   }
 }

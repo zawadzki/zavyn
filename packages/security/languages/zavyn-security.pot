@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Zawdam
+# Copyright (C) 2026 Zawdam
 # This file is distributed under the same license as the Zavyn Security plugin.
 msgid ""
 msgstr ""
@@ -9,13 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-21T17:28:40+00:00\n"
+"POT-Creation-Date: 2026-12-08T16:30:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.10.0\n"
 
 #. Plugin Name of the plugin
 #: zavyn-security.php
-#: zavyn-security.php:23
+#: zavyn-security.php:27
 msgid "Zavyn Security"
 msgstr ""
 
@@ -29,127 +29,134 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:33
-#: src/Admin/Settings/SecurityProvider.php:46
+#: src/Admin/Settings/SecurityProvider.php:34
+#: src/Admin/Settings/SecurityProvider.php:47
 msgid "Security"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:47
+#: src/Admin/Settings/SecurityProvider.php:48
 msgid "Security-related options for the Zavyn stack."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:59
-msgid "Allow SVG uploads"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:60
-msgid "SVG is XML and can be unsafe. Only enable for trusted users."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:66
-msgid "Users allowed to upload SVG files"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:71
-msgid "Search users…"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:72
-msgid "No users selected"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:73
-msgid "Remove"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:74
-#: src/Admin/Settings/SecurityProvider.php:75
-msgid "Only these users can upload SVG."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:83
-msgid "XML-RPC hardening"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:84
-msgid "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force abuse."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:90
-msgid "Block XML-RPC pingbacks"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:91
-msgid "Disables pingback methods and removes X-Pingback header (common abuse vector)."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:97
-msgid "Limit XML-RPC methods"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:98
-msgid "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy clients)."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:104
-msgid "Disable email login"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:105
-msgid "Forces login by username only."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:111
-msgid "Login throttle"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:112
-msgid "Rate-limits login attempts to slow brute-force attacks."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:118
-msgid "Security headers"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:119
-msgid "Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.)."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:125
-msgid "CSP report endpoint"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:126
-msgid "Enables the REST endpoint that receives Content-Security-Policy violation reports."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:132
-msgid "User enumeration hardening"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:133
-msgid "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:139
-msgid "Audit log"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:140
-msgid "Stores the last events (login failures/success, XML-RPC hits, blocked requests) and shows them in Zavyn Debug."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:146
-msgid "Audit log size"
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:153
-#: src/Admin/Settings/SecurityProvider.php:154
+#: src/Admin/Settings/SecurityProvider.php:57
 msgid "How many events to keep (ring buffer). Recommended: 50."
 msgstr ""
 
-#: src/Audit/AuditAdminActions.php:20
+#: src/Admin/Settings/SecurityProvider.php:58
+msgid "How many events to keep (ring buffer), up to 50. Zavyn Pro keeps up to 200."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:64
+msgid "Allow SVG uploads"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:65
+msgid "SVG is XML and can be unsafe. Only enable for trusted users."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:71
+msgid "Users allowed to upload SVG files"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:76
+msgid "Search users…"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:77
+msgid "No users selected"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:78
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:79
+#: src/Admin/Settings/SecurityProvider.php:80
+msgid "Only these users can upload SVG."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:88
+msgid "XML-RPC hardening"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:89
+msgid "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force abuse."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:95
+msgid "Block XML-RPC pingbacks"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:96
+msgid "Disables pingback methods and removes X-Pingback header (common abuse vector)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:102
+msgid "Limit XML-RPC methods"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:103
+msgid "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy clients)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:109
+msgid "Disable email login"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:110
+msgid "Forces login by username only."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:116
+msgid "Login throttle"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:117
+msgid "Rate-limits login attempts to slow brute-force attacks."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:123
+msgid "Security headers"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:124
+msgid "Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:130
+msgid "CSP report endpoint"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:131
+msgid "Enables the REST endpoint that receives Content-Security-Policy violation reports."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:137
+msgid "User enumeration hardening"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:138
+msgid "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:144
+msgid "Audit log"
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:145
+msgid "Stores the last events (login failures/success, XML-RPC hits, blocked requests) and shows them in Zavyn Debug."
+msgstr ""
+
+#: src/Admin/Settings/SecurityProvider.php:151
+msgid "Audit log size"
+msgstr ""
+
+#: src/Audit/AuditAdminActions.php:19
 msgid "You do not have permission to do this."
+msgstr ""
+
+#: src/SecurityModule.php:43
+msgid "Apply turns on XML-RPC hardening and pingback blocking, login throttling, user enumeration protection, security headers, CSP reports and the audit log. It also disables login with an email address, so users must log in with their username. Options that are already on stay on; SVG uploads are not changed."
 msgstr ""
 
 #: src/Wp/AuthPolicy.php:37
@@ -158,11 +165,22 @@ msgstr ""
 
 #. translators: %d: number of minutes the user must wait before next login attempt
 #: src/Wp/LoginThrottle.php:46
-#, php-format
 msgid "Too many login attempts. Try again in %d minute(s)."
 msgstr ""
 
-#: src/Wp/UserEnumeration.php:94
+#: src/Wp/SvgUploads.php:81
+msgid "SVG files cannot be uploaded through this method. Use the media library."
+msgstr ""
+
+#: src/Wp/SvgUploads.php:125
+msgid "Compressed SVG (.svgz) uploads are not allowed."
+msgstr ""
+
+#: src/Wp/SvgUploads.php:138
+msgid "This SVG file could not be sanitized and was rejected."
+msgstr ""
+
+#: src/Wp/UserEnumeration.php:92
 msgid "REST users endpoint is disabled."
 msgstr ""
 
@@ -178,6 +196,6 @@ msgstr ""
 msgid "XML-RPC multicall temporarily blocked. Try again later."
 msgstr ""
 
-#: zavyn-security.php:24
+#: zavyn-security.php:28
 msgid "Zavyn Core (MU) is required."
 msgstr ""
