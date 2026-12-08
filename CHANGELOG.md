@@ -73,7 +73,7 @@ is in brackets.
 ### Changed
 
 - Ships as a regular plugin with its own autoloader in the release zip (M3, M4).
-- The readme states the GPL-2.0-or-later licence and that the plugin itself contacts no external service (M4).
+- The readme states the GPL-2.0-or-later licence and discloses the Google Fonts the admin stylesheet loads (M4).
 
 ## [zavyn-content-builder 0.1.0] - 2026-12-08
 
