@@ -101,7 +101,7 @@ final class XmlRpcProtection
             return $user;
         }
 
-        $ip  = self::clientIp();
+        $ip  = LoginThrottle::ip(); // same zavyn/security/client_ip rule as the login throttle
         $key = self::key('auth', $ip . '|' . strtolower($username));
 
         if (self::isRateLimited($key, self::AUTH_MAX_ATTEMPTS)) {
@@ -138,7 +138,7 @@ final class XmlRpcProtection
             return;
         }
 
-        $ip = self::clientIp();
+        $ip = LoginThrottle::ip(); // same zavyn/security/client_ip rule as the login throttle
 
         $calls = 0;
         if (is_array($args) && isset($args[0]) && is_array($args[0])) {
@@ -172,12 +172,6 @@ final class XmlRpcProtection
         }
 
         self::bump($key, self::MULTICALL_WINDOW_SECONDS);
-    }
-
-    private static function clientIp(): string
-    {
-        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
-        return $ip !== '' ? $ip : '0.0.0.0';
     }
 
     private static function key(string $scope, string $id): string

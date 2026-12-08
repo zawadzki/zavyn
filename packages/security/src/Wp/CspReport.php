@@ -26,7 +26,7 @@ final class CspReport
 
     public static function handle(WP_REST_Request $request): \WP_Error|\WP_REST_Response|\WP_HTTP_Response
     {
-        $ip  = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '0.0.0.0';
+        $ip  = LoginThrottle::ip(); // same zavyn/security/client_ip rule as the login throttle
         $key = 'zavyn_csp_rl_' . substr(hash('sha256', $ip), 0, 16);
 
         if (get_transient($key)) {
