@@ -330,6 +330,11 @@ msgstr[2] "Profil przekazania zastosowano do %d witryn."
 msgid "Skipped, no active Pro licence on the site: %s"
 msgstr "Pominięto, brak aktywnej licencji Pro na witrynie: %s"
 
+#. translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped
+#: src/Admin/Settings/Store/NetworkHandover.php
+msgid "Partly applied, these settings were skipped because their plugin is not network-activated: %s"
+msgstr "Zastosowano częściowo, pominięto ustawienia wtyczek, które nie są aktywne w całej sieci: %s"
+
 #: src/Admin/Settings/Store/SettingsTransfer.php:159
 msgid "Settings imported."
 msgstr "Ustawienia zostały zaimportowane."

@@ -292,6 +292,11 @@ msgstr[1] ""
 msgid "Skipped, no active Pro licence on the site: %s"
 msgstr ""
 
+#. translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped
+#: src/Admin/Settings/Store/NetworkHandover.php
+msgid "Partly applied, these settings were skipped because their plugin is not network-activated: %s"
+msgstr ""
+
 #: src/Admin/Settings/Store/SettingsTransfer.php:159
 msgid "Settings imported."
 msgstr ""

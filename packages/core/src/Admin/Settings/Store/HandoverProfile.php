@@ -110,19 +110,27 @@ final class HandoverProfile
      * site's provider sanitizers; the caller checks the licence.
      *
      * @param array<string,mixed> $data a profile from readUpload()
-     * @return list<string> the options written
+     * @return list<string> sections (options) of the profile not applied: their plugin does not run in this request
      */
     public static function applyProfile(array $data): array
     {
         $written = SettingsTransfer::importOptions((array) ($data['options'] ?? []), self::OPTIONS);
+        $skipped = array_values(array_diff(self::sections($data), $written));
         $hardening = ($data['hardening'] ?? '') === 'recommended';
         if ($hardening) {
             do_action('zavyn/setup/apply_recommended');
         }
         update_option(SetupNotice::OPTION, 1, false); // the site is set up; no first-run notice for the client
         /** Security logs this to the audit log. */
-        do_action('zavyn/handover/applied', $written, $hardening);
-        return $written;
+        do_action('zavyn/handover/applied', $written, $hardening, $skipped);
+        return $skipped;
+    }
+
+    /** The sections a profile carries: the OPTIONS it has values for. @param array<string,mixed> $data @return list<string> */
+    public static function sections(array $data): array
+    {
+        $options = (array) ($data['options'] ?? []);
+        return array_values(array_filter(self::OPTIONS, static fn(string $name): bool => is_array($options[$name] ?? null)));
     }
 
     private static function guard(string $action): void

@@ -83,6 +83,29 @@ $f = $state($free);
 check('multisite: free client untouched', str_starts_with($f, 'Client own footer|0|') && !str_contains($f, 'handover_applied'), $f);
 check('multisite: main site untouched', !str_contains(wp("echo (string) (get_option('zavyn_admin_theme')['default_admin_footer'] ?? '');"), 'Network Agency'));
 
+// Admin Theme active on the Pro client only (not network): it does not run in the network admin, so its section is
+// skipped and named; the site counts as partly applied, not applied. Security still applies and logs the outcome.
+wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Client own footer']));", $pro);
+cli('plugin deactivate --network zavyn-admin-theme');
+cli('plugin activate zavyn-admin-theme --url=' . $pro);
+file_put_contents($file, json_encode(['zavyn_export' => 1, 'profile' => 'handover', 'hardening' => 'recommended', 'options' => [
+    'zavyn_admin_theme' => ['default_admin_footer' => 'Built by Network Agency'],
+    'zavyn_security'    => ['headers' => 0, 'audit_max' => 500],
+]]));
+$r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', [
+    '_wpnonce' => $m[1] ?? '',
+    'sites[0]' => $ids[0],
+    'zavyn_handover' => new CURLFile($file, 'application/json', 'handover.json'),
+], ['Referer: ' . SITE . '/wp-admin/network/settings.php?page=zavyn-network-handover']);
+@unlink($file);
+$notice = http($r['location'])['body'];
+check('multisite: a section whose plugin is not network-activated is reported as skipped for that site', str_contains($notice, 'Partly applied') && (bool) preg_match('#clientpro/ \(Zavyn Admin Theme\)#', $notice), $r['location']);
+check('multisite: a partly applied site is not counted as applied', str_contains($notice, 'Handover profile applied to 0 sites.'));
+$p = wp("\$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', \$e['type'], '|', \$e['meta']['options'] ?? '', '|', \$e['meta']['skipped'] ?? '';", $pro);
+check('multisite: skipped section left as it was, audit event names it', $p === 'Client own footer|handover_applied|zavyn_security|zavyn_admin_theme', $p);
+cli('plugin deactivate zavyn-admin-theme --url=' . $pro);
+cli('plugin activate --network zavyn-admin-theme');
+
 $r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', ['_wpnonce' => 'bad', 'all_sites' => '1']);
 check('multisite: apply without a valid nonce is refused', $r['code'] === 403 || str_contains($r['body'], 'link you followed has expired'), "HTTP {$r['code']}");
 

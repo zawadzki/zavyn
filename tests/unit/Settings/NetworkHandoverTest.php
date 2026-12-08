@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Zavyn\Tests\Settings;
 
+use Zavyn\AdminTheme\Admin\Settings\AdminThemeProvider;
+use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderProvider;
 use Zavyn\Core\Admin\Notices\SetupNotice;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
 use Zavyn\Core\Admin\Settings\Store\NetworkHandover;
@@ -77,7 +79,7 @@ final class NetworkHandoverTest extends SettingsTestCase
     {
         $result = NetworkHandover::applyToSites($this->profile(), [2, 3, 4]);
 
-        self::assertSame(['applied' => [2, 4], 'skipped' => [3]], $result);
+        self::assertSame(['applied' => [2, 4], 'partial' => [], 'skipped' => [3]], $result);
         self::assertSame([2, 4], $this->events, 'one handover event per applied site, written while switched to it');
         self::assertSame(['default_admin_footer' => 'Client three'], $this->siteOption(3, 'zavyn_admin_theme'), 'free site untouched');
         self::assertFalse($this->siteOption(3, SetupNotice::OPTION));
@@ -97,6 +99,29 @@ final class NetworkHandoverTest extends SettingsTestCase
         self::assertSame([7], $security['svg_allowed_users'], 'site 2 keeps its own SVG users');
         self::assertSame(1, $security['headers'], 'recommended hardening applied on top of the profile');
         self::assertSame(1, $this->siteOption(2, SetupNotice::OPTION));
+    }
+
+    public function testASectionWhosePluginDoesNotRunIsSkippedAndTheSiteIsOnlyPartlyApplied(): void
+    {
+        $this->providers = [AdminThemeProvider::class, ContentBuilderProvider::class]; // Security not network-activated
+        $logged = [];
+        add_action('zavyn/handover/applied', static function (array $written, bool $hardening, array $skipped) use (&$logged): void {
+            $logged[] = [$written, $skipped];
+        }, 10, 3);
+
+        $result = NetworkHandover::applyToSites($this->profile(), [2, 3]);
+
+        self::assertSame(['applied' => [], 'partial' => [2 => ['zavyn_security']], 'skipped' => [3]], $result);
+        self::assertSame([[['zavyn_admin_theme'], ['zavyn_security']]], $logged, 'one event for site 2, with the skipped section');
+        self::assertStringStartsWith('Built by Agency', $this->siteOption(2, 'zavyn_admin_theme')['default_admin_footer']);
+        self::assertSame(30, $this->siteOption(2, 'zavyn_security')['audit_max'], 'security values left as they were');
+    }
+
+    public function testSectionsAreTheHandoverOptionsTheProfileCarries(): void
+    {
+        self::assertSame(['zavyn_admin_theme', 'zavyn_security'], HandoverProfile::sections($this->profile()));
+        self::assertSame(['zavyn_security'], HandoverProfile::sections(['options' => ['zavyn_security' => [], 'zavyn_admin_theme' => 'x', 'zavyn_content_builder' => []]]));
+        self::assertSame([], HandoverProfile::sections([]));
     }
 
     public function testTheNetworkAdminsSiteIsRestoredAndUntouched(): void

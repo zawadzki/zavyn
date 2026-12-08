@@ -22,6 +22,8 @@ final class NetworkHandover
     private const RESULT = 'zavyn_network_handover_'; // + user ID: site transient with the last result
     /** Live sites only: archived, spam and deleted sites are neither listed nor changed by "All sites". */
     private const LIVE = ['archived' => 0, 'spam' => 0, 'deleted' => 0];
+    /** Profile sections (HandoverProfile::OPTIONS) by the plugin that owns them, for the result notice. */
+    private const SECTIONS = ['zavyn_admin_theme' => 'Zavyn Admin Theme', 'zavyn_security' => 'Zavyn Security'];
 
     public static function register(): void
     {
@@ -60,18 +62,24 @@ final class NetworkHandover
      *
      * @param array<string,mixed> $data a profile from HandoverProfile::readUpload()
      * @param list<int> $siteIds
-     * @return array{applied:list<int>, skipped:list<int>} skipped: no Pro licence on that site
+     * @return array{applied:list<int>, partial:array<int,list<string>>, skipped:list<int>} applied: every section of the
+     *         profile; partial: site ID => sections not applied (their plugin is not network-activated, so it does not
+     *         run here); skipped: no Pro licence on that site
      */
     public static function applyToSites(array $data, array $siteIds): array
     {
-        $out = ['applied' => [], 'skipped' => []];
+        $out = ['applied' => [], 'partial' => [], 'skipped' => []];
         foreach ($siteIds as $id) {
             switch_to_blog($id);
             Features::resetCache(); // flags are per site
             try {
                 if (License::allows(HandoverProfile::PRO_FEATURE)) {
-                    HandoverProfile::applyProfile($data);
-                    $out['applied'][] = $id;
+                    $missing = HandoverProfile::applyProfile($data);
+                    if ($missing === []) {
+                        $out['applied'][] = $id;
+                    } else {
+                        $out['partial'][$id] = $missing;
+                    }
                 } else {
                     $out['skipped'][] = $id;
                 }
@@ -168,6 +176,19 @@ final class NetworkHandover
             $applied = count((array) ($result['applied'] ?? []));
             /* translators: %d: number of sites */
             echo '<div class="notice notice-success"><p>' . esc_html(sprintf(_n('Handover profile applied to %d site.', 'Handover profile applied to %d sites.', $applied, Package::TD), $applied)) . '</p></div>';
+            $partial = array_filter((array) ($result['partial'] ?? []), 'is_array');
+            if ($partial !== []) {
+                $rows = [];
+                foreach ($partial as $id => $sections) {
+                    $site = get_site((int) $id);
+                    $rows[] = (string) ($site?->domain . $site?->path) . ' (' . implode(', ', array_map(static fn($s): string => self::SECTIONS[$s] ?? (string) $s, $sections)) . ')';
+                }
+                echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(
+                    /* translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped */
+                    __('Partly applied, these settings were skipped because their plugin is not network-activated: %s', Package::TD),
+                    implode('; ', $rows)
+                )) . '</p></div>';
+            }
             $skipped = array_map('intval', (array) ($result['skipped'] ?? []));
             if ($skipped !== []) {
                 $names = array_map(static fn(int $id): string => (string) (get_site($id)?->domain . get_site($id)?->path), $skipped);
