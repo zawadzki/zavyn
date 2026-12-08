@@ -50,7 +50,7 @@ broken files and files that are not SVG are rejected, as are `.svgz` files and S
   options used as a ring buffer. They are not autoloaded and never part of a settings export.
 - **Database:** sequence numbers use MySQL's `LAST_INSERT_ID(expr)`, so the audit log needs MySQL or MariaDB.
   SQLite-backed WordPress (Playground, the SQLite plugin) is not supported and not tested.
-- **Clearing:** the **Clear** button on the Debug panel (development sites only).
+- **Clearing:** the **Clear audit log** button on the Debug panel (development sites only).
 
 ## Pro items
 

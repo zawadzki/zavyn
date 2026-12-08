@@ -8,6 +8,7 @@
   "mappings": {
     "wp-content/vendor": "./site/vendor",
     "wp-content/mu-plugins/00-smoke.php": "./smoke-mu.php",
+    "wp-content/zavyn-demo": "../demo",
     "wp-content/plugins/zavyn-core": "./site/plugins/zavyn-core",
     "wp-content/plugins/zavyn-security": "./site/plugins/zavyn-security",
     "wp-content/plugins/zavyn-admin-theme": "./site/plugins/zavyn-admin-theme",

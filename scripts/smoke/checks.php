@@ -352,6 +352,33 @@ $r = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' 
 check('login throttle: IP locked after 20 failures across users, even for the right password', $r['code'] === 200 && str_contains($r['body'], 'Too many login attempts'), "HTTP {$r['code']}");
 wp("global \$wpdb; \$wpdb->query(\"DELETE FROM {\$wpdb->options} WHERE option_name LIKE '\\\\_transient%zavyn\\\\_login%'\");");
 
+// --- Demo import (scripts/demo/import-demo.php, mapped to wp-content/zavyn-demo) ----------------------------
+/** @return array{int, string} exit status and output of the demo import */
+$demo = static function (string $arg = ''): array {
+    exec(WPENV . ' run cli wp eval-file wp-content/zavyn-demo/import-demo.php ' . $arg . ' 2>&1', $out, $status);
+    return [$status, implode("\n", $out)];
+};
+$demoIds = static fn(): string => wp("echo implode(',', get_posts(['post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1, 'meta_key' => '_zavyn_demo', 'fields' => 'ids'])), '|', count(get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => -1, 'meta_key' => '_zavyn_demo']));");
+setPro(true);
+wp(SAVE . "update_option('zavyn_security', array_merge((array) get_option('zavyn_security', []), ['headers' => 0]));");
+[$status, $out] = $demo();
+check('demo import: runs with Pro and includes the Pro layouts', $status === 0 && str_contains($out, 'Pro layouts included'), $out);
+[$pageIds, $images] = explode('|', $demoIds());
+$url = wp("echo get_permalink($pageIds);");
+$html = http($url)['body'];
+check('demo import: the demo page renders on the front end with free and Pro layouts', str_contains($html, 'Zavyn Content Builder demo') && str_contains($html, 'l-accordion') && (bool) preg_match('#zavyn-demo[-0-9x]*\.png#', $html) && str_contains($html, '"@type":"FAQPage"') && str_contains($html, 'l-pricing') && str_contains($html, 'l-cta'), $url . ' ' . substr(strip_tags($html), 0, 200));
+check('demo import: recommended hardening applied as a handover profile (sanitized, audit event)', wp("echo (int) get_option('zavyn_security')['headers'], '|', Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]['type'];") === '1|handover_applied');
+[$status] = $demo();
+check('demo import: a re-run replaces its own page and image only', $status === 0 && count(explode(',', explode('|', $demoIds())[0])) === 1 && explode('|', $demoIds())[1] === $images && $images === '1', $demoIds());
+$pageId = explode('|', $demoIds())[0];
+wp("wp_update_post(['ID' => $pageId, 'post_title' => 'Edited by hand']); sleep(1);");
+[$status, $out] = $demo();
+check('demo import: refuses to replace a hand-edited demo page without the force argument', $status !== 0 && str_contains($out, 'was edited') && wp("echo get_the_title($pageId);") === 'Edited by hand', $out);
+setPro(false);
+[$status, $out] = $demo('force');
+$html = http(wp("echo get_permalink(" . explode('|', $demoIds())[0] . ");"))['body'];
+check('demo import: with force on a free site, the page is replaced and has a note instead of the Pro layouts', $status === 0 && str_contains($html, 'zavyn-demo-pro-note') && !str_contains($html, 'FAQPage') && !str_contains($html, 'l-pricing'), $out);
+
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
 check('no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));

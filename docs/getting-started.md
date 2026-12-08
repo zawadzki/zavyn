@@ -76,3 +76,27 @@ Pro features need a licence key activated for this site:
 The key is never shown again; the field shows its last four characters. **Deactivate** frees the activation, for
 example before moving the licence to another site. What the site sends to the store is listed in
 [Core](modules/core.md#licence-and-updates-pro).
+
+## Demo content
+
+To see every Content Builder layout on a test site, run the demo import (in the Zavyn source repository, not in the
+plugin zips) from the WordPress root of a site with Zavyn Core, Zavyn Security, Zavyn Content Builder and ACF Pro or Secure Custom Fields active:
+
+```sh
+wp eval-file <repository>/scripts/demo/import-demo.php
+```
+
+It creates a published page, **Zavyn demo**, with one block of each layout and a generated image for the image
+layouts, and turns Content Builder on for pages if it is off. The Pro layouts (FAQ, Pricing table, Call to action) are
+added only with an active licence (`License::allows('layout_library')`); without one the page shows a note instead.
+It also applies the recommended hardening as a handover profile, so it changes the security settings like
+**Apply recommended hardening** does (including **Disable email login**) and writes a `handover_applied` audit event.
+Use it on test sites, not on a client's live site.
+
+Everything it creates is marked with the `_zavyn_demo` post meta key. Running it again deletes only that content and
+creates it again. If the demo page was edited after the last import, it stops and changes nothing; add the
+`force` argument to replace it anyway (`wp eval-file` takes positional arguments, so it is `force`, not `--force`):
+
+```sh
+wp eval-file <repository>/scripts/demo/import-demo.php force
+```
