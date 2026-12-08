@@ -19,7 +19,7 @@ namespace {
     function wp_clear_scheduled_hook(string $hook): void { unset($GLOBALS['zt_cron'][$hook]); }
     $GLOBALS['zt_transients'] = [];
     function get_site_transient(string $name): mixed { return $GLOBALS['zt_transients'][$name] ?? false; }
-    function set_site_transient(string $name, mixed $value, int $ttl = 0): bool { $GLOBALS['zt_transients'][$name] = $value; return true; }
+    function set_site_transient(string $name, mixed $value, int $ttl = 0): bool { $GLOBALS['zt_transients'][$name] = $value; $GLOBALS['zt_sets'] = ($GLOBALS['zt_sets'] ?? 0) + 1; return true; }
     function wp_parse_url(string $url, int $component = -1): mixed { return parse_url($url, $component); }
     function add_query_arg(array $args, string $url): string { return $url . (str_contains($url, '?') ? '&' : '?') . implode('&', array_map(static fn($k, $v) => "$k=$v", array_keys($args), $args)); }
     // Three plugins: two Zavyn ones (manifest in their folder), one other.
@@ -185,6 +185,9 @@ namespace ZavynSelfTest {
     $check('updates: Pro site offered 9.9.0 for an older Zavyn plugin', $a !== null && $a->new_version === '9.9.0' && $a->slug === 'zavyn-a');
     $check('updates: package on the store host carries key and site URL', $a !== null && str_starts_with($a->package, $stubUrl . 'package/zavyn-a.zip?') && str_contains($a->package, 'license=ABCD-1234-EFGH-5678') && str_contains($a->package, 'url=https%3A%2F%2Fsite.test'));
     $check('updates: current Zavyn plugin listed as up to date', isset($t->no_update['zavyn-b/zavyn-b.php']) && !isset($t->response['zavyn-b/zavyn-b.php']));
+    $sets = $GLOBALS['zt_sets'];
+    Updates::inject((object) ['response' => [], 'no_update' => []]);
+    $check('updates: cached run does not save the cache again', $GLOBALS['zt_sets'] === $sets);
     $check('updates: other plugins untouched', !isset($t->response['other/other.php']) && !isset($t->no_update['other/other.php']) && !isset($t->response['hello.php']));
     $check('updates: package on another host dropped', Updates::package('https://evil.test/p.zip') === '' && Updates::package('') === '');
 

@@ -6,6 +6,7 @@
  * Author:            Zawdam
  * Text Domain:       zavyn-content-builder
  * Requires PHP:      8.1
+ * Update URI:        https://zawdam.dev/zavyn-content-builder
  */
 
 declare(strict_types=1);

@@ -36,10 +36,12 @@ final class Updates
         $cache = get_site_transient(self::CACHE);
         $cache = is_array($cache) && ($cache['key'] ?? '') === hash('sha256', License::key()) ? $cache : ['key' => hash('sha256', License::key())];
 
+        $fetched = false;
         foreach (self::plugins() as $file => $data) {
             $slug = dirname($file);
             if (!array_key_exists($slug, $cache)) {
                 $cache[$slug] = $provider->latest(License::key(), home_url(), $slug, (string) $data['Name']);
+                $fetched = true;
             }
             $latest = $cache[$slug];
             if (!is_array($latest)) {
@@ -61,7 +63,9 @@ final class Updates
             }
         }
 
-        set_site_transient(self::CACHE, $cache, 3600);
+        if ($fetched) { // saving on every run would keep pushing the one-hour expiry back
+            set_site_transient(self::CACHE, $cache, 3600);
+        }
         return $transient;
     }
 
