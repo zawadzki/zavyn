@@ -29,8 +29,7 @@ final class UploadMimes
         unset($mimes['svg'], $mimes['svgz']);
 
         if (SecurityOptions::currentUserCanSvg()) {
-            $mimes['svg'] = 'image/svg+xml';
-            $mimes['svgz'] = 'image/svg+xml';
+            $mimes['svg'] = 'image/svg+xml'; // no svgz: compressed files cannot be sanitized
         }
 
         return $mimes;
