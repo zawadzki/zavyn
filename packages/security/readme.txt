@@ -15,8 +15,8 @@ Zavyn Security is a module of the Zavyn suite and needs Zavyn Core. Every option
 = Free =
 
 * **XML-RPC hardening:** login rate limits, `system.multicall` protection, pingbacks off, and an optional method allow-list.
-* **Login:** login throttling, and an option to turn off login with an email address.
-* **User enumeration protection:** blocks `?author=N` scans, author archives for visitors and the public users REST route.
+* **Login:** login throttling per username and per IP address, and an option to turn off login with an email address.
+* **User enumeration protection:** blocks `?author=N` scans, author archives for visitors, the public users REST route and the users sitemap, and removes author names from oEmbed responses.
 * **Security headers** and a CSP report endpoint.
 * **Safe SVG uploads** for the users you choose. Every file is cleaned against an allow-list; scripts, event handlers and external references are removed, and unsafe files are rejected.
 * **Audit log** of logins, XML-RPC calls and blocked requests, kept for the last 50 events. Read it under **Zavyn → Audit log** on any site.

@@ -12,13 +12,17 @@ final class LoginThrottle
     private const WINDOW_SECONDS = 10 * MINUTE_IN_SECONDS;
     private const MAX_ATTEMPTS   = 8;
 
+    /** Failed logins per IP across all usernames, so rotating through many known users is also capped. */
+    private const IP_MAX_ATTEMPTS = 20;
+
     private const BASE_LOCK      = 2 * MINUTE_IN_SECONDS;
     private const MAX_LOCK       = 60 * MINUTE_IN_SECONDS;
 
     public static function register(Hooks $hooks): void
     {
-        // Run early to short-circuit expensive auth work when locked
-        $hooks->filter(SecurityPackage::ID, 'authenticate', [self::class, 'maybeBlock'], 1, 3);
+        // Run last: core's username/password check (priority 20) ignores an earlier WP_Error and returns the
+        // user when the password is right, so an early lock never stopped a correct guess.
+        $hooks->filter(SecurityPackage::ID, 'authenticate', [self::class, 'maybeBlock'], 100, 3);
 
         // WP core events
         $hooks->action(SecurityPackage::ID, 'wp_login_failed', [self::class, 'onLoginFailed'], 10, 1);
@@ -33,8 +37,7 @@ final class LoginThrottle
         }
 
         $now     = time();
-        $lockKey = self::lockKey($username);
-        $until   = (int) get_transient($lockKey);
+        $until   = max((int) get_transient(self::lockKey($username)), (int) get_transient(self::ipLockKey()));
 
         if ($until > $now) {
             $mins = (int) ceil(($until - $now) / 60);
@@ -73,6 +76,27 @@ final class LoginThrottle
             set_transient('zavyn_login_lock_' . $scopeKey, time() + $lockSeconds, $lockSeconds);
             delete_transient($cntKey);
         }
+
+        // Global per-IP cap. Not reset by a successful login, so an attacker's own account cannot clear it.
+        $ipCntKey = 'zavyn_login_ipcnt_' . self::ipHash();
+        $ipCount  = (int) get_transient($ipCntKey) + 1;
+        set_transient($ipCntKey, $ipCount, self::WINDOW_SECONDS);
+
+        if ($ipCount >= self::IP_MAX_ATTEMPTS) {
+            $lockSeconds = self::computeBackoffLockSeconds();
+            set_transient(self::ipLockKey(), time() + $lockSeconds, $lockSeconds);
+            delete_transient($ipCntKey);
+        }
+    }
+
+    private static function ipHash(): string
+    {
+        return substr(hash('sha256', self::ip()), 0, 32);
+    }
+
+    private static function ipLockKey(): string
+    {
+        return 'zavyn_login_iplock_' . self::ipHash();
     }
 
     /** @param \WP_User $user */

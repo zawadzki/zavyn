@@ -18,6 +18,8 @@ final class AuditLog
     public const PRO_FEATURE = 'audit_history_extended';
     public const FREE_MAX    = 50;
     public const PRO_MAX     = 200;
+    public const MAX_USER    = 100; // failed logins may use an email; WordPress user_email is at most 100 characters
+    public const MAX_URI     = 255;
 
     /** @return array<string,mixed> */
     private static function options(): array
@@ -95,9 +97,10 @@ final class AuditLog
             'seq'  => $seq,
             'ts'   => time(),
             'type' => $type,
-            'user' => (string) ($data['user'] ?? ''),
-            'ip'   => (string) ($data['ip'] ?? self::ip()),
-            'uri'  => (string) ($data['uri'] ?? self::uri()),
+            // Caps: attacker-chosen usernames and URIs must not bloat each stored row.
+            'user' => mb_substr((string) ($data['user'] ?? ''), 0, self::MAX_USER),
+            'ip'   => substr((string) ($data['ip'] ?? self::ip()), 0, 45), // longest IPv6 text form
+            'uri'  => mb_substr((string) ($data['uri'] ?? self::uri()), 0, self::MAX_URI),
             'meta' => self::meta((array) ($data['meta'] ?? [])),
         ];
 

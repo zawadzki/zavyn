@@ -30,6 +30,12 @@ final class UserEnumeration
             0
         );
 
+        // Drop the users sitemap (/wp-sitemap-users-1.xml lists every author's archive URL)
+        $hooks->filter(SecurityPackage::ID, 'wp_sitemaps_add_provider', [self::class, 'removeUsersSitemap'], 10, 2);
+
+        // oEmbed responses carry the author's display name and archive URL
+        $hooks->filter(SecurityPackage::ID, 'oembed_response_data', [self::class, 'stripOembedAuthor'], 10, 1);
+
         // Block REST users endpoints for non-auth users
         $hooks->filter(
             SecurityPackage::ID,
@@ -74,6 +80,18 @@ final class UserEnumeration
             nocache_headers();
             // Let theme render 404 template naturally.
         }
+    }
+
+    public static function removeUsersSitemap(mixed $provider, string $name): mixed
+    {
+        return $name === 'users' ? false : $provider;
+    }
+
+    /** @param array<string,mixed> $data @return array<string,mixed> */
+    public static function stripOembedAuthor(array $data): array
+    {
+        unset($data['author_name'], $data['author_url']);
+        return $data;
     }
 
     public static function blockUsersRoutes(mixed $result, mixed $server, WP_REST_Request $request): mixed

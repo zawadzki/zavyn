@@ -293,6 +293,31 @@ $n = $auditRows(http('/wp-admin/admin.php?page=zavyn-audit')['body']);
 check('production: back to free shows 50 again', $n === 50, (string) $n);
 wp("delete_option('zavyn_smoke_env');");
 
+// --- 13. Milestone 1 carry-overs (T-18) ------------------------------------------------------------------------
+$guest = static function (string $path): array { // a visitor: no session cookies
+    $ch = curl_init(SITE . $path);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 60]);
+    $body = (string) curl_exec($ch);
+    return ['code' => (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE), 'body' => $body];
+};
+check('user enumeration: no users sitemap', !str_contains($guest('/wp-sitemap.xml')['body'], 'wp-sitemap-users') && $guest('/wp-sitemap-users-1.xml')['code'] === 404);
+$embed = json_decode($guest('/wp-json/oembed/1.0/embed?url=' . rawurlencode(SITE . '/?p=1'))['body'], true);
+check('user enumeration: oEmbed has no author name or URL', is_array($embed) && isset($embed['title']) && !isset($embed['author_name']) && !isset($embed['author_url']), json_encode($embed));
+
+$len = wp("Zavyn\\Security\\Audit\\AuditLog::add('blocked', ['user' => str_repeat('u', 500), 'uri' => '/' . str_repeat('x', 2000)]); \$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo strlen(\$e['user']), ',', strlen(\$e['uri']);");
+check('audit: user and URI fields are length-capped', $len === '100,255', $len);
+
+// Global per-IP cap: 3 known users x 7 failures stays under the per-user limit (8) but reaches the IP cap (20).
+wp("foreach (['smoke1', 'smoke2', 'smoke3'] as \$u) { if (!username_exists(\$u)) { wp_create_user(\$u, wp_generate_password(), \"\$u@example.test\"); } }");
+foreach (['smoke1', 'smoke2', 'smoke3'] as $u) {
+    for ($i = 0; $i < 7; $i++) {
+        http('/wp-login.php', ['log' => $u, 'pwd' => 'wrong', 'testcookie' => '1']);
+    }
+}
+$r = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1']);
+check('login throttle: IP locked after 20 failures across users, even for the right password', $r['code'] === 200 && str_contains($r['body'], 'Too many login attempts'), "HTTP {$r['code']}");
+wp("global \$wpdb; \$wpdb->query(\"DELETE FROM {\$wpdb->options} WHERE option_name LIKE '\\\\_transient%zavyn\\\\_login%'\");");
+
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
 check('no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));

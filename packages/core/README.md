@@ -71,6 +71,10 @@ Pro needs a licence that a licence server has activated for this site. The defau
 
 **Updates (Pro):** with an active licence, WordPress offers new versions of Zavyn plugins from the licence store (EDD `get_version`), with a download URL that carries the licence key and site URL. The key is only added to download URLs on the licence server's own host. Free sites and sites without a licence server get no offer. WordPress never updates mu-plugins, so this only covers Zavyn plugins in `wp-content/plugins` (today: Content Builder). Core, Security and Admin Theme in `mu-plugins` are updated with Composer or by copying the new version.
 
+## Writing settings from code
+
+Each module's settings sanitizer is attached when WordPress registers the settings, on `admin_init`. Outside wp-admin, for example in WP-CLI, a cron job or another plugin, `update_option('zavyn_security', …)` saves the value **unchecked**. Call `Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar::registerOptions()` first, as the settings import and the first-run Apply do. Pro limits do not depend on this: the audit history size is clamped again when it is read, and every Pro feature checks the licence at the point of use.
+
 ## Development
 
 From the repository root:
