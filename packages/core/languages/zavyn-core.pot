@@ -274,3 +274,7 @@ msgstr ""
 #: src/Admin/Branding.php:37
 msgid "Site settings"
 msgstr ""
+
+#: src/Admin/LicensePanel.php:57
+msgid "Get Zavyn Pro"
+msgstr ""

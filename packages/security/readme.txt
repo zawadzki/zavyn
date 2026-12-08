@@ -1,0 +1,62 @@
+=== Zavyn Security ===
+Contributors: zawdam
+Tags: security, hardening, xml-rpc, svg, audit log
+Requires at least: 6.0
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 0.1.1
+
+Practical WordPress hardening for client sites: XML-RPC, login throttling, user enumeration, security headers, safe SVG uploads and an audit log.
+
+== Description ==
+
+Zavyn Security is a module of the Zavyn suite and needs Zavyn Core. Every option is a switch on the **Zavyn → Security** tab, and the first-run notice can turn on the recommended set in one click.
+
+= Free =
+
+* **XML-RPC hardening:** login rate limits, `system.multicall` protection, pingbacks off, and an optional method allow-list.
+* **Login:** login throttling, and an option to turn off login with an email address.
+* **User enumeration protection:** blocks `?author=N` scans, author archives for visitors and the public users REST route.
+* **Security headers** and a CSP report endpoint.
+* **Safe SVG uploads** for the users you choose. Every file is cleaned against an allow-list; scripts, event handlers and external references are removed, and unsafe files are rejected.
+* **Audit log** of logins, XML-RPC calls and blocked requests, kept for the last 50 events and shown in the Zavyn Debug panel.
+
+= Zavyn Pro =
+
+* **Longer audit history:** keep up to 200 events.
+* The security settings are part of the Pro **handover profile** (see Zavyn Core).
+
+== Installation ==
+
+1. Install Zavyn Core first.
+2. Copy `zavyn-security` into `wp-content/mu-plugins/` and require `zavyn-security/zavyn-security.php` from your loader file, after core.
+3. Open **Zavyn → Security**, or use "Apply recommended hardening" in the first-run notice.
+
+== Frequently Asked Questions ==
+
+= Which database does it need? =
+
+MySQL or MariaDB. The audit log uses MySQL's `LAST_INSERT_ID(expr)`, so SQLite-backed sites are not supported.
+
+= Will "Apply recommended hardening" lock anyone out? =
+
+It turns off login with an email address, so users must log in with their username. It leaves SVG uploads as they are, and options that are already on stay on.
+
+= Does it update itself from the Zavyn store? =
+
+No. It runs as a must-use plugin, and WordPress never updates those. Update it with Composer or by copying the new version.
+
+= Is the audit log exported? =
+
+No. Audit events never leave the site, in a settings export or a handover profile.
+
+== Screenshots ==
+
+1. The Security tab with the hardening switches.
+2. The audit log in the Zavyn Debug panel.
+3. Choosing the users who may upload SVG files.
+
+== Changelog ==
+
+= 0.1.1 =
+* DOM allow-list SVG sanitizer, audit log stored outside the settings option, case-insensitive users REST block, Pro audit history.

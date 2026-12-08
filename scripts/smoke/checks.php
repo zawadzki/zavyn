@@ -264,6 +264,16 @@ check('white-label on but free: branded', $branded(http('/wp-admin/admin.php?pag
 $whiteLabel(0);
 wp("update_option('zavyn_setup_done', 1);");
 
+// --- 11. Pro upgrade link (checkout URL from zavyn/pro/checkout_url, set here through smoke-filters.php) ----------
+$upgrade = static fn(): bool => str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'href="https://store.test/zavyn-pro"');
+check('upgrade link hidden when no checkout URL is set', !$upgrade() && !str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'Get Zavyn Pro'));
+wp("update_option('zavyn_smoke_checkout_url', 'https://store.test/zavyn-pro');");
+check('upgrade link shown on a free site', $upgrade());
+setPro(true);
+check('upgrade link hidden on Pro', !$upgrade());
+setPro(false);
+wp("delete_option('zavyn_smoke_checkout_url');");
+
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
 check('no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));

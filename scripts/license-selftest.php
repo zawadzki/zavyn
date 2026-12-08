@@ -11,6 +11,7 @@ namespace {
     function update_option(string $name, mixed $value, mixed $autoload = null): bool { $GLOBALS['zt_options'][$name] = $value; return true; }
     function delete_option(string $name): bool { unset($GLOBALS['zt_options'][$name]); return true; }
     function home_url(): string { return 'https://site.test'; }
+    function esc_url_raw(string $url): string { return preg_match('#^https?://#i', $url) === 1 ? $url : ''; }
     $GLOBALS['zt_actions'] = [];
     $GLOBALS['zt_cron'] = [];
     function add_action(string $hook, callable $cb): void { $GLOBALS['zt_actions'][$hook] = $cb; }
@@ -209,7 +210,16 @@ namespace ZavynSelfTest {
         public function latest(string $key, string $siteUrl, string $slug, string $name): ?array { return null; }
     };
     $check('custom provider via filter grants pro', License::activate('any')['status'] === License::ACTIVE && License::isPro());
+
+    // Upgrade link.
+    $GLOBALS['zt_filters']['zavyn/pro/checkout_url'] = static fn(): string => 'https://store.test/pro';
+    $check('upgrade link: hidden on Pro', License::upgradeUrl() === '');
     unset($GLOBALS['zt_filters']['zavyn/license/provider']);
+    $check('upgrade link: shown on a free site when set', License::upgradeUrl() === 'https://store.test/pro');
+    $GLOBALS['zt_filters']['zavyn/pro/checkout_url'] = static fn(): string => 'javascript:alert(1)';
+    $check('upgrade link: non-http URL dropped', License::upgradeUrl() === '');
+    unset($GLOBALS['zt_filters']['zavyn/pro/checkout_url']);
+    $check('upgrade link: hidden when not set', License::upgradeUrl() === '');
 
     $GLOBALS['zt_filters']['zavyn/license/is_pro'] = static fn(bool $local, string $key): bool => false;
     $check('filter can revoke pro', !License::isPro() && !License::allows('pro_flag'));

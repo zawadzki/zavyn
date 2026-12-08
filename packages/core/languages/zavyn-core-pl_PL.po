@@ -275,3 +275,7 @@ msgstr "Zastosuj profil przekazania"
 #: src/Admin/Branding.php:37
 msgid "Site settings"
 msgstr "Ustawienia witryny"
+
+#: src/Admin/LicensePanel.php:57
+msgid "Get Zavyn Pro"
+msgstr "Kup Zavyn Pro"

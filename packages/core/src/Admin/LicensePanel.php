@@ -51,6 +51,12 @@ final class LicensePanel
         echo '<h2>' . esc_html__('Zavyn Pro licence', Package::TD) . '</h2>';
         echo '<div class="notice notice-' . esc_attr($type) . ' inline"><p class="z-license-status">' . esc_html($text) . '</p></div>';
 
+        $upgrade = License::upgradeUrl();
+        if ($upgrade !== '') {
+            echo '<p><a class="button button-primary z-license-upgrade" href="' . esc_url($upgrade) . '" target="_blank" rel="noopener">'
+                . esc_html__('Get Zavyn Pro', Package::TD) . '</a></p>';
+        }
+
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
         echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '" />';
         wp_nonce_field(self::ACTION);

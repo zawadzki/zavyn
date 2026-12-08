@@ -82,6 +82,13 @@ final class License
         return !$requiresPro || self::isPro();
     }
 
+    /** Where to buy Pro (zavyn/pro/checkout_url), or '' when none is set or this site is already Pro. */
+    public static function upgradeUrl(): string
+    {
+        $url = esc_url_raw(trim((string) apply_filters('zavyn/pro/checkout_url', '')));
+        return $url !== '' && !self::isPro() ? $url : '';
+    }
+
     public static function serverUrl(): string
     {
         $url = defined('ZAVYN_LICENSE_SERVER') ? (string) constant('ZAVYN_LICENSE_SERVER') : '';
