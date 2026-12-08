@@ -8,17 +8,38 @@ set -euo pipefail
 cd "$(dirname "$0")/smoke"
 
 log=$(mktemp)
+stublog=$(mktemp)
 # Quiet on success, full wp-env output on failure (Docker down, port taken, download failed).
 wpenv() { npx -y @wordpress/env@12.2.0 "$@" >"$log" 2>&1 || { echo "FAIL wp-env $*"; cat "$log"; exit 1; }; }
 
 keep=0
 [[ "${1:-}" == "--keep" ]] && keep=1
-cleanup() { [[ $keep -eq 1 ]] || npx -y @wordpress/env@12.2.0 stop >/dev/null 2>&1 || true; { kill "${stub:-}" && wait "${stub:-}"; } 2>/dev/null || true; rm -f "$log"; }
+# The stub runs with worker processes, which outlive their parent: stop the workers, then the parent.
+stop_stub() { [[ -n ${stub:-} ]] || return 0; pkill -P "$stub" 2>/dev/null || true; { kill "$stub" && wait "$stub"; } 2>/dev/null || true; }
+cleanup() {
+  local status=$?
+  # A failed run shows what the stub licence server saw (requests and PHP errors).
+  [[ $status -eq 0 ]] || { echo "== stub licence server log (last 40 lines)"; tail -n 40 "$stublog" 2>/dev/null || true; }
+  [[ $keep -eq 1 ]] || npx -y @wordpress/env@12.2.0 stop >/dev/null 2>&1 || true
+  stop_stub
+  rm -f "$log" "$stublog"
+}
 trap cleanup EXIT
 
 # Stub licence server; WordPress reaches it as host.docker.internal:8899 (ZAVYN_LICENSE_SERVER in .wp-env.json).
-php -S 127.0.0.1:8899 ../stub-license-server.php >/dev/null 2>&1 &
-stub=$!
+# Workers: the built-in server answers one request at a time, and WordPress (cron, update checks, the browser test)
+# can call it while another request waits. Up to 3 starts, each given 10 s to answer. Only our own process counts: a
+# port held by something else (an older stub with older code) fails the run here, with the stub log.
+stub_up() { kill -0 "$stub" 2>/dev/null && curl -s -o /dev/null --max-time 1 "http://127.0.0.1:8899/?edd_action=check_license&license=PING"; }
+for try in 1 2 3; do
+  PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8899 ../stub-license-server.php >>"$stublog" 2>&1 &
+  stub=$!
+  deadline=$((SECONDS + 10))
+  while (( SECONDS < deadline )); do stub_up && break 2; kill -0 "$stub" 2>/dev/null || break; sleep 0.2; done
+  stop_stub
+  echo "stub licence server not answering (start $try of 3)"; sleep 1
+done
+stub_up || { echo "FAIL stub licence server did not answer on 127.0.0.1:8899 (port in use? lsof -iTCP:8899)"; exit 1; }
 
 echo "== smoke: composer install"
 # Fresh copies every run (path packages are copied, not linked). Stop first: a running env would keep mounts of
@@ -35,6 +56,14 @@ for c in WP_ALLOW_MULTISITE MULTISITE SUBDOMAIN_INSTALL DOMAIN_CURRENT_SITE PATH
 done
 wpenv clean development # fresh database every run
 wpenv run cli wp plugin activate zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder
+# WordPress reaches the stub through Docker's host gateway, not loopback: wait (bounded) until it does.
+reach="echo is_wp_error(wp_remote_get(ZAVYN_LICENSE_SERVER . '?edd_action=check_license&license=PING', ['timeout' => 3])) ? '' : 'stub' . '-reached';" # the marker is built at run time: wp-env echoes the command
+reached=0
+for _ in 1 2 3 4 5; do
+  npx -y @wordpress/env@12.2.0 run cli wp eval "$reach" 2>/dev/null | grep -q stub-reached && { reached=1; break; }
+  sleep 2
+done
+[[ $reached -eq 1 ]] || { echo "FAIL WordPress cannot reach the stub licence server at host.docker.internal:8899"; exit 1; }
 
 echo "== smoke: checks"
 php checks.php

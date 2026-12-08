@@ -20,7 +20,8 @@ function cli(string $args): string
 @unlink(__DIR__ . '/.cookies');
 
 cli('core multisite-convert --title=Network');
-// Sites first: logging in before the network has its sites gave a session that a later step dropped.
+// Sites first. One M3 run lost the session when logging in before the sites existed; T-35 could not reproduce it
+// (login straight after the conversion kept the session through every step), so this order is only a precaution.
 cli('site create --slug=clientpro --title=ClientPro');
 cli('site create --slug=clientfree --title=ClientFree');
 cli('site create --slug=clientold --title=ClientOld');
