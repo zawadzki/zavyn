@@ -1,6 +1,6 @@
 {
   "name": "zavyn/core",
-  "type": "wordpress-muplugin",
+  "type": "wordpress-plugin",
   "autoload": {
     "psr-4": {
       "Zavyn\\Core\\": "src/"

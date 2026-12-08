@@ -22,7 +22,7 @@ add_action('admin_init', static function (): void {
                 printf(
                     '<div class="notice notice-error"><p><strong>%s:</strong> %s</p></div>',
                     esc_html__('Zavyn Content Builder', 'zavyn-content-builder'),
-                    esc_html__('Zavyn Core (MU) is required.', 'zavyn-content-builder')
+                    esc_html__('Zavyn Core is required.', 'zavyn-content-builder')
                 );
             });
         }

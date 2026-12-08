@@ -32,7 +32,7 @@ Pro needs a licence key, entered and activated in the **Zavyn Pro licence** box 
 
 == Installation ==
 
-1. Copy `zavyn-core` (and any other Zavyn modules) into `wp-content/mu-plugins/`, and add a loader file there that requires each module's main file, core first. Composer and Bedrock installs do this for you.
+1. Upload `zavyn-core` (and any other Zavyn modules) to `wp-content/plugins/` and activate them. Composer installs put them there. Sites that run them as must-use plugins: see README.md for the move.
 2. Make a Composer autoloader available (`composer install`), or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant.
 3. Open **Zavyn** in wp-admin. Apply the recommended hardening or review each tab.
 4. For Pro, enter your licence key in the **Zavyn Pro licence** box and click **Activate**.
@@ -55,7 +55,7 @@ Yes, if a system cron calls `wp-cron.php`. The licence is checked again once a d
 
 = Which plugins get updates from the Zavyn store? =
 
-Only Zavyn plugins installed in `wp-content/plugins`, which today is Zavyn Content Builder. WordPress never updates must-use plugins, so update Zavyn Core, Security and Admin Theme with Composer or by copying the new version.
+All four Zavyn plugins, when they are installed in `wp-content/plugins`. WordPress never updates must-use plugins, so copies in `mu-plugins` (Bedrock and older installs) are updated with Composer or by copying the new version.
 
 = What does white-label hide, and what does it not hide? =
 

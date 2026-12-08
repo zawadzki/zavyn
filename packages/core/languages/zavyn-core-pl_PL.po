@@ -153,7 +153,7 @@ msgid "Import settings"
 msgstr "Importuj ustawienia"
 
 #: src/Support/PackageBootstrap.php:83
-msgid "Zavyn Core (MU) is required."
+msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."
 
 #: zavyn-core.php:91

@@ -1,6 +1,6 @@
 {
   "name": "zavyn/security",
-  "type": "wordpress-muplugin",
+  "type": "wordpress-plugin",
   "autoload": {
     "psr-4": {
       "Zavyn\\Security\\": "src/"

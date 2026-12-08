@@ -80,7 +80,7 @@ final class PackageBootstrap
             printf(
                 '<div class="notice notice-error"><p><strong>%s:</strong> %s</p></div>',
                 esc_html($label),
-                esc_html__('Zavyn Core (MU) is required.', $textDomain)
+                esc_html__('Zavyn Core is required.', $textDomain)
             );
         });
     }

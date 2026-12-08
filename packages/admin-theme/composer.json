@@ -1,6 +1,6 @@
 {
   "name": "zavyn/admin-theme",
-  "type": "wordpress-muplugin",
+  "type": "wordpress-plugin",
   "autoload": {
     "psr-4": {
       "Zavyn\\AdminTheme\\": "src/"

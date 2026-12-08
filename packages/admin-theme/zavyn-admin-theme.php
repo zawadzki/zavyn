@@ -8,6 +8,7 @@ declare(strict_types=1);
  * Author:            Zawdam
  * Text Domain:       zavyn-admin-theme
  * Requires PHP:      8.1
+ * Update URI:        https://zawdam.dev/zavyn-admin-theme
  */
 
 if (!defined('ABSPATH')) {
@@ -25,7 +26,7 @@ if (!defined('ABSPATH')) {
                             printf(
                                 '<div class="notice notice-error"><p><strong>%s:</strong> %s</p></div>',
                                 esc_html__('Zavyn Admin Theme', 'zavyn-admin-theme'),
-                                esc_html__('Zavyn Core (MU) is required.', 'zavyn-admin-theme')
+                                esc_html__('Zavyn Core is required.', 'zavyn-admin-theme')
                             );
                         });
                     }
@@ -40,10 +41,11 @@ if (!defined('ABSPATH')) {
             '0.1.2',
             __FILE__,
             'zavyn-admin-theme',
-            true
+            str_starts_with(wp_normalize_path(__FILE__), wp_normalize_path(WPMU_PLUGIN_DIR) . '/')
         );
     };
 
-    // Try as early as possible
-    add_action('muplugins_loaded', $boot, 20);
+    // As an mu-plugin: once all mu-plugins are in. As a regular plugin: once all plugins are in (core may load
+    // after this file), before core boots the kernel at plugins_loaded priority 1.
+    did_action('muplugins_loaded') ? add_action('plugins_loaded', $boot, 0) : add_action('muplugins_loaded', $boot, 20);
 })();

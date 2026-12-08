@@ -10,6 +10,7 @@
  * Domain Path:       /languages
  * Requires at least: 6.0
  * Requires PHP:      8.1
+ * Update URI:        https://zawdam.dev/zavyn-core
  */
 
 declare(strict_types=1);

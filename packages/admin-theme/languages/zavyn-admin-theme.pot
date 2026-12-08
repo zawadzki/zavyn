@@ -126,7 +126,7 @@ msgid "Characters:"
 msgstr ""
 
 #: zavyn-admin-theme.php:24
-msgid "Zavyn Core (MU) is required."
+msgid "Zavyn Core is required."
 msgstr ""
 
 #: src/Admin/Settings/AdminThemeProvider.php:147

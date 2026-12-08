@@ -306,5 +306,5 @@ msgid "Next slide"
 msgstr ""
 
 #: zavyn-content-builder.php:24
-msgid "Zavyn Core (MU) is required."
+msgid "Zavyn Core is required."
 msgstr ""

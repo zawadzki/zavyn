@@ -206,11 +206,21 @@ $page = $licenceForm(PRO_KEY);
 check('licence box: valid key activates', str_contains($page, 'Active.') && wp("echo (int) $lic::isPro();") === '1');
 check('licence box never prints the stored key', !str_contains($page, PRO_KEY) && str_contains($page, 'MNOP'));
 check('daily licence re-check scheduled', wp("echo (int) (bool) wp_next_scheduled($lic::CRON);") === '1');
-// --- 8. Pro update channel (Content Builder is the one regular plugin; WordPress never updates mu-plugins) ----
+// --- 8. Pro update channel (all four packages are regular plugins) --------------------------------------------
 // Saving the transient runs pre_set_site_transient_update_plugins without a call to wordpress.org.
-$offer = static fn(string $before = ''): string => wp($before . "delete_site_transient('zavyn_updates'); set_site_transient('update_plugins', (object) ['last_checked' => time(), 'response' => [], 'no_update' => []]); \$i = get_site_transient('update_plugins')->response['zavyn-content-builder/zavyn-content-builder.php'] ?? null; echo \$i ? \$i->new_version . ' ' . \$i->package : 'none';");
+// Prints one "plugin-file version package" line per offered update, or "none".
+$offer = static fn(string $before = ''): string => wp($before . "delete_site_transient('zavyn_updates'); set_site_transient('update_plugins', (object) ['last_checked' => time(), 'response' => [], 'no_update' => []]); \$r = get_site_transient('update_plugins')->response; ksort(\$r); \$out = []; foreach (\$r as \$f => \$i) { \$out[] = \$f . ' ' . \$i->new_version . ' ' . \$i->package; } echo \$out ? implode(PHP_EOL, \$out) : 'none';");
 $o = $offer();
-check('updates: Pro site offered Content Builder 9.9.0 with an authorised package', str_starts_with($o, '9.9.0 http://host.docker.internal:8899/package/zavyn-content-builder.zip?') && str_contains($o, 'license=' . PRO_KEY), $o);
+$offered = [];
+foreach (explode("\n", $o) as $line) {
+    [$plugin, $version, $package] = array_pad(explode(' ', $line, 3), 3, '');
+    $slug = dirname($plugin);
+    if ($version === '9.9.0' && str_starts_with($package, "http://host.docker.internal:8899/package/$slug.zip?") && str_contains($package, 'license=' . PRO_KEY)) {
+        $offered[] = $plugin;
+    }
+}
+$all = ['zavyn-admin-theme/zavyn-admin-theme.php', 'zavyn-content-builder/zavyn-content-builder.php', 'zavyn-core/zavyn-core.php', 'zavyn-security/zavyn-security.php'];
+check('updates: Pro site offered 9.9.0 with an authorised package for all four plugins', $offered === $all, $o);
 check('updates: server-less site gets no offer', $offer("add_filter('zavyn/license/server_url', '__return_empty_string'); ") === 'none');
 
 $page = $licenceForm(null, true);

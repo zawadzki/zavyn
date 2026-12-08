@@ -3,9 +3,9 @@
 // uses symlinks that do not resolve inside the container.
 spl_autoload_register(static function (string $class): void {
     $map = [
-        'Zavyn\\Core\\'           => WP_CONTENT_DIR . '/mu-plugins/zavyn-core/src/',
-        'Zavyn\\Security\\'       => WP_CONTENT_DIR . '/mu-plugins/zavyn-security/src/',
-        'Zavyn\\AdminTheme\\'     => WP_CONTENT_DIR . '/mu-plugins/zavyn-admin-theme/src/',
+        'Zavyn\\Core\\'           => WP_CONTENT_DIR . '/plugins/zavyn-core/src/',
+        'Zavyn\\Security\\'       => WP_CONTENT_DIR . '/plugins/zavyn-security/src/',
+        'Zavyn\\AdminTheme\\'     => WP_CONTENT_DIR . '/plugins/zavyn-admin-theme/src/',
         'Zavyn\\ContentBuilder\\' => WP_CONTENT_DIR . '/plugins/zavyn-content-builder/src/',
     ];
     foreach ($map as $prefix => $dir) {

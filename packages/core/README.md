@@ -9,22 +9,22 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 
 ## Install
 
-1. **Copy the packages.** Put `zavyn-core`, and optionally `zavyn-security` and `zavyn-admin-theme`, in `wp-content/mu-plugins/`. That is where `composer install` puts them as `wordpress-muplugin` packages. Zavyn Content Builder is a regular plugin: put it in `wp-content/plugins/` and activate it.
-2. **Add a loader file.** WordPress only loads PHP files at the top level of `mu-plugins`. Skip this step on Bedrock, whose mu-plugin autoloader already does it. Otherwise, add `wp-content/mu-plugins/zavyn-loader.php`, with one line for each package you installed, core first:
-
-   ```php
-   <?php
-   require_once __DIR__ . '/zavyn-core/zavyn-core.php';
-   require_once __DIR__ . '/zavyn-security/zavyn-security.php';
-   require_once __DIR__ . '/zavyn-admin-theme/zavyn-admin-theme.php';
-   ```
-
+1. **Copy the packages.** All four Zavyn packages are regular plugins. Put `zavyn-core`, and any of `zavyn-security`, `zavyn-admin-theme` and `zavyn-content-builder`, in `wp-content/plugins/`. That is where `composer install` puts them as `wordpress-plugin` packages.
+2. **Activate them** on the Plugins screen (or `wp plugin activate zavyn-core zavyn-security ...`). Activate Zavyn Core too: the other three show a notice and stay off without it. The load order does not matter.
 3. **Make an autoloader available.** Core needs a `vendor/autoload.php` that includes the Zavyn namespaces. It looks in these places, in order:
    - `<project root>/vendor/autoload.php` (Bedrock)
    - `wp-content/vendor/autoload.php`
-   - `wp-content/mu-plugins/zavyn-core/vendor/autoload.php`
+   - `wp-content/plugins/zavyn-core/vendor/autoload.php`
 
    A plain copy without Composer has no autoloader. Either run `composer install` there, or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant or the `zavyn/core/autoload_candidates` filter. Without an autoloader, core shows an admin notice and does not start.
+
+**Must-use plugins (Bedrock and older installs).** Core, Security and Admin Theme still run from `wp-content/mu-plugins/` with a loader file that requires each main file, core first (Bedrock's mu-plugin autoloader does this for you). WordPress never updates must-use plugins, so these copies get **no updates from the Zavyn store**; update them with Composer or by copying the new version.
+
+**Moving from must-use plugins.** Settings are kept, because they live in the database. Deactivation is not needed; do it in this order:
+
+1. Delete `zavyn-core`, `zavyn-security` and `zavyn-admin-theme` from `wp-content/mu-plugins/`, and the loader file (for example `zavyn-loader.php`). Never keep a copy in both places: the classes would load twice.
+2. Copy the same packages into `wp-content/plugins/` (with Composer: change nothing, the new package type installs them there).
+3. Activate them on the Plugins screen. Store updates now reach all four.
 
 ## What it provides
 
@@ -69,7 +69,7 @@ Pro needs a licence that a licence server has activated for this site. The defau
 
 **White-label (Pro):** `Zavyn\Core\Admin\Branding::whiteLabel()` is true when `License::allows('white_label')` and the `zavyn/white_label` filter is true. Admin Theme turns that filter on from its White-label setting; the `white_label` feature flag works too. While it is on, the menu, header, Debug menu and admin-bar node use `Branding::name()` (`zavyn/white_label/name`, default "Site settings"). The Zavyn logo link and the first-run notice are hidden. The licence, export and import and handover panels, security help texts, integrity notices, Debug panel contents and plugins list still say Zavyn.
 
-**Updates (Pro):** with an active licence, WordPress offers new versions of Zavyn plugins from the licence store (EDD `get_version`), with a download URL that carries the licence key and site URL. The key is only added to download URLs on the licence server's own host. Free sites and sites without a licence server get no offer. WordPress never updates mu-plugins, so this only covers Zavyn plugins in `wp-content/plugins` (today: Content Builder). Core, Security and Admin Theme in `mu-plugins` are updated with Composer or by copying the new version.
+**Updates (Pro):** with an active licence, WordPress offers new versions of Zavyn plugins from the licence store (EDD `get_version`), with a download URL that carries the licence key and site URL. The key is only added to download URLs on the licence server's own host. Free sites and sites without a licence server get no offer. This covers every Zavyn plugin in `wp-content/plugins` (all four packages). WordPress never updates mu-plugins, so copies installed in `mu-plugins` are updated with Composer or by copying the new version.
 
 ## Writing settings from code
 

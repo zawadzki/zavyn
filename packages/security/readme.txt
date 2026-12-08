@@ -29,7 +29,7 @@ Zavyn Security is a module of the Zavyn suite and needs Zavyn Core. Every option
 == Installation ==
 
 1. Install Zavyn Core first.
-2. Copy `zavyn-security` into `wp-content/mu-plugins/` and require `zavyn-security/zavyn-security.php` from your loader file, after core.
+2. Upload `zavyn-security` to `wp-content/plugins/` and activate it. Sites that run it as a must-use plugin: see "Moving from must-use plugins" in Zavyn Core's README.
 3. Open **Zavyn → Security**, or use "Apply recommended hardening" in the first-run notice.
 
 == Frequently Asked Questions ==
@@ -48,7 +48,7 @@ Only if WordPress sees each visitor's own IP. If every request arrives with the 
 
 = Does it update itself from the Zavyn store? =
 
-No. It runs as a must-use plugin, and WordPress never updates those. Update it with Composer or by copying the new version.
+Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A copy in `mu-plugins` gets no store updates, because WordPress never updates must-use plugins; update it with Composer or by copying the new version.
 
 = Is the audit log exported? =
 

@@ -22,7 +22,7 @@ stub=$!
 echo "== smoke: start WordPress"
 wpenv start
 wpenv clean development # fresh database every run
-wpenv run cli wp plugin activate zavyn-content-builder
+wpenv run cli wp plugin activate zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder
 
 echo "== smoke: checks"
 php checks.php

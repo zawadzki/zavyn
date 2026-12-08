@@ -128,7 +128,7 @@ msgstr "Znaki:"
 
 #: zavyn-admin-theme.php:24
 #, fuzzy
-msgid "Zavyn Core (MU) is required."
+msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."
 
 #: src/Admin/Settings/AdminThemeProvider.php:147

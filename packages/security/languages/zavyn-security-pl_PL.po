@@ -193,8 +193,8 @@ msgid "XML-RPC multicall temporarily blocked. Try again later."
 msgstr "XML-RPC multicall zostało tymczasowo zablokowane. Spróbuj ponownie później."
 
 #: zavyn-security.php:28
-msgid "Zavyn Core (MU) is required."
-msgstr "Wymagany jest Zavyn Core (MU)."
+msgid "Zavyn Core is required."
+msgstr "Wymagany jest Zavyn Core."
 
 #: src/Admin/AuditPage.php:43
 msgid "Failed login"

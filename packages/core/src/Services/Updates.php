@@ -5,9 +5,9 @@ namespace Zavyn\Core\Services;
 
 /**
  * Pro update channel: offers new versions of Zavyn plugins from the licence store while the licence allows it.
- * Only regular plugins (a zavyn.manifest.php in their wp-content/plugins folder) can be offered: WordPress
- * never updates mu-plugins, so core, security and admin-theme installed there update through Composer or a
- * manual copy.
+ * Only regular plugins (a zavyn.manifest.php in their wp-content/plugins folder) can be offered, which covers
+ * all four packages. WordPress never updates mu-plugins, so copies installed there (Bedrock, older installs)
+ * update through Composer or a manual copy.
  */
 final class Updates
 {
