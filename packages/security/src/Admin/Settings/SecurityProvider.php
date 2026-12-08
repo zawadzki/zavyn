@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Admin\Settings;
 
+use Zavyn\Security\Audit\AuditLog;
 use Zavyn\Security\Package as SecurityPackage;
 
 use Zavyn\Core\Admin\Settings\Contracts\SettingsProvider;
@@ -52,6 +53,10 @@ final class SecurityProvider implements SettingsProvider
 
     public static function fields(): array
     {
+        $auditHelp = AuditLog::maxAllowed() > AuditLog::FREE_MAX
+            ? esc_html__('How many events to keep (ring buffer). Recommended: 50.', SecurityPackage::TD)
+            : esc_html__('How many events to keep (ring buffer), up to 50. Zavyn Pro keeps up to 200.', SecurityPackage::TD);
+
         return [
             self::toggle(
                 'svg_uploads',
@@ -148,10 +153,10 @@ final class SecurityProvider implements SettingsProvider
                 default: (int) (SecurityPackage::DEFAULTS['audit_max'] ?? 50),
                 args: [
                     'min'  => 10,
-                    'max'  => 200,
+                    'max'  => AuditLog::PRO_MAX, // not maxAllowed(): a stored Pro value above it would block the form after a licence lapse
                     'step' => 1,
-                    'help' => esc_html__('How many events to keep (ring buffer). Recommended: 50.', SecurityPackage::TD),
-                    'desc' => esc_html__('How many events to keep (ring buffer). Recommended: 50.', SecurityPackage::TD),
+                    'help' => $auditHelp,
+                    'desc' => $auditHelp,
                 ],
                 priority: 120
             ),

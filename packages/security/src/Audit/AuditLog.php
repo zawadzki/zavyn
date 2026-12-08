@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Audit;
 
+use Zavyn\Core\Services\License;
 use Zavyn\Security\Package as SecurityPackage;
 
 final class AuditLog
@@ -11,6 +12,11 @@ final class AuditLog
     public const TYPE_LOGIN_OK     = 'login_ok';
     public const TYPE_XMLRPC_HIT   = 'xmlrpc_hit';
     public const TYPE_BLOCKED      = 'blocked';
+
+    /** Pro feature: keep more than FREE_MAX events. */
+    public const PRO_FEATURE = 'audit_history_extended';
+    public const FREE_MAX    = 50;
+    public const PRO_MAX     = 200;
 
     /** @return array<string,mixed> */
     private static function options(): array
@@ -28,8 +34,18 @@ final class AuditLog
     private static function maxEvents(): int
     {
         $o = self::options();
-        $max = (int) ($o['audit_max'] ?? 50);
-        return max(10, min(200, $max));
+        return self::clampMax((int) ($o['audit_max'] ?? self::FREE_MAX));
+    }
+
+    /** Re-applied on read so a lapsed licence also shrinks a stored Pro size. */
+    public static function clampMax(int $max): int
+    {
+        return max(10, min(self::maxAllowed(), $max));
+    }
+
+    public static function maxAllowed(): int
+    {
+        return License::allows(self::PRO_FEATURE) ? self::PRO_MAX : self::FREE_MAX;
     }
 
     /**

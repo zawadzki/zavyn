@@ -5,6 +5,7 @@ namespace Zavyn\Security;
 
 use Zavyn\Security\Audit\AuditAdminActions;
 use Zavyn\Security\Audit\AuditHooks;
+use Zavyn\Security\Audit\AuditLog;
 use Zavyn\Security\Package as SecurityPackage;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
 use Zavyn\Core\Contracts\ZavynModule;
@@ -62,6 +63,7 @@ final class SecurityModule implements ZavynModule
                 'headers'             => true,
                 'csp_report'          => false,
                 'user_enumeration'    => true,
+                AuditLog::PRO_FEATURE => ['default' => true, 'requires_pro' => true],
             ];
     }
 }

@@ -14,11 +14,13 @@ namespace {
 
     require __DIR__ . '/../packages/core/src/Services/Features.php';
     require __DIR__ . '/../packages/core/src/Services/License.php';
+    require __DIR__ . '/../packages/security/src/Audit/AuditLog.php';
 }
 
 namespace ZavynSelfTest {
     use Zavyn\Core\Services\Features;
     use Zavyn\Core\Services\License;
+    use Zavyn\Security\Audit\AuditLog;
 
     $fail = 0;
     $check = static function (string $label, bool $ok) use (&$fail): void {
@@ -30,12 +32,14 @@ namespace ZavynSelfTest {
         'free_flag' => true,
         'pro_flag'  => ['default' => true, 'requires_pro' => true],
         'pro_off'   => ['default' => false, 'requires_pro' => true],
+        AuditLog::PRO_FEATURE => ['default' => true, 'requires_pro' => true], // as SecurityModule declares it
     ];
 
     $check('no key: not pro', License::isPro() === false);
     $check('no key: free feature allowed', License::allows('free_flag'));
     $check('no key: unknown feature allowed', License::allows('nope'));
     $check('no key: pro feature blocked', !License::allows('pro_flag'));
+    $check('free: audit size clamped to 10..50', AuditLog::clampMax(200) === 50 && AuditLog::clampMax(1) === 10 && AuditLog::clampMax(30) === 30);
     $check('array default unwrapped by enabled()', Features::enabled('pro_flag') === true && Features::enabled('pro_off') === false);
     $check('array default unwrapped by value()', Features::value('pro_flag') === true);
 
@@ -44,9 +48,11 @@ namespace ZavynSelfTest {
 
     $GLOBALS['zt_options'][License::OPTION] = ' ABCD-1234-EFGH-5678 ';
     $check('well-formed key: pro', License::isPro() && License::allows('pro_flag'));
+    $check('pro: audit size clamped to 10..200', AuditLog::clampMax(200) === 200 && AuditLog::clampMax(500) === 200 && AuditLog::clampMax(1) === 10);
 
     $GLOBALS['zt_filters']['zavyn/license/is_pro'] = static fn(bool $local, string $key): bool => false;
     $check('filter can revoke pro', !License::isPro() && !License::allows('pro_flag'));
+    $check('revoked pro: stored 200 shrinks to 50', AuditLog::clampMax(200) === 50);
 
     $GLOBALS['zt_options'][License::OPTION] = '';
     $GLOBALS['zt_filters']['zavyn/license/is_pro'] = static fn(bool $local, string $key): bool => true;

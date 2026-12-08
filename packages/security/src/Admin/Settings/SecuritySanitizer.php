@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Admin\Settings;
 
+use Zavyn\Security\Audit\AuditLog;
 use Zavyn\Security\Package as SecurityPackage;
 
 final class SecuritySanitizer
@@ -43,9 +44,9 @@ final class SecuritySanitizer
             $out[$k] = !empty($input[$k]) ? 1 : 0;
         }
 
-        // Audit max (clamp 10–200). If missing in input, keep current
-        $rawMax = $input['audit_max'] ?? $base['audit_max'] ?? 50;
-        $out['audit_max'] = max(10, min(200, (int) $rawMax));
+        // Audit max (clamp 10–50 free, 10–200 Pro). If missing in input, keep current
+        $rawMax = $input['audit_max'] ?? $base['audit_max'] ?? AuditLog::FREE_MAX;
+        $out['audit_max'] = AuditLog::clampMax((int) $rawMax);
 
         // CSV -> ids (supports either "1,2,3" or ["1","2"])
         $raw = $input['svg_allowed_users_csv'] ?? '';
