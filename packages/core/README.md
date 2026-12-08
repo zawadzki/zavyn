@@ -85,7 +85,7 @@ Pro needs a licence that a licence server has activated for this site. The defau
 
 ## Writing settings from code
 
-Each module's settings sanitizer is attached when WordPress registers the settings, on `admin_init`. Outside wp-admin, for example in WP-CLI, a cron job or another plugin, `update_option('zavyn_security', …)` saves the value **unchecked**. Call `Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar::registerOptions()` first, as the settings import and the first-run Apply do. Pro limits do not depend on this: the audit history size is clamped again when it is read, and every Pro feature checks the licence at the point of use.
+Each module's settings sanitizer is attached on `init`, on every request: wp-admin, the front end, REST, wp-cron and WP-CLI. So `update_option('zavyn_security', …)` from code is checked the same way as the settings form. Code that runs before `init` (for example on `plugins_loaded`) must call `Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar::registerOptions()` first. Pro limits do not depend on this: the audit history size is clamped again when it is read, and every Pro feature checks the licence at the point of use.
 
 ## Development
 

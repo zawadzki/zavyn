@@ -227,6 +227,10 @@ $page = $licenceForm(null, true);
 check('updates: free site gets no offer', $offer() === 'none');
 check('licence box: Deactivate ends Pro and the schedule', !str_contains($page, 'name="deactivate"') && wp("echo (int) $lic::isPro(), (int) (bool) wp_next_scheduled($lic::CRON);") === '00');
 
+// --- 8b. update_option outside wp-admin goes through the provider sanitizers (no SAVE prefix here) ------------
+$raw = wp("update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'CLI<script>alert(1)</script>'])); update_option('zavyn_security', array_merge((array) get_option('zavyn_security', []), ['audit_max' => '50abc'])); echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', var_export(get_option('zavyn_security')['audit_max'], true);");
+check('update_option from WP-CLI is sanitized (footer HTML, audit_max type)', str_starts_with($raw, 'CLI') && !str_contains($raw, '<script') && str_ends_with($raw, '|50'), $raw);
+
 // --- 9. Handover profile ---------------------------------------------------------------------------------------
 setPro(true);
 wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Built by Agency']));");
