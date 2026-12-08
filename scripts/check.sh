@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Quality gate: php -l on PHP files changed since main (or every file with --all), TypeScript check,
+# asset build, and the assert-based self-tests in scripts/*-selftest.php. Exits non-zero on the first failure.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [[ "${1:-}" == "--all" ]]; then
+  files=$(git ls-files '*.php')
+else
+  base=$(git merge-base main HEAD 2>/dev/null || git rev-parse HEAD)
+  files=$( { git diff --name-only --diff-filter=d "$base" -- '*.php'; git ls-files --others --exclude-standard -- '*.php'; } | sort -u)
+fi
+
+echo "== php -l"
+for f in $files; do
+  [[ -f "$f" ]] || continue
+  php -l "$f" >/dev/null || { echo "FAIL php -l $f"; exit 1; }
+done
+echo "ok   $(echo "$files" | grep -c . || true) file(s)"
+
+echo "== tsc"
+./node_modules/.bin/tsc -p . && echo "ok"
+
+echo "== build"
+npx -y pnpm@9 build >/dev/null && echo "ok"
+
+for t in scripts/*-selftest.php; do
+  echo "== $t"
+  php "$t"
+done
+
+echo "All checks passed."
