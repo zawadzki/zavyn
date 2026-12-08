@@ -65,15 +65,14 @@ if (!defined('ZAVYN_VENDOR_AUTOLOAD')) {
     $abs = rtrim(wp_normalize_path(ABSPATH), '/');
     $bedrockRoot = str_ends_with($abs, '/web/wp') ? dirname($abs, 2) : '';
 
-    $candidates = [];
+    // The release zip ships core's own vendor/ (Zavyn\Core only), so it wins over any project or wp-content autoloader.
+    $candidates = [__DIR__ . '/vendor/autoload.php'];
 
     if ($bedrockRoot !== '') {
         $candidates[] = $bedrockRoot . '/vendor/autoload.php';
     }
 
     $candidates[] = WP_CONTENT_DIR . '/vendor/autoload.php';
-
-    $candidates[] = __DIR__ . '/vendor/autoload.php';
 
     $candidates = apply_filters('zavyn/core/autoload_candidates', $candidates);
 

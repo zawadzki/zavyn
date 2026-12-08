@@ -1,7 +1,7 @@
 <?php
 // Release zip smoke checks, run by scripts/smoke.sh after it swapped the four plugin folders for the contents of the
-// scripts/release.sh zips and set zavyn_smoke_release (smoke-mu.php then hides wp-content/vendor from core), the way
-// a site without Composer runs Zavyn: each plugin autoloads from its own vendor/.
+// scripts/release.sh zips. wp-content/vendor (the Composer install) stays, as on a site with another
+// Composer autoloader: each plugin must still autoload from its own vendor/.
 declare(strict_types=1);
 
 require __DIR__ . '/lib.php';

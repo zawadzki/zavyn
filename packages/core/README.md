@@ -12,9 +12,9 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 1. **Copy the packages.** All four Zavyn packages are regular plugins. Put `zavyn-core`, and any of `zavyn-security`, `zavyn-admin-theme` and `zavyn-content-builder`, in `wp-content/plugins/`. That is where `composer install` puts them as `wordpress-plugin` packages, with `composer/installers` and an `installer-paths` entry for `type:wordpress-plugin` (Bedrock has both). `scripts/smoke/composer.json` in this repository is a working example: it installs from path repositories into `plugins/`, with `vendor/` beside it in `wp-content/`.
 2. **Activate them** on the Plugins screen (or `wp plugin activate zavyn-core zavyn-security ...`). Activate Zavyn Core too: the other three show a notice and stay off without it. The load order does not matter.
 3. **Make an autoloader available.** Core needs a `vendor/autoload.php` that includes the Zavyn namespaces. It looks in these places, in order:
+   - `wp-content/plugins/zavyn-core/vendor/autoload.php` (the release zip ships it, so it wins)
    - `<project root>/vendor/autoload.php` (Bedrock)
    - `wp-content/vendor/autoload.php`
-   - `wp-content/plugins/zavyn-core/vendor/autoload.php`
 
    The release zips need none of this (`scripts/release.sh` builds `dist/<plugin>-<version>.zip` for all four; two runs give byte-identical zips): each zip ships its own `vendor/` for its own namespace, and Security, Admin Theme and Content Builder load theirs from their main file. A store update replaces the folder together with its `vendor/`. A plain copy of the source without Composer has no autoloader: run `composer install`, or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant or the `zavyn/core/autoload_candidates` filter. Without an autoloader, core shows an admin notice and does not start.
 

@@ -50,7 +50,7 @@ wpenv run cli wp eval "delete_option('zavyn_setup_done'); delete_option('zavyn_l
 (cd ../.. && node_modules/.bin/playwright test -c scripts/smoke/playwright.config.mjs) || { echo "FAIL Playwright admin checks (traces in scripts/smoke/.playwright/)"; exit 1; }
 
 # Release zips (scripts/release.sh): swap each plugin folder's contents for its zip (the folders are wp-env mounts, so
-# they stay), hide wp-content/vendor from core (smoke-mu.php), check, then put the Composer copies back.
+# they stay), check with wp-content/vendor still present, then put the Composer copies back.
 echo "== smoke: release zips"
 ../release.sh >"$log" 2>&1 || { echo "FAIL release.sh"; cat "$log"; exit 1; }
 rm -rf site/release site/composer-plugins && mkdir site/release && cp -R site/plugins site/composer-plugins
@@ -58,9 +58,7 @@ for zip in ../../dist/zavyn-*.zip; do unzip -q "$zip" -d site/release; done
 swap() { for slug in zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder; do
   find "site/plugins/$slug" -mindepth 1 -delete && cp -R "$1/$slug/." "site/plugins/$slug/"; done; }
 swap site/release
-wpenv run cli wp option update zavyn_smoke_release 1
 php checks-release.php
-wpenv run cli wp option delete zavyn_smoke_release
 swap site/composer-plugins
 
 # Last, because it converts the site into a multisite network (undone at the start of the next run).
