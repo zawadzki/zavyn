@@ -50,8 +50,10 @@ if (!defined('ZAVYN_CORE_URL')) {
         $url    = content_url($relDir);
     }
     if ($url === '') {
-        // Fallback
-        $url = content_url('mu-plugins/zavyn-core/');
+        // Fallback for a symlinked or moved folder: plugins_url() resolves symlinks of regular plugins.
+        $url = str_starts_with(wp_normalize_path(__FILE__), wp_normalize_path(WPMU_PLUGIN_DIR) . '/')
+            ? content_url('mu-plugins/zavyn-core/')
+            : plugin_dir_url(__FILE__);
     }
     define('ZAVYN_CORE_URL', $url);
 }

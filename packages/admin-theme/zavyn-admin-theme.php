@@ -45,7 +45,7 @@ if (!defined('ABSPATH')) {
         );
     };
 
-    // As an mu-plugin: once all mu-plugins are in. As a regular plugin: once all plugins are in (core may load
-    // after this file), before core boots the kernel at plugins_loaded priority 1.
-    did_action('muplugins_loaded') ? add_action('plugins_loaded', $boot, 0) : add_action('muplugins_loaded', $boot, 20);
+    // Once every mu-plugin, network-activated and regular plugin is in (core may load after this file), before
+    // core boots the kernel at plugins_loaded priority 1, the only reader of these constants.
+    add_action('plugins_loaded', $boot, 0);
 })();

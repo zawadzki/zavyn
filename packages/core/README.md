@@ -18,13 +18,25 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 
    A plain copy without Composer has no autoloader. Either run `composer install` there, or point core at one with the `ZAVYN_VENDOR_AUTOLOAD` constant or the `zavyn/core/autoload_candidates` filter. Without an autoloader, core shows an admin notice and does not start.
 
-**Must-use plugins (Bedrock and older installs).** Core, Security and Admin Theme still run from `wp-content/mu-plugins/` with a loader file that requires each main file, core first (Bedrock's mu-plugin autoloader does this for you). WordPress never updates must-use plugins, so these copies get **no updates from the Zavyn store**; update them with Composer or by copying the new version.
+   A store update replaces the whole `zavyn-core` folder, including `zavyn-core/vendor/`. Keep the autoloader outside the plugin folder (the first two places, or `ZAVYN_VENDOR_AUTOLOAD`), unless the update zip ships its own `vendor/`.
 
-**Moving from must-use plugins.** Settings are kept, because they live in the database. Deactivation is not needed; do it in this order:
+**Must-use plugins (Bedrock and older installs).** Core, Security and Admin Theme can still run from `wp-content/mu-plugins/` with a loader file that requires each main file, core first (Bedrock's mu-plugin autoloader does this for you). WordPress never updates must-use plugins, so these copies get **no updates from the Zavyn store**; update them with Composer or by copying the new version.
+
+**Before you run `composer update` on a must-use site.** The packages are now of type `wordpress-plugin`, so the update moves `zavyn-core`, `zavyn-security` and `zavyn-admin-theme` out of `mu-plugins` into `plugins`. Then a hand-written loader file requires files that are gone, which is a fatal error on every request. Without a loader file (Bedrock), the plugins arrive deactivated, so Zavyn and its hardening are off until you activate them. To stay on must-use plugins, list the three packages in your root `composer.json` before updating (Bedrock path shown; use your own mu-plugins path):
+
+```json
+"extra": {
+  "installer-paths": {
+    "web/app/mu-plugins/{$name}/": ["zavyn/core", "zavyn/security", "zavyn/admin-theme", "type:wordpress-muplugin"]
+  }
+}
+```
+
+**Moving from must-use plugins.** Settings are kept, because they live in the database. Zavyn and its hardening are off from step 1 until step 3, so do it in one go:
 
 1. Delete `zavyn-core`, `zavyn-security` and `zavyn-admin-theme` from `wp-content/mu-plugins/`, and the loader file (for example `zavyn-loader.php`). Never keep a copy in both places: the classes would load twice.
-2. Copy the same packages into `wp-content/plugins/` (with Composer: change nothing, the new package type installs them there).
-3. Activate them on the Plugins screen. Store updates now reach all four.
+2. Copy the same packages into `wp-content/plugins/`. With Composer, remove any `installer-paths` override for them and run `composer update`, which installs them there.
+3. Activate them on the Plugins screen (`wp plugin activate zavyn-core zavyn-security zavyn-admin-theme`). Store updates now reach all four.
 
 ## What it provides
 
