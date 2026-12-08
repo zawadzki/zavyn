@@ -3,7 +3,7 @@
   "phpVersion": "8.3",
   "port": 8890,
   "testsEnvironment": false,
-  "plugins": ["https://downloads.wordpress.org/plugin/secure-custom-fields.zip"],
+  "plugins": ["https://downloads.wordpress.org/plugin/secure-custom-fields.6.9.11.zip"],
   "mappings": {
     "wp-content/vendor/autoload.php": "./autoload.php",
     "wp-content/mu-plugins/zavyn-loader.php": "./zavyn-loader.php",

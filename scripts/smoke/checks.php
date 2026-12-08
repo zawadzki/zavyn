@@ -17,12 +17,16 @@ function check(string $label, bool $ok, string $detail = ''): void
     $fail += $ok ? 0 : 1;
 }
 
-/** Runs PHP inside WordPress with WP-CLI and returns what it echoes. */
+/** Runs PHP inside WordPress with WP-CLI and returns what it echoes. Stops the run when WP-CLI fails. */
 function wp(string $php): string
 {
-    $out = shell_exec(WPENV . ' run cli wp eval ' . escapeshellarg($php) . ' 2>/dev/null');
-    // wp-env wraps the command output in its own status lines.
-    $lines = array_filter(explode("\n", (string) $out), static fn(string $l): bool => !preg_match('/^(ℹ|✔|✖)/u', $l));
+    exec(WPENV . ' run cli wp eval ' . escapeshellarg($php) . ' 2>&1', $out, $status);
+    // wp-env adds status text (glued to the last line when the output has no newline); npx adds warnings.
+    $lines = preg_replace('/(ℹ|✔|✖) .*$/u', '', preg_grep('/^npm warn/', $out, PREG_GREP_INVERT));
+    if ($status !== 0) {
+        fwrite(STDERR, "FAIL WP-CLI exited $status:\n" . implode("\n", $out) . PHP_EOL);
+        exit(1);
+    }
     return trim(implode("\n", $lines));
 }
 
