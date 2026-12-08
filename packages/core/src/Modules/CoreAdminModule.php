@@ -7,6 +7,7 @@ use Zavyn\Core\Admin\Settings\Store\SettingsStore;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
+use Zavyn\Core\Admin\Notices\SetupNotice;
 use Zavyn\Core\Contracts\ZavynModule;
 
 final class CoreAdminModule implements ZavynModule
@@ -19,6 +20,7 @@ final class CoreAdminModule implements ZavynModule
         Header::register();
         Menu::register();
         IntegrityNotices::register();
+        SetupNotice::register();
     }
 
     public static function boot(): void {}

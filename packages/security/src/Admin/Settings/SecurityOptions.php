@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Admin\Settings;
 
+use Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar;
 use Zavyn\Security\Package as SecurityPackage;
 
 final class SecurityOptions
@@ -38,6 +39,27 @@ final class SecurityOptions
         }
 
         return (bool) $v;
+    }
+
+    /**
+     * First-run "apply recommended hardening": switch on every toggle that is on by default and keep the rest
+     * as the user set them. Goes through update_option, so the registered SecuritySanitizer validates it.
+     */
+    public static function applyRecommended(): void
+    {
+        SettingsRegistrar::registerOptions(); // idempotent; makes sure the sanitize callback is attached
+
+        $input = self::all();
+        foreach (SecurityPackage::DEFAULTS as $k => $v) {
+            if ($v === 1 || $v === true) {
+                $input[$k] = 1;
+            }
+        }
+
+        // The sanitizer reads allowed SVG users from the form's CSV field; pass them through unchanged.
+        $input['svg_allowed_users_csv'] = implode(',', array_map('intval', (array) ($input['svg_allowed_users'] ?? [])));
+
+        update_option(SecurityPackage::OPTION, $input);
     }
 
     public static function currentUserCanSvg(): bool

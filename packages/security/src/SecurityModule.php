@@ -13,6 +13,7 @@ use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Admin\Ajax\UserSearch;
+use Zavyn\Security\Admin\Settings\SecurityOptions;
 use Zavyn\Security\Admin\Settings\SecurityProvider;
 use Zavyn\Security\Install\Defaults;
 use Zavyn\Security\Wp\Security;
@@ -35,6 +36,8 @@ final class SecurityModule implements ZavynModule
         }
 
         Setup::register($hooks);
+
+        $hooks->action(SecurityPackage::ID, 'zavyn/setup/apply_recommended', [SecurityOptions::class, 'applyRecommended'], 10, 0);
 
         Defaults::register();
 
