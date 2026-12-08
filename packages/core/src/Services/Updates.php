@@ -106,9 +106,9 @@ final class Updates
      * @param array<string,mixed> $hookExtra holds 'plugin' (the plugin file) for plugin updates
      * @return mixed path of the downloaded zip, a WP_Error, or $reply untouched
      */
-    public static function preDownload(mixed $reply, string $package, mixed $upgrader = null, array $hookExtra = []): mixed
+    public static function preDownload(mixed $reply, mixed $package, mixed $upgrader = null, array $hookExtra = []): mixed
     {
-        if ($reply !== false || !self::isOurs($package)) {
+        if ($reply !== false || !is_string($package) || !self::isOurs($package)) {
             return $reply;
         }
 
@@ -164,9 +164,14 @@ final class Updates
         return hash_hmac('sha256', $slug . '|' . $expires, wp_salt('auth'));
     }
 
+    /**
+     * Matched on the query argument, not on home_url(): update_plugins is network-wide, so a URL signed on one
+     * subsite (or under a home_url filter) must still be claimed and re-signed on another. verify() decides.
+     */
     private static function isOurs(string $url): bool
     {
-        return str_starts_with($url, home_url('/') . '?' . self::QUERY . '=');
+        parse_str((string) wp_parse_url($url, PHP_URL_QUERY), $q);
+        return isset($q[self::QUERY]);
     }
 
     /** @param array<string,array<string,string>> $plugins */

@@ -10,7 +10,7 @@ namespace {
     function get_option(string $name, mixed $default = false): mixed { return $GLOBALS['zt_options'][$name] ?? $default; }
     function update_option(string $name, mixed $value, mixed $autoload = null): bool { $GLOBALS['zt_options'][$name] = $value; return true; }
     function delete_option(string $name): bool { unset($GLOBALS['zt_options'][$name]); return true; }
-    function home_url(string $path = ''): string { return 'https://site.test' . $path; }
+    function home_url(string $path = ''): string { return ($GLOBALS['zt_home'] ?? 'https://site.test') . $path; }
     function wp_salt(string $scheme = 'auth'): string { return 'selftest-auth-salt'; }
     function __(string $text, string $domain = ''): string { return $text; }
     class WP_Error { public function __construct(public string $code = '', public string $message = '') {} }
@@ -215,6 +215,11 @@ namespace ZavynSelfTest {
     $check('download: token for a non-Zavyn plugin refused', $err(Updates::preDownload(false, Updates::signedUrl('other'), null, [])) === 'zavyn_package_plugin');
     $check('download: other packages left to WordPress', Updates::preDownload(false, 'https://downloads.wordpress.org/x.zip', null, []) === false && Updates::preDownload('done', $a->package, null, []) === 'done');
     $stale = (object) ['response' => ['zavyn-a/zavyn-a.php' => (object) ['slug' => 'zavyn-a', 'package' => Updates::signedUrl('zavyn-a', time() - 3600)]]];
+    $GLOBALS['zt_home'] = 'https://sub.site.test/fr'; // another subsite, or a language plugin filtering home_url
+    $check('download: URL signed under another home_url is still claimed', is_string(Updates::preDownload(false, $a->package, null, ['plugin' => 'zavyn-a/zavyn-a.php'])));
+    $check('download: URL signed under another home_url is re-signed', Updates::verify(Updates::resign((object) ['response' => ['x' => (object) ['slug' => 'zavyn-a', 'package' => $a->package]]])->response['x']->package) === 'zavyn-a');
+    unset($GLOBALS['zt_home']);
+    $check('download: non-string package left to the next filter', Updates::preDownload(false, false, null, []) === false && Updates::preDownload(false, null, null, []) === false);
     $check('download: reading the transient re-signs stale package URLs', Updates::verify(Updates::resign($stale)->response['zavyn-a/zavyn-a.php']->package) === 'zavyn-a');
     $check('updates: current Zavyn plugin listed as up to date', isset($t->no_update['zavyn-b/zavyn-b.php']) && !isset($t->response['zavyn-b/zavyn-b.php']));
     $sets = $GLOBALS['zt_sets'];
