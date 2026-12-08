@@ -42,6 +42,10 @@ MySQL or MariaDB. The audit log uses MySQL's `LAST_INSERT_ID(expr)`, so SQLite-b
 
 It turns off login with an email address, so users must log in with their username. It leaves SVG uploads as they are, and options that are already on stay on.
 
+= My site is behind a proxy or CDN. Is the login throttle safe? =
+
+Only if WordPress sees each visitor's own IP. If every request arrives with the proxy's IP, 20 failed logins from anyone lock every login, admins included. Make your proxy restore the visitor IP, or return it from the `zavyn/security/client_ip` filter.
+
 = Does it update itself from the Zavyn store? =
 
 No. It runs as a must-use plugin, and WordPress never updates those. Update it with Composer or by copying the new version.

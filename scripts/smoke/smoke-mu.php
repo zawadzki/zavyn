@@ -9,3 +9,6 @@ if (is_string($env) && $env !== '' && !defined('WP_ENV')) {
 }
 
 add_filter('zavyn/pro/checkout_url', static fn(): string => (string) get_option('zavyn_smoke_checkout_url', ''));
+
+// zavyn_smoke_client_ip = an IP that Zavyn Security should treat as the visitor's (as a proxy setup would).
+add_filter('zavyn/security/client_ip', static fn(string $ip): string => (string) get_option('zavyn_smoke_client_ip', '') ?: $ip);

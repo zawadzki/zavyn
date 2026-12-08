@@ -307,6 +307,12 @@ check('user enumeration: oEmbed has no author name or URL', is_array($embed) && 
 $len = wp("Zavyn\\Security\\Audit\\AuditLog::add('blocked', ['user' => str_repeat('u', 500), 'uri' => '/' . str_repeat('x', 2000)]); \$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo strlen(\$e['user']), ',', strlen(\$e['uri']);");
 check('audit: user and URI fields are length-capped', $len === '100,255', $len);
 
+wp("update_option('zavyn_smoke_client_ip', '203.0.113.9');");
+http('/wp-login.php', ['log' => 'admin', 'pwd' => 'wrong', 'testcookie' => '1']);
+$ip = wp("echo Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]['ip'];");
+check('client IP filter: audit and throttle use zavyn/security/client_ip', $ip === '203.0.113.9', $ip);
+wp("delete_option('zavyn_smoke_client_ip'); global \$wpdb; \$wpdb->query(\"DELETE FROM {\$wpdb->options} WHERE option_name LIKE '\\\\_transient%zavyn\\\\_login%'\");");
+
 // Global per-IP cap: 3 known users x 7 failures stays under the per-user limit (8) but reaches the IP cap (20).
 wp("foreach (['smoke1', 'smoke2', 'smoke3'] as \$u) { if (!username_exists(\$u)) { wp_create_user(\$u, wp_generate_password(), \"\$u@example.test\"); } }");
 foreach (['smoke1', 'smoke2', 'smoke3'] as $u) {

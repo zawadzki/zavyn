@@ -25,6 +25,8 @@ Hardening module for the Zavyn suite. It needs **Zavyn Core**.
 
 The first-run notice's **Apply recommended hardening** button turns on every option whose default is on, including **Disable email login**. It does not change SVG uploads.
 
+**Sites behind a proxy or CDN:** the login throttle and the audit log use `REMOTE_ADDR`, and do not trust forwarded headers. If your proxy does not restore the visitor's IP in `REMOTE_ADDR`, every visitor shares the proxy's IP, and 20 failed logins from anyone lock every login, admins included. Return the real visitor IP from the `zavyn/security/client_ip` filter, reading only the header your proxy sets and only when the request comes from the proxy. Invalid IPs are ignored.
+
 ## SVG uploads
 
 Every `.svg` upload is parsed and filtered against an allow-list of SVG elements and attributes:

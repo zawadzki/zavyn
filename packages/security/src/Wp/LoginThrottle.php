@@ -156,9 +156,14 @@ final class LoginThrottle
         return 'zavyn_login_lock_' . self::scopeKey($username);
     }
 
-    private static function ip(): string
+    /**
+     * The visitor's IP. Forwarded headers are not trusted by default; a site behind a proxy or CDN that does not
+     * restore the visitor IP must return it from zavyn/security/client_ip, or the per-IP lock hits every visitor.
+     */
+    public static function ip(): string
     {
-        // Do NOT trust forwarded headers by default
-        return (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        $ip = trim((string) apply_filters('zavyn/security/client_ip', $remote));
+        return filter_var($ip, FILTER_VALIDATE_IP) !== false ? $ip : $remote;
     }
 }

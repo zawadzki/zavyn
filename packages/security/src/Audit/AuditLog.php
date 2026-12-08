@@ -156,9 +156,7 @@ final class AuditLog
 
     private static function ip(): string
     {
-        // Safest default: REMOTE_ADDR only
-        $ip = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
-        return $ip;
+        return \Zavyn\Security\Wp\LoginThrottle::ip(); // same client IP rule (zavyn/security/client_ip) as the throttle
     }
 
     /**
