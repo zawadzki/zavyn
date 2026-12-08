@@ -21,6 +21,9 @@ final class SecuritySanitizer
             $existing
         );
 
+        // Audit events moved to their own options (AuditLog); drop the legacy copy from settings.
+        unset($base['audit_events'], $base['audit_clear_at']);
+
         // Normalize toggles to 0/1
         $boolKeys = [
             'svg_uploads',
@@ -43,20 +46,6 @@ final class SecuritySanitizer
         // Audit max (clamp 10–200). If missing in input, keep current
         $rawMax = $input['audit_max'] ?? $base['audit_max'] ?? 50;
         $out['audit_max'] = max(10, min(200, (int) $rawMax));
-
-        // Preserve internal audit buffer regardless of form input
-        $storedClearAt = (int) ($base['audit_clear_at'] ?? 0);
-        $inClearAt     = (int) ($input['audit_clear_at'] ?? 0);
-
-        // Preserve internal fields by default
-        $out['audit_clear_at'] = $storedClearAt;
-        $out['audit_events']   = (array) ($base['audit_events'] ?? []);
-
-        // If code has bumped the marker, allow empty buffer to persist
-        if ($inClearAt > $storedClearAt) {
-            $out['audit_clear_at'] = $inClearAt;
-            $out['audit_events']   = [];
-        }
 
         // CSV -> ids (supports either "1,2,3" or ["1","2"])
         $raw = $input['svg_allowed_users_csv'] ?? '';

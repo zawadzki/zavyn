@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Zavyn\Security\Audit;
 
 use JetBrains\PhpStorm\NoReturn;
-use Zavyn\Security\Package as SecurityPackage;
 
 final class AuditAdminActions
 {
@@ -22,19 +21,7 @@ final class AuditAdminActions
 
         check_admin_referer('zavyn_security_audit_clear');
 
-        $opt = get_option(SecurityPackage::OPTION, SecurityPackage::DEFAULTS);
-        $opt = is_array($opt) ? $opt : (array) SecurityPackage::DEFAULTS;
-
-        $now = time();
-
-        AuditLog::suspend(true);
-
-        $opt['audit_events']   = [];
-        $opt['audit_clear_at'] = $now;
-
-        update_option(SecurityPackage::OPTION, $opt, false);
-
-        AuditLog::suspend(false);
+        AuditLog::clear();
 
         $back = wp_get_referer();
         if (!$back) {

@@ -9,6 +9,7 @@ final class Package
     public const ID                = 'security';
     public const TD                = 'zavyn-security';
     public const OPTION            = 'zavyn_security';
+    public const AUDIT_OPTION      = 'zavyn_security_audit'; // prefix: _seq counter and _ev_{slot} rows
     public const GROUP_SLUG        = 'zavyn_security';
     public const PAGE_SLUG         = 'zavyn';
     public const SECTION_ID        = 'zavyn_security_section';
@@ -27,8 +28,6 @@ final class Package
         'user_enumeration'       => 1,
         'audit_enabled'          => true,
         'audit_max'              => 50,
-        'audit_events'           => [],
-        'audit_clear_at'         => 0,
     ];
 
     public static function dir(): string

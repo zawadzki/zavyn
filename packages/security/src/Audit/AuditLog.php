@@ -11,7 +11,6 @@ final class AuditLog
     public const TYPE_LOGIN_OK     = 'login_ok';
     public const TYPE_XMLRPC_HIT   = 'xmlrpc_hit';
     public const TYPE_BLOCKED      = 'blocked';
-    private static bool $suspended = false;
 
     /** @return array<string,mixed> */
     private static function options(): array
@@ -38,12 +37,17 @@ final class AuditLog
      */
     public static function recent(?int $limit = null): array
     {
-        $o = self::options();
-        $events = (array) ($o['audit_events'] ?? []);
-        $events = array_values(array_filter($events, 'is_array'));
+        global $wpdb;
 
-        // Newest first in UI, but storage is oldest to newest
-        $events = array_reverse($events);
+        $rows = $wpdb->get_col($wpdb->prepare(
+            "SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE %s",
+            $wpdb->esc_like(SecurityPackage::AUDIT_OPTION . '_ev_') . '%'
+        ));
+
+        $events = array_values(array_filter(array_map('maybe_unserialize', (array) $rows), 'is_array'));
+
+        // Newest first in UI
+        usort($events, static fn(array $a, array $b): int => (int) ($b['seq'] ?? 0) <=> (int) ($a['seq'] ?? 0));
 
         $n = $limit ?? self::maxEvents();
         if ($n > 0) {
@@ -54,24 +58,24 @@ final class AuditLog
     }
 
     /**
+     * Ring buffer of maxEvents() slot options. The sequence number is taken atomically in SQL, so concurrent
+     * requests (brute force) each write their own slot instead of overwriting one shared array.
+     *
      * @param array<string,mixed> $data
      */
     public static function add(string $type, array $data = []): void
     {
-        if (self::$suspended) {
-            return;
-        }
-
         if (!self::isEnabled()) {
             return;
         }
 
-        $o = self::options();
-
-        $events = (array) ($o['audit_events'] ?? []);
-        $events = array_values(array_filter($events, 'is_array'));
+        $seq = self::nextSeq();
+        if ($seq <= 0) {
+            return;
+        }
 
         $row = [
+            'seq'  => $seq,
             'ts'   => time(),
             'type' => $type,
             'user' => (string) ($data['user'] ?? ''),
@@ -80,29 +84,45 @@ final class AuditLog
             'meta' => self::meta((array) ($data['meta'] ?? [])),
         ];
 
-        $events[] = $row;
-
-        $max = self::maxEvents();
-        if (count($events) > $max) {
-            $events = array_slice($events, -$max); // keep last $max
-        }
-
-        $o['audit_events'] = $events;
-
-        // Keep it as a single option write
-        update_option(SecurityPackage::OPTION, $o, false);
-    }
-
-    public static function suspend(bool $on = true): void
-    {
-        self::$suspended = $on;
+        update_option(SecurityPackage::AUDIT_OPTION . '_ev_' . ($seq % self::maxEvents()), $row, false);
     }
 
     public static function clear(): void
     {
-        $o = self::options();
-        $o['audit_events'] = [];
-        update_option(SecurityPackage::OPTION, $o, false);
+        global $wpdb;
+
+        $names = $wpdb->get_col($wpdb->prepare(
+            "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+            $wpdb->esc_like(SecurityPackage::AUDIT_OPTION . '_ev_') . '%'
+        ));
+
+        foreach ((array) $names as $name) {
+            delete_option((string) $name); // also drops the object cache entry
+        }
+    }
+
+    /** Atomic increment: MySQL keeps LAST_INSERT_ID(expr) per connection. */
+    private static function nextSeq(): int
+    {
+        global $wpdb;
+
+        $name = SecurityPackage::AUDIT_OPTION . '_seq';
+        $sql = $wpdb->prepare(
+            "UPDATE {$wpdb->options} SET option_value = LAST_INSERT_ID(CAST(option_value AS UNSIGNED) + 1) WHERE option_name = %s",
+            $name
+        );
+
+        if ((int) $wpdb->query($sql) === 0) {
+            $wpdb->query($wpdb->prepare(
+                "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, '0', 'no')",
+                $name
+            ));
+            if ((int) $wpdb->query($sql) === 0) {
+                return 0;
+            }
+        }
+
+        return (int) $wpdb->get_var('SELECT LAST_INSERT_ID()');
     }
 
     private static function uri(): string
