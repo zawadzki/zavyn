@@ -24,6 +24,10 @@ $check('animate href rewrite removed', $safe(SvgUploads::sanitize("<svg $ns><a><
 $check('entity declarations rejected', SvgUploads::sanitize("<!DOCTYPE svg [<!ENTITY x \"&#60;script&#62;\">]><svg $ns>&x;</svg>") === null);
 $check('external href and data: removed', $safe(SvgUploads::sanitize("<svg $ns><use href=\"https://evil.test/a.svg#x\"/><use href=\"data:image/svg+xml,evil\"/></svg>")));
 $check('unsafe css removed', $safe(SvgUploads::sanitize("<svg $ns><style>@import url(https://evil.test/x.css);</style><rect style=\"fill:url(https://evil.test/a)\"/><rect style=\"background:u\\72l(evil)\"/></svg>")));
+$check('css split by nested element removed', $safe(SvgUploads::sanitize("<svg $ns xmlns:h=\"urn:h\"><style>u<h:a>z</h:a>rl(//evil)</style><style>@im<h:b/>port '//evil';</style></svg>")));
+$check('css hidden by comment markers removed', $safe(SvgUploads::sanitize("<svg $ns><style>a{content:\"/*\"} @import url(//evil); b{content:\"*/\"}</style></svg>")));
+$check('image-set removed', $safe(SvgUploads::sanitize("<svg $ns><style>a{background:image-set(\"//evil/a.png\" 1x)}</style><rect style=\"background:-webkit-image-set('//evil/b.png' 1x)\"/></svg>")));
+$check('utf-16 entity declarations rejected', SvgUploads::sanitize((string) mb_convert_encoding("<?xml version=\"1.0\" encoding=\"UTF-16\"?><!DOCTYPE svg [<!ENTITY x \"y\">]><svg $ns><text>&x;</text></svg>", 'UTF-16', 'UTF-8')) === null);
 $check('payload after 2048 bytes still sanitized', $safe(SvgUploads::sanitize('<?xml version="1.0"?><!--' . str_repeat('x', 4096) . "--><svg $ns><script>alert(1)</script></svg>")));
 $check('non-svg root rejected', SvgUploads::sanitize('<html><body onload="alert(1)"/></html>') === null);
 $check('malformed xml rejected', SvgUploads::sanitize("<svg $ns><g></svg>") === null);

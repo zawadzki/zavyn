@@ -61,6 +61,27 @@ final class SvgUploads
         // Sanitize on upload (media form) and sideload (REST /wp/v2/media, media_sideload_image)
         $hooks->filter(SecurityPackage::ID, 'wp_handle_upload_prefilter', [self::class, 'sanitizeUpload'], 10, 1);
         $hooks->filter(SecurityPackage::ID, 'wp_handle_sideload_prefilter', [self::class, 'sanitizeUpload'], 10, 1);
+
+        // XML-RPC uploads (wp_upload_bits) write the original bytes and skip both prefilters: reject instead.
+        $hooks->filter(SecurityPackage::ID, 'wp_upload_bits', [self::class, 'rejectUploadBits'], 10, 1);
+    }
+
+    /**
+     * @param array<string,mixed>|string $args
+     * @return array<string,mixed>|string A string makes wp_upload_bits() fail with that error.
+     */
+    public static function rejectUploadBits(array|string $args): array|string
+    {
+        if (!is_array($args)) {
+            return $args;
+        }
+
+        $ext = strtolower((string) pathinfo((string) ($args['name'] ?? ''), PATHINFO_EXTENSION));
+        if ($ext === 'svg' || $ext === 'svgz') {
+            return __('SVG files cannot be uploaded through this method. Use the media library.', SecurityPackage::TD);
+        }
+
+        return $args;
     }
 
     /**
@@ -90,7 +111,7 @@ final class SvgUploads
     }
 
     /**
-     * Every .svg upload is sanitized (whoever enabled it); .svgz is rejected because it cannot be inspected.
+     * While SVG uploads are enabled, every .svg upload is sanitized (not only allow-listed users'); .svgz is rejected because it cannot be inspected.
      *
      * @param array<string,mixed> $file
      * @return array<string,mixed>
@@ -137,7 +158,9 @@ final class SvgUploads
         libxml_use_internal_errors($prev);
 
         $root = $doc->documentElement;
-        if (!$ok || !$root instanceof DOMElement || !self::isSvgElement($root, 'svg')) {
+        // Byte check above misses non-UTF-8 encodings (e.g. UTF-16), so also check the parsed DTD.
+        if (!$ok || ($doc->doctype !== null && $doc->doctype->entities->length > 0)
+            || !$root instanceof DOMElement || !self::isSvgElement($root, 'svg')) {
             return null;
         }
 
@@ -156,12 +179,12 @@ final class SvgUploads
                     $node->removeChild($child);
                     continue;
                 }
-                if (strtolower($child->localName) === 'style' && self::unsafeCss((string) $child->textContent)) {
-                    $node->removeChild($child);
-                    continue;
-                }
                 self::cleanAttributes($child);
                 self::cleanChildren($child);
+                // Check CSS after cleanup: removing nested elements can join text into url(...) or @import.
+                if (strtolower($child->localName) === 'style' && self::unsafeCss((string) $child->textContent)) {
+                    $node->removeChild($child);
+                }
                 continue;
             }
 
@@ -210,11 +233,13 @@ final class SvgUploads
     /** Any url() that is not a #fragment, @import, script schemes, legacy expressions, or CSS escapes that could hide them. */
     private static function unsafeCss(string $value): bool
     {
-        $v = (string) preg_replace('#\s+|/\*.*?\*/#s', '', strtolower($value));
+        // Comments are kept on purpose: stripping them can hide real rules (e.g. "/*" inside a string).
+        $v = (string) preg_replace('#\s+#', '', strtolower($value));
         return str_contains($v, '\\')
             || str_contains($v, 'javascript:')
             || str_contains($v, '@import')
             || str_contains($v, 'expression(')
+            || str_contains($v, 'image-set(')
             || preg_match('#url\((?![\'"]?\#)#', $v) === 1;
     }
 }
