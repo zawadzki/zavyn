@@ -6,6 +6,7 @@ namespace Zavyn\Core\Admin\Settings\Store;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Services\License;
+use Zavyn\Core\Services\Updates;
 
 /**
  * Multisite: the network admin applies one handover profile to chosen sites (or all) from Network Admin →
@@ -18,6 +19,9 @@ final class NetworkHandover
     public const SLUG = 'zavyn-network-handover';
     private const ACTION = 'zavyn_network_handover';
     private const MAX_SITES = 10000;
+    private const RESULT = 'zavyn_network_handover_'; // + user ID: site transient with the last result
+    /** Live sites only: archived, spam and deleted sites are neither listed nor changed by "All sites". */
+    private const LIVE = ['archived' => 0, 'spam' => 0, 'deleted' => 0];
 
     public static function register(): void
     {
@@ -31,6 +35,24 @@ final class NetworkHandover
     public static function addPage(): void
     {
         add_submenu_page('settings.php', __('Handover profile', Package::TD), __('Handover profile', Package::TD), 'manage_network_options', self::SLUG, [self::class, 'render']);
+    }
+
+    /**
+     * Zavyn plugins loaded in this request without being network-activated. The network admin also loads the
+     * main site's own plugins, so a profile applied from here would reach sites where Zavyn does not run:
+     * settings saved but no hardening. The screen refuses until this list is empty. Must-use copies always run.
+     *
+     * @return list<string> plugin names
+     */
+    public static function notNetworkActive(): array
+    {
+        $names = [];
+        foreach (Updates::plugins() as $file => $data) {
+            if (is_plugin_active($file) && !is_plugin_active_for_network($file)) {
+                $names[] = (string) $data['Name'];
+            }
+        }
+        return $names;
     }
 
     /**
@@ -74,16 +96,15 @@ final class NetworkHandover
             : array_values(array_intersect($all, array_map('intval', (array) ($_POST['sites'] ?? []))));
 
         $args = ['zavyn_network_handover' => 'invalid'];
-        if (($data = HandoverProfile::readUpload()) !== null) {
+        if (self::notNetworkActive() !== []) {
+            $args['zavyn_network_handover'] = 'network';
+        } elseif (($data = HandoverProfile::readUpload()) !== null) {
             if ($chosen === []) {
                 $args['zavyn_network_handover'] = 'none';
             } else {
-                $result = self::applyToSites($data, $chosen);
-                $args = [
-                    'zavyn_network_handover' => 'done',
-                    'applied' => count($result['applied']),
-                    'skipped' => implode(',', $result['skipped']),
-                ];
+                // The result goes to a short-lived transient: thousands of skipped IDs would not fit in a URL.
+                set_site_transient(self::RESULT . get_current_user_id(), self::applyToSites($data, $chosen), 600);
+                $args['zavyn_network_handover'] = 'done';
             }
         }
 
@@ -100,6 +121,16 @@ final class NetworkHandover
         echo '<div class="wrap"><h1>' . esc_html__('Handover profile', Package::TD) . '</h1>';
         self::notice();
 
+        $notNetwork = self::notNetworkActive();
+        if ($notNetwork !== []) {
+            echo '<div class="notice notice-error"><p>' . esc_html(sprintf(
+                /* translators: %s: comma-separated plugin names */
+                __('Network-activate these plugins first: %s. They are active only on the main site, so the client sites would get the settings without the plugins that use them.', Package::TD),
+                implode(', ', $notNetwork)
+            )) . '</p></div></div>';
+            return;
+        }
+
         $export = wp_nonce_url(get_admin_url(get_main_site_id(), 'admin-post.php?action=zavyn_handover_export'), 'zavyn_handover_export');
         echo '<p>' . esc_html__('Apply one handover profile (admin branding and security settings, plus the recommended hardening) to several sites at once. Each site needs its own active Pro licence; sites without one are skipped. Values are checked by each site\'s own settings rules, and each site records the handover in its audit log.', Package::TD) . '</p>';
         echo '<p><a class="button" href="' . esc_url($export) . '">' . esc_html__('Export the main site\'s handover profile', Package::TD) . '</a></p>';
@@ -110,7 +141,7 @@ final class NetworkHandover
         echo '<input type="file" id="zavyn-network-handover-file" name="zavyn_handover" accept="application/json,.json" required /></p>';
         echo '<fieldset><legend>' . esc_html__('Sites', Package::TD) . '</legend>';
         echo '<p><label><input type="checkbox" name="all_sites" value="1" /> ' . esc_html__('All sites', Package::TD) . '</label></p>';
-        foreach (get_sites(['number' => self::MAX_SITES]) as $site) {
+        foreach (get_sites(['number' => self::MAX_SITES] + self::LIVE) as $site) {
             $label = $site->domain . $site->path;
             echo '<p><label><input type="checkbox" name="sites[]" value="' . esc_attr((string) $site->blog_id) . '" /> ' . esc_html($label) . '</label></p>';
         }
@@ -126,11 +157,18 @@ final class NetworkHandover
             echo '<div class="notice notice-error"><p>' . esc_html__('The file is not a handover profile.', Package::TD) . '</p></div>';
         } elseif ($status === 'none') {
             echo '<div class="notice notice-error"><p>' . esc_html__('Choose at least one site.', Package::TD) . '</p></div>';
+        } elseif ($status === 'network') {
+            echo '<div class="notice notice-error"><p>' . esc_html__('Nothing was applied: the Zavyn plugins are not network-activated.', Package::TD) . '</p></div>';
         } elseif ($status === 'done') {
-            $applied = absint($_GET['applied'] ?? 0);
+            $result = get_site_transient(self::RESULT . get_current_user_id());
+            if (!is_array($result)) {
+                return;
+            }
+            delete_site_transient(self::RESULT . get_current_user_id());
+            $applied = count((array) ($result['applied'] ?? []));
             /* translators: %d: number of sites */
             echo '<div class="notice notice-success"><p>' . esc_html(sprintf(_n('Handover profile applied to %d site.', 'Handover profile applied to %d sites.', $applied, Package::TD), $applied)) . '</p></div>';
-            $skipped = array_filter(array_map('absint', explode(',', (string) ($_GET['skipped'] ?? ''))));
+            $skipped = array_map('intval', (array) ($result['skipped'] ?? []));
             if ($skipped !== []) {
                 $names = array_map(static fn(int $id): string => (string) (get_site($id)?->domain . get_site($id)?->path), $skipped);
                 echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(
@@ -145,6 +183,6 @@ final class NetworkHandover
     /** @return list<int> */
     private static function siteIds(): array
     {
-        return array_map('intval', get_sites(['number' => self::MAX_SITES, 'fields' => 'ids']));
+        return array_map('intval', get_sites(['number' => self::MAX_SITES, 'fields' => 'ids'] + self::LIVE));
     }
 }

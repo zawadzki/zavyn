@@ -20,9 +20,20 @@ function cli(string $args): string
 @unlink(__DIR__ . '/.cookies');
 
 cli('core multisite-convert --title=Network');
-cli('plugin activate --network zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder');
+// Sites first: logging in before the network has its sites gave a session that a later step dropped.
 cli('site create --slug=clientpro --title=ClientPro');
 cli('site create --slug=clientfree --title=ClientFree');
+cli('site create --slug=clientold --title=ClientOld');
+cli('site archive ' . wp("echo get_id_from_blogname('clientold');"));
+
+// Zavyn is still active on the main site only (as smoke.sh left it): the network screen must refuse.
+http('/wp-login.php');
+$login = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1', 'redirect_to' => SITE . '/wp-admin/network/']);
+check('multisite: network admin can log in', $login['code'] === 302, "HTTP {$login['code']}");
+$page = http('/wp-admin/network/settings.php?page=zavyn-network-handover')['body'];
+check('multisite: screen refuses while Zavyn is active on the main site only', str_contains($page, 'Network-activate these plugins first') && !str_contains($page, 'name="zavyn_handover"'));
+
+cli('plugin activate --network zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder');
 $pro = SITE . '/clientpro/';
 $free = SITE . '/clientfree/';
 $ids = explode(',', wp("echo get_id_from_blogname('clientpro'), ',', get_id_from_blogname('clientfree');"));
@@ -35,12 +46,8 @@ foreach ([$pro, $free] as $url) {
 }
 check('multisite: Pro client licence active, free client and main site without one', $licence === 'active' && wp('echo (int) Zavyn\\Core\\Services\\License::isPro();', $free) === '0' && wp('echo (int) Zavyn\\Core\\Services\\License::isPro();') === '0');
 
-http('/wp-login.php');
-$login = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1', 'redirect_to' => SITE . '/wp-admin/network/']);
-check('multisite: network admin can log in', $login['code'] === 302, "HTTP {$login['code']}");
-
 $page = http('/wp-admin/network/settings.php?page=zavyn-network-handover');
-check('multisite: Network Admin → Settings → Handover profile lists the sites', $page['code'] === 200 && str_contains($page['body'], 'name="sites[]" value="' . $ids[0] . '"') && str_contains($page['body'], 'name="sites[]" value="' . $ids[1] . '"'), "HTTP {$page['code']}");
+check('multisite: Network Admin → Settings → Handover profile lists the live sites, not the archived one', $page['code'] === 200 && str_contains($page['body'], 'name="sites[]" value="' . $ids[0] . '"') && str_contains($page['body'], 'name="sites[]" value="' . $ids[1] . '"') && !str_contains($page['body'], 'clientold'), "HTTP {$page['code']}");
 preg_match('/name="_wpnonce" value="([^"]+)"/', $page['body'], $m);
 
 $file = __DIR__ . '/.network-handover.json';
@@ -48,16 +55,26 @@ file_put_contents($file, json_encode(['zavyn_export' => 1, 'profile' => 'handove
     'zavyn_admin_theme' => ['default_admin_footer' => 'Built by Network Agency<script>alert(1)</script>'],
     'zavyn_security'    => ['headers' => 0, 'audit_max' => 500],
 ]]));
-$r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', [
+$post = static fn(): array => http('/wp-admin/network/edit.php?action=zavyn_network_handover', [
     '_wpnonce' => $m[1] ?? '',
     'sites[0]' => $ids[0],
     'sites[1]' => $ids[1],
     'zavyn_handover' => new CURLFile($file, 'application/json', 'handover.json'),
 ], ['Referer: ' . SITE . '/wp-admin/network/settings.php?page=zavyn-network-handover']);
+
+// One module active on the main site only (not network): the handler refuses and changes nothing.
+cli('plugin deactivate --network zavyn-security');
+cli('plugin activate zavyn-security');
+$r = $post();
+check('multisite: handler refuses while a Zavyn plugin is not network-activated', str_contains($r['location'], 'zavyn_network_handover=network'), $r['location']);
+check('multisite: nothing applied by the refused request', !str_contains(wp("echo (string) (get_option('zavyn_admin_theme')['default_admin_footer'] ?? '');", $pro), 'Network Agency'));
+cli('plugin activate --network zavyn-security');
+
+$r = $post();
 @unlink($file);
-check('multisite: applied to the Pro client, free client skipped', str_contains($r['location'], 'zavyn_network_handover=done') && str_contains($r['location'], 'applied=1') && str_contains($r['location'], 'skipped=' . $ids[1]), $r['location']);
+check('multisite: redirect carries no site list', str_contains($r['location'], 'zavyn_network_handover=done') && !str_contains($r['location'], 'skipped='), $r['location']);
 $notice = http($r['location'])['body'];
-check('multisite: result notice names the skipped site', str_contains($notice, 'Handover profile applied to 1 site.') && str_contains($notice, 'clientfree'));
+check('multisite: result notice says 1 applied and names the skipped site', str_contains($notice, 'Handover profile applied to 1 site.') && str_contains($notice, 'clientfree'));
 
 $state = static fn(string $url): string => wp("echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', get_option('zavyn_security')['headers'], '|', get_option('zavyn_security')['audit_max'], '|', (int) get_option('zavyn_setup_done'), '|', implode(',', array_column(Zavyn\\Security\\Audit\\AuditLog::recent(5), 'type'));", $url);
 $p = $state($pro);
