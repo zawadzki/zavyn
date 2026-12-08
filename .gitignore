@@ -9,6 +9,7 @@ node_modules/
 
 # Composer
 vendor/
+.phpunit.cache/
 
 ###############################################################################
 # Build & cache artifacts

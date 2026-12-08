@@ -70,7 +70,7 @@ final class AdminThemeSanitizer
         $hex = trim($hex);
 
         if (preg_match('/^#([0-9a-f]{3})$/i', $hex, $m)) {
-            $h = $m[1];
+            $h = strtolower($m[1]);
             return '#' . $h[0] . $h[0] . $h[1] . $h[1] . $h[2] . $h[2];
         }
 
