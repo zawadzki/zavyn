@@ -157,7 +157,6 @@ msgid "Characters:"
 msgstr "Znaki:"
 
 #: zavyn-admin-theme.php:29
-#, fuzzy
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."
 

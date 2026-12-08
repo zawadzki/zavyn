@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Settings\Store;
 
+use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar;
 use Zavyn\Core\Package;
@@ -142,6 +143,7 @@ final class SettingsTransfer
     /** Sends $data as a JSON attachment named {$prefix}-{host}-{date}.json and ends the request. @param array<string,mixed> $data */
     public static function download(string $prefix, array $data): void
     {
+        $prefix = Branding::whiteLabel() ? (string) preg_replace('/^zavyn-/', '', $prefix) : $prefix; // a client sees the file name
         $file = $prefix . '-' . sanitize_file_name((string) wp_parse_url(home_url(), PHP_URL_HOST)) . '-' . gmdate('Y-m-d') . '.json';
 
         nocache_headers();
