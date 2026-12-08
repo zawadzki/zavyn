@@ -59,6 +59,8 @@ Pro needs a licence that a licence server has activated for this site. The defau
 
 **Daily re-check:** once a licence is activated, a daily wp-cron event (`zavyn_license_check`) checks it again. Without it, Pro ends 7 days after the last check. On sites with `DISABLE_WP_CRON`, a system cron must call `wp-cron.php`.
 
+**Updates (Pro):** with an active licence, WordPress offers new versions of Zavyn plugins from the licence store (EDD `get_version`), with a download URL that carries the licence key and site URL. The key is only added to download URLs on the licence server's own host. Free sites and sites without a licence server get no offer. WordPress never updates mu-plugins, so this only covers Zavyn plugins in `wp-content/plugins` (today: Content Builder). Core, Security and Admin Theme in `mu-plugins` are updated with Composer or by copying the new version.
+
 ## Development
 
 From the repository root:

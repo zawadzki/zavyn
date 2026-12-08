@@ -3,6 +3,7 @@
 // Answers by key: *EXPIRED* expired, *FULL* no activations left, *DISABLED* disabled, *DOWN* HTTP 503,
 // *MAINT* HTTP 200 JSON without a licence field,
 // a well-formed key (XXXX-XXXX-XXXX-XXXX) valid, anything else invalid. No state is kept.
+// get_version answers 9.9.0 for any slug, with a package URL on this host for a valid key only.
 declare(strict_types=1);
 
 $action = (string) ($_REQUEST['edd_action'] ?? '');
@@ -38,7 +39,12 @@ $body = match ($action) {
     'check_license' => ['success' => true, 'license' => [
         'valid' => 'valid', 'expired' => 'expired', 'full' => 'site_inactive', 'disabled' => 'disabled', 'invalid' => 'invalid',
     ][$verdict], 'expires' => $expires],
-    'deactivate_license' => ['success' => $verdict === 'valid', 'license' => $verdict === 'valid' ? 'deactivated' : 'failed'],
+    // Every plugin is at 9.9.0; the package is only offered to a valid licence, as EDD does.
+    'get_version' => ['new_version' => '9.9.0', 'name' => (string) ($_REQUEST['item_name'] ?? ''), 'slug' => (string) ($_REQUEST['slug'] ?? ''),
+        'homepage' => 'https://zavyn.test/', 'package' => $verdict === 'valid'
+            ? 'http://' . ($_SERVER['HTTP_HOST'] ?? '127.0.0.1') . '/package/' . rawurlencode((string) ($_REQUEST['slug'] ?? '')) . '.zip'
+            : ''],
+    'deactivate_license' =>['success' => $verdict === 'valid', 'license' => $verdict === 'valid' ? 'deactivated' : 'failed'],
     default => null,
 };
 

@@ -17,6 +17,28 @@ namespace {
     function wp_next_scheduled(string $hook): int|false { return $GLOBALS['zt_cron'][$hook]['at'] ?? false; }
     function wp_schedule_event(int $at, string $recurrence, string $hook): bool { $GLOBALS['zt_cron'][$hook] = ['at' => $at, 'every' => $recurrence]; return true; }
     function wp_clear_scheduled_hook(string $hook): void { unset($GLOBALS['zt_cron'][$hook]); }
+    $GLOBALS['zt_transients'] = [];
+    function get_site_transient(string $name): mixed { return $GLOBALS['zt_transients'][$name] ?? false; }
+    function set_site_transient(string $name, mixed $value, int $ttl = 0): bool { $GLOBALS['zt_transients'][$name] = $value; return true; }
+    function wp_parse_url(string $url, int $component = -1): mixed { return parse_url($url, $component); }
+    function add_query_arg(array $args, string $url): string { return $url . (str_contains($url, '?') ? '&' : '?') . implode('&', array_map(static fn($k, $v) => "$k=$v", array_keys($args), $args)); }
+    // Three plugins: two Zavyn ones (manifest in their folder), one other.
+    define('WP_PLUGIN_DIR', sys_get_temp_dir() . '/zavyn-selftest-plugins-' . getmypid());
+    foreach (['zavyn-a', 'zavyn-b', 'other'] as $dir) {
+        @mkdir(WP_PLUGIN_DIR . "/$dir", 0777, true);
+    }
+    touch(WP_PLUGIN_DIR . '/zavyn-a/zavyn.manifest.php');
+    touch(WP_PLUGIN_DIR . '/zavyn-b/zavyn.manifest.php');
+    register_shutdown_function(static fn() => exec('rm -rf ' . escapeshellarg(WP_PLUGIN_DIR)));
+    function get_plugins(): array
+    {
+        return [
+            'zavyn-a/zavyn-a.php' => ['Name' => 'Zavyn A', 'Version' => '1.0.0'],
+            'zavyn-b/zavyn-b.php' => ['Name' => 'Zavyn B', 'Version' => '9.9.0'],
+            'other/other.php'     => ['Name' => 'Other', 'Version' => '1.0.0'],
+            'hello.php'           => ['Name' => 'Hello', 'Version' => '1.0.0'],
+        ];
+    }
     function apply_filters(string $hook, mixed $value, mixed ...$args): mixed
     {
         return isset($GLOBALS['zt_filters'][$hook]) ? ($GLOBALS['zt_filters'][$hook])($value, ...$args) : $value;
@@ -36,6 +58,7 @@ namespace {
     require __DIR__ . '/../packages/core/src/Services/LicenseProvider.php';
     require __DIR__ . '/../packages/core/src/Services/EddLicenseProvider.php';
     require __DIR__ . '/../packages/core/src/Services/License.php';
+    require __DIR__ . '/../packages/core/src/Services/Updates.php';
     require __DIR__ . '/../packages/security/src/Audit/AuditLog.php';
 }
 
@@ -43,6 +66,7 @@ namespace ZavynSelfTest {
     use Zavyn\Core\Services\Features;
     use Zavyn\Core\Services\License;
     use Zavyn\Core\Services\LicenseProvider;
+    use Zavyn\Core\Services\Updates;
     use Zavyn\Security\Audit\AuditLog;
 
     $fail = 0;
@@ -145,12 +169,41 @@ namespace ZavynSelfTest {
 
     $check('pro gone: stored 200 shrinks to 50', AuditLog::clampMax(200) === 50);
 
+    // Pro update channel.
+    $prevDefaults = $GLOBALS['zt_filters']['zavyn/features/defaults'];
+    $GLOBALS['zt_filters']['zavyn/features/defaults'] = static fn(array $d): array => $prevDefaults($d) + [Updates::PRO_FEATURE => ['default' => true, 'requires_pro' => true]];
+    $inject = static function (): object {
+        $GLOBALS['zt_transients'] = [];
+        return Updates::inject((object) ['response' => [], 'no_update' => []]);
+    };
+    $t = $inject();
+    $check('updates: free site gets no offer', $t->response === [] && $t->no_update === []);
+
+    License::activate('ABCD-1234-EFGH-5678');
+    $t = $inject();
+    $a = $t->response['zavyn-a/zavyn-a.php'] ?? null;
+    $check('updates: Pro site offered 9.9.0 for an older Zavyn plugin', $a !== null && $a->new_version === '9.9.0' && $a->slug === 'zavyn-a');
+    $check('updates: package on the store host carries key and site URL', $a !== null && str_starts_with($a->package, $stubUrl . 'package/zavyn-a.zip?') && str_contains($a->package, 'license=ABCD-1234-EFGH-5678') && str_contains($a->package, 'url=https%3A%2F%2Fsite.test'));
+    $check('updates: current Zavyn plugin listed as up to date', isset($t->no_update['zavyn-b/zavyn-b.php']) && !isset($t->response['zavyn-b/zavyn-b.php']));
+    $check('updates: other plugins untouched', !isset($t->response['other/other.php']) && !isset($t->no_update['other/other.php']) && !isset($t->response['hello.php']));
+    $check('updates: package on another host dropped', Updates::package('https://evil.test/p.zip') === '' && Updates::package('') === '');
+
+    $url = '';
+    $t = $inject();
+    $check('updates: no server URL, no offer', $t->response === [] && $t->no_update === []);
+    $url = 'http://127.0.0.1:1/';
+    $t = $inject();
+    $check('updates: unreachable server, no offer', $t->response === [] && $t->no_update === []);
+    $url = $stubUrl;
+    License::deactivate();
+
     // Swappable provider: no URL, custom provider.
     $url = '';
     $GLOBALS['zt_filters']['zavyn/license/provider'] = static fn() => new class implements LicenseProvider {
         public function activate(string $key, string $siteUrl): array { return ['status' => License::ACTIVE]; }
         public function check(string $key, string $siteUrl): array { return ['status' => License::ACTIVE]; }
         public function deactivate(string $key, string $siteUrl): array { return ['status' => License::INACTIVE]; }
+        public function latest(string $key, string $siteUrl, string $slug, string $name): ?array { return null; }
     };
     $check('custom provider via filter grants pro', License::activate('any')['status'] === License::ACTIVE && License::isPro());
     unset($GLOBALS['zt_filters']['zavyn/license/provider']);

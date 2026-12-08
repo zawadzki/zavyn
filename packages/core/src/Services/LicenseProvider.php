@@ -19,4 +19,11 @@ interface LicenseProvider
 
     /** @return array{status:string, expires?:string} */
     public function deactivate(string $key, string $siteUrl): array;
+
+    /**
+     * Latest release of one plugin for this licence, or null when the server gave no usable answer.
+     *
+     * @return array{version:string, package:string, url:string}|null
+     */
+    public function latest(string $key, string $siteUrl, string $slug, string $name): ?array;
 }

@@ -8,6 +8,7 @@ use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Services\License;
+use Zavyn\Core\Services\Updates;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
 use Zavyn\Core\Admin\Notices\SetupNotice;
@@ -17,7 +18,9 @@ final class CoreAdminModule implements ZavynModule
 {
     public static function register(): void
     {
-        License::registerCron(); // before the guard: wp-cron requests are not admin requests
+        // Before the guard: wp-cron requests are not admin requests, and WordPress checks for updates from cron.
+        License::registerCron();
+        Updates::register();
 
         if (!is_admin()) return;
 

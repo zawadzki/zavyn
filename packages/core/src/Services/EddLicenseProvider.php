@@ -64,15 +64,29 @@ final class EddLicenseProvider implements LicenseProvider
         return ['status' => ($r['license'] ?? '') === 'deactivated' ? License::INACTIVE : License::INVALID];
     }
 
-    /** @return array<string,mixed>|null Null when the server could not be reached or did not answer with JSON. */
-    private function call(string $action, string $key, string $siteUrl): ?array
+    /** EDD get_version answers new_version, package (empty for an invalid licence) and homepage. */
+    public function latest(string $key, string $siteUrl, string $slug, string $name): ?array
     {
-        $body = ['edd_action' => $action, 'license' => $key, 'url' => $siteUrl];
-        if ($this->itemId > 0) {
-            $body['item_id'] = $this->itemId;
-        } else {
-            $body['item_name'] = $this->itemName;
+        $r = $this->call('get_version', $key, $siteUrl, ['slug' => $slug, 'item_name' => $name], ['new_version']);
+        if ($r === null || !is_string($r['new_version'])) {
+            return null;
         }
+        return [
+            'version' => $r['new_version'],
+            'package' => (string) ($r['package'] ?? $r['download_link'] ?? ''),
+            'url'     => (string) ($r['homepage'] ?? $r['url'] ?? ''),
+        ];
+    }
+
+    /**
+     * @param array<string,string> $item item_name for get_version; the licence calls use the licence item
+     * @param list<string> $answer fields of which one must be present for the JSON to count as an answer
+     * @return array<string,mixed>|null Null when the server could not be reached or did not answer.
+     */
+    private function call(string $action, string $key, string $siteUrl, array $item = [], array $answer = ['license', 'error']): ?array
+    {
+        $item = $item ?: ($this->itemId > 0 ? ['item_id' => (string) $this->itemId] : ['item_name' => $this->itemName]);
+        $body = ['edd_action' => $action, 'license' => $key, 'url' => $siteUrl] + $item;
 
         $res = wp_remote_post($this->serverUrl, ['timeout' => 15, 'body' => $body]);
         if (is_wp_error($res) || (int) wp_remote_retrieve_response_code($res) !== 200) {
@@ -80,8 +94,8 @@ final class EddLicenseProvider implements LicenseProvider
         }
 
         $data = json_decode((string) wp_remote_retrieve_body($res), true);
-        // JSON without a licence answer (maintenance page, WAF) is not a verdict: keep the grace period running.
-        return is_array($data) && (isset($data['license']) || isset($data['error'])) ? $data : null;
+        // JSON without an answer (maintenance page, WAF) is not a verdict: keep the grace period running.
+        return is_array($data) && array_intersect($answer, array_keys($data)) !== [] ? $data : null;
     }
 
     /** @param array{status:string} $out @param array<string,mixed> $r @return array{status:string, expires?:string} */
