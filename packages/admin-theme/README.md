@@ -1,0 +1,18 @@
+# Zavyn Admin Theme
+
+Restyles WP Admin for the Zavyn suite. It is tuned for ACF and the Classic Editor, and it needs **Zavyn Core**.
+
+## Requirements
+
+PHP 8.1 or newer, and Zavyn Core.
+
+## Options (Zavyn → Admin theme)
+
+- **Accent colours** for light and dark backgrounds, exposed as CSS variables.
+- **Login screen logo.**
+- **Default avatar**, optionally forced for every user.
+- **Custom admin footer text.**
+
+## Export and import
+
+These options are included in the Zavyn settings export. The logo and avatar are attachments that only exist on the source site, so import keeps the target site's current logo and avatar.
