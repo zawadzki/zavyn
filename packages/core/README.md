@@ -32,7 +32,7 @@ Kernel for the Zavyn suite. The other Zavyn plugins (Security, Admin Theme, Cont
 - **Feature flags** (`zavyn_features` option, `zavyn/features/defaults` filter) and a module kernel with dependency checks.
 - **First-run notice:** shown to admins until they dismiss it or click **Apply recommended hardening**. Apply asks each module to switch on its recommended options. With Zavyn Security, this includes **disabling login with an email address**. The notice lists what Apply changes, and options that are already on stay on.
 - **Settings export and import:** at the bottom of the settings page.
-- **Licence key:** stored in the `zavyn_license_key` option. See *Pro features* below.
+- **Licence:** the Zavyn Pro licence box on the settings page. See *Pro features* below.
 - **Debug panel:** under Tools.
 
 ## Settings export and import
@@ -55,7 +55,9 @@ Pro needs a licence that a licence server has activated for this site. The defau
 - **Offline grace:** if the server cannot be reached, Pro continues for 7 days after the last successful check.
 - **Other providers:** return any `Zavyn\Core\Services\LicenseProvider` from the `zavyn/license/provider` filter.
 
-The admin screen for entering and activating the key is not built yet.
+**Admin:** the **Zavyn Pro licence** box on the settings page has the key field, **Activate** and **Deactivate**, and a status line (active, grace period with its end date, expired, site limit reached, not activated). Admins with `manage_options` can use it. The stored key is never shown again; the field placeholder shows its last four characters.
+
+**Daily re-check:** once a licence is activated, a daily wp-cron event (`zavyn_license_check`) checks it again. Without it, Pro ends 7 days after the last check. On sites with `DISABLE_WP_CRON`, a system cron must call `wp-cron.php`.
 
 ## Development
 

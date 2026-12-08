@@ -23,6 +23,25 @@ final class License
     public const UNREACHABLE = 'unreachable';
     public const NO_SERVER = 'no_server';
 
+    public const CRON = 'zavyn_license_check';
+
+    /**
+     * Daily re-check, so Pro does not lapse when the grace period ends. Runs on every request, not only in
+     * wp-admin, because wp-cron requests are not admin requests; mu-plugins have no activation hook to schedule from.
+     */
+    public static function registerCron(): void
+    {
+        add_action(self::CRON, static function (): void {
+            if (self::state() !== []) {
+                self::check();
+            }
+        });
+
+        if (self::state() !== [] && !wp_next_scheduled(self::CRON)) {
+            wp_schedule_event(time() + 86400, 'daily', self::CRON);
+        }
+    }
+
     public static function key(): string
     {
         $key = get_option(self::OPTION, '');
@@ -105,6 +124,7 @@ final class License
             : ['status' => self::NO_SERVER];
 
         delete_option(self::STATE_OPTION);
+        wp_clear_scheduled_hook(self::CRON);
         return $result;
     }
 

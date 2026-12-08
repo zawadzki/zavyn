@@ -1,6 +1,7 @@
 <?php
 // Stub EDD Software Licensing server for tests. Run: php -S 127.0.0.1:8899 scripts/stub-license-server.php
 // Answers by key: *EXPIRED* expired, *FULL* no activations left, *DISABLED* disabled, *DOWN* HTTP 503,
+// *MAINT* HTTP 200 JSON without a licence field,
 // a well-formed key (XXXX-XXXX-XXXX-XXXX) valid, anything else invalid. No state is kept.
 declare(strict_types=1);
 
@@ -18,6 +19,11 @@ $verdict = match (true) {
 
 if ($verdict === 'down') {
     http_response_code(503);
+    exit;
+}
+if (str_contains($key, 'MAINT')) { // 200 JSON that is not a licence answer, like a maintenance or WAF page
+    header('Content-Type: application/json');
+    echo json_encode(['message' => 'Down for maintenance']);
     exit;
 }
 

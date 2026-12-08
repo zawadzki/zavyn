@@ -11,6 +11,12 @@ namespace {
     function update_option(string $name, mixed $value, mixed $autoload = null): bool { $GLOBALS['zt_options'][$name] = $value; return true; }
     function delete_option(string $name): bool { unset($GLOBALS['zt_options'][$name]); return true; }
     function home_url(): string { return 'https://site.test'; }
+    $GLOBALS['zt_actions'] = [];
+    $GLOBALS['zt_cron'] = [];
+    function add_action(string $hook, callable $cb): void { $GLOBALS['zt_actions'][$hook] = $cb; }
+    function wp_next_scheduled(string $hook): int|false { return $GLOBALS['zt_cron'][$hook]['at'] ?? false; }
+    function wp_schedule_event(int $at, string $recurrence, string $hook): bool { $GLOBALS['zt_cron'][$hook] = ['at' => $at, 'every' => $recurrence]; return true; }
+    function wp_clear_scheduled_hook(string $hook): void { unset($GLOBALS['zt_cron'][$hook]); }
     function apply_filters(string $hook, mixed $value, mixed ...$args): mixed
     {
         return isset($GLOBALS['zt_filters'][$hook]) ? ($GLOBALS['zt_filters'][$hook])($value, ...$args) : $value;
@@ -106,6 +112,24 @@ namespace ZavynSelfTest {
     $url = $stubUrl;
     $check('server back: check restores pro', License::check()['status'] === License::ACTIVE && License::isPro());
     $check('server answering 503 counts as unreachable', License::activate('DOWN-1234-EFGH-5678')['status'] === License::UNREACHABLE && !License::isPro());
+
+    update_option(License::OPTION, 'MAINT-KEY');
+    update_option(License::STATE_OPTION, ['status' => License::ACTIVE, 'key_hash' => hash('sha256', 'MAINT-KEY'), 'ok_at' => time()]);
+    $s = License::check();
+    $check('200 JSON without a licence answer counts as unreachable, pro kept', $s['status'] === License::ACTIVE && $s['last_error'] === License::UNREACHABLE && License::isPro());
+
+    // Daily re-check.
+    delete_option(License::STATE_OPTION);
+    License::registerCron();
+    $check('cron: nothing scheduled before activation', wp_next_scheduled(License::CRON) === false);
+    License::activate('ABCD-1234-EFGH-5678');
+    License::registerCron();
+    $check('cron: daily check scheduled once activated', ($GLOBALS['zt_cron'][License::CRON]['every'] ?? '') === 'daily');
+    $GLOBALS['zt_options'][License::STATE_OPTION]['ok_at'] = time() - License::GRACE - 60;
+    ($GLOBALS['zt_actions'][License::CRON])();
+    $check('cron: run re-checks and renews pro', License::isPro() && License::state()['ok_at'] >= time() - 5);
+    License::deactivate();
+    $check('cron: deactivate unschedules', wp_next_scheduled(License::CRON) === false);
 
     $check('expired key: expired, not pro', License::activate('EXPIRED-1234')['status'] === License::EXPIRED && !License::isPro());
     $check('site limit: site_limit, not pro', License::activate('FULL-1234-EFGH-5678')['status'] === License::SITE_LIMIT && !License::isPro());

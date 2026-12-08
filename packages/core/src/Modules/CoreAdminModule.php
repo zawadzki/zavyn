@@ -6,6 +6,8 @@ namespace Zavyn\Core\Modules;
 use Zavyn\Core\Admin\Settings\Store\SettingsStore;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Header;
+use Zavyn\Core\Admin\LicensePanel;
+use Zavyn\Core\Services\License;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
 use Zavyn\Core\Admin\Notices\SetupNotice;
@@ -15,8 +17,11 @@ final class CoreAdminModule implements ZavynModule
 {
     public static function register(): void
     {
+        License::registerCron(); // before the guard: wp-cron requests are not admin requests
+
         if (!is_admin()) return;
 
+        LicensePanel::register();
         SettingsStore::register();
         SettingsTransfer::register();
         Header::register();

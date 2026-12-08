@@ -80,7 +80,8 @@ final class EddLicenseProvider implements LicenseProvider
         }
 
         $data = json_decode((string) wp_remote_retrieve_body($res), true);
-        return is_array($data) ? $data : null;
+        // JSON without a licence answer (maintenance page, WAF) is not a verdict: keep the grace period running.
+        return is_array($data) && (isset($data['license']) || isset($data['error'])) ? $data : null;
     }
 
     /** @param array{status:string} $out @param array<string,mixed> $r @return array{status:string, expires?:string} */

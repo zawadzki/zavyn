@@ -189,6 +189,26 @@ check('expired key does not grant Pro', wp("echo $lic::activate('EXPIRED-0001')[
 check('well-formed key alone does not grant Pro', wp("update_option('zavyn_license_key', '" . PRO_KEY . "'); delete_option('zavyn_license_state'); echo (int) $lic::isPro();") === '0');
 setPro(false);
 
+// --- 7. Licence box on the settings page and the daily re-check ----------------------------------------------
+$licenceForm = static function (?string $key, bool $deactivate = false): string {
+    $page = http('/wp-admin/admin.php?page=zavyn')['body'];
+    preg_match('/name="_wpnonce" value="([^"]+)"/', substr($page, (int) strpos($page, 'value="zavyn_license"')), $m);
+    $post = ['action' => 'zavyn_license', '_wpnonce' => $m[1] ?? '', 'zavyn_license_key' => (string) $key];
+    $post[$deactivate ? 'deactivate' : 'activate'] = '1';
+    http('/wp-admin/admin-post.php', $post, ['Referer: ' . SITE . '/wp-admin/admin.php?page=zavyn']);
+    return http('/wp-admin/admin.php?page=zavyn')['body'];
+};
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('licence box asks for a key', str_contains($page, 'Zavyn Pro licence') && str_contains($page, 'Enter your licence key'));
+$page = $licenceForm('EXPIRED-0002');
+check('licence box: expired key shows expired', str_contains($page, 'This licence has expired.') && wp("echo (int) $lic::isPro();") === '0');
+$page = $licenceForm(PRO_KEY);
+check('licence box: valid key activates', str_contains($page, 'Active.') && wp("echo (int) $lic::isPro();") === '1');
+check('licence box never prints the stored key', !str_contains($page, PRO_KEY) && str_contains($page, 'MNOP'));
+check('daily licence re-check scheduled', wp("echo (int) (bool) wp_next_scheduled($lic::CRON);") === '1');
+$page = $licenceForm(null, true);
+check('licence box: Deactivate ends Pro and the schedule', !str_contains($page, 'name="deactivate"') && wp("echo (int) $lic::isPro(), (int) (bool) wp_next_scheduled($lic::CRON);") === '00');
+
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
 check('no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));

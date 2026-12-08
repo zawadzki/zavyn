@@ -34,14 +34,11 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Admin/Header.php:23
-#: src/Admin/Menu.php:26
-#: src/Admin/Menu.php:27
+#: src/Admin/Header.php:23 src/Admin/Menu.php:26 src/Admin/Menu.php:27
 msgid "Zavyn"
 msgstr ""
 
-#: src/Admin/Menu.php:37
-#: src/Admin/Menu.php:38
+#: src/Admin/Menu.php:37 src/Admin/Menu.php:38
 #: src/Admin/Settings/Render/SettingsPage.php:51
 msgid "Settings"
 msgstr ""
@@ -168,4 +165,76 @@ msgstr ""
 
 #: zavyn-core.php:177
 msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:51
+msgid "Zavyn Pro licence"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:57
+msgid "Licence key"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:62
+msgid "Activate"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:65
+msgid "Deactivate"
+msgstr ""
+
+#: src/Admin/LicensePanel.php:77
+msgid "No licence server is configured, so Pro features are off."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:80
+msgid "Enter your licence key to turn on Pro features."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:80
+msgid "Not activated on this site."
+msgstr ""
+
+#. translators: %s: date the offline grace period ends
+#: src/Admin/LicensePanel.php:88
+#, php-format
+msgid "Active, but the licence server could not be reached. Pro stays on until %s unless a check succeeds."
+msgstr ""
+
+#. translators: %s: licence expiry date
+#: src/Admin/LicensePanel.php:95
+#, php-format
+msgid "Active. Renews or expires on %s."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:96
+msgid "Active."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:101
+msgid "Pro features are off. Click Activate to check this licence again."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:102
+msgid "This licence has expired. Renew it to turn Pro features back on."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:103
+msgid "This licence is already active on its maximum number of sites. Deactivate it on another site first."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:104
+msgid "This licence has been disabled."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:105
+msgid "This licence is not active on this site. Click Activate."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:106
+msgid "The licence server could not be reached. Try again later."
+msgstr ""
+
+#: src/Admin/LicensePanel.php:107
+msgid "This licence key is not valid."
 msgstr ""

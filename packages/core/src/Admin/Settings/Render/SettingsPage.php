@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\Core\Admin\Settings\Render;
 
+use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
@@ -138,6 +139,7 @@ final class SettingsPage
             $firstPanel = false;
         }
 
+        LicensePanel::render();
         SettingsTransfer::render();
 
         echo '</div>';

@@ -167,3 +167,75 @@ msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
 #: zavyn-core.php:177
 msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
 msgstr "Nie udało się uruchomić Zavyn Core (brak autoloadera lub Zavyn\\Core\\Kernel). Uruchom composer install."
+
+#: src/Admin/LicensePanel.php:51
+msgid "Zavyn Pro licence"
+msgstr "Licencja Zavyn Pro"
+
+#: src/Admin/LicensePanel.php:57
+msgid "Licence key"
+msgstr "Klucz licencyjny"
+
+#: src/Admin/LicensePanel.php:62
+msgid "Activate"
+msgstr "Aktywuj"
+
+#: src/Admin/LicensePanel.php:65
+msgid "Deactivate"
+msgstr "Dezaktywuj"
+
+#: src/Admin/LicensePanel.php:77
+msgid "No licence server is configured, so Pro features are off."
+msgstr "Nie skonfigurowano serwera licencji, więc funkcje Pro są wyłączone."
+
+#: src/Admin/LicensePanel.php:80
+msgid "Enter your licence key to turn on Pro features."
+msgstr "Wpisz klucz licencyjny, aby włączyć funkcje Pro."
+
+#: src/Admin/LicensePanel.php:80
+msgid "Not activated on this site."
+msgstr "Nie aktywowano na tej witrynie."
+
+#. translators: %s: date the offline grace period ends
+#: src/Admin/LicensePanel.php:88
+#, php-format
+msgid "Active, but the licence server could not be reached. Pro stays on until %s unless a check succeeds."
+msgstr "Aktywna, ale nie udało się połączyć z serwerem licencji. Pro pozostanie włączone do %s, chyba że sprawdzenie się powiedzie."
+
+#. translators: %s: licence expiry date
+#: src/Admin/LicensePanel.php:95
+#, php-format
+msgid "Active. Renews or expires on %s."
+msgstr "Aktywna. Odnawia się lub wygasa %s."
+
+#: src/Admin/LicensePanel.php:96
+msgid "Active."
+msgstr "Aktywna."
+
+#: src/Admin/LicensePanel.php:101
+msgid "Pro features are off. Click Activate to check this licence again."
+msgstr "Funkcje Pro są wyłączone. Kliknij Aktywuj, aby ponownie sprawdzić licencję."
+
+#: src/Admin/LicensePanel.php:102
+msgid "This licence has expired. Renew it to turn Pro features back on."
+msgstr "Ta licencja wygasła. Odnów ją, aby ponownie włączyć funkcje Pro."
+
+#: src/Admin/LicensePanel.php:103
+msgid "This licence is already active on its maximum number of sites. Deactivate it on another site first."
+msgstr "Ta licencja jest już aktywna na maksymalnej liczbie witryn. Najpierw dezaktywuj ją na innej witrynie."
+
+#: src/Admin/LicensePanel.php:104
+msgid "This licence has been disabled."
+msgstr "Ta licencja została wyłączona."
+
+#: src/Admin/LicensePanel.php:105
+msgid "This licence is not active on this site. Click Activate."
+msgstr "Ta licencja nie jest aktywna na tej witrynie. Kliknij Aktywuj."
+
+#: src/Admin/LicensePanel.php:106
+msgid "The licence server could not be reached. Try again later."
+msgstr "Nie udało się połączyć z serwerem licencji. Spróbuj ponownie później."
+
+#: src/Admin/LicensePanel.php:107
+msgid "This licence key is not valid."
+msgstr "Ten klucz licencyjny jest nieprawidłowy."
