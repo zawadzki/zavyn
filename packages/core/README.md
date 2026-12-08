@@ -85,7 +85,7 @@ Pro needs a licence that a licence server has activated for this site. The defau
 
 ## Writing settings from code
 
-Each module's settings sanitizer is attached on `init`, on every request: wp-admin, the front end, REST, wp-cron and WP-CLI. So `update_option('zavyn_security', …)` from code is checked the same way as the settings form. Code that runs before `init` (for example on `plugins_loaded`) must call `Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar::registerOptions()` first. Pro limits do not depend on this: the audit history size is clamped again when it is read, and every Pro feature checks the licence at the point of use.
+Each module's settings sanitizer is attached on `init`, on every request: wp-admin, the front end, REST, wp-cron and WP-CLI. So `update_option('zavyn_security', …)` from code is checked the same way as the settings form. Code that runs before `init` (for example on `plugins_loaded`) must call `Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar::registerOptions()` first. Always write the whole array, merged with the stored one: `update_option('zavyn_security', array_merge(get_option('zavyn_security', []), ['audit_max' => 100]))`. A partial array saves every missing toggle as off, which turns that hardening off. Pro limits do not depend on this: the audit history size is clamped again when it is read, and every Pro feature checks the licence at the point of use.
 
 ## Development
 
