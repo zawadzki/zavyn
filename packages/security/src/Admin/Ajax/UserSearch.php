@@ -22,11 +22,8 @@ final class UserSearch
             wp_send_json_error(['message' => 'Forbidden'], 403);
         }
 
-        $nonceAction = isset($_GET['nonce_action'])
-            ? sanitize_key((string) wp_unslash($_GET['nonce_action']))
-            : self::ACTION;
-
-        check_ajax_referer($nonceAction, 'nonce');
+        // Fixed action: letting the request pick it would accept any nonce the user holds.
+        check_ajax_referer(self::ACTION, 'nonce');
 
         $term = isset($_GET['term']) ? sanitize_text_field((string) wp_unslash($_GET['term'])) : '';
         if ($term === '' || strlen($term) < 2) {

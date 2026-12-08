@@ -40,13 +40,21 @@ final class CspReport
         $rep     = is_array($payload) ? ($payload['csp-report'] ?? $payload['report'] ?? null) : null;
 
         if (defined('WP_DEBUG') && WP_DEBUG && is_array($rep)) {
-            $doc = (string) ($rep['document-uri'] ?? '');
-            $vio = (string) ($rep['violated-directive'] ?? $rep['effective-directive'] ?? '');
-            $blk = (string) ($rep['blocked-uri'] ?? '');
+            $doc = self::logField($rep['document-uri'] ?? '');
+            $vio = self::logField($rep['violated-directive'] ?? $rep['effective-directive'] ?? '');
+            $blk = self::logField($rep['blocked-uri'] ?? '');
 
             error_log(sprintf('[Zavyn CSP] %s | %s | %s', $doc, $vio, $blk));
         }
 
         return rest_ensure_response(['ok' => true]);
+    }
+
+    /** Untrusted public input: no control characters (log line injection), bounded length. */
+    private static function logField(mixed $value): string
+    {
+        $v = is_scalar($value) ? (string) $value : '';
+        $v = (string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $v);
+        return mb_substr($v, 0, 200);
     }
 }
