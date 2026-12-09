@@ -165,6 +165,18 @@ final class AdminThemeProvider implements SettingsProvider
                 ],
                 priority: 70
             ),
+
+            new Field(
+                id: 'simplified_menu_roles',
+                sectionId: AdminThemePackage::SECTION_ID,
+                label: __('Simplified menu roles (Agency)', AdminThemePackage::TD),
+                type: 'text',
+                default: (string) AdminThemePackage::DEFAULTS['simplified_menu_roles'],
+                args: [
+                    'help' => __('Comma-separated roles, for example editor, shop_manager. Users with one of these roles do not see the plugin settings and Debug menus. The pages stay reachable for users allowed to open them. Needs an Agency licence.', AdminThemePackage::TD),
+                ],
+                priority: 80
+            ),
         ];
     }
 

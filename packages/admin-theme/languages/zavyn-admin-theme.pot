@@ -148,3 +148,11 @@ msgstr ""
 #: zavyn-admin-theme.php:29
 msgid "Zavyn Core is required."
 msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php
+msgid "Simplified menu roles (Agency)"
+msgstr ""
+
+#: src/Admin/Settings/AdminThemeProvider.php
+msgid "Comma-separated roles, for example editor, shop_manager. Users with one of these roles do not see the plugin settings and Debug menus. The pages stay reachable for users allowed to open them. Needs an Agency licence."
+msgstr ""

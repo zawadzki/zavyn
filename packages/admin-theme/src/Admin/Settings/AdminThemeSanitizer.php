@@ -60,9 +60,17 @@ final class AdminThemeSanitizer
             'default_admin_footer' => $footer,
             'white_label'          => !empty($input['white_label']) ? 1 : 0,
             'white_label_name'     => mb_substr(sanitize_text_field((string) ($input['white_label_name'] ?? '')), 0, 40),
+            'simplified_menu_roles' => self::sanitizeRoles((string) ($input['simplified_menu_roles'] ?? '')),
         ];
 
         return array_merge($existing, $out);
+    }
+
+    /** Role slugs, comma-separated: lower-case keys, no duplicates, at most 20. */
+    public static function sanitizeRoles(string $csv): string
+    {
+        $roles = array_unique(array_filter(array_map(static fn(string $r): string => sanitize_key(trim($r)), explode(',', $csv))));
+        return implode(',', array_slice(array_values($roles), 0, 20));
     }
 
     private static function sanitizeHex(string $hex, string $fallback): string

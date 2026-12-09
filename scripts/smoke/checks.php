@@ -294,6 +294,20 @@ check('white-label on but free: branded', $branded(http('/wp-admin/admin.php?pag
 $whiteLabel(0);
 wp("update_option('zavyn_setup_done', 1);");
 
+// --- 10b. Simplified menu by role (Agency: the stub store sells at price_id 1, an agency price in smoke-mu.php) -------
+$roles = static fn(string $csv): string => wp(SAVE . "update_option('zavyn_admin_theme', array_merge(get_option('zavyn_admin_theme'), ['simplified_menu_roles' => '$csv'])); echo get_option('zavyn_admin_theme')['simplified_menu_roles'];");
+$menus = static fn(string $html): array => [str_contains($html, "wp-menu-name'>Zavyn<"), str_contains($html, 'page=zavyn-debug'), str_contains($html, 'wp-admin-bar-zavyn-debug')];
+setPro(true);
+check('simplified menu: role list stored sanitized', $roles(' Administrator ,editor,') === 'administrator,editor');
+check('simplified menu (Agency): an administrator listed sees no Zavyn, Debug or admin-bar entry', $menus(http('/wp-admin/')['body']) === [false, false, false]);
+$direct = http('/wp-admin/admin.php?page=zavyn');
+check('simplified menu: hidden, not blocked (the settings URL still opens)', $direct['code'] === 200 && str_contains($direct['body'], 'name="zavyn_security[headers]"'), "HTTP {$direct['code']}");
+wp("update_option('zavyn_smoke_agency_price', '999');");
+check('simplified menu: Pro without the agency price keeps every menu', $menus(http('/wp-admin/')['body']) === [true, true, true]);
+wp("delete_option('zavyn_smoke_agency_price');");
+$roles('');
+setPro(false);
+
 // --- 11. Pro upgrade link (checkout URL from zavyn/pro/checkout_url, set here through smoke-mu.php) ---------------
 $upgrade = static fn(): bool => str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'href="https://store.test/zavyn-pro"');
 check('upgrade link hidden when no checkout URL is set', !$upgrade() && !str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'Get Zavyn Pro'));

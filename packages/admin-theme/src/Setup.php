@@ -38,6 +38,8 @@ final class Setup
 
         // White-label setting (Pro): core's Branding decides with License::allows('white_label').
         $hooks->filter(AdminThemePackage::ID, 'zavyn/white_label', static fn(bool $on): bool => $on || (int) self::opt()['white_label'] === 1, 10, 1);
+        // Simplified menu (Agency): core's Menu decides with License::allows('agency').
+        $hooks->filter(AdminThemePackage::ID, 'zavyn/menu/simplified_roles', static fn(array $roles): array => [...$roles, ...array_filter(explode(',', (string) (self::opt()['simplified_menu_roles'] ?? '')))], 10, 1);
         $hooks->filter(AdminThemePackage::ID, 'zavyn/white_label/name', static fn(string $name): string => $name !== '' ? $name : (string) self::opt()['white_label_name'], 10, 1);
 
         $hooks->filter(AdminThemePackage::ID, 'admin_footer_text', [self::class, 'leftAdminFooter'], 10, 1);

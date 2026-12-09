@@ -138,6 +138,21 @@ if (!function_exists('__')) {
     }
 }
 
+// Current user: $GLOBALS['wp_test']['user_roles'] (unset = logged out).
+if (!function_exists('is_user_logged_in')) {
+    function is_user_logged_in(): bool
+    {
+        return isset($GLOBALS['wp_test']['user_roles']);
+    }
+}
+
+if (!function_exists('wp_get_current_user')) {
+    function wp_get_current_user(): object
+    {
+        return (object) ['roles' => $GLOBALS['wp_test']['user_roles'] ?? []];
+    }
+}
+
 if (!function_exists('admin_url')) {
     function admin_url(string $path = ''): string
     {

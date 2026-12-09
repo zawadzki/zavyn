@@ -7,6 +7,7 @@ use WP_Admin_Bar;
 use Zavyn\ContentBuilder\Admin\Views;
 use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Header;
+use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Kernel\ModuleState;
 
@@ -14,7 +15,7 @@ final class DebugPanel
 {
     public static function registerAdminBar(WP_Admin_Bar $bar): void
     {
-        if (!current_user_can('manage_options')) {
+        if (!current_user_can('manage_options') || Menu::simplified()) {
             return;
         }
 

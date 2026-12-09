@@ -25,6 +25,7 @@ final class Package
         'default_admin_footer' => '',
         'white_label'          => 0,
         'white_label_name'     => '',
+        'simplified_menu_roles' => '', // comma-separated role slugs (Agency)
     ];
 
     public static function dir(): string
