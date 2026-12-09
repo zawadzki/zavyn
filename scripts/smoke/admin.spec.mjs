@@ -262,3 +262,11 @@ test('Content Builder on the site: base styles load and a FAQ answer opens on cl
     await page.locator('.l-faq label', { hasText: 'Smoke question?' }).click();
     await expect(answer).toBeHidden();
 });
+
+test('Content Builder on the site without JavaScript: every FAQ answer is visible', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const visitor = await ctx.newPage();
+    await visitor.goto('/?pagename=layout-library');
+    await expect(visitor.locator('.l-faq .l-accordion__panel', { hasText: 'Smoke answer.' })).toBeVisible();
+    await ctx.close();
+});

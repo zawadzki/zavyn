@@ -21,9 +21,11 @@ if (!is_array($items) || $items === []) return;
             </h3>
         </div>
 
-        <div class="l-accordion__panel" id="<?= esc_attr($id . '_panel'); ?>" style="display: none;">
+        <div class="l-accordion__panel" id="<?= esc_attr($id . '_panel'); ?>">
             <?= wp_kses_post((string) $it['answer']); ?>
         </div>
     <?php endforeach; ?>
 </div>
+<?php // Panels start closed only where JavaScript runs (content-builder.js opens them); without it every answer stays visible. ?>
+<script>document.currentScript.previousElementSibling.querySelectorAll('.l-accordion__panel').forEach((p) => { p.style.display = 'none'; });</script>
 <script type="application/ld+json"><?= ContentFaq::jsonLd($items); // phpcs:ignore WordPress.Security.EscapeOutput -- JSON with < and > hex-escaped ?></script>

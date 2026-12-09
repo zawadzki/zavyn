@@ -38,7 +38,8 @@ final class LayoutLibraryTest extends TestCase
         self::assertSame(2, substr_count($html, 'class="l-accordion__control"'), 'rows without an answer are dropped');
         self::assertStringContainsString('Do you &lt;b&gt;ship&lt;/b&gt;?', $html);
         self::assertStringContainsString('<strong>worldwide</strong>', $html);
-        self::assertSame(1, substr_count($html, '<script'), 'only the JSON-LD script tag');
+        self::assertSame(2, substr_count($html, '<script'), 'only the panel-closing script and the JSON-LD script tag');
+        self::assertStringNotContainsString('style="display: none;"', $html, 'panels are not hidden by markup: visible without JavaScript');
 
         preg_match('#<script type="application/ld\+json">(.*)</script>#s', $html, $m);
         $data = json_decode($m[1] ?? '', true);

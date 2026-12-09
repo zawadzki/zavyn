@@ -1,7 +1,8 @@
 // Zavyn Content Builder front end: opens accordion and FAQ panels and moves the slider by one slide.
 // Loaded only on pages that render the builder. A theme that drives the same markup itself keeps working: both set the same state.
 (() => {
-  // Accordion and FAQ: the checkbox before each title opens the panel after it (the panel starts with display: none).
+  // Accordion and FAQ: the checkbox before each title opens the panel after it (an inline script after each block
+  // closes the panels first, so without JavaScript every answer stays visible).
   document.querySelectorAll<HTMLInputElement>(".l-accordion__control > input[type='checkbox']").forEach((box) => {
     const panel = box.parentElement?.nextElementSibling as HTMLElement | null;
     if (!panel || !panel.classList.contains("l-accordion__panel")) return;

@@ -32,6 +32,15 @@ has no licence, store or paid version (M8).
   Uninstall still deletes the old licence options, cron event and update cache on sites that had them (M8).
 - The site care widget, the report email and the diagnostics bundle no longer contain a licence status (M8).
 
+### Fixed
+
+- Settings page: the settings box uses the width of the screen (up to 1200 px) instead of about 800 px, and fits a
+  phone without page scroll (M8).
+- Site care widget and hardening report: every Security switch is listed as On or Off; switches that are off are no
+  longer left out (M8).
+- Content Builder: accordion and FAQ answers are visible when JavaScript is off; with JavaScript they start closed and
+  open on click as before (M8).
+
 ## [zavyn-core 1.0.0-rc.3] - 2026-12-09
 
 ### Added
