@@ -26,6 +26,8 @@ if (!is_array($items) || $items === []) return;
         </div>
     <?php endforeach; ?>
 </div>
-<?php // Panels start closed only where JavaScript runs (content-builder.js opens them); without it every answer stays visible. ?>
+<?php // Panels start closed only where JavaScript runs and content-builder.js is loaded to open them; otherwise every answer stays visible.
+if (apply_filters('zavyn/content_builder/front_assets', true)) : ?>
 <script>document.currentScript.previousElementSibling.querySelectorAll('.l-accordion__panel').forEach((p) => { p.style.display = 'none'; });</script>
+<?php endif; ?>
 <script type="application/ld+json"><?= ContentFaq::jsonLd($items); // phpcs:ignore WordPress.Security.EscapeOutput -- JSON with < and > hex-escaped ?></script>

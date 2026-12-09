@@ -27,6 +27,16 @@ final class LayoutLibraryTest extends TestCase
         return (string) ob_get_clean();
     }
 
+    public function testPanelsAreNotClosedWhenTheFrontAssetsAreOff(): void
+    {
+        $this->filter('zavyn/content_builder/front_assets', static fn(): bool => false); // a theme drives the accordion itself
+        $html = $this->render(['acf_fc_layout' => 'content__faq', 'content__faq' => [
+            ['content__faq__question' => 'Q?', 'content__faq__answer' => '<p>A.</p>'],
+        ]]);
+
+        self::assertSame(1, substr_count($html, '<script'), 'only the JSON-LD: no closer without the script that opens panels');
+    }
+
     public function testFaqRendersAnAccordionAndFaqPageData(): void
     {
         $html = $this->render(['acf_fc_layout' => 'content__faq', 'content__faq' => [
