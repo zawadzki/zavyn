@@ -32,15 +32,16 @@ rendering, stay editable and survive a save.
 | Photos | `media__photos` | |
 | Slider | `media__slider` | |
 | Accordion | `ui__accordion` | |
-| FAQ | `content__faq` | **Pro**: an accordion plus schema.org `FAQPage` structured data |
-| Pricing table | `content__pricing` | **Pro**: plans with name, price, billing period, one feature per line, a button and an optional highlight |
-| Call to action | `content__cta` | **Pro**: a heading, a short text and one button |
+| FAQ | `content__faq` | An accordion plus schema.org `FAQPage` structured data |
+| Pricing table | `content__pricing` | Plans with name, price, billing period, one feature per line, a button and an optional highlight |
+| Call to action | `content__cta` | A heading, a short text and one button |
 
-### Layout library (Pro)
+### Layout library
 
-FAQ, Pricing table and Call to action form the layout library, gated by `License::allows('layout_library')`. Without
-an active licence the **Add block** menu does not offer them. Blocks saved while the licence was active keep rendering
-on the front end and stay editable, so pages never lose content when a licence ends.
+FAQ, Pricing table and Call to action form the layout library. Like every layout, they are offered in the **Add block**
+menu for each post type where they are ticked in the settings.
+
+Accordion and FAQ answers start closed and open on click. Without JavaScript, every answer is shown.
 
 ## Showing the blocks on the site
 
@@ -73,9 +74,3 @@ add_filter('zavyn/content_builder/front_assets', '__return_false');
 ## Translations
 
 Strings use the `zavyn-content-builder` text domain. A Polish translation is included.
-
-## Pro items
-
-| Item | Gate |
-|---|---|
-| FAQ, Pricing table and Call to action in the Add block menu | `License::allows('layout_library')` |

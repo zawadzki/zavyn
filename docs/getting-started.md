@@ -25,8 +25,8 @@ You can also point core at an autoloader with the `ZAVYN_VENDOR_AUTOLOAD` consta
 `zavyn/core/autoload_candidates` filter. Without one, core shows an admin notice and does not start.
 
 **As must-use plugins.** Core, Security and Admin Theme can still run from `wp-content/mu-plugins/` with a loader file,
-but WordPress never updates must-use plugins, so these copies get no updates from the Zavyn store. Moving to regular
-plugins is described in the [FAQ](faq.md#how-do-i-move-from-must-use-plugins-to-regular-plugins).
+but WordPress never updates must-use plugins, so these copies are updated with Composer or by copying the new
+version. Moving to regular plugins is described in the [FAQ](faq.md#how-do-i-move-from-must-use-plugins-to-regular-plugins).
 
 ## Activate
 
@@ -37,13 +37,13 @@ wp plugin activate zavyn-core zavyn-security zavyn-admin-theme zavyn-content-bui
 ```
 
 The modules show a notice and stay off while Zavyn Core is not active. The load order does not matter. On multisite,
-network-activate them if you want to use the network handover (see [Agency handover](agency-handover.md#multisite)).
+network-activate them if you want to use the network handover (see [Client handover](handover.md#multisite)).
 
 ## The first-run notice
 
 After activation, administrators see a **Welcome to Zavyn.** notice on every admin screen until they click
 **Apply recommended hardening** or **Dismiss**. The notice lists what Apply changes. Both choices store the
-`zavyn_setup_done` option, so the notice does not come back. It is not shown while white-label (Pro) is on.
+`zavyn_setup_done` option, so the notice does not come back. It is not shown while white-label is on.
 
 **Apply recommended hardening** asks each module to switch on its recommended options. With Zavyn Security this turns
 on every security option whose default is on:
@@ -57,25 +57,11 @@ It does not turn options off, and it does not change **Allow SVG uploads** or **
 ## Settings
 
 Everything is under the **Zavyn** admin menu, with one tab per module. The page needs the `manage_options` capability.
-The last tab, **Licence and tools**, holds the licence box, settings export and import, the handover profile, saved
-profiles and report emails (Agency) and support diagnostics (Pro). Each module page describes its tab:
+The last tab, **Tools**, holds settings export and import, the handover profile, saved profiles, report emails and
+support diagnostics. Each module page describes its tab:
 
 - [Core](modules/core.md), [Security](modules/security.md), [Admin Theme](modules/admin-theme.md),
   [Content Builder](modules/content-builder.md)
-
-## Enter a licence (Pro)
-
-Pro features need a licence key activated for this site:
-
-1. Make sure the site knows the licence store: the `ZAVYN_LICENSE_SERVER` constant in `wp-config.php` or the
-   `zavyn/license/server_url` filter. Without a store address nothing is Pro and no licence request is sent.
-2. Open **Zavyn**, enter the key in the **Zavyn Pro licence** box and click **Activate**.
-3. The status line shows the result: active, grace period (with its end date), expired, site limit reached or not
-   activated.
-
-The key is never shown again; the field shows its last four characters. **Deactivate** frees the activation, for
-example before moving the licence to another site. What the site sends to the store is listed in
-[Core](modules/core.md#updates).
 
 ## Demo content
 
@@ -87,9 +73,8 @@ wp eval-file <repository>/scripts/demo/import-demo.php
 ```
 
 It creates a published page, **Zavyn demo**, with one block of each layout and a generated image for the image
-layouts, and turns Content Builder on for pages if it is off. The Pro layouts (FAQ, Pricing table, Call to action) are
-added only with an active licence (`License::allows('layout_library')`); without one the page shows a note instead.
-It also applies the recommended hardening as a handover profile, so it changes the security settings like
+layouts, including the layout library (FAQ, Pricing table, Call to action), and turns Content Builder on for pages if
+it is off. It also applies the recommended hardening as a handover profile, so it changes the security settings like
 **Apply recommended hardening** does (including **Disable email login**) and writes a `handover_applied` audit event.
 Use it on test sites, not on a client's live site.
 

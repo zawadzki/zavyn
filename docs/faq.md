@@ -1,49 +1,31 @@
 # FAQ
 
-## Licences and Pro
+## About Zavyn
 
-### Does Pro keep working if the licence store is down?
+### Is there a paid version?
 
-Yes, for 7 days after the last successful licence check. The licence box shows the date the grace period ends.
+No. Every feature of the four plugins is free, and the code is open source under GPL-2.0-or-later. There is no
+licence, store or upgrade.
 
-### My site uses `DISABLE_WP_CRON`. Does Pro still work?
+### I had a paid Zavyn licence before. What changes?
 
-Only if a system cron calls `wp-cron.php`. The licence is checked again once a day by the `zavyn_license_check`
-wp-cron event. Without any cron, the check never runs and Pro ends 7 days after the last check.
-
-### What does the site send to the licence store, and when?
-
-The licence key, the site URL and the product name or ID, when you click **Activate** or **Deactivate**, once a day after
-the first activation attempt (until **Deactivate**, also for an expired or invalid key), and when WordPress checks for
-updates (then also each plugin's slug and name). Updates are downloaded from the store with the key and site URL.
-Nothing is sent before a key is entered, and nothing at all while no store address is set. See
-[Core](modules/core.md#updates).
-
-### Do I need one licence per site on multisite?
-
-Yes. Licences are stored per site, so each site of a network needs its own activation. The network handover skips
-sites without one. See [Agency handover](agency-handover.md#multisite).
-
-### What happens to Pro content when a licence ends?
-
-Saved FAQ, Pricing table and Call to action blocks keep rendering and stay editable; they are only removed from the
-**Add block** menu. White-label switches off and the Zavyn branding comes back. The audit log is shown with at most 50
-events again. Import, handover apply, diagnostics and store updates stop until the licence is active again.
+Nothing to do. Every feature is now on for every site, and your settings stay as they are. The licence settings are
+gone, and the site no longer contacts the licence store. When you delete Zavyn Core, its uninstall still removes the old
+licence options and the daily licence check.
 
 ## Install and updates
 
-### Which plugins get updates from the Zavyn store?
+### How are the plugins updated?
 
-All four, with an active licence, when they are installed in `wp-content/plugins`. Copies in `mu-plugins` get no
-updates, because WordPress never updates must-use plugins; update those with Composer or by copying the new version.
+Like any other WordPress plugin installed in `wp-content/plugins`. Copies in `mu-plugins` get no updates, because
+WordPress never updates must-use plugins; update those with Composer or by copying the new version.
 
 ### What does deleting a plugin remove?
 
 Deactivating keeps all settings. Deleting a plugin from **Plugins** removes its own data on every site of a network:
-Core removes the licence key and state, saved handover profiles, report settings and its scheduled checks; Security
-removes its settings and the audit log (with the IP addresses in it); Admin Theme and Content Builder remove their
-settings. Pages you built and images in the Media Library stay. Plugins in `mu-plugins` are never deleted this way.
-Deactivate the licence in the licence box first: deleting does not free the site's activation on the store.
+Core removes saved handover profiles, report settings and its scheduled events; Security removes its settings and the
+audit log (with the IP addresses in it); Admin Theme and Content Builder remove their settings. Pages you built and
+images in the Media Library stay. Plugins in `mu-plugins` are never deleted this way.
 
 ### How do I move from must-use plugins to regular plugins?
 
@@ -69,14 +51,15 @@ Core could not find an autoloader. The zip files ship one; for a copy of the sou
 
 ### What is left out of a settings export or a handover profile?
 
-The licence key, the audit log, the users allowed to upload SVG files, and the login logo and default avatar images.
-A handover profile also leaves out every module except Admin Theme and Security. Settings that were never saved on the
-source site are not exported, and import keeps the target site's values for them.
+The audit log, the users allowed to upload SVG files, and the login logo and default avatar images. A handover
+profile also leaves out every module except Admin Theme and Security. Settings that were never saved on the source
+site are not exported, and import keeps the target site's values for them.
 
 ### Why can users no longer log in with their email address?
 
-**Apply recommended hardening** (and a handover profile) turns on **Disable email login** together with the other default security options, so users must log in with their
-username. Turn the option off on the **Security** tab if your users need email login.
+**Apply recommended hardening** (and a handover profile) turns on **Disable email login** together with the other
+default security options, so users must log in with their username. Turn the option off on the **Security** tab if
+your users need email login.
 
 ## White-label
 
@@ -86,12 +69,17 @@ WordPress takes plugin names from each plugin's own header, which a plugin canno
 screen, the update screens and Content Builder's "requires ACF" notice therefore still say Zavyn. Everything inside the
 Zavyn admin screens uses your name.
 
-## Other
+## Privacy
 
 ### Does Zavyn contact third-party services?
 
-Core contacts the Zavyn licence store only (see above). The Admin Theme fonts are bundled and served from your own
-site. The Content Builder **Media Embed** layout loads YouTube or Vimeo players in visitors' browsers when an editor adds one.
+No plugin makes a request to an external service on its own: there is no licence check, update server or usage data.
+The Admin Theme fonts are bundled and served from your own site. The Content Builder **Media Embed** layout loads
+YouTube (privacy-enhanced mode) or Vimeo players in visitors' browsers, only where an editor adds one. The hardening
+report email is sent with WordPress's own mail function to the addresses you enter. Each plugin's readme lists this
+under External services.
+
+## Other
 
 ### Does the audit log work on SQLite?
 

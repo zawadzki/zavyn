@@ -1,9 +1,12 @@
 <?php
 // Docs check for docs/*.md (run by scripts/check.sh): every relative link points to an existing file (and heading, for
 // #anchors), and every backticked Zavyn name (filter or action zavyn/..., constant ZAVYN_..., option zavyn_...)
-// appears in the plugin code under packages/. Exit 1 on any failure.
+// appears in the plugin code under packages/, and no page uses tier wording (TIER_WORDS). Exit 1 on any failure.
 // Run: php scripts/docs-check.php
 declare(strict_types=1);
+
+// Words that only make sense with paid tiers: Pro or Agency labels, licence gates, the licence box, upgrade links.
+const TIER_WORDS = '/\bPro\b|\bAgency (licen[cs]e|tier|feature)|License::allows|requires_pro|licen[cs]e (box|key|gate|tier)|upgrade link|Get Zavyn/i';
 
 $root = dirname(__DIR__);
 $fail = 0;
@@ -65,6 +68,13 @@ foreach ($pages as $page) {
         }
         if ($anchor !== '' && !in_array($anchor, $anchors((string) file_get_contents($target)), true)) {
             $bad("$rel: link to missing heading $link");
+        }
+    }
+
+    // Zavyn is free: no page describes a paid tier, a licence gate or the old licence box ("ACF Pro" is another product).
+    foreach (explode("\n", $md) as $i => $line) {
+        if (preg_match(TIER_WORDS, str_replace('ACF Pro', '', $line), $hit)) {
+            $bad("$rel:" . ($i + 1) . ": tier wording '{$hit[0]}'");
         }
     }
 
