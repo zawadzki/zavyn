@@ -124,7 +124,9 @@ final class License
     public static function activate(string $key): array
     {
         update_option(self::OPTION, trim($key), false);
-        return self::remote('activate');
+        $state = self::remote('activate');
+        Updates::flush();
+        return $state;
     }
 
     /** Re-checks the stored key (T-13 runs this daily). @return array<string,mixed> the new state */
@@ -148,6 +150,7 @@ final class License
 
         delete_option(self::STATE_OPTION);
         wp_clear_scheduled_hook(self::CRON);
+        Updates::flush();
         return $result;
     }
 

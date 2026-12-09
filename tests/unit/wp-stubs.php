@@ -325,6 +325,14 @@ if (!function_exists('get_site_transient')) {
     }
 }
 
+if (!function_exists('delete_site_transient')) {
+    function delete_site_transient(string $name): bool
+    {
+        unset($GLOBALS['wp_test']['site_transients'][$name]);
+        return true;
+    }
+}
+
 if (!function_exists('wp_next_scheduled')) {
     function wp_next_scheduled(string $hook): int|false
     {

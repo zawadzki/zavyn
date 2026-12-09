@@ -137,6 +137,21 @@ final class LicenseTest extends TestCase
         self::assertSame(self::KEY, License::key(), 'the key stays stored');
     }
 
+    public function testActivateAndDeactivateDropTheCachedUpdateList(): void
+    {
+        $fill = static function (): void {
+            $GLOBALS['wp_test']['site_transients'] = ['update_plugins' => (object) ['response' => []], 'zavyn_updates' => ['key' => 'x'], 'other' => 1];
+        };
+
+        $fill();
+        License::activate(self::KEY);
+        self::assertSame(['other' => 1], $GLOBALS['wp_test']['site_transients'], 'activate: WordPress checks for updates again');
+
+        $fill();
+        License::deactivate();
+        self::assertSame(['other' => 1], $GLOBALS['wp_test']['site_transients'], 'deactivate: the Pro offers go away');
+    }
+
     public function testNoLicenceServerMeansNoPro(): void
     {
         $this->filter('zavyn/license/provider', static fn() => null);

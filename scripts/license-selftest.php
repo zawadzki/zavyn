@@ -36,6 +36,7 @@ namespace {
     $GLOBALS['zt_transients'] = [];
     function get_site_transient(string $name): mixed { return $GLOBALS['zt_transients'][$name] ?? false; }
     function set_site_transient(string $name, mixed $value, int $ttl = 0): bool { $GLOBALS['zt_transients'][$name] = $value; $GLOBALS['zt_sets'] = ($GLOBALS['zt_sets'] ?? 0) + 1; return true; }
+    function delete_site_transient(string $name): bool { unset($GLOBALS['zt_transients'][$name]); return true; }
     function wp_parse_url(string $url, int $component = -1): mixed { return parse_url($url, $component); }
     function add_query_arg(array $args, string $url): string { return $url . (str_contains($url, '?') ? '&' : '?') . implode('&', array_map(static fn($k, $v) => "$k=$v", array_keys($args), $args)); }
     // Three plugins: two Zavyn ones (manifest in their folder), one other.

@@ -18,6 +18,7 @@ The 0.1.x versions are the first releases of the current code (Milestones 1 to 4
 
 ### Fixed
 
+- Plugin updates from the Zavyn store show in Dashboard → Updates right after a licence is activated, instead of up to 12 hours later; deactivating removes them at once (M7).
 - Settings page: the licence box, export and import, handover profile, saved profiles, report emails and diagnostics are on their own "Licence and tools" tab (address hash #tools), shown once and spaced like the other tabs, instead of under every module tab (M7).
 - Settings switches show "On" or "Off" next to them, following the switch, instead of "Enabled" whatever their state. The default avatar switch reads "Use for every user" (M7).
 - Admin Theme: an empty admin footer field keeps the WordPress footer text, as its help says; it no longer shows another company name. The right side of the footer reads "Zavyn Admin Theme <version>" instead of "Theme version" (hidden with white-label) (M7).

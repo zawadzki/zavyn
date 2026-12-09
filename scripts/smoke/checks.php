@@ -138,9 +138,14 @@ $page = http('/wp-admin/admin.php?page=zavyn')['body'];
 check('licence box asks for a key', str_contains($page, 'Zavyn Pro licence') && str_contains($page, 'Enter your licence key'));
 $page = $licenceForm('EXPIRED-0002');
 check('licence box: expired key shows expired', str_contains($page, 'This licence has expired.') && wp("echo (int) $lic::isPro();") === '0');
+// The update list WordPress built while the site was free (fresh, so a normal check would keep it for 12 hours).
+wp("set_site_transient('update_plugins', (object) ['last_checked' => time(), 'response' => [], 'no_update' => []]);");
 $page = $licenceForm(PRO_KEY);
 check('licence box: valid key activates', str_contains($page, 'Active.') && wp("echo (int) $lic::isPro();") === '1');
 check('licence box never prints the stored key', !str_contains($page, PRO_KEY) && str_contains($page, 'MNOP'));
+// A normal (not forced) update check right after activation offers the store versions (T-73).
+$fresh = wp("wp_update_plugins(); echo isset(get_site_transient('update_plugins')->response['zavyn-core/zavyn-core.php']) ? 'offered' : 'none';");
+check('licence box: activation refreshes the update list, no 12-hour wait', $fresh === 'offered', $fresh);
 check('daily licence re-check scheduled', wp("echo (int) (bool) wp_next_scheduled($lic::CRON);") === '1');
 // --- 8. Pro update channel (all four packages are regular plugins) --------------------------------------------
 // Saving the transient runs pre_set_site_transient_update_plugins without a call to wordpress.org.

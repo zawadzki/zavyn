@@ -185,6 +185,16 @@ final class Updates
         return '';
     }
 
+    /**
+     * Forgets the update list WordPress built under the previous licence state (it keeps it up to 12 hours) and the
+     * store answers, so Dashboard > Updates shows the right offers straight after a licence is activated or deactivated.
+     */
+    public static function flush(): void
+    {
+        delete_site_transient('update_plugins');
+        delete_site_transient(self::CACHE);
+    }
+
     /** @return array<string,mixed> the latest() answers cached for the current key */
     private static function cache(): array
     {
