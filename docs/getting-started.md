@@ -48,11 +48,11 @@ After activation, administrators see a **Welcome to Zavyn.** notice on every adm
 **Apply recommended hardening** asks each module to switch on its recommended options. With Zavyn Security this turns
 on every security option whose default is on:
 
-- XML-RPC hardening, Block XML-RPC pingbacks
+- XML-RPC hardening, Block XML-RPC pingbacks, Limit XML-RPC methods
 - Disable email login: users must then log in with their username, not their email address
 - Login throttle, Security headers, CSP report endpoint, User enumeration hardening, Audit log
 
-It does not turn options off, and it does not change **Allow SVG uploads** or **Limit XML-RPC methods**.
+It does not turn options off, and it does not change **Allow SVG uploads**.
 
 ## Settings
 

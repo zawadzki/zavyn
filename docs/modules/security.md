@@ -7,10 +7,10 @@ Requires Zavyn Core.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Allow SVG uploads | off | Lets the users listed under **Users allowed to upload SVG files** upload `.svg` files, cleaned on upload (see below) |
+| Allow SVG uploads | on (nobody until users are listed) | Lets the users listed under **Users allowed to upload SVG files** upload `.svg` files, cleaned on upload (see below) |
 | XML-RPC hardening | on | Rate-limits XML-RPC logins and protects `system.multicall` |
 | Block XML-RPC pingbacks | on | Disables the pingback methods and removes the `X-Pingback` header |
-| Limit XML-RPC methods | off | Allows only `wp.*`, `jetpack.*` and `system.*` methods; may break older XML-RPC clients |
+| Limit XML-RPC methods | on | Allows only `wp.*`, `jetpack.*` and `system.*` methods; may break older XML-RPC clients |
 | Disable email login | on | Users log in with their username only |
 | Login throttle | on | Locks logins after repeated failures (details below) |
 | Security headers | on | Sends `X-Content-Type-Options`, `Referrer-Policy` and other hardening headers |

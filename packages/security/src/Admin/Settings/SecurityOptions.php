@@ -51,7 +51,7 @@ final class SecurityOptions
 
         $input = self::all();
         foreach (SecurityPackage::DEFAULTS as $k => $v) {
-            if ($v === 1 || $v === true) {
+            if (($v === 1 || $v === true) && $k !== 'svg_uploads') { // SVG uploads stay as the user set them
                 $input[$k] = 1;
             }
         }

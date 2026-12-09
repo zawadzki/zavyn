@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T16:47:44+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:50:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 
@@ -221,7 +221,7 @@ msgid "Audit log size"
 msgstr ""
 
 #: src/SecurityModule.php:45
-msgid "Apply turns on XML-RPC hardening and pingback blocking, login throttling, user enumeration protection, security headers, CSP reports and the audit log. It also disables login with an email address, so users must log in with their username. Options that are already on stay on; SVG uploads are not changed."
+msgid "Apply turns on XML-RPC hardening, method limiting and pingback blocking, login throttling, user enumeration protection, security headers, CSP reports and the audit log. It also disables login with an email address, so users must log in with their username. Options that are already on stay on; SVG uploads are not changed."
 msgstr ""
 
 #: src/Wp/AuthPolicy.php:26

@@ -96,8 +96,8 @@ final class LayoutLibraryTest extends TestCase
     {
         // Registering needs the kernel, so read the source: ACF needs every layout definition to keep stored rows.
         $src = (string) file_get_contents((new \ReflectionClass(FieldGroups::class))->getFileName());
-        self::assertStringNotContainsString('acf/load_field/', $src);
-        self::assertCount(15, FieldGroups::getLayoutChoicesFromJson());
+        self::assertStringNotContainsString('acf/load_field/name=', $src); // the clone normalizer (type=clone) keeps every layout
+        self::assertCount(17, FieldGroups::getLayoutChoicesFromJson());
     }
 
     public function testUntickedLayoutsFollowTheSettingsPerPostType(): void

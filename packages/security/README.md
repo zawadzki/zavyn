@@ -13,13 +13,13 @@ Hardening module for the Zavyn suite. It needs **Zavyn Core**.
 |---|---|---|
 | XML-RPC hardening | on | Rate-limits XML-RPC logins and protects `system.multicall` |
 | Block XML-RPC pingbacks | on | Disables pingback methods and the `X-Pingback` header |
-| Limit XML-RPC methods | off | Allows only `wp.*`, `jetpack.*` and `system.*` methods (may affect legacy clients) |
+| Limit XML-RPC methods | on | Allows only `wp.*`, `jetpack.*` and `system.*` methods (may affect legacy clients) |
 | Disable email login | on | Users must log in with their username, not their email address |
 | Login throttle | on | Per IP address: locks a known username after 8 failed logins in 10 minutes, unknown usernames and emails together after 8, and every login after 20 failures of any kind. Locks grow from 2 minutes up to 1 hour, and also stop a correct password |
 | Security headers | on | Sends common security headers |
 | CSP report endpoint | on | `POST /wp-json/zavyn/v1/csp-report` (logged only with `WP_DEBUG`, fields cleaned and shortened) |
 | User enumeration protection | on | Blocks `?author=N` redirects, hides author archives from visitors, blocks `/wp/v2/users` for visitors, removes the users sitemap and the author name and URL from oEmbed responses |
-| SVG uploads | off | Lets the listed users upload `.svg` files |
+| SVG uploads | on (nobody until users are listed) | Lets the listed users upload `.svg` files |
 | Audit log | on | Keeps the latest login, XML-RPC and blocked-request events. Read them under **Zavyn → Audit log** (any site, `manage_options`) |
 | Audit log size | 50 | How many events to keep, 10 to 200 |
 

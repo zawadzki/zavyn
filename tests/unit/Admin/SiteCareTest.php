@@ -33,8 +33,8 @@ final class SiteCareTest extends TestCase
         self::assertFalse($rows['Security headers']);
         self::assertTrue($rows['Login throttle']);
         self::assertTrue($rows['XML-RPC hardening'], 'unset values fall back to the default (on)');
-        self::assertTrue($rows['Allow SVG uploads'], 'a switch that is off by default is listed too');
-        self::assertFalse($rows['Limit XML-RPC methods'], 'unset and off by default: listed as off');
+        self::assertTrue($rows['Allow SVG uploads'], 'set on: listed as on');
+        self::assertTrue($rows['Limit XML-RPC methods'], 'unset values fall back to the default (on since 0.1.4)');
         self::assertCount(10, $rows, 'every Security switch');
     }
 }
