@@ -16,16 +16,12 @@ namespace Zavyn\Core\Services;
  */
 final class Updates
 {
-    public const PRO_FEATURE = 'pro_updates';
     private const CACHE = 'zavyn_updates'; // site transient: slug => latest() answer, for one hour
     public const TOKEN_TTL = 600;
     private const QUERY = 'zavyn_package';
 
     public static function register(): void
     {
-        add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
-            self::PRO_FEATURE => ['default' => true, 'requires_pro' => true],
-        ]);
         add_filter('pre_set_site_transient_update_plugins', [self::class, 'inject']);
         add_filter('site_transient_update_plugins', [self::class, 'resign']);
         add_filter('upgrader_pre_download', [self::class, 'preDownload'], 10, 4);
@@ -38,7 +34,7 @@ final class Updates
     public static function inject(mixed $transient): mixed
     {
         $provider = License::provider();
-        if (!is_object($transient) || $provider === null || !License::allows(self::PRO_FEATURE)) {
+        if (!is_object($transient) || $provider === null || !License::isPro()) {
             return $transient;
         }
 
@@ -124,7 +120,7 @@ final class Updates
         }
 
         $provider = License::provider();
-        if ($provider === null || !License::allows(self::PRO_FEATURE)) {
+        if ($provider === null || !License::isPro()) {
             return new \WP_Error('zavyn_package_licence', __('These updates need an active Pro licence.', 'zavyn-core'));
         }
 

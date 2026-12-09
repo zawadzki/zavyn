@@ -45,7 +45,7 @@ final class AcfTranslations
         'layout_67a1c0f4a1b20' => ['label' => 'Call to action'],
 
         // ─────────────────────────────────────────────
-        // Layout library (Pro): FAQ, pricing table, call to action
+        // Layout library: FAQ, pricing table, call to action
         // ─────────────────────────────────────────────
         'field_67a1c0f4a1b02' => ['label' => 'Questions', 'button_label' => 'Add question', 'instructions' => 'Questions and answers, shown as an accordion and published as FAQ structured data for search engines (Pro).'],
         'field_67a1c0f4a1b03' => ['label' => 'Question'],

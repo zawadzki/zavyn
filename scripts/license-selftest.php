@@ -1,5 +1,5 @@
 <?php
-// Self-test for License, the EDD provider (against scripts/stub-license-server.php) and Pro feature defaults.
+// Self-test for License, the EDD provider (against scripts/stub-license-server.php).
 // Run: php scripts/license-selftest.php (exit 1 on failure).
 declare(strict_types=1);
 
@@ -76,7 +76,6 @@ namespace {
     require __DIR__ . '/../packages/core/src/Services/EddLicenseProvider.php';
     require __DIR__ . '/../packages/core/src/Services/License.php';
     require __DIR__ . '/../packages/core/src/Services/Updates.php';
-    require __DIR__ . '/../packages/security/src/Audit/AuditLog.php';
 }
 
 namespace ZavynSelfTest {
@@ -84,7 +83,6 @@ namespace ZavynSelfTest {
     use Zavyn\Core\Services\License;
     use Zavyn\Core\Services\LicenseProvider;
     use Zavyn\Core\Services\Updates;
-    use Zavyn\Security\Audit\AuditLog;
 
     $fail = 0;
     $check = static function (string $label, bool $ok) use (&$fail): void {
@@ -106,20 +104,8 @@ namespace ZavynSelfTest {
     $url = '';
     $GLOBALS['zt_filters']['zavyn/license/server_url'] = static function () use (&$url): string { return $url; };
 
-    $GLOBALS['zt_filters']['zavyn/features/defaults'] = static fn(array $d): array => $d + [
-        'free_flag' => true,
-        'pro_flag'  => ['default' => true, 'requires_pro' => true],
-        'pro_off'   => ['default' => false, 'requires_pro' => true],
-        AuditLog::PRO_FEATURE => ['default' => true, 'requires_pro' => true], // as SecurityModule declares it
-    ];
 
     $check('no key: not pro', License::isPro() === false);
-    $check('no key: free feature allowed', License::allows('free_flag'));
-    $check('no key: unknown feature allowed', License::allows('nope'));
-    $check('no key: pro feature blocked', !License::allows('pro_flag'));
-    $check('free: audit size clamped to 10..50', AuditLog::clampMax(200) === 50 && AuditLog::clampMax(1) === 10 && AuditLog::clampMax(30) === 30);
-    $check('array default unwrapped by enabled()', Features::enabled('pro_flag') === true && Features::enabled('pro_off') === false);
-    $check('array default unwrapped by value()', Features::value('pro_flag') === true);
 
     // No server URL: no Pro, whatever the key or stored state.
     $check('no server: activate reports no_server', License::activate('ABCD-1234-EFGH-5678')['status'] === License::NO_SERVER);
@@ -132,10 +118,9 @@ namespace ZavynSelfTest {
     $check('empty key: invalid, not pro', License::activate('')['status'] === License::INVALID && !License::isPro());
 
     $s = License::activate(' ABCD-1234-EFGH-5678 ');
-    $check('valid key: active and pro', $s['status'] === License::ACTIVE && License::isPro() && License::allows('pro_flag'));
+    $check('valid key: active and pro', $s['status'] === License::ACTIVE && License::isPro());
     $check('valid key: expiry stored, key trimmed', $s['expires'] === '2099-01-01 23:59:59' && License::key() === 'ABCD-1234-EFGH-5678');
     $check('valid key: store price_id kept (Agency tier)', $s['price_id'] === '1' && License::check()['price_id'] === '1');
-    $check('pro: audit size clamped to 10..200', AuditLog::clampMax(200) === 200 && AuditLog::clampMax(500) === 200 && AuditLog::clampMax(1) === 10);
     $check('check keeps a valid key active', License::check()['status'] === License::ACTIVE && License::isPro());
 
     update_option(License::OPTION, 'WXYZ-1234-EFGH-5678');
@@ -185,11 +170,7 @@ namespace ZavynSelfTest {
     $check('deactivate while offline: still stops pro', License::deactivate()['status'] === License::UNREACHABLE && !License::isPro());
     $url = $stubUrl;
 
-    $check('pro gone: stored 200 shrinks to 50', AuditLog::clampMax(200) === 50);
-
     // Pro update channel.
-    $prevDefaults = $GLOBALS['zt_filters']['zavyn/features/defaults'];
-    $GLOBALS['zt_filters']['zavyn/features/defaults'] = static fn(array $d): array => $prevDefaults($d) + [Updates::PRO_FEATURE => ['default' => true, 'requires_pro' => true]];
     $inject = static function (): object {
         $GLOBALS['zt_transients'] = [];
         return Updates::inject((object) ['response' => [], 'no_update' => []]);
@@ -261,10 +242,10 @@ namespace ZavynSelfTest {
     $check('upgrade link: hidden when not set', License::upgradeUrl() === '');
 
     $GLOBALS['zt_filters']['zavyn/license/is_pro'] = static fn(bool $local, string $key): bool => false;
-    $check('filter can revoke pro', !License::isPro() && !License::allows('pro_flag'));
+    $check('filter can revoke pro', !License::isPro());
 
     $GLOBALS['zt_filters']['zavyn/license/is_pro'] = static fn(bool $local, string $key): bool => true;
-    $check('filter can grant pro', License::isPro() && License::allows('pro_flag'));
+    $check('filter can grant pro', License::isPro());
 
     exit($fail > 0 ? 1 : 0);
 }

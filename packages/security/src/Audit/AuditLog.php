@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\Security\Audit;
 
-use Zavyn\Core\Services\License;
 use Zavyn\Security\Package as SecurityPackage;
 
 final class AuditLog
@@ -16,10 +15,8 @@ final class AuditLog
     public const TYPE_DIAGNOSTICS  = 'diagnostics_exported';
     public const TYPE_REPORT       = 'report_sent';
 
-    /** Pro feature: keep more than FREE_MAX events. */
-    public const PRO_FEATURE = 'audit_history_extended';
-    public const FREE_MAX    = 50;
-    public const PRO_MAX     = 200;
+    public const DEFAULT_MAX = 50;
+    public const MAX         = 200;
     public const MAX_USER    = 100; // failed logins may use an email; WordPress user_email is at most 100 characters
     public const MAX_URI     = 255;
 
@@ -39,18 +36,13 @@ final class AuditLog
     private static function maxEvents(): int
     {
         $o = self::options();
-        return self::clampMax((int) ($o['audit_max'] ?? self::FREE_MAX));
+        return self::clampMax((int) ($o['audit_max'] ?? self::DEFAULT_MAX));
     }
 
-    /** Re-applied on read so a lapsed licence also shrinks a stored Pro size. */
+    /** Re-applied on read, so a stored value outside 10..MAX never sizes the log. */
     public static function clampMax(int $max): int
     {
-        return max(10, min(self::maxAllowed(), $max));
-    }
-
-    public static function maxAllowed(): int
-    {
-        return License::allows(self::PRO_FEATURE) ? self::PRO_MAX : self::FREE_MAX;
+        return max(10, min(self::MAX, $max));
     }
 
     /**

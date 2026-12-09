@@ -1,7 +1,7 @@
 <?php
 // Docs check for docs/*.md (run by scripts/check.sh): every relative link points to an existing file (and heading, for
-// #anchors), and every backticked Zavyn name (filter or action zavyn/..., constant ZAVYN_..., option zavyn_..., feature
-// in License::allows('...')) appears in the plugin code under packages/. Exit 1 on any failure.
+// #anchors), and every backticked Zavyn name (filter or action zavyn/..., constant ZAVYN_..., option zavyn_...)
+// appears in the plugin code under packages/. Exit 1 on any failure.
 // Run: php scripts/docs-check.php
 declare(strict_types=1);
 
@@ -72,15 +72,9 @@ foreach ($pages as $page) {
     preg_match_all('/`([^`]+)`/', $md, $ticks);
     foreach ($ticks[1] as $tick) {
         preg_match_all('#zavyn/[a-z0-9_/-]+[a-z0-9_]|ZAVYN_[A-Z0-9_]+|zavyn_[a-z0-9_]*[a-z0-9]#', $tick, $names);
-        preg_match_all("#License::allows\\('([a-z_]+)'\\)#", $tick, $features);
         foreach ($names[0] as $name) {
             if (!str_contains($code, $name) && !$built($name)) {
                 $bad("$rel: `$name` not found in packages/");
-            }
-        }
-        foreach ($features[1] as $feature) {
-            if (!str_contains($code, "'$feature'")) {
-                $bad("$rel: feature '$feature' not declared in packages/");
             }
         }
     }

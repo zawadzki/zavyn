@@ -5,15 +5,11 @@ namespace Zavyn\ContentBuilder\Acf;
 
 use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
-use Zavyn\Core\Services\License;
 use Zavyn\Core\Support\Hooks;
 
 final class FieldGroups
 {
     private const FLEX_FIELD_NAME = 'content_builder';
-    /** Layout library: Pro add-on layouts, offered in the editor only while License::allows() says so. */
-    public const PRO_FEATURE = 'layout_library';
-    public const PRO_LAYOUTS = ['content__faq', 'content__pricing', 'content__cta'];
     private const GROUP_KEY       = 'group_5ee6ab4ba9c70';
     private const GROUP_JSON      = 'group_5ee6ab4ba9c70.json';
 
@@ -27,9 +23,8 @@ final class FieldGroups
         $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999, 1);
         $hooks->filter(ContentBuilderPackage::ID, 'acf/location/rule_match/post_type', [self::class, 'ruleMatchPostType'], 20, 4);
 
-        // Layout library (Pro) and layouts unticked for the post type: not offered for new blocks. The field
+        // Layouts unticked for the post type: not offered for new blocks. The field
         // definition always keeps every layout: ACF needs it to load, show, save and render stored blocks.
-        $hooks->action(ContentBuilderPackage::ID, 'acf/input/admin_head', [self::class, 'hideLockedLayouts'], 10, 0);
         $hooks->action(ContentBuilderPackage::ID, 'acf/input/admin_head', [self::class, 'hideUntickedLayouts'], 10, 0);
     }
 
@@ -58,28 +53,6 @@ final class FieldGroups
         }
         $selectors = array_map(static fn(string $name): string => 'a[data-layout="' . $name . '"]', $hidden);
         echo '<style id="zavyn-layout-unticked">' . implode(',', $selectors) . '{display:none!important}</style>' . "\n";
-    }
-
-    /** Layout library layouts this site may not add: all of them without the licence, none with it. @return list<string> */
-    public static function lockedLayouts(): array
-    {
-        return License::allows(self::PRO_FEATURE) ? [] : self::PRO_LAYOUTS;
-    }
-
-    /**
-     * Hides locked layouts in the "Add block" menu of ACF edit screens (acf/input/admin_head). The layout
-     * definitions stay: ACF needs them to load, show, save and render blocks saved while the licence was active,
-     * so a lapsed licence never removes content. Only the menu links are hidden (a[data-layout]); saved blocks are
-     * div.layout[data-layout] and stay visible and editable.
-     */
-    public static function hideLockedLayouts(): void
-    {
-        $locked = self::lockedLayouts();
-        if ($locked === []) {
-            return;
-        }
-        $selectors = array_map(static fn(string $name): string => 'a[data-layout="' . $name . '"]', $locked);
-        echo '<style id="zavyn-layout-library-lock">' . implode(',', $selectors) . '{display:none!important}</style>' . "\n";
     }
 
     public static function applyContentBuilderLocation(array $group): array

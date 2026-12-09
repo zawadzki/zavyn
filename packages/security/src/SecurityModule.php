@@ -76,7 +76,6 @@ final class SecurityModule implements ZavynModule
                 'headers'             => true,
                 'csp_report'          => false,
                 'user_enumeration'    => true,
-                AuditLog::PRO_FEATURE => ['default' => true, 'requires_pro' => true],
             ];
     }
 }

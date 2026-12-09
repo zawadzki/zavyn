@@ -5,7 +5,6 @@ namespace Zavyn\Core\Admin;
 
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
-use Zavyn\Core\Services\License;
 use Zavyn\Core\Admin\Settings\Render\SettingsPage;
 
 final class Menu
@@ -60,10 +59,10 @@ final class Menu
         }
     }
 
-    /** True for the current user when the Agency licence allows it and one of their roles is listed. */
+    /** True for the current user when one of their roles is listed. */
     public static function simplified(): bool
     {
-        if (!License::allows(License::AGENCY) || !is_user_logged_in()) {
+        if (!is_user_logged_in()) {
             return false;
         }
         return self::hidesFor((array) wp_get_current_user()->roles, (array) apply_filters('zavyn/menu/simplified_roles', []));

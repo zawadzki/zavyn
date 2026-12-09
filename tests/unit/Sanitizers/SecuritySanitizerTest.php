@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Zavyn\Tests\Sanitizers;
 
 use Zavyn\Security\Admin\Settings\SecuritySanitizer;
-use Zavyn\Security\Audit\AuditLog;
 use Zavyn\Security\Package;
 use Zavyn\Tests\TestCase;
 
@@ -12,12 +11,6 @@ final class SecuritySanitizerTest extends TestCase
 {
     private const TOGGLES = ['svg_uploads', 'xmlrpc_harden', 'xmlrpc_block_pingbacks', 'xmlrpc_limited_mode', 'disable_email_login',
         'login_throttle', 'headers', 'csp_report', 'user_enumeration', 'audit_enabled'];
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->pro(false, AuditLog::PRO_FEATURE);
-    }
 
     public function testTogglesAreZeroOrOneAndMissingMeansOff(): void
     {
@@ -41,20 +34,13 @@ final class SecuritySanitizerTest extends TestCase
         self::assertSame([], $out['svg_allowed_users']);
     }
 
-    public function testAuditMaxIsClampedToTheFreeRange(): void
+    public function testAuditMaxIsClampedTo10Through200(): void
     {
-        self::assertSame(50, SecuritySanitizer::sanitize(['audit_max' => 200])['audit_max']);
+        self::assertSame(200, SecuritySanitizer::sanitize(['audit_max' => 200])['audit_max']);
+        self::assertSame(200, SecuritySanitizer::sanitize(['audit_max' => 999])['audit_max']);
         self::assertSame(10, SecuritySanitizer::sanitize(['audit_max' => 1])['audit_max']);
         self::assertSame(30, SecuritySanitizer::sanitize(['audit_max' => '30'])['audit_max']);
         self::assertSame(50, SecuritySanitizer::sanitize(['audit_max' => '50abc'])['audit_max']);
-    }
-
-    public function testProKeepsTheLongerAuditHistory(): void
-    {
-        $this->pro(true, AuditLog::PRO_FEATURE);
-
-        self::assertSame(200, SecuritySanitizer::sanitize(['audit_max' => 200])['audit_max']);
-        self::assertSame(200, SecuritySanitizer::sanitize(['audit_max' => 999])['audit_max']);
     }
 
     public function testMissingAuditMaxKeepsTheStoredValue(): void

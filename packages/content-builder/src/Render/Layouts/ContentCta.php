@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Render\Layouts;
 
-/** Call to action (layout library, Pro): a heading, a short text and one button. */
+/** Call to action (layout library): a heading, a short text and one button. */
 final class ContentCta
 {
     public static function normalize(array $base, array $raw): ?array

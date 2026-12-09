@@ -23,14 +23,4 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
         $GLOBALS['wp_test']['filters'][$hook] = $cb;
         Features::resetCache();
     }
-
-    /** Pro or free through the zavyn/license/is_pro filter, with $proFeatures declared as requires_pro. */
-    protected function pro(bool $on, string ...$proFeatures): void
-    {
-        $this->filter('zavyn/license/is_pro', static fn(): bool => $on);
-        $this->filter('zavyn/features/defaults', static fn(array $d): array => $d + array_fill_keys(
-            $proFeatures,
-            ['default' => true, 'requires_pro' => true]
-        ));
-    }
 }

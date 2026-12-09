@@ -34,6 +34,6 @@ final class SettingsStoreTest extends SettingsTestCase
         update_option('zavyn_security', ['headers' => 'on', 'audit_max' => '500']);
 
         self::assertSame(1, get_option('zavyn_security')['headers']);
-        self::assertSame(50, get_option('zavyn_security')['audit_max']);
+        self::assertSame(200, get_option('zavyn_security')['audit_max']);
     }
 }

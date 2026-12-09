@@ -18,10 +18,6 @@ final class LicenseTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->filter('zavyn/features/defaults', static fn(array $d): array => $d + [
-            'free_flag' => true,
-            'pro_flag'  => ['default' => true, 'requires_pro' => true],
-        ]);
         $this->filter('zavyn/license/provider', fn() => $this->store());
     }
 
@@ -42,14 +38,6 @@ final class LicenseTest extends TestCase
         return $this->answer;
     }
 
-    public function testFreeSiteAllowsFreeAndUnknownFeaturesOnly(): void
-    {
-        self::assertFalse(License::isPro());
-        self::assertTrue(License::allows('free_flag'));
-        self::assertTrue(License::allows('not_declared'));
-        self::assertFalse(License::allows('pro_flag'));
-    }
-
     public function testActivationGrantsProAndStoresTheVerdict(): void
     {
         $state = License::activate('  ' . self::KEY . ' ');
@@ -59,7 +47,6 @@ final class LicenseTest extends TestCase
         self::assertSame('2099-01-01', $state['expires']);
         self::assertSame(hash('sha256', self::KEY), $state['key_hash']);
         self::assertTrue(License::isPro());
-        self::assertTrue(License::allows('pro_flag'));
     }
 
     /** @return array<string,array{string}> */
@@ -83,7 +70,6 @@ final class LicenseTest extends TestCase
         self::assertSame($status, $state['status']);
         self::assertSame($status, $state['last_error']);
         self::assertSame(0, $state['ok_at']);
-        self::assertFalse(License::allows('pro_flag'));
     }
 
     public function testUnreachableStoreKeepsProDuringTheGracePeriod(): void
@@ -159,22 +145,6 @@ final class LicenseTest extends TestCase
         self::assertSame(License::NO_SERVER, License::activate(self::KEY)['status']);
         $this->option(License::STATE_OPTION, ['status' => License::ACTIVE, 'key_hash' => hash('sha256', self::KEY), 'ok_at' => time()]);
         self::assertFalse(License::isPro(), 'a stored verdict alone is not enough');
-    }
-
-    public function testAgencyNeedsProAndAnAgencyPriceId(): void
-    {
-        self::assertSame('2', License::activate(self::KEY)['price_id'], 'the store price is kept');
-        self::assertTrue(License::isPro());
-        self::assertFalse(License::allows(License::AGENCY), 'no agency price IDs set: no site is Agency');
-
-        $this->filter('zavyn/license/agency_price_ids', static fn(): array => [3]);
-        self::assertFalse(License::allows(License::AGENCY), 'Pro at another price');
-
-        $this->filter('zavyn/license/agency_price_ids', static fn(): array => [2, 3]); // ints from config match the string
-        self::assertTrue(License::allows(License::AGENCY));
-
-        License::deactivate();
-        self::assertFalse(License::allows(License::AGENCY), 'Agency ends with Pro');
     }
 
     public function testEmptyKeyIsInvalid(): void

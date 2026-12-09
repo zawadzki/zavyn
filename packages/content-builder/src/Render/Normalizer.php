@@ -39,7 +39,7 @@ final class Normalizer
 
             'ui__accordion'      => Layouts\UiAccordion::normalize($base, $raw),
 
-            // Layout library (Pro add-on): never gated here, so blocks saved while licensed keep rendering.
+            // Layout library: FAQ, pricing table, call to action.
             'content__faq'       => Layouts\ContentFaq::normalize($base, $raw),
             'content__pricing'   => Layouts\ContentPricing::normalize($base, $raw),
             'content__cta'       => Layouts\ContentCta::normalize($base, $raw),

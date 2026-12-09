@@ -47,7 +47,7 @@ final class AuditHooks
                     'options'   => implode(',', array_map('strval', $written)),
                     'hardening' => $hardening ? 'recommended' : 'none',
                     'skipped'   => implode(',', array_map('strval', $skipped)), // sections whose plugin did not run
-                    'profile'   => $profile, // saved profile name (Agency library); '' for a profile file
+                    'profile'   => $profile, // saved profile name (library); '' for a profile file
                 ],
             ]);
         }, 10, 4);

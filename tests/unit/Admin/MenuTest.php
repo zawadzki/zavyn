@@ -5,10 +5,9 @@ namespace Zavyn\Tests\Admin;
 
 use Zavyn\AdminTheme\Admin\Settings\AdminThemeSanitizer;
 use Zavyn\Core\Admin\Menu;
-use Zavyn\Core\Services\License;
 use Zavyn\Tests\TestCase;
 
-/** Simplified admin menu by role (Agency): the role filter, the licence gate and the stored role list. */
+/** Simplified admin menu by role: the role filter and the stored role list. */
 final class MenuTest extends TestCase
 {
     public function testARoleInTheListHidesTheMenus(): void
@@ -19,21 +18,14 @@ final class MenuTest extends TestCase
         self::assertFalse(Menu::hidesFor(['editor'], []), 'no roles listed: nobody');
     }
 
-    public function testOnlyAnAgencySiteSimplifies(): void
+    public function testAListedRoleSimplifiesWhileLoggedIn(): void
     {
         $GLOBALS['wp_test']['user_roles'] = ['editor'];
-        $this->filter('zavyn/menu/simplified_roles', static fn(): array => ['editor']);
-        $this->pro(true);
-        $this->option(License::STATE_OPTION, ['price_id' => '2']);
-        self::assertFalse(Menu::simplified(), 'Pro without an agency price');
+        self::assertFalse(Menu::simplified(), 'no roles listed');
 
-        $this->filter('zavyn/license/agency_price_ids', static fn(): array => ['2']);
+        $this->filter('zavyn/menu/simplified_roles', static fn(): array => ['editor']);
         self::assertTrue(Menu::simplified());
 
-        $this->pro(false);
-        self::assertFalse(Menu::simplified(), 'licence gone: menus come back');
-
-        $this->pro(true);
         unset($GLOBALS['wp_test']['user_roles']);
         self::assertFalse(Menu::simplified(), 'logged out');
     }

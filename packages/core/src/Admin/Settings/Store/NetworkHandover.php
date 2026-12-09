@@ -5,16 +5,15 @@ namespace Zavyn\Core\Admin\Settings\Store;
 
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Features;
-use Zavyn\Core\Services\License;
 use Zavyn\Core\Services\Updates;
 
 /**
  * Multisite: the network admin applies one handover profile to chosen sites (or all) from Network Admin →
- * Settings → Handover profile. Each site is switched to in turn, so its own licence is checked (the licence is
- * stored per site), its own provider sanitizers clean the values, and its own audit log gets the event.
+ * Settings → Handover profile. Each site is switched to in turn, so its own provider sanitizers clean the values
+ * and its own audit log gets the event.
  * Single sites never see this. The Zavyn plugins must be network-activated, so their hooks run here.
- * Agency: the profile can also come from the main site's saved profile library (HandoverLibrary), when the main
- * site's own licence allows Agency. Each site's audit event then names the profile.
+ * The profile can also come from the main site's saved profile library (HandoverLibrary). Each site's audit
+ * event then names the profile.
  */
 final class NetworkHandover
 {
@@ -59,31 +58,26 @@ final class NetworkHandover
     }
 
     /**
-     * Applies $data to each site in $siteIds that is Pro on its own licence.
+     * Applies $data to each site in $siteIds.
      *
      * @param array<string,mixed> $data a profile from HandoverProfile::readUpload()
      * @param list<int> $siteIds
      * @param string $name the saved profile's name (main site library), for each site's audit event; '' for a file
-     * @return array{applied:list<int>, partial:array<int,list<string>>, skipped:list<int>} applied: every section of the
-     *         profile; partial: site ID => sections not applied (their plugin is not network-activated, so it does not
-     *         run here); skipped: no Pro licence on that site
+     * @return array{applied:list<int>, partial:array<int,list<string>>} applied: every section of the profile;
+     *         partial: site ID => sections not applied (their plugin is not network-activated, so it does not run here)
      */
     public static function applyToSites(array $data, array $siteIds, string $name = ''): array
     {
-        $out = ['applied' => [], 'partial' => [], 'skipped' => []];
+        $out = ['applied' => [], 'partial' => []];
         foreach ($siteIds as $id) {
             switch_to_blog($id);
             Features::resetCache(); // flags are per site
             try {
-                if (License::allows(HandoverProfile::PRO_FEATURE)) {
-                    $missing = HandoverProfile::applyProfile($data, $name);
-                    if ($missing === []) {
-                        $out['applied'][] = $id;
-                    } else {
-                        $out['partial'][$id] = $missing;
-                    }
+                $missing = HandoverProfile::applyProfile($data, $name);
+                if ($missing === []) {
+                    $out['applied'][] = $id;
                 } else {
-                    $out['skipped'][] = $id;
+                    $out['partial'][$id] = $missing;
                 }
             } finally {
                 restore_current_blog();
@@ -94,7 +88,7 @@ final class NetworkHandover
     }
 
     /**
-     * The main site's saved profile library, or [] when the main site's own licence does not allow Agency.
+     * The main site's saved profile library.
      *
      * @return array<string, array{name:string, created:int, profile:array<string,mixed>}>
      */
@@ -103,7 +97,7 @@ final class NetworkHandover
         switch_to_blog(get_main_site_id());
         Features::resetCache();
         try {
-            return License::allows(License::AGENCY) ? HandoverLibrary::all() : [];
+            return HandoverLibrary::all();
         } finally {
             restore_current_blog();
             Features::resetCache();
@@ -134,7 +128,7 @@ final class NetworkHandover
             if ($chosen === []) {
                 $args['zavyn_network_handover'] = 'none';
             } else {
-                // The result goes to a short-lived transient: thousands of skipped IDs would not fit in a URL.
+                // The result goes to a short-lived transient: thousands of site IDs would not fit in a URL.
                 set_site_transient(self::RESULT . get_current_user_id(), self::applyToSites($data, $chosen, $entry['name'] ?? ''), 600);
                 $args['zavyn_network_handover'] = 'done';
             }
@@ -164,7 +158,7 @@ final class NetworkHandover
         }
 
         $export = wp_nonce_url(get_admin_url(get_main_site_id(), 'admin-post.php?action=zavyn_handover_export'), 'zavyn_handover_export');
-        echo '<p>' . esc_html__('Apply one handover profile (admin branding and security settings, plus the recommended hardening) to several sites at once. Each site needs its own active Pro licence; sites without one are skipped. Values are checked by each site\'s own settings rules, and each site records the handover in its audit log.', Package::TD) . '</p>';
+        echo '<p>' . esc_html__('Apply one handover profile (admin branding and security settings, plus the recommended hardening) to several sites at once. Values are checked by each site\'s own settings rules, and each site records the handover in its audit log.', Package::TD) . '</p>';
         echo '<p><a class="button" href="' . esc_url($export) . '">' . esc_html__('Export the main site\'s handover profile', Package::TD) . '</a></p>';
 
         echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(network_admin_url('edit.php?action=' . self::ACTION)) . '">';
@@ -199,7 +193,7 @@ final class NetworkHandover
         if ($status === 'invalid') {
             echo '<div class="notice notice-error"><p>' . esc_html__('The file is not a handover profile.', Package::TD) . '</p></div>';
         } elseif ($status === 'missing') {
-            echo '<div class="notice notice-error"><p>' . esc_html__('Nothing was applied: that saved profile no longer exists, or the main site has no Agency licence.', Package::TD) . '</p></div>';
+            echo '<div class="notice notice-error"><p>' . esc_html__('Nothing was applied: that saved profile no longer exists.', Package::TD) . '</p></div>';
         } elseif ($status === 'none') {
             echo '<div class="notice notice-error"><p>' . esc_html__('Choose at least one site.', Package::TD) . '</p></div>';
         } elseif ($status === 'network') {
@@ -223,15 +217,6 @@ final class NetworkHandover
                     /* translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped */
                     __('Partly applied, these settings were skipped because their plugin is not network-activated: %s', Package::TD),
                     implode('; ', $rows)
-                )) . '</p></div>';
-            }
-            $skipped = array_map('intval', (array) ($result['skipped'] ?? []));
-            if ($skipped !== []) {
-                $names = array_map(static fn(int $id): string => self::siteLabel(get_site($id)), $skipped);
-                echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(
-                    /* translators: %s: comma-separated list of sites */
-                    __('Skipped, no active Pro licence on the site: %s', Package::TD),
-                    implode(', ', $names)
                 )) . '</p></div>';
             }
         }

@@ -6,10 +6,9 @@ namespace Zavyn\Tests\Settings;
 use Zavyn\Core\Admin\Notices\SetupNotice;
 use Zavyn\Core\Admin\Settings\Store\HandoverLibrary;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
-use Zavyn\Core\Services\License;
 use Zavyn\Security\Admin\Settings\SecurityOptions;
 
-/** Agency library of saved handover profiles: create, list, apply, delete, sanitize on save, and the gate. */
+/** Library of saved handover profiles: create, list, apply, delete and sanitize on save. */
 final class HandoverLibraryTest extends SettingsTestCase
 {
     /** @var list<array{0:list<string>, 1:string}> written sections and profile name per handover event */
@@ -23,19 +22,6 @@ final class HandoverLibraryTest extends SettingsTestCase
         add_action('zavyn/handover/applied', function (array $written, bool $hardening, array $skipped, string $name): void {
             $this->events[] = [$written, $name];
         });
-    }
-
-    public function testTheGateIsOffWithoutAgencyPriceIds(): void
-    {
-        $this->pro(true);
-        $this->option(License::STATE_OPTION, ['price_id' => '2']);
-        self::assertFalse(License::allows(License::AGENCY));
-
-        $this->filter('zavyn/license/agency_price_ids', static fn(): array => ['2']);
-        self::assertTrue(License::allows(License::AGENCY));
-
-        $this->pro(false);
-        self::assertFalse(License::allows(License::AGENCY), 'an agency price without an active licence is not Agency');
     }
 
     public function testCreateListApplyDelete(): void

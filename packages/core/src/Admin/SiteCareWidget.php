@@ -7,23 +7,19 @@ use Zavyn\Core\Package;
 use Zavyn\Core\Services\License;
 
 /**
- * Pro: a read-only "Site care" dashboard widget for the client's administrators: which hardening is on, the
+ * A read-only "Site care" dashboard widget for the client's administrators: which hardening is on, the
  * licence state, the last audit events and whether WordPress itself has an update. It writes nothing and sends no
  * request: the update status is WordPress's own cached check (update_core). Security fills the hardening and
  * activity lists through the zavyn/site_care/hardening and zavyn/site_care/events filters.
  */
 final class SiteCareWidget
 {
-    public const PRO_FEATURE = 'site_care';
     public const ID = 'zavyn_site_care';
 
     public static function register(): void
     {
-        add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
-            self::PRO_FEATURE => ['default' => true, 'requires_pro' => true],
-        ]);
         add_action('wp_dashboard_setup', static function (): void {
-            if (current_user_can('manage_options') && License::allows(self::PRO_FEATURE)) {
+            if (current_user_can('manage_options')) {
                 wp_add_dashboard_widget(self::ID, __('Site care', Package::TD), [self::class, 'render']);
             }
         });

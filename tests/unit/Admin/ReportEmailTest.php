@@ -8,7 +8,7 @@ use Zavyn\Core\Services\ReportEmail;
 use Zavyn\Security\Admin\SiteCare;
 use Zavyn\Tests\TestCase;
 
-/** Agency hardening report email: content limits from the privacy review, recipients, schedule and the gate. */
+/** Hardening report email: content limits from the privacy review, recipients and schedule. */
 final class ReportEmailTest extends TestCase
 {
     private const KEY = 'ABCD-EFGH-IJKL-MNOP';
@@ -37,13 +37,6 @@ final class ReportEmailTest extends TestCase
         $this->option(ReportEmail::OPTION, ['enabled' => 1, 'frequency' => 'weekly', 'recipients' => ['owner@client.test']]);
     }
 
-    private function agency(bool $on): void
-    {
-        $this->pro($on);
-        $this->option(License::STATE_OPTION, ['price_id' => '2']);
-        $this->filter('zavyn/license/agency_price_ids', static fn(): array => ['2']);
-    }
-
     public function testRecipientsAreValidatedDeduplicatedAndCappedAtThree(): void
     {
         $s = ReportEmail::sanitize(['enabled' => 'yes', 'frequency' => 'daily', 'recipients' => "a@x.test, not-an-email\nb@x.test;a@x.test c@x.test d@x.test"]);
@@ -54,13 +47,12 @@ final class ReportEmailTest extends TestCase
 
     public function testBodyHasTheAllowedItemsOnlyNoKeyIpUsernameOrAccount(): void
     {
-        $this->agency(true);
         $body = ReportEmail::body();
 
         self::assertStringContainsString('Hardening report for Client & Co (https://site.test/)', $body);
         self::assertStringContainsString('- Security headers: Off', $body);
         self::assertStringContainsString('- Login throttle: On', $body);
-        self::assertStringContainsString("Licence\nAgency: ", $body);
+        self::assertStringNotContainsString('Licence', $body);
         self::assertStringContainsString('WordPress has not checked for updates yet.', $body);
         self::assertStringContainsString('- 2023-11-14 22:13 Failed login', $body);
         foreach ([self::KEY, 'ABCD', '203.0.113.7', 'alice-admin', '/wp-login.php', 'owner@client.test', '@'] as $secret) {
@@ -70,7 +62,6 @@ final class ReportEmailTest extends TestCase
 
     public function testSendMailsTheRecipientsAndReportsTheCountOnly(): void
     {
-        $this->agency(true);
         $this->option(ReportEmail::OPTION, ['enabled' => 1, 'recipients' => ['a@x.test', 'b@x.test']]);
 
         self::assertTrue(ReportEmail::send());
@@ -80,12 +71,8 @@ final class ReportEmailTest extends TestCase
         self::assertSame([2], $this->sent, 'report_sent carries the count, not the addresses');
     }
 
-    public function testNothingIsSentWithoutAgencyWhenOffOrWithoutRecipients(): void
+    public function testNothingIsSentWhenOffOrWithoutRecipients(): void
     {
-        $this->agency(false);
-        self::assertFalse(ReportEmail::send(), 'gate off');
-
-        $this->agency(true);
         $this->option(ReportEmail::OPTION, ['enabled' => 0, 'recipients' => ['a@x.test']]);
         self::assertFalse(ReportEmail::send(), 'off');
         $this->option(ReportEmail::OPTION, ['enabled' => 1, 'recipients' => []]);

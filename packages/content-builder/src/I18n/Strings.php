@@ -40,7 +40,7 @@ final class Strings
         __('Quote text', ContentBuilderPackage::TD); // Quote field help
         __('Author or source', ContentBuilderPackage::TD);
 
-        // Layout library (Pro)
+        // Layout library
         __('FAQ', ContentBuilderPackage::TD);
         __('Questions', ContentBuilderPackage::TD);
         __('Question', ContentBuilderPackage::TD);

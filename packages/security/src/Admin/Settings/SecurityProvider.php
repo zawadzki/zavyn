@@ -54,9 +54,7 @@ final class SecurityProvider implements SettingsProvider
 
     public static function fields(): array
     {
-        $auditHelp = AuditLog::maxAllowed() > AuditLog::FREE_MAX
-            ? esc_html__('How many events to keep (ring buffer). Recommended: 50.', SecurityPackage::TD)
-            : esc_html__('How many events to keep (ring buffer), up to 50. Zavyn Pro keeps up to 200.', SecurityPackage::TD);
+        $auditHelp = esc_html__('How many events to keep (ring buffer). Recommended: 50.', SecurityPackage::TD);
 
         return [
             self::toggle(
@@ -155,7 +153,7 @@ final class SecurityProvider implements SettingsProvider
                 default: (int) (SecurityPackage::DEFAULTS['audit_max'] ?? 50),
                 args: [
                     'min'  => 10,
-                    'max'  => AuditLog::PRO_MAX, // not maxAllowed(): a stored Pro value above it would block the form after a licence lapse
+                    'max'  => AuditLog::MAX,
                     'step' => 1,
                     'help' => $auditHelp,
                     'desc' => $auditHelp,

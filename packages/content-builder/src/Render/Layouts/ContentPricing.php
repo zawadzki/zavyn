@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Render\Layouts;
 
-/** Pricing table (layout library, Pro): plans side by side, each with features and an optional button. */
+/** Pricing table (layout library): plans side by side, each with features and an optional button. */
 final class ContentPricing
 {
     public static function normalize(array $base, array $raw): ?array

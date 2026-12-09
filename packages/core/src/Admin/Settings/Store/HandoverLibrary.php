@@ -4,17 +4,15 @@ declare(strict_types=1);
 namespace Zavyn\Core\Admin\Settings\Store;
 
 use Zavyn\Core\Package;
-use Zavyn\Core\Services\License;
 
 /**
- * Agency: a library of named handover profiles kept on the agency's own site. Save the current branding and
+ * A library of named handover profiles kept on the agency's own site. Save the current branding and
  * security settings (or an exported profile file) under a name, then apply, download or delete any saved profile.
  * The library is per site. A profile moves to another site as a downloaded file: a normal handover profile file,
- * applied there with Apply handover profile (Pro). On a multisite network, the network handover lists the main site's
+ * applied there with Apply handover profile. On a multisite network, the network handover lists the main site's
  * library and applies a saved profile to many sites (NetworkHandover::library()).
  * Applying goes through HandoverProfile::applyProfile(), so the client site's sanitizers, the hardening preset and
  * the handover_applied audit event (with the profile name) are the same as for a single profile file.
- * Gated by License::allows('agency').
  */
 final class HandoverLibrary
 {
@@ -29,9 +27,6 @@ final class HandoverLibrary
 
     public static function register(): void
     {
-        add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
-            License::AGENCY => ['default' => true, 'requires_pro' => true],
-        ]);
         foreach ([self::SAVE, self::APPLY, self::DOWNLOAD, self::DELETE] as $action) {
             add_action('admin_post_' . $action, [self::class, 'handle']);
         }
@@ -106,7 +101,7 @@ final class HandoverLibrary
     }
 
     /**
-     * Applies a saved profile to this site (the caller checks the licence).
+     * Applies a saved profile to this site.
      *
      * @return list<string>|null sections skipped (see HandoverProfile::applyProfile()), or null for an unknown ID
      */
@@ -136,9 +131,7 @@ final class HandoverLibrary
         check_admin_referer($action);
 
         $id = sanitize_key((string) wp_unslash($_POST['profile_id'] ?? ''));
-        if (!License::allows(License::AGENCY)) {
-            $result = 'agency';
-        } elseif ($action === self::SAVE) {
+        if ($action === self::SAVE) {
             // An uploaded profile file when one is sent, otherwise this site's current settings.
             $profile = !empty($_FILES[self::FILE]['tmp_name']) ? HandoverProfile::readUpload(self::FILE) : HandoverProfile::current();
             $name = (string) wp_unslash($_POST['profile_name'] ?? '');
@@ -167,10 +160,6 @@ final class HandoverLibrary
             return;
         }
         echo '<h3>' . esc_html__('Saved handover profiles', Package::TD) . '</h3>';
-        if (!License::allows(License::AGENCY)) {
-            echo '<p class="description">' . esc_html__('A library of saved handover profiles is part of the Agency licence.', Package::TD) . '</p>';
-            return;
-        }
 
         $messages = [
             'saved'     => ['success', __('Profile saved.', Package::TD)],
@@ -180,7 +169,6 @@ final class HandoverLibrary
             'partial'   => ['warning', sprintf(/* translators: %s: comma-separated plugin names */ __('Saved profile partly applied. These settings were skipped because their plugin is not active on this site: %s', Package::TD), HandoverProfile::skippedFromQuery())],
             'deleted'   => ['success', __('Profile deleted.', Package::TD)],
             'missing'   => ['error', __('That profile no longer exists.', Package::TD)],
-            'agency'    => ['error', __('Saved handover profiles need the Agency licence.', Package::TD)],
         ];
         $status = isset($_GET['zavyn_library']) && is_string($_GET['zavyn_library']) ? $_GET['zavyn_library'] : '';
         if (isset($messages[$status])) {

@@ -9,7 +9,7 @@ use Zavyn\Security\Package as SecurityPackage;
 
 /**
  * Read-only audit log under the Zavyn menu, on every environment (the Debug panel is development-only).
- * Shows what AuditLog::recent() returns, so the free (50) and Pro (200) history sizes apply unchanged.
+ * Shows what AuditLog::recent() returns, so the configured history size applies unchanged.
  */
 final class AuditPage
 {
@@ -68,14 +68,6 @@ final class AuditPage
             count($events),
             Branding::name()
         ));
-        if (AuditLog::maxAllowed() <= AuditLog::FREE_MAX) {
-            echo ' ' . esc_html(sprintf(
-                /* translators: 1: free maximum, 2: Pro maximum */
-                __('Free sites keep up to %1$d events; Zavyn Pro keeps up to %2$d.', SecurityPackage::TD),
-                AuditLog::FREE_MAX,
-                AuditLog::PRO_MAX
-            ));
-        }
         echo '</p>';
 
         if ($events === []) {

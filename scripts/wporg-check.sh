@@ -8,7 +8,6 @@
 # - sections Description, Installation, Frequently Asked Questions, Changelog, Upgrade Notice and External services
 #   exist, and External services names the licence store and what is sent (licence key and site URL)
 # - the Changelog has an entry for the current Version and no repository links (plain text for customers)
-# Then lists every License::allows() call and requires_pro flag per plugin (Pro-gated surfaces; report only).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -61,12 +60,6 @@ for pkg in core security admin-theme content-builder; do
   log=$(awk '/^== Changelog ==$/ { on = 1; next } on && /^== / { exit } on' "$readme")
   grep -qx "= $version =" <<<"$log" || bad "$readme: Changelog has no '= $version =' entry"
   ! grep -qiE 'CHANGELOG\.md|repositor|https?://' <<<"$log" || bad "$readme: Changelog points to a repository or a link; write the changes as plain text"
-done
-
-echo "== Pro-gated surfaces (License::allows() calls and requires_pro flags; report only)"
-for pkg in core security admin-theme content-builder; do
-  echo "-- zavyn-$pkg"
-  grep -rnE "License::allows\(|'requires_pro' *=> *true" "packages/$pkg/src" | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(//|\*|/\*)' | sed 's/^/   /' || echo "   none"
 done
 
 [[ $fail -eq 0 ]] && echo "wporg check: all readme rules pass." || echo "wporg check: readme rules failed."

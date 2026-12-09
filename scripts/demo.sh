@@ -46,7 +46,7 @@ start_stub() {
   cat .stub.log >&2; fail "stub licence server did not answer on 127.0.0.1:$STUB_PORT"
 }
 
-tier_now() { wp_echo 'Zavyn\Core\Services\License::isAgency() ? "agency" : (Zavyn\Core\Services\License::isPro() ? "pro" : "free")' "$@"; }
+tier_now() { wp_echo 'Zavyn\Core\Services\License::isPro() ? "pro" : "free"' "$@"; }
 
 start() {
   local tier=$1 want=$1

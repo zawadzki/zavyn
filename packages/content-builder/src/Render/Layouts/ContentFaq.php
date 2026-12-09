@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Render\Layouts;
 
-/** FAQ (layout library, Pro): questions and answers as an accordion plus schema.org FAQPage data. */
+/** FAQ (layout library): questions and answers as an accordion plus schema.org FAQPage data. */
 final class ContentFaq
 {
     public static function normalize(array $base, array $raw): ?array

@@ -5,16 +5,14 @@ namespace Zavyn\Core\Admin\Settings\Store;
 
 use Zavyn\Core\Admin\Notices\SetupNotice;
 use Zavyn\Core\Package;
-use Zavyn\Core\Services\License;
 
 /**
- * Agency handover: export branding and hardening as a profile file (free), then apply it on a client site in
- * one step (Pro). Same file format and sanitizer path as SettingsTransfer, limited to OPTIONS, plus the
+ * Handover: export branding and hardening as a profile file, then apply it on a client site in
+ * one step. Same file format and sanitizer path as SettingsTransfer, limited to OPTIONS, plus the
  * recommended hardening preset (zavyn/setup/apply_recommended) on top.
  */
 final class HandoverProfile
 {
-    public const PRO_FEATURE = 'handover_profile';
     /** Branding (admin theme) and hardening (security). Other modules' settings are not part of a handover. */
     public const OPTIONS = ['zavyn_admin_theme', 'zavyn_security'];
     /** The plugin that owns each section, for notices about skipped sections. */
@@ -28,9 +26,6 @@ final class HandoverProfile
 
     public static function register(): void
     {
-        add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
-            self::PRO_FEATURE => ['default' => true, 'requires_pro' => true],
-        ]);
         add_action('admin_post_' . self::EXPORT, [self::class, 'export']);
         add_action('admin_post_' . self::APPLY, [self::class, 'apply']);
     }
@@ -58,9 +53,7 @@ final class HandoverProfile
 
         $args = ['zavyn_handover' => 'ok'];
 
-        if (!License::allows(self::PRO_FEATURE)) {
-            $args['zavyn_handover'] = 'pro';
-        } elseif (($data = self::readUpload()) === null) {
+        if (($data = self::readUpload()) === null) {
             $args['zavyn_handover'] = 'invalid';
         } else {
             $args = self::resultArgs('zavyn_handover', self::applyProfile($data), 'ok');
@@ -110,7 +103,6 @@ final class HandoverProfile
                 $skippedPlugins
             )],
             'invalid' => ['error', __('The file is not a handover profile.', Package::TD)],
-            'pro'     => ['error', __('Applying a handover profile requires Zavyn Pro.', Package::TD)],
         ][$status] ?? null;
     }
 
@@ -132,21 +124,17 @@ final class HandoverProfile
         echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=' . self::EXPORT), self::EXPORT)) . '">'
             . esc_html__('Export handover profile', Package::TD) . '</a></p>';
 
-        if (!License::allows(self::PRO_FEATURE)) {
-            echo '<p class="description">' . esc_html__('Applying a handover profile is a Zavyn Pro feature.', Package::TD) . '</p>';
-        } else {
-            // Applying runs the recommended hardening: say what it changes, as the first-run notice does.
-            foreach ((array) apply_filters('zavyn/setup/apply_description', []) as $line) {
-                echo '<p class="description">' . esc_html((string) $line) . '</p>';
-            }
-            echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(admin_url('admin-post.php')) . '">';
-            echo '<input type="hidden" name="action" value="' . esc_attr(self::APPLY) . '" />';
-            wp_nonce_field(self::APPLY);
-            echo '<label for="zavyn-handover-file">' . esc_html__('Handover profile file', Package::TD) . '</label> ';
-            echo '<input type="file" id="zavyn-handover-file" name="zavyn_handover" accept="application/json,.json" required /> ';
-            submit_button(__('Apply handover profile', Package::TD), 'primary', 'submit', false);
-            echo '</form>';
+        // Applying runs the recommended hardening: say what it changes, as the first-run notice does.
+        foreach ((array) apply_filters('zavyn/setup/apply_description', []) as $line) {
+            echo '<p class="description">' . esc_html((string) $line) . '</p>';
         }
+        echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        echo '<input type="hidden" name="action" value="' . esc_attr(self::APPLY) . '" />';
+        wp_nonce_field(self::APPLY);
+        echo '<label for="zavyn-handover-file">' . esc_html__('Handover profile file', Package::TD) . '</label> ';
+        echo '<input type="file" id="zavyn-handover-file" name="zavyn_handover" accept="application/json,.json" required /> ';
+        submit_button(__('Apply handover profile', Package::TD), 'primary', 'submit', false);
+        echo '</form>';
         HandoverLibrary::render();
         echo '</section>';
     }
@@ -160,7 +148,7 @@ final class HandoverProfile
 
     /**
      * Applies a profile to the current site (on multisite: the site switched to). Each value goes through this
-     * site's provider sanitizers; the caller checks the licence.
+     * site's provider sanitizers.
      *
      * @param array<string,mixed> $data a profile from readUpload()
      * @param string $name the saved profile's name (HandoverLibrary), for the audit event; '' for a file

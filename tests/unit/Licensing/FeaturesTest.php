@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Zavyn\Tests\Licensing;
 
 use Zavyn\Core\Services\Features;
-use Zavyn\Core\Services\License;
 use Zavyn\Tests\TestCase;
 
 final class FeaturesTest extends TestCase
@@ -15,19 +14,14 @@ final class FeaturesTest extends TestCase
         $this->filter('zavyn/features/defaults', static fn(array $d): array => $d + [
             'on_flag'  => true,
             'off_flag' => false,
-            'pro_on'   => ['default' => true, 'requires_pro' => true],
-            'pro_off'  => ['default' => false, 'requires_pro' => true],
         ]);
     }
 
-    public function testDefaultsApplyUntilSavedAndProDefaultsAreUnwrapped(): void
+    public function testDefaultsApplyUntilSaved(): void
     {
         self::assertTrue(Features::enabled('on_flag'));
         self::assertFalse(Features::enabled('off_flag'));
-        self::assertTrue(Features::enabled('pro_on'));
-        self::assertFalse(Features::enabled('pro_off'));
-        self::assertSame(true, Features::value('pro_on'));
-        self::assertSame(['on_flag' => true, 'off_flag' => false, 'pro_on' => true, 'pro_off' => false], Features::resolved());
+        self::assertSame(['on_flag' => true, 'off_flag' => false], Features::resolved());
     }
 
     public function testSavedValuesWinOverDefaults(): void
@@ -52,13 +46,5 @@ final class FeaturesTest extends TestCase
 
         self::assertSame(['on_flag' => true, 'off_flag' => true], get_option(Features::OPTION));
         self::assertTrue(Features::enabled('off_flag'));
-    }
-
-    public function testAnEnabledProFlagIsStillGatedByTheLicence(): void
-    {
-        $this->option(Features::OPTION, ['pro_off' => true]);
-
-        self::assertTrue(Features::enabled('pro_off'), 'the flag is on');
-        self::assertFalse(License::allows('pro_off'), 'but a free site may not use it');
     }
 }

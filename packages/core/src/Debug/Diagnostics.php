@@ -10,13 +10,11 @@ use Zavyn\Core\Services\License;
 use Zavyn\Core\Services\Updates;
 
 /**
- * Support diagnostics bundle (Pro): one JSON file with what the Debug panel shows, the licence status and the
- * PHP, WordPress and plugin versions, for the site owner to send to support. Secrets are redacted on the way out.
+ * Support diagnostics bundle: one JSON file with what the Debug panel shows and the PHP, WordPress and plugin versions, for the site owner to send to support. Secrets are redacted on the way out.
  * Modules add their own parts with the zavyn/diagnostics/bundle filter (Security adds recent audit events).
  */
 final class Diagnostics
 {
-    public const PRO_FEATURE = 'diagnostics_bundle';
     public const ACTION = 'zavyn_diagnostics_export';
     public const REDACTED = '[redacted]';
 
@@ -29,9 +27,6 @@ final class Diagnostics
 
     public static function register(): void
     {
-        add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
-            self::PRO_FEATURE => ['default' => true, 'requires_pro' => true],
-        ]);
         add_action('admin_post_' . self::ACTION, [self::class, 'export']);
     }
 
@@ -41,15 +36,11 @@ final class Diagnostics
         return wp_nonce_url(admin_url('admin-post.php?action=' . self::ACTION), self::ACTION);
     }
 
-    /** The download button (Pro) or the Pro line (free), as shown on the settings page and the Debug panel. */
+    /** The download button, as shown on the settings page and the Debug panel. */
     public static function button(): void
     {
-        if (License::allows(self::PRO_FEATURE)) {
-            echo '<p><a class="button" href="' . esc_url(self::url()) . '">' . esc_html__('Download diagnostics bundle', Package::TD) . '</a></p>';
-            echo '<p class="description">' . esc_html__('One JSON file for support. Licence key, passwords, salts and IP addresses are removed.', Package::TD) . '</p>';
-        } else {
-            echo '<p class="description">' . esc_html__('The diagnostics bundle for support is a Pro feature.', Package::TD) . '</p>';
-        }
+        echo '<p><a class="button" href="' . esc_url(self::url()) . '">' . esc_html__('Download diagnostics bundle', Package::TD) . '</a></p>';
+        echo '<p class="description">' . esc_html__('One JSON file for support. Licence key, passwords, salts and IP addresses are removed.', Package::TD) . '</p>';
     }
 
     /** Settings page panel: production sites have no Debug panel, and support needs the bundle most there. */
@@ -70,9 +61,6 @@ final class Diagnostics
             wp_die(esc_html__('You do not have permission to do this.', Package::TD), 403);
         }
         check_admin_referer(self::ACTION);
-        if (!License::allows(self::PRO_FEATURE)) {
-            wp_die(esc_html__('The diagnostics bundle needs an active Pro licence.', Package::TD), 403);
-        }
 
         $bundle = self::bundle();
         /** Security logs this as diagnostics_exported. */
@@ -84,7 +72,6 @@ final class Diagnostics
     public static function bundle(): array
     {
         $snap = Snapshot::collect();
-        $state = License::state();
 
         $plugins = [];
         foreach (Updates::plugins() as $file => $data) {
@@ -102,13 +89,6 @@ final class Diagnostics
             ],
             'multisite'   => is_multisite(),
             'environment' => $snap['environment'] ?? [],
-            'licence'     => [ // the verdict only: never the key or its hash
-                'pro'        => License::isPro(),
-                'status'     => (string) ($state['status'] ?? ''),
-                'expires'    => (string) ($state['expires'] ?? ''),
-                'checked_at' => (int) ($state['checked_at'] ?? 0),
-                'last_error' => (string) ($state['last_error'] ?? ''),
-            ],
             'kernel'   => $snap['kernel'] ?? [],
             'modules'  => $snap['modules'] ?? [],
             'flags'    => $snap['flags'] ?? [],

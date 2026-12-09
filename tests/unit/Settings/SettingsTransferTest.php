@@ -51,7 +51,7 @@ final class SettingsTransferTest extends SettingsTestCase
 
         self::assertSame(['zavyn_security', 'zavyn_admin_theme'], $written);
         self::assertSame(1, get_option('zavyn_security')['headers']);
-        self::assertSame(50, get_option('zavyn_security')['audit_max'], 'free clamp applied on import');
+        self::assertSame(200, get_option('zavyn_security')['audit_max'], 'clamp applied on import');
         self::assertSame('#9999d7', get_option('zavyn_admin_theme')['accent']);
         self::assertStringNotContainsString('<script', get_option('zavyn_admin_theme')['default_admin_footer']);
         self::assertFalse(get_option('zavyn_other'));

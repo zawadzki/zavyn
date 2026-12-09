@@ -11,12 +11,11 @@ use Zavyn\Core\Services\Capabilities;
 use Zavyn\Core\Services\License;
 
 /**
- * Settings export (free) and import (Pro) as one JSON file of the provider-registered zavyn_* options.
+ * Settings export and import as one JSON file of the provider-registered zavyn_* options.
  * shortcut: import replaces each option whole with no per-field preview; upgrade in Milestone 2 with a diff screen.
  */
 final class SettingsTransfer
 {
-    public const PRO_FEATURE = 'settings_import';
     private const EXPORT = 'zavyn_settings_export';
     private const IMPORT = 'zavyn_settings_import';
     private const MAX_BYTES = 1048576;
@@ -29,9 +28,6 @@ final class SettingsTransfer
 
     public static function register(): void
     {
-        add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
-            self::PRO_FEATURE => ['default' => true, 'requires_pro' => true],
-        ]);
         add_action('admin_post_' . self::EXPORT, [self::class, 'export']);
         add_action('admin_post_' . self::IMPORT, [self::class, 'import']);
     }
@@ -66,15 +62,11 @@ final class SettingsTransfer
         self::guard(self::IMPORT);
 
         $result = 'ok';
-        if (!License::allows(self::PRO_FEATURE)) {
-            $result = 'pro';
+        $data = self::readUpload('zavyn_import');
+        if ($data === null) {
+            $result = 'invalid';
         } else {
-            $data = self::readUpload('zavyn_import');
-            if ($data === null) {
-                $result = 'invalid';
-            } else {
-                self::importOptions($data['options'], self::optionNames());
-            }
+            self::importOptions($data['options'], self::optionNames());
         }
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
@@ -158,7 +150,6 @@ final class SettingsTransfer
         $messages = [
             'ok'      => ['success', __('Settings imported.', Package::TD)],
             'invalid' => ['error', __('The file is not a valid settings export.', Package::TD)],
-            'pro'     => ['error', __('Importing settings requires Zavyn Pro.', Package::TD)],
         ];
         $status = isset($_GET['zavyn_import']) && is_string($_GET['zavyn_import']) ? $_GET['zavyn_import'] : '';
 
@@ -173,17 +164,13 @@ final class SettingsTransfer
         echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=' . self::EXPORT), self::EXPORT)) . '">'
             . esc_html__('Export settings', Package::TD) . '</a></p>';
 
-        if (!License::allows(self::PRO_FEATURE)) {
-            echo '<p class="description">' . esc_html__('Importing settings is a Zavyn Pro feature.', Package::TD) . '</p>';
-        } else {
-            echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(admin_url('admin-post.php')) . '">';
-            echo '<input type="hidden" name="action" value="' . esc_attr(self::IMPORT) . '" />';
-            wp_nonce_field(self::IMPORT);
-            echo '<label for="zavyn-import-file">' . esc_html__('Settings export file', Package::TD) . '</label> ';
-            echo '<input type="file" id="zavyn-import-file" name="zavyn_import" accept="application/json,.json" required /> ';
-            submit_button(__('Import settings', Package::TD), 'secondary', 'submit', false);
-            echo '</form>';
-        }
+        echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        echo '<input type="hidden" name="action" value="' . esc_attr(self::IMPORT) . '" />';
+        wp_nonce_field(self::IMPORT);
+        echo '<label for="zavyn-import-file">' . esc_html__('Settings export file', Package::TD) . '</label> ';
+        echo '<input type="file" id="zavyn-import-file" name="zavyn_import" accept="application/json,.json" required /> ';
+        submit_button(__('Import settings', Package::TD), 'secondary', 'submit', false);
+        echo '</form>';
 
         echo '</section>';
     }

@@ -4,16 +4,14 @@ declare(strict_types=1);
 namespace Zavyn\Core\Services;
 
 use Zavyn\Core\Admin\Branding;
-use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Admin\SiteCareWidget;
 use Zavyn\Core\Package;
 
 /**
- * Agency: a plain-text hardening report that WP-Cron emails weekly or monthly to up to three addresses the site
+ * A plain-text hardening report that WP-Cron emails weekly or monthly to up to three addresses the site
  * owner typed in. Off by default. The content is limited by the privacy review (dev, M6): site name and address,
- * date, hardening toggles, licence status (never the key), WordPress update status and the last five audit events
- * as type and time only (no IP, username or account data). Sent with wp_mail(); Security logs report_sent with the
- * recipient count. The settings screen is in the Agency area of the core settings.
+ * date, hardening toggles, WordPress update status and the last five audit events as type and time only (no IP,
+ * username or account data). Sent with wp_mail(); Security logs report_sent with the recipient count.
  */
 final class ReportEmail
 {
@@ -126,11 +124,11 @@ final class ReportEmail
         wp_schedule_event(time() + $seconds, $recurrence, self::CRON);
     }
 
-    /** Sends the report when it is on, has recipients and the site is Agency. @return bool whether wp_mail() accepted it */
+    /** Sends the report when it is on and has recipients. @return bool whether wp_mail() accepted it */
     public static function send(): bool
     {
         $s = self::settings();
-        if ($s['enabled'] !== 1 || $s['recipients'] === [] || !License::allows(License::AGENCY)) {
+        if ($s['enabled'] !== 1 || $s['recipients'] === []) {
             return false;
         }
         $name = wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES);
@@ -143,7 +141,7 @@ final class ReportEmail
         return $sent;
     }
 
-    /** The settings form (Agency box on the Zavyn settings page). Not part of the settings framework, so not exported. */
+    /** The settings form (a box on the Zavyn settings page). Not part of the settings framework, so not exported. */
     public static function save(): void
     {
         if (!current_user_can('manage_options')) {
@@ -151,18 +149,15 @@ final class ReportEmail
         }
         check_admin_referer(self::SAVE);
 
-        $result = 'agency';
-        if (License::allows(License::AGENCY)) {
-            $input = [
-                'enabled'    => !empty($_POST['report_enabled']),
-                'frequency'  => sanitize_key((string) wp_unslash($_POST['report_frequency'] ?? '')),
-                'recipients' => sanitize_textarea_field((string) wp_unslash($_POST['report_recipients'] ?? '')),
-            ];
-            $clean = self::sanitize($input);
-            update_option(self::OPTION, $clean, true);
-            self::schedule(); // also when the value did not change: a lost event comes back
-            $result = $clean['enabled'] === 1 && $clean['recipients'] === [] ? 'no_recipients' : 'saved';
-        }
+        $input = [
+            'enabled'    => !empty($_POST['report_enabled']),
+            'frequency'  => sanitize_key((string) wp_unslash($_POST['report_frequency'] ?? '')),
+            'recipients' => sanitize_textarea_field((string) wp_unslash($_POST['report_recipients'] ?? '')),
+        ];
+        $clean = self::sanitize($input);
+        update_option(self::OPTION, $clean, true);
+        self::schedule(); // also when the value did not change: a lost event comes back
+        $result = $clean['enabled'] === 1 && $clean['recipients'] === [] ? 'no_recipients' : 'saved';
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
         wp_safe_redirect(add_query_arg('zavyn_report', $result, remove_query_arg('zavyn_report', $back)));
@@ -176,15 +171,9 @@ final class ReportEmail
         }
         echo '<section class="z-panel z-report">';
         echo '<h2>' . esc_html__('Hardening report emails', Package::TD) . '</h2>';
-        if (!License::allows(License::AGENCY)) {
-            echo '<p class="description">' . esc_html__('Scheduled hardening report emails are part of the Agency licence.', Package::TD) . '</p></section>';
-            return;
-        }
-
         $messages = [
             'saved'         => ['success', __('Report settings saved.', Package::TD)],
             'no_recipients' => ['warning', __('Saved, but no report will be sent until you enter at least one valid email address.', Package::TD)],
-            'agency'        => ['error', __('Hardening report emails need the Agency licence.', Package::TD)],
         ];
         $status = isset($_GET['zavyn_report']) && is_string($_GET['zavyn_report']) ? $_GET['zavyn_report'] : '';
         if (isset($messages[$status])) {
@@ -249,8 +238,6 @@ final class ReportEmail
             $lines[] = '- ' . (string) ($row['label'] ?? '') . ': ' . (!empty($row['on']) ? __('On', Package::TD) : __('Off', Package::TD));
         }
 
-        $plan = License::isAgency() ? 'Agency' : (License::isPro() ? 'Pro' : __('Free', Package::TD));
-        array_push($lines, '', __('Licence', Package::TD), $plan . ': ' . LicensePanel::status(License::key(), License::state())[1]);
         array_push($lines, '', __('WordPress updates', Package::TD), SiteCareWidget::coreUpdate(get_site_transient('update_core'), (string) get_bloginfo('version')));
 
         array_push($lines, '', __('Last security events', Package::TD));

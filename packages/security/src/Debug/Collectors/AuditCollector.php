@@ -15,7 +15,7 @@ final class AuditCollector
         $opt = is_array($opt) ? $opt : (array) SecurityPackage::DEFAULTS;
 
         $enabled = !empty($opt['audit_enabled']);
-        $max     = AuditLog::clampMax((int) ($opt['audit_max'] ?? AuditLog::FREE_MAX));
+        $max     = AuditLog::clampMax((int) ($opt['audit_max'] ?? AuditLog::DEFAULT_MAX));
 
         return [
             'enabled' => $enabled,

@@ -122,33 +122,6 @@ final class LayoutLibraryTest extends TestCase
         self::assertStringNotContainsString('div', $css, 'saved blocks (div.layout) are never hidden');
     }
 
-    public function testTheAddMenuHidesTheLibraryOnlyWithoutTheLicence(): void
-    {
-        $this->pro(false, FieldGroups::PRO_FEATURE);
-        self::assertSame(FieldGroups::PRO_LAYOUTS, FieldGroups::lockedLayouts());
-        ob_start();
-        FieldGroups::hideLockedLayouts();
-        $css = (string) ob_get_clean();
-        foreach (FieldGroups::PRO_LAYOUTS as $name) {
-            self::assertStringContainsString('a[data-layout="' . $name . '"]', $css);
-        }
-        self::assertStringNotContainsString('div', $css, 'saved blocks (div.layout) are never hidden');
-
-        $this->pro(true, FieldGroups::PRO_FEATURE);
-        self::assertSame([], FieldGroups::lockedLayouts());
-        ob_start();
-        FieldGroups::hideLockedLayouts();
-        self::assertSame('', ob_get_clean());
-    }
-
-    public function testSavedLibraryBlocksStillRenderOnAFreeSite(): void
-    {
-        $this->pro(false, FieldGroups::PRO_FEATURE);
-
-        self::assertStringContainsString('l-cta', $this->render(['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'Hi',
-            'content__cta__link' => ['url' => '/x', 'title' => 'Go']]));
-    }
-
     public function testEachLibraryLayoutHasATranslatedLabel(): void
     {
         $po = (string) file_get_contents(__DIR__ . '/../../../packages/content-builder/languages/zavyn-content-builder-pl_PL.po');

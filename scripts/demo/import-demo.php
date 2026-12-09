@@ -5,8 +5,8 @@
  *     wp eval-file scripts/demo/import-demo.php           # create or refresh the demo
  *     wp eval-file scripts/demo/import-demo.php force     # also when the demo page was edited by hand
  *
- * It creates one page, "Zavyn demo", with a sample of every Content Builder layout. The Pro layouts (FAQ, pricing
- * table, call to action) are added only when License::allows('layout_library'); otherwise the page gets a note instead.
+ * It creates one page, "Zavyn demo", with a sample of every Content Builder layout, the FAQ, pricing table and call
+ * to action included.
  * It then applies the recommended hardening as a handover profile (HandoverProfile::applyProfile(): provider
  * sanitizers, the recommended preset, the setup flag and a handover_applied audit event), the same path the
  * Apply handover profile button uses.
@@ -21,7 +21,6 @@ use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\Package as ContentBuilder;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
-use Zavyn\Core\Services\License;
 use Zavyn\Security\Package as Security;
 
 const ZAVYN_DEMO_META = '_zavyn_demo';
@@ -100,20 +99,15 @@ if ($image > 0) {
     $rows[] = ['acf_fc_layout' => 'media__logos', 'media__logos' => [$image, $image, $image]];
     $rows[] = ['acf_fc_layout' => 'files__attachments', 'files__attachments' => [['files__attachments__file' => $image]]];
 }
-$pro = License::allows(FieldGroups::PRO_FEATURE);
-if ($pro) {
-    $rows[] = ['acf_fc_layout' => 'content__faq', 'content__faq' => [
-        ['content__faq__question' => 'What is this page?', 'content__faq__answer' => '<p>A demo of the Zavyn Content Builder layouts.</p>'],
-        ['content__faq__question' => 'Can I delete it?', 'content__faq__answer' => '<p>Yes. Delete it like any other page.</p>'],
-    ]];
-    $rows[] = ['acf_fc_layout' => 'content__pricing', 'content__pricing' => [
-        ['content__pricing__name' => 'Basic', 'content__pricing__price' => '10', 'content__pricing__period' => 'per month', 'content__pricing__features' => "One site\nEmail support", 'content__pricing__link' => $link('Choose Basic')],
-        ['content__pricing__name' => 'Plus', 'content__pricing__price' => '25', 'content__pricing__period' => 'per month', 'content__pricing__features' => "Five sites\nPriority support", 'content__pricing__link' => $link('Choose Plus'), 'content__pricing__featured' => 1],
-    ]];
-    $rows[] = ['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'Ready to start?', 'content__cta__text' => 'A heading, a short text and one button.', 'content__cta__link' => $link('Get in touch')];
-} else {
-    $rows[] = ['acf_fc_layout' => 'content__text', 'content__text' => '<p class="zavyn-demo-pro-note">The FAQ, pricing table and call to action layouts are part of the Zavyn Pro layout library. Activate a licence and run the import again to add them.</p>'];
-}
+$rows[] = ['acf_fc_layout' => 'content__faq', 'content__faq' => [
+    ['content__faq__question' => 'What is this page?', 'content__faq__answer' => '<p>A demo of the Zavyn Content Builder layouts.</p>'],
+    ['content__faq__question' => 'Can I delete it?', 'content__faq__answer' => '<p>Yes. Delete it like any other page.</p>'],
+]];
+$rows[] = ['acf_fc_layout' => 'content__pricing', 'content__pricing' => [
+    ['content__pricing__name' => 'Basic', 'content__pricing__price' => '10', 'content__pricing__period' => 'per month', 'content__pricing__features' => "One site\nEmail support", 'content__pricing__link' => $link('Choose Basic')],
+    ['content__pricing__name' => 'Plus', 'content__pricing__price' => '25', 'content__pricing__period' => 'per month', 'content__pricing__features' => "Five sites\nPriority support", 'content__pricing__link' => $link('Choose Plus'), 'content__pricing__featured' => 1],
+]];
+$rows[] = ['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'Ready to start?', 'content__cta__text' => 'A heading, a short text and one button.', 'content__cta__link' => $link('Get in touch')];
 
 $page = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Zavyn demo', 'post_name' => 'zavyn-demo', 'post_content' => '[content_builder]'], true);
 if (is_wp_error($page)) {
@@ -130,10 +124,9 @@ $profile = ['zavyn_export' => 1, 'profile' => 'handover', 'hardening' => 'recomm
 $skipped = HandoverProfile::applyProfile($profile);
 
 WP_CLI::success(sprintf(
-    'Demo page %d: %s (%d blocks%s). Recommended hardening applied%s.',
+    'Demo page %d: %s (%d blocks). Recommended hardening applied%s.',
     $page,
     get_permalink($page),
     count($rows),
-    $pro ? ', Pro layouts included' : ', Pro layouts need a licence',
     $skipped === [] ? '' : ' (skipped: ' . implode(', ', $skipped) . ')'
 ));
