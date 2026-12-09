@@ -46,7 +46,7 @@ start_stub() {
   cat .stub.log >&2; fail "stub licence server did not answer on 127.0.0.1:$STUB_PORT"
 }
 
-tier_now() { wp_echo 'Zavyn\Core\Services\License::isAgency() ? "agency" : (Zavyn\Core\Services\License::isPro() ? "pro" : "free")'; }
+tier_now() { wp_echo 'Zavyn\Core\Services\License::isAgency() ? "agency" : (Zavyn\Core\Services\License::isPro() ? "pro" : "free")' "$@"; }
 
 start() {
   local tier=$1 want=$1
@@ -105,11 +105,23 @@ start() {
   if [[ $tier == network ]]; then
     echo "== multisite network"
     wp core multisite-convert --title="Zavyn demo network"
-    wp plugin activate --network $PLUGINS
+    wp plugin activate --network $PLUGINS secure-custom-fields
     wp site create --slug=client-a --title="Client A"
     wp site create --slug=client-b --title="Client B"
     got=$(tier_now)
     [[ $got == agency ]] || fail "the main site reports tier '$got' after the network conversion, expected agency"
+    # Licences are per site: Client A is Pro (it can receive a handover), Client B stays free (the network screen skips it).
+    status=$(wp_echo "Zavyn\\Core\\Services\\License::activate('$PRO_KEY')['status']" --url="$URL/client-a/")
+    [[ $status == active ]] || fail "Client A licence activation answered '$status', expected active"
+    for site in client-a client-b; do wp eval-file wp-content/zavyn-demo/import-demo.php --url="$URL/$site/"; done
+    # One profile in the main site's library, so the network handover screen offers it (T-55). Not applied: that is the demo.
+    wp eval "Zavyn\\Core\\Admin\\Settings\\Store\\HandoverLibrary::save('Client handover', ['zavyn_export' => 1, 'profile' => 'handover', 'hardening' => 'recommended', 'options' => ['zavyn_admin_theme' => ['default_admin_footer' => 'Site cared for by Demo Agency']]]);"
+    lib=$(wp_echo 'implode(",", array_column(Zavyn\Core\Admin\Settings\Store\NetworkHandover::library(), "name"))' --url="$URL/client-a/")
+    [[ $lib == "Client handover" ]] || fail "the network handover screen would list '$lib', expected the main site profile 'Client handover'"
+    got=$(tier_now --url="$URL/client-a/")
+    [[ $got == pro ]] || fail "Client A reports tier '$got', expected pro"
+    got=$(tier_now --url="$URL/client-b/")
+    [[ $got == free ]] || fail "Client B reports tier '$got', expected free"
   fi
 
   echo
