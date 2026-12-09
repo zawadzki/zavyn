@@ -8,7 +8,6 @@ use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
-use Zavyn\Core\Services\License;
 
 /**
  * Settings export and import as one JSON file of the provider-registered zavyn_* options.
@@ -34,7 +33,7 @@ final class SettingsTransfer
 
     /**
      * Only options with a provider sanitizer, so import never writes unsanitized data.
-     * The licence key and audit log rows (usernames, IPs) are never part of a transfer.
+     * Audit log rows (usernames, IPs) are never part of a transfer.
      *
      * @return list<string>
      */
@@ -43,7 +42,7 @@ final class SettingsTransfer
         $names = [];
         foreach (SettingsManager::providers() as $p) {
             $name = (string) $p::settings()->option;
-            if (str_starts_with($name, 'zavyn_') && $name !== License::OPTION && !str_starts_with($name, 'zavyn_security_audit')) {
+            if (str_starts_with($name, 'zavyn_') && !str_starts_with($name, 'zavyn_security_audit')) {
                 $names[] = $name;
             }
         }

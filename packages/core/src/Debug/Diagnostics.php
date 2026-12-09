@@ -6,8 +6,6 @@ namespace Zavyn\Core\Debug;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
-use Zavyn\Core\Services\License;
-use Zavyn\Core\Services\Updates;
 
 /**
  * Support diagnostics bundle: one JSON file with what the Debug panel shows and the PHP, WordPress and plugin versions, for the site owner to send to support. Secrets are redacted on the way out.
@@ -40,7 +38,7 @@ final class Diagnostics
     public static function button(): void
     {
         echo '<p><a class="button" href="' . esc_url(self::url()) . '">' . esc_html__('Download diagnostics bundle', Package::TD) . '</a></p>';
-        echo '<p class="description">' . esc_html__('One JSON file for support. Licence key, passwords, salts and IP addresses are removed.', Package::TD) . '</p>';
+        echo '<p class="description">' . esc_html__('One JSON file for support. Passwords, salts, keys and IP addresses are removed.', Package::TD) . '</p>';
     }
 
     /** Settings page panel: production sites have no Debug panel, and support needs the bundle most there. */
@@ -74,7 +72,7 @@ final class Diagnostics
         $snap = Snapshot::collect();
 
         $plugins = [];
-        foreach (Updates::plugins() as $file => $data) {
+        foreach (Package::plugins() as $file => $data) {
             $plugins[$file] = (string) ($data['Version'] ?? '');
         }
 
@@ -101,18 +99,18 @@ final class Diagnostics
     }
 
     /**
-     * Replaces secret values: by key name (passwords, keys, salts, tokens, IPs), and anywhere by value (the stored
-     * licence key, wp-config secrets, licence-key-shaped strings and bare IP addresses).
+     * Replaces secret values: by key name (passwords, keys, salts, tokens, IPs), and anywhere by value (wp-config
+     * secrets, licence-key-shaped strings and bare IP addresses).
      *
      * @param array<mixed> $data
      * @return array<mixed>
      */
     public static function redact(array $data): array
     {
-        $secrets = array_filter(array_merge(
-            [License::key()],
-            array_map(static fn(string $c): string => defined($c) ? (string) constant($c) : '', self::SECRET_CONSTANTS)
-        ), static fn(string $v): bool => strlen($v) >= 8);
+        $secrets = array_filter(
+            array_map(static fn(string $c): string => defined($c) ? (string) constant($c) : '', self::SECRET_CONSTANTS),
+            static fn(string $v): bool => strlen($v) >= 8
+        );
 
         $walk = static function (array $data) use (&$walk, $secrets): array {
             foreach ($data as $k => $v) {
@@ -141,7 +139,7 @@ final class Diagnostics
         foreach ($secrets as $s) {
             $v = str_replace($s, self::REDACTED, $v);
         }
-        // Licence-key shaped text (EDD keys: 4 groups of 4, or 32 hex characters).
+        // Key-shaped text (4 groups of 4, or 32 hex characters).
         return (string) preg_replace('/\b([A-Z0-9]{4}-){3}[A-Z0-9]{4}\b|\b[a-f0-9]{32}\b/i', self::REDACTED, $v);
     }
 }

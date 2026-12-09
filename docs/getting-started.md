@@ -75,7 +75,7 @@ Pro features need a licence key activated for this site:
 
 The key is never shown again; the field shows its last four characters. **Deactivate** frees the activation, for
 example before moving the licence to another site. What the site sends to the store is listed in
-[Core](modules/core.md#licence-and-updates-pro).
+[Core](modules/core.md#updates).
 
 ## Demo content
 

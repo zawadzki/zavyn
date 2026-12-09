@@ -20,7 +20,7 @@ final class HandoverProfileTest extends SettingsTestCase
         $this->option('zavyn_security', ['headers' => 1, 'svg_allowed_users' => [3]]);
         $this->option('zavyn_admin_theme', ['default_admin_footer' => 'Agency', 'default_avatar_id' => 4]);
         $this->option('zavyn_content_builder', ['cb_enabled_post_types' => ['page']]);
-        $this->option('zavyn_license_key', 'ABCD-EFGH-IJKL-MNOP');
+        $this->option('zavyn_unrelated', 'ABCD-EFGH-IJKL-MNOP');
 
         $out = SettingsTransfer::exportOptions(HandoverProfile::OPTIONS);
 
@@ -37,14 +37,14 @@ final class HandoverProfileTest extends SettingsTestCase
             'zavyn_admin_theme'     => ['default_admin_footer' => 'Agency<script>x</script>', 'white_label' => 'on'],
             'zavyn_security'        => ['headers' => 1],
             'zavyn_content_builder' => ['cb_enabled_post_types' => ['page']],
-            'zavyn_license_key'     => 'STOLEN',
+            'zavyn_unrelated'     => 'STOLEN',
         ], HandoverProfile::OPTIONS);
 
         self::assertSame(['zavyn_admin_theme', 'zavyn_security'], $written);
         self::assertSame(1, get_option('zavyn_admin_theme')['white_label']);
         self::assertStringNotContainsString('<script', get_option('zavyn_admin_theme')['default_admin_footer']);
         self::assertSame(['post'], get_option('zavyn_content_builder')['cb_enabled_post_types'], 'not part of a handover');
-        self::assertFalse(get_option('zavyn_license_key'));
+        self::assertFalse(get_option('zavyn_unrelated'));
     }
 
     /** @return array<string,mixed> */

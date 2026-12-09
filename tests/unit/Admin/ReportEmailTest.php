@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Zavyn\Tests\Admin;
 
-use Zavyn\Core\Services\License;
 use Zavyn\Core\Services\ReportEmail;
 use Zavyn\Security\Admin\SiteCare;
 use Zavyn\Tests\TestCase;
@@ -11,8 +10,6 @@ use Zavyn\Tests\TestCase;
 /** Hardening report email: content limits from the privacy review, recipients and schedule. */
 final class ReportEmailTest extends TestCase
 {
-    private const KEY = 'ABCD-EFGH-IJKL-MNOP';
-
     /** @var list<array<string,mixed>> mail captured by pre_wp_mail */
     private array $mail = [];
     /** @var list<int> recipient counts of zavyn/report/sent */
@@ -28,7 +25,6 @@ final class ReportEmailTest extends TestCase
         add_action('zavyn/report/sent', function (int $count): void {
             $this->sent[] = $count;
         });
-        $this->option(License::OPTION, self::KEY);
         $this->option('zavyn_security', ['headers' => 0, 'login_throttle' => 1]);
         $this->filter('zavyn/site_care/hardening', [SiteCare::class, 'hardening']);
         $this->filter('zavyn/site_care/events', static fn(): array => [
@@ -45,7 +41,7 @@ final class ReportEmailTest extends TestCase
         self::assertSame(ReportEmail::DEFAULTS, ReportEmail::sanitize('junk'), 'off by default');
     }
 
-    public function testBodyHasTheAllowedItemsOnlyNoKeyIpUsernameOrAccount(): void
+    public function testBodyHasTheAllowedItemsOnlyNoIpUsernameOrAccount(): void
     {
         $body = ReportEmail::body();
 
@@ -55,7 +51,7 @@ final class ReportEmailTest extends TestCase
         self::assertStringNotContainsString('Licence', $body);
         self::assertStringContainsString('WordPress has not checked for updates yet.', $body);
         self::assertStringContainsString('- 2023-11-14 22:13 Failed login', $body);
-        foreach ([self::KEY, 'ABCD', '203.0.113.7', 'alice-admin', '/wp-login.php', 'owner@client.test', '@'] as $secret) {
+        foreach (['203.0.113.7', 'alice-admin', '/wp-login.php', 'owner@client.test', '@'] as $secret) {
             self::assertStringNotContainsString($secret, $body);
         }
     }

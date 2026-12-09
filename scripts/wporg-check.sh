@@ -6,7 +6,7 @@
 #   comment, and the plugin folder has a git-tracked LICENSE with the GPL-2.0 text (release.sh ships it)
 # - the short description (first paragraph after the header block) is under 150 characters
 # - sections Description, Installation, Frequently Asked Questions, Changelog, Upgrade Notice and External services
-#   exist, and External services names the licence store and what is sent (licence key and site URL)
+#   exist, and External services is not empty
 # - the Changelog has an entry for the current Version and no repository links (plain text for customers)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -52,9 +52,7 @@ for pkg in core security admin-theme content-builder; do
     grep -qx "== $s ==" "$readme" || bad "$readme: section '== $s ==' missing"
   done
   ext=$(awk '/^== External services ==$/ { on = 1; next } on && /^== / { exit } on' "$readme")
-  for word in 'licence store' 'licence key' 'site URL'; do
-    grep -qi "$word" <<<"$ext" || bad "$readme: External services does not mention '$word'"
-  done
+  [[ -n "${ext//[[:space:]]/}" ]] || bad "$readme: External services is empty; say what the plugin contacts, or that it contacts nothing"
   # Customers read the changelog in the plugin screen: plain text, an entry for the current version, no links to a
   # repository they cannot open.
   log=$(awk '/^== Changelog ==$/ { on = 1; next } on && /^== / { exit } on' "$readme")

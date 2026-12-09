@@ -6,7 +6,6 @@ namespace Zavyn\Tests\Settings;
 use Zavyn\Core\Admin\Settings\Contracts\SettingsProvider;
 use Zavyn\Core\Admin\Settings\Schema\DTO\SettingsMeta;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
-use Zavyn\Core\Services\License;
 
 final class SettingsTransferTest extends SettingsTestCase
 {
@@ -15,18 +14,16 @@ final class SettingsTransferTest extends SettingsTestCase
         self::assertSame(['zavyn_security', 'zavyn_admin_theme', 'zavyn_content_builder'], SettingsTransfer::optionNames());
     }
 
-    public function testLicenceKeyAndAuditOptionsAreNeverTransferred(): void
+    public function testAuditOptionsAreNeverTransferred(): void
     {
-        $this->providers[] = LicenceKeyProvider::class;
         $this->providers[] = AuditRowsProvider::class;
 
-        self::assertNotContains(License::OPTION, SettingsTransfer::optionNames());
         self::assertNotContains('zavyn_security_audit_seq', SettingsTransfer::optionNames());
 
-        $this->option(License::OPTION, ['key' => 'ABCD-EFGH-IJKL-MNOP']);
-        self::assertSame([], SettingsTransfer::exportOptions([License::OPTION, 'zavyn_security_audit_seq']));
-        self::assertSame([], SettingsTransfer::importOptions([License::OPTION => ['key' => 'X']], [License::OPTION]));
-        self::assertSame(['key' => 'ABCD-EFGH-IJKL-MNOP'], get_option(License::OPTION));
+        $this->option('zavyn_security_audit_seq', 7);
+        self::assertSame([], SettingsTransfer::exportOptions(['zavyn_security_audit_seq']));
+        self::assertSame([], SettingsTransfer::importOptions(['zavyn_security_audit_seq' => 1], ['zavyn_security_audit_seq']));
+        self::assertSame(7, get_option('zavyn_security_audit_seq'));
     }
 
     public function testExportLeavesOutNeverSavedOptionsAndSiteSpecificIds(): void
@@ -77,18 +74,6 @@ final class SettingsTransferTest extends SettingsTestCase
         self::assertSame([], SettingsTransfer::importOptions(['zavyn_security' => 'headers=1'], SettingsTransfer::optionNames()));
         self::assertFalse(get_option('zavyn_security'));
     }
-}
-
-/** A provider that tries to register the licence key option. */
-final class LicenceKeyProvider implements SettingsProvider
-{
-    public static function settings(): SettingsMeta
-    {
-        return new SettingsMeta(option: License::OPTION, group: 'g', page: 'p', defaults: [], sanitize: static fn($v) => $v);
-    }
-    public static function tabs(): array { return []; }
-    public static function sections(): array { return []; }
-    public static function fields(): array { return []; }
 }
 
 /** A provider that tries to register an audit log option. */

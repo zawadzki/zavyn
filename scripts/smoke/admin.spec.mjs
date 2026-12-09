@@ -1,12 +1,11 @@
 // Admin screens in a real browser, in order, as one admin session. smoke.sh resets the state first: first-run
-// notice not dismissed, no licence, stub licence server on host.docker.internal:8899.
+// notice not dismissed.
 import { test, expect } from '@playwright/test';
 import { expectAccessible, expectAccessibleTabs } from './a11y.mjs';
 
-const PRO_KEY = 'ABCD-EFGH-IJKL-MNOP'; // the stub server answers "valid" for any well-formed key
 const SETTINGS = '/wp-admin/admin.php?page=zavyn';
 const SECURITY = SETTINGS + "#security"; // the screen reopens the last tab; a hash picks one
-const TOOLS = SETTINGS + "#tools"; // licence box, export and import, handover, library, reports, diagnostics
+const TOOLS = SETTINGS + "#tools"; // export and import, handover, library, reports, diagnostics
 
 test.describe.configure({ mode: 'serial' });
 
@@ -72,12 +71,6 @@ test('a11y: first-run notice', async () => {
     await expectAccessible(page, '.z-setup-notice');
 });
 
-test('free site: no site-care dashboard widget', async () => {
-    await page.goto('/wp-admin/');
-    await expect(page.locator('#wpbody-content')).toBeVisible();
-    await expect(page.locator('#zavyn_site_care')).toHaveCount(0);
-});
-
 test('first-run notice shows on the dashboard and Dismiss hides it for good', async () => {
     await page.goto('/wp-admin/');
     const notice = page.locator('.notice', { hasText: 'Welcome to Zavyn.' });
@@ -108,59 +101,45 @@ test('security settings save a toggle and keep it after reload', async () => {
     expect(await headersToggle().isChecked()).toBe(before);
 });
 
-test('a11y: settings page on a free site, every tab (security, admin theme, content builder, licence box, export)', async () => {
+test('a11y: settings page, every tab (security, admin theme, content builder, tools)', async () => {
     await page.goto(SETTINGS);
     expect(await expectAccessibleTabs(page, '#wpbody-content')).toEqual(['Security', 'Admin theme', 'Content builder', 'Licence and tools']);
 });
 
-test('free site: export works, import and handover apply are Pro', async () => {
+test('export works, and the import and handover apply forms are there', async () => {
     await page.goto(TOOLS);
-    await expect(page.locator('.z-settings-transfer')).toContainText('Importing settings is a Zavyn Pro feature.');
-    await expect(page.locator('input[type=file][name=zavyn_import]')).toHaveCount(0);
-    await expect(page.locator('input[type=file][name=zavyn_handover]')).toHaveCount(0);
+    await expect(page.locator('input[type=file][name=zavyn_import]')).toHaveCount(1);
+    await expect(page.locator('input[type=file][name=zavyn_handover]')).toHaveCount(1);
+    await expect(page.locator('.z-license')).toHaveCount(0);
 
     const { file, json } = await downloadJson('Export settings');
     expect(file).toMatch(/^zavyn-settings-localhost-\d{4}-\d{2}-\d{2}\.json$/);
     expect(json.zavyn_export).toBe(1);
     expect(Object.keys(json.options)).toContain('zavyn_security');
-    expect(JSON.stringify(json)).not.toContain('zavyn_license_key');
 });
 
-test('licence box activates a key against the stub store and never shows it', async () => {
-    await page.goto(TOOLS);
-    const box = page.locator('.z-license');
-    await expect(box).toContainText('Enter your licence key');
-
-    await box.locator('#zavyn-license-key').fill(PRO_KEY);
-    await box.getByRole('button', { name: 'Activate' }).click();
-
-    await expect(page.locator('.z-license-status')).toHaveText(/^Active\./);
-    await expect(page.locator('#zavyn-license-key')).toHaveAttribute('placeholder', '••••MNOP');
-    expect(await page.content()).not.toContain(PRO_KEY);
-});
-
-test('Pro: site-care dashboard widget shows hardening, licence, updates and recent activity', async () => {
+test('site-care dashboard widget shows hardening, updates and recent activity', async () => {
     await page.goto('/wp-admin/');
     const widget = page.locator('#zavyn_site_care');
     await expect(widget).toBeVisible();
     await expect(widget.locator('h2')).toContainText('Site care');
-    for (const heading of ['Hardening', 'Licence', 'WordPress updates', 'Recent activity']) {
+    for (const heading of ['Hardening', 'WordPress updates', 'Recent activity']) {
         await expect(widget.locator('h3', { hasText: heading })).toBeVisible();
     }
     await expect(widget).toContainText('Login throttle: On');
-    await expect(widget.locator('p').filter({ hasText: /^Active\./ })).toHaveCount(1); // the licence line
+    await expect(widget.locator('h3', { hasText: 'Licence' })).toHaveCount(0);
     await expect(widget).toContainText(/WordPress [0-9.]+ is (up to date|available)|WordPress has not checked for updates yet\./);
     await expect(widget.locator('.z-site-care li').last()).toBeVisible(); // the audit log has events by now
     await expectAccessible(page, '#zavyn_site_care');
 });
 
-test('a11y: settings page with Pro (licence box, import, handover apply, diagnostics download)', async () => {
+test('a11y: tools tab (import, handover apply, diagnostics download)', async () => {
     await page.goto(TOOLS);
     await expect(page.locator('.z-diagnostics')).toBeVisible();
     console.log('a11y tabs checked:', (await expectAccessibleTabs(page, '#wpbody-content')).join(', '));
 });
 
-test('Pro: settings import goes through the sanitizer', async () => {
+test('settings import goes through the sanitizer', async () => {
     await page.goto(TOOLS);
     const { json } = await downloadJson('Export settings');
     json.options.zavyn_security.headers = 0;
@@ -169,7 +148,7 @@ test('Pro: settings import goes through the sanitizer', async () => {
     await uploadJson('zavyn_import', 'Import settings', json);
     await expect(page.locator('.z-settings-transfer .notice-success')).toHaveText('Settings imported.');
     await expect(headersToggle()).not.toBeChecked();
-    await expect(page.locator('input[name="zavyn_security[audit_max]"]')).toHaveValue('200'); // Pro maximum
+    await expect(page.locator('input[name="zavyn_security[audit_max]"]')).toHaveValue('200'); // the maximum
 
     json.options.zavyn_security.headers = 1;
     json.options.zavyn_security.audit_max = 50;
@@ -177,13 +156,13 @@ test('Pro: settings import goes through the sanitizer', async () => {
     await expect(headersToggle()).toBeChecked();
 });
 
-test('Pro: a file that is not an export is refused', async () => {
+test('a file that is not an export is refused', async () => {
     await page.goto(TOOLS);
     await uploadJson('zavyn_import', 'Import settings', { hello: 'world' });
     await expect(page.locator('.z-settings-transfer .notice-error')).toHaveText('The file is not a valid settings export.');
 });
 
-test('Pro: handover profile exports and applies branding and hardening', async () => {
+test('handover profile exports and applies branding and hardening', async () => {
     await page.goto(TOOLS);
     const { json } = await downloadJson('Export handover profile');
     expect(json.profile).toBe('handover');
@@ -199,7 +178,7 @@ test('Pro: handover profile exports and applies branding and hardening', async (
     await expect(headersToggle()).toBeChecked(); // the recommended hardening is applied on top of the profile
 });
 
-test('Agency: save the current settings to the library, apply the saved profile, delete it', async () => {
+test('save the current settings to the library, apply the saved profile, delete it', async () => {
     await page.goto(TOOLS);
     const library = page.locator('.z-handover');
     await expect(library).toContainText('No saved profiles yet.');
@@ -248,7 +227,7 @@ test('a11y: audit log page', async () => {
     await expectAccessible(page, '#wpbody-content');
 });
 
-test('a11y: Content Builder with the layout library in the editor (Pro)', async () => {
+test('a11y: Content Builder with the layout library in the editor', async () => {
     await page.goto('/wp-admin/edit.php?post_type=page&s=Layout+library');
     await page.locator('a.row-title', { hasText: 'Layout library' }).first().click();
     const field = page.locator('.acf-field-flexible-content').first();
@@ -269,12 +248,4 @@ test('Content Builder on the site: base styles load and a FAQ answer opens on cl
     await expect(answer).toBeVisible();
     await page.locator('.l-faq label', { hasText: 'Smoke question?' }).click();
     await expect(answer).toBeHidden();
-});
-
-test('licence box deactivates and Pro features close again', async () => {
-    await page.goto(TOOLS);
-    await page.locator('.z-license').getByRole('button', { name: 'Deactivate' }).click();
-    await expect(page.locator('.z-license-status')).not.toHaveText(/^Active\./);
-    await expect(page.locator('.z-license').getByRole('button', { name: 'Deactivate' })).toHaveCount(0);
-    await expect(page.locator('input[type=file][name=zavyn_import]')).toHaveCount(0);
 });

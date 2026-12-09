@@ -71,10 +71,3 @@ function href(string $html, string $needle): string
     }
     return '';
 }
-
-/** Activates or deactivates against the stub licence server that smoke.sh runs on the host. */
-function setPro(bool $on): string
-{
-    $lic = 'Zavyn\\Core\\Services\\License';
-    return wp($on ? "echo $lic::activate('" . PRO_KEY . "')['status'];" : "$lic::deactivate(); delete_option('zavyn_license_key');");
-}

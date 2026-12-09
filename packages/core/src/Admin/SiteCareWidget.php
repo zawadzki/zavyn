@@ -4,11 +4,10 @@ declare(strict_types=1);
 namespace Zavyn\Core\Admin;
 
 use Zavyn\Core\Package;
-use Zavyn\Core\Services\License;
 
 /**
- * A read-only "Site care" dashboard widget for the client's administrators: which hardening is on, the
- * licence state, the last audit events and whether WordPress itself has an update. It writes nothing and sends no
+ * A read-only "Site care" dashboard widget for the client's administrators: which hardening is on,
+ * the last audit events and whether WordPress itself has an update. It writes nothing and sends no
  * request: the update status is WordPress's own cached check (update_core). Security fills the hardening and
  * activity lists through the zavyn/site_care/hardening and zavyn/site_care/events filters.
  */
@@ -42,9 +41,6 @@ final class SiteCareWidget
             }
             echo '</ul>';
         }
-
-        echo '<h3>' . esc_html__('Licence', Package::TD) . '</h3>';
-        echo '<p>' . esc_html(LicensePanel::status(License::key(), License::state())[1]) . '</p>';
 
         echo '<h3>' . esc_html__('WordPress updates', Package::TD) . '</h3>';
         echo '<p>' . esc_html(self::coreUpdate(get_site_transient('update_core'), (string) get_bloginfo('version'))) . '</p>';

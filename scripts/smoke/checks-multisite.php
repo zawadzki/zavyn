@@ -73,12 +73,10 @@ $free = SITE . '/clientfree/';
 $ids = explode(',', wp("echo get_id_from_blogname('clientpro'), ',', get_id_from_blogname('clientfree');"));
 check('multisite: network with two client sites', count($ids) === 2 && (int) $ids[0] > 1 && (int) $ids[1] > 1 && wp('echo (int) is_multisite();') === '1', implode(',', $ids));
 
-// The licence is per site: only the Pro client activates one. Both clients start with their own footer.
-$licence = wp("echo Zavyn\\Core\\Services\\License::activate('" . PRO_KEY . "')['status'];", $pro);
+// Both clients start with their own footer; the profile goes to the first one only.
 foreach ([$pro, $free] as $url) {
     wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Client own footer'])); update_option('zavyn_security', array_merge((array) get_option('zavyn_security', []), ['headers' => 0]));", $url);
 }
-check('multisite: Pro client licence active, free client and main site without one', $licence === 'active' && wp('echo (int) Zavyn\\Core\\Services\\License::isPro();', $free) === '0' && wp('echo (int) Zavyn\\Core\\Services\\License::isPro();') === '0');
 
 $page = http('/wp-admin/network/settings.php?page=zavyn-network-handover');
 check('multisite: Network Admin → Settings → Handover profile lists the live sites, not the archived one', $page['code'] === 200 && str_contains($page['body'], 'name="sites[]" value="' . $ids[0] . '"') && str_contains($page['body'], 'name="sites[]" value="' . $ids[1] . '"') && !str_contains($page['body'], 'clientold'), "HTTP {$page['code']}");
@@ -93,7 +91,6 @@ file_put_contents($file, json_encode(['zavyn_export' => 1, 'profile' => 'handove
 $post = static fn(): array => http('/wp-admin/network/edit.php?action=zavyn_network_handover', [
     '_wpnonce' => $m[1] ?? '',
     'sites[0]' => $ids[0],
-    'sites[1]' => $ids[1],
     'zavyn_handover' => new CURLFile($file, 'application/json', 'handover.json'),
 ], ['Referer: ' . SITE . '/wp-admin/network/settings.php?page=zavyn-network-handover']);
 
@@ -109,13 +106,13 @@ $r = $post();
 @unlink($file);
 check('multisite: redirect carries no site list', str_contains($r['location'], 'zavyn_network_handover=done') && !str_contains($r['location'], 'skipped='), $r['location']);
 $notice = http($r['location'])['body'];
-check('multisite: result notice says 1 applied and names the skipped site', str_contains($notice, 'Handover profile applied to 1 site.') && str_contains($notice, 'clientfree'));
+check('multisite: result notice says 1 applied, nothing skipped', str_contains($notice, 'Handover profile applied to 1 site.') && !str_contains($notice, 'Skipped'));
 
 $state = static fn(string $url): string => wp("echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', get_option('zavyn_security')['headers'], '|', get_option('zavyn_security')['audit_max'], '|', (int) get_option('zavyn_setup_done'), '|', implode(',', array_column(Zavyn\\Security\\Audit\\AuditLog::recent(5), 'type'));", $url);
 $p = $state($pro);
-check('multisite: Pro client got the profile through its own sanitizers, hardening and audit event', str_starts_with($p, 'Built by Network Agency') && !str_contains($p, '<script') && str_contains($p, '|1|200|1|') && str_contains($p, 'handover_applied'), $p);
+check('multisite: the chosen client got the profile through its own sanitizers, hardening and audit event', str_starts_with($p, 'Built by Network Agency') && !str_contains($p, '<script') && str_contains($p, '|1|200|1|') && str_contains($p, 'handover_applied'), $p);
 $f = $state($free);
-check('multisite: free client untouched', str_starts_with($f, 'Client own footer|0|') && !str_contains($f, 'handover_applied'), $f);
+check('multisite: the client not chosen is untouched', str_starts_with($f, 'Client own footer|0|') && !str_contains($f, 'handover_applied'), $f);
 check('multisite: main site untouched', !str_contains(wp("echo (string) (get_option('zavyn_admin_theme')['default_admin_footer'] ?? '');"), 'Network Agency'));
 
 // Admin Theme active on the Pro client only (not network): it does not run in the network admin, so its section is
@@ -143,17 +140,14 @@ check('multisite: a partly applied site is not marked set up and shows the first
 cli('plugin deactivate zavyn-admin-theme --url=' . $pro);
 cli('plugin activate --network zavyn-admin-theme');
 
-// Agency on the main site (the stub's price 1 is an Agency price in smoke-mu.php): its saved profile library is
-// listed on the network screen, and a saved profile applies to the chosen sites with its name in the audit event.
-$libId = wp("echo Zavyn\\Core\\Services\\License::activate('" . PRO_KEY . "')['status'] === 'active' ? Zavyn\\Core\\Admin\\Settings\\Store\\HandoverLibrary::save('Network library profile', ['zavyn_export' => 1, 'profile' => 'handover', 'hardening' => 'recommended', 'options' => ['zavyn_admin_theme' => ['default_admin_footer' => 'Built from the library']]]) : 'no licence';");
+// The main site's saved profile library is listed on the network screen, and a saved profile applies to the chosen
+// sites with its name in the audit event.
+$libId = wp("echo Zavyn\\Core\\Admin\\Settings\\Store\\HandoverLibrary::save('Network library profile', ['zavyn_export' => 1, 'profile' => 'handover', 'hardening' => 'recommended', 'options' => ['zavyn_admin_theme' => ['default_admin_footer' => 'Built from the library']]]);");
 $page = http('/wp-admin/network/settings.php?page=zavyn-network-handover')['body'];
 check('multisite: network screen lists the profile saved on the main site', str_contains($page, 'name="library_profile"') && str_contains($page, 'value="' . $libId . '">Network library profile<'), $libId);
 $r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', ['_wpnonce' => $m[1] ?? '', 'sites[0]' => $ids[0], 'library_profile' => $libId], ['Referer: ' . SITE . '/wp-admin/network/settings.php?page=zavyn-network-handover']);
 $p = wp("\$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', \$e['type'], '|', \$e['meta']['profile'] ?? '';", $pro);
 check('multisite: a saved profile from the library applies, audit event names it', str_contains($r['location'], 'zavyn_network_handover=done') && $p === 'Built from the library|handover_applied|Network library profile', $p);
-wp('Zavyn\\Core\\Services\\License::deactivate();');
-$page = http('/wp-admin/network/settings.php?page=zavyn-network-handover')['body'];
-check('multisite: no Agency licence on the main site, no library on the network screen', !str_contains($page, 'library_profile') && str_contains($page, 'name="zavyn_handover" accept="application/json,.json" required'));
 
 $r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', ['_wpnonce' => 'bad', 'all_sites' => '1']);
 check('multisite: apply without a valid nonce is refused', $r['code'] === 403 || str_contains($r['body'], 'link you followed has expired'), "HTTP {$r['code']}");

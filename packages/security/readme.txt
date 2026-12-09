@@ -98,4 +98,4 @@ First release.
 
 == External services ==
 
-This plugin does not contact any external service itself. With a Zavyn Pro licence, Zavyn Core checks the licence and offers updates for it through the Zavyn licence store, sending the licence key, the site URL and the plugin's name; see the External services section of Zavyn Core.
+This plugin does not contact any external service itself.

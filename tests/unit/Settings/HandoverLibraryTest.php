@@ -61,7 +61,7 @@ final class HandoverLibraryTest extends SettingsTestCase
 
         update_option(HandoverLibrary::OPTION, [
             'ok'      => ['name' => 'Kept', 'created' => 5, 'profile' => ['hardening' => 'all-off', 'options' => [
-                'zavyn_security' => ['headers' => 1], 'zavyn_license_key' => ['x'], 'zavyn_admin_theme' => 'not an array',
+                'zavyn_security' => ['headers' => 1], 'zavyn_unrelated' => ['x'], 'zavyn_admin_theme' => 'not an array',
             ]]],
             'noname'  => ['name' => '', 'profile' => []],
             'noprof'  => ['name' => 'No profile'],

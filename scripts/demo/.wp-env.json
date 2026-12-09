@@ -13,7 +13,6 @@
   "config": {
     "WP_DEBUG": true,
     "WP_DEBUG_LOG": true,
-    "WP_DEBUG_DISPLAY": false,
-    "ZAVYN_LICENSE_SERVER": "http://host.docker.internal:8898/"
+    "WP_DEBUG_DISPLAY": false
   }
 }

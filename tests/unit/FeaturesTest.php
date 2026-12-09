@@ -1,10 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Tests\Licensing;
+namespace Zavyn\Tests;
 
 use Zavyn\Core\Services\Features;
-use Zavyn\Tests\TestCase;
 
 final class FeaturesTest extends TestCase
 {

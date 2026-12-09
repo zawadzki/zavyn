@@ -17,7 +17,7 @@ The licence key, the site URL and the product name or ID, when you click **Activ
 the first activation attempt (until **Deactivate**, also for an expired or invalid key), and when WordPress checks for
 updates (then also each plugin's slug and name). Updates are downloaded from the store with the key and site URL.
 Nothing is sent before a key is entered, and nothing at all while no store address is set. See
-[Core](modules/core.md#licence-and-updates-pro).
+[Core](modules/core.md#updates).
 
 ### Do I need one licence per site on multisite?
 

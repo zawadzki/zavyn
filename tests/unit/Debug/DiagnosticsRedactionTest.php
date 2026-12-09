@@ -5,7 +5,6 @@ namespace Zavyn\Tests\Debug;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use Zavyn\Core\Debug\Diagnostics;
-use Zavyn\Core\Services\License;
 use Zavyn\Tests\TestCase;
 
 final class DiagnosticsRedactionTest extends TestCase
@@ -46,16 +45,6 @@ final class DiagnosticsRedactionTest extends TestCase
         ];
 
         self::assertSame($data, Diagnostics::redact($data));
-    }
-
-    public function testTheStoredLicenceKeyIsRedactedWhereverItAppears(): void
-    {
-        $this->option(License::OPTION, 'live_k3y_FROM_STORE');
-
-        $out = Diagnostics::redact(['events' => [['message' => 'activate live_k3y_FROM_STORE failed', 'context' => ['url' => 'https://store.test/?license=live_k3y_FROM_STORE']]]]);
-
-        self::assertSame('activate [redacted] failed', $out['events'][0]['message']);
-        self::assertSame('https://store.test/?license=[redacted]', $out['events'][0]['context']['url']);
     }
 
     public function testLicenceShapedStringsAreRedacted(): void

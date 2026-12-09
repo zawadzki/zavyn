@@ -29,37 +29,10 @@ The page needs `manage_options`. Below the tabs:
 
 The handover profile, a smaller export for client sites, is described in [Agency handover](../agency-handover.md).
 
-## Licence and updates (Pro)
+## Updates
 
-A feature is Pro when it is declared with `requires_pro`, and code checks it with `License::allows()`. A site is Pro
-while a licence store has activated its key for this site.
-
-- **Store address:** the `ZAVYN_LICENSE_SERVER` constant or the `zavyn/license/server_url` filter. With no address,
-  nothing is Pro and no request is sent.
-- **Product:** the `ZAVYN_LICENSE_ITEM_ID` constant or the `zavyn/license/item_id` filter. Without an ID the requests
-  name the product `Zavyn Pro`.
-- **State:** the last answer is kept in the `zavyn_license_state` option, the key in `zavyn_license_key`.
-- **Daily re-check:** after the first activation attempt, the `zavyn_license_check` wp-cron event checks the licence
-  once a day, until **Deactivate**, also while the key is expired or invalid.
-- **Offline grace:** when the store cannot be reached, Pro continues for 7 days after the last successful check. The
-  licence box shows the end date.
-- **Agency tier:** an Agency licence includes Pro and turns on the Agency features (`License::allows('agency')`) once
-  the key is active on the site and the licence store reports it as an Agency licence. See [Agency handover](../agency-handover.md#agency-licence).
-- **Other licence services:** return a `LicenseProvider` from the `zavyn/license/provider` filter.
-- **Upgrade link:** when the `zavyn/pro/checkout_url` filter returns a URL and the site is not Pro, the licence box shows
-  a **Get Zavyn Pro** button. No URL is built in.
-
-**What is sent to the store.** On Activate, Deactivate, the daily check and WordPress update checks: the licence key,
-the site URL and the product name or ID (update checks also send each plugin's slug and name). When WordPress installs
-an update, the zip is fetched from the store with the key and the site URL. WordPress adds its usual user agent.
-
-**Updates (Pro, `License::allows('pro_updates')`).** With an active licence, WordPress offers new versions of all four
-Zavyn plugins from the store when they are installed in `wp-content/plugins`. The package link WordPress stores is a
-link to your own site, signed with `AUTH_KEY`, for one plugin, valid for 10 minutes; the licence key never appears in
-it. Must-use copies get no updates (WordPress never updates must-use plugins).
-
-**Known limit:** a site without working wp-cron (for example `DISABLE_WP_CRON` without a system cron calling
-`wp-cron.php`) never re-checks the licence, so Pro ends 7 days after the last check.
+Zavyn has no update channel or licence of its own and sends nothing to a store. Install new versions the way
+WordPress installs any plugin. Must-use copies are updated with Composer or by copying the new version.
 
 ## Support diagnostics (Pro)
 

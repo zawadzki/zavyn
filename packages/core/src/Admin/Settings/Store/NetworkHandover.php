@@ -5,7 +5,6 @@ namespace Zavyn\Core\Admin\Settings\Store;
 
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Features;
-use Zavyn\Core\Services\Updates;
 
 /**
  * Multisite: the network admin applies one handover profile to chosen sites (or all) from Network Admin →
@@ -49,7 +48,7 @@ final class NetworkHandover
     public static function notNetworkActive(): array
     {
         $names = [];
-        foreach (Updates::plugins() as $file => $data) {
+        foreach (Package::plugins() as $file => $data) {
             if (is_plugin_active($file) && !is_plugin_active_for_network($file)) {
                 $names[] = (string) $data['Name'];
             }

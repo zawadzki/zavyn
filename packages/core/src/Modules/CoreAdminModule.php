@@ -11,11 +11,8 @@ use Zavyn\Core\Admin\Settings\Store\NetworkHandover;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Header;
-use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Admin\SiteCareWidget;
-use Zavyn\Core\Services\License;
 use Zavyn\Core\Services\ReportEmail;
-use Zavyn\Core\Services\Updates;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
 use Zavyn\Core\Admin\Notices\SetupNotice;
@@ -26,10 +23,7 @@ final class CoreAdminModule implements ZavynModule
 {
     public static function register(): void
     {
-        // Before the guard: wp-cron requests are not admin requests, and WordPress checks for updates from cron.
-        License::registerCron();
-        Updates::register();
-        Branding::register(); // declares white_label as Pro wherever Branding is read
+        Branding::register(); // declares the white_label feature default
         // Attach every provider sanitizer on all requests, so update_option() from WP-CLI, cron, REST or another
         // plugin is checked the same way as the settings form (admin_init only runs in wp-admin).
         add_action('init', [SettingsRegistrar::class, 'registerOptions'], 1);
@@ -39,7 +33,6 @@ final class CoreAdminModule implements ZavynModule
 
         if (!is_admin()) return;
 
-        LicensePanel::register();
         SiteCareWidget::register();
         SettingsStore::register();
         SettingsTransfer::register();

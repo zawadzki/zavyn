@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Zavyn\Core\Admin\Settings\Render;
 
 use Zavyn\Core\Admin\Branding;
-use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Admin\Screen;
 use Zavyn\Core\Admin\Settings\Kernel\SettingsManager;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
@@ -154,7 +153,6 @@ final class SettingsPage
 
         echo '<section id="zavyn-panel-' . self::TOOLS_TAB . '" class="z-panel z-settings-panel z-tools-panel" role="tabpanel" tabindex="0">'
             . '<div class="z-settings-sections">';
-        LicensePanel::render();
         SettingsTransfer::render();
         HandoverProfile::render();
         ReportEmail::render();

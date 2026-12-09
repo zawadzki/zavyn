@@ -84,6 +84,6 @@ First release.
 
 == External services ==
 
-This plugin's server code does not contact any external service. With a Zavyn Pro licence, Zavyn Core checks the licence and offers updates for it through the Zavyn licence store, sending the licence key, the site URL and the plugin's name; see the External services section of Zavyn Core.
+This plugin's server code does not contact any external service.
 
 The Crimson Text and Nunito fonts are bundled with the plugin (SIL Open Font License 1.1, texts in assets/fonts/) and served from your own site, so no font host is contacted.
