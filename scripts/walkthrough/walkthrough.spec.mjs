@@ -107,6 +107,13 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
             await page.getByRole('link', { name: 'Activate Plugin' }).click();
             await notices();
         });
+        // Deleting the plugin removed its settings, so the site owner turns the builder back on for pages.
+        await step('content-builder-enable-pages', async () => {
+            await tab('Content builder');
+            if (!(await page.locator('#zavyn_cb_pt_page').isChecked())) await page.locator('label[for="zavyn_cb_pt_page"]').click();
+            await page.locator("[role='tabpanel']:visible").getByRole('button', { name: 'Save Changes' }).click();
+            await notices();
+        });
         await step('settings-security', () => tab('Security'));
         await step('settings-admin-theme', () => tab('Admin theme'));
         await step('settings-content-builder', () => tab('Content builder'));
@@ -149,6 +156,24 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
             const p = await (await browser.newContext()).newPage();
             await p.goto('/wp-login.php');
             await p.screenshot({ path: path.join(out, `${PHASE}-${String(n).padStart(2, '0')}-login-screen-branded-logged-out.png`) });
+            await p.context().close();
+        });
+        await step('demo-page-no-javascript', async () => {
+            // A visitor without JavaScript: every accordion and FAQ answer is shown.
+            const p = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+            await p.goto('/zavyn-demo/');
+            await p.locator('.l-faq').first().scrollIntoViewIfNeeded();
+            const panels = p.locator('.l-faq .l-accordion__panel');
+            log(`     FAQ answers visible without JavaScript: ${(await panels.evaluateAll((els) => els.filter((e) => e.offsetParent !== null).length))} of ${await panels.count()}`);
+            await p.screenshot({ path: path.join(out, `${PHASE}-${String(n).padStart(2, '0')}-demo-page-no-javascript-visitor.png`), fullPage: true });
+            await p.context().close();
+        });
+        await step('settings-phone-width', async () => {
+            // Walkthrough finding 12: the settings page on a phone.
+            const p = await (await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await page.context().storageState() })).newPage();
+            await p.goto(SETTINGS + '#security');
+            log(`     page wider than the phone: ${await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)}`);
+            await p.screenshot({ path: path.join(out, `${PHASE}-${String(n).padStart(2, '0')}-settings-phone-width-390.png`), fullPage: true });
             await p.context().close();
         });
         await step('library-empty', () => section('Saved handover profiles'));
