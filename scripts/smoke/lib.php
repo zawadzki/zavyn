@@ -14,6 +14,9 @@ function check(string $label, bool $ok, string $detail = ''): void
     global $fail;
     echo ($ok ? 'ok   ' : 'FAIL ') . $label . ($ok || $detail === '' ? '' : " ($detail)") . PHP_EOL;
     $fail += $ok ? 0 : 1;
+    if (!$ok && isset($GLOBALS['onFail'])) {
+        ($GLOBALS['onFail'])($label); // a check script's own evidence capture
+    }
 }
 
 /** Runs PHP inside WordPress with WP-CLI (on multisite, on the site at $url) and returns what it echoes. Stops the run when WP-CLI fails. */

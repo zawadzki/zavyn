@@ -18,19 +18,52 @@ function cli(string $args): string
 }
 
 @unlink(__DIR__ . '/.cookies');
+$evidence = __DIR__ . '/.login-evidence.txt'; // git-ignored
+@unlink($evidence);
+
+// Login loss (M3 risk 12, not reproduced in T-35 or T-43): on any failed check, save what would explain it, taken at
+// the failure: the cookie jar, the status of /wp-admin/network/ (a 302 to wp-login.php means the session is gone)
+// and the admin's session_tokens (expiry and login time per session).
+$GLOBALS['onFail'] = static function (string $label) use ($evidence): void {
+    $net = http('/wp-admin/network/');
+    $tokens = wp('echo wp_json_encode(array_map(static fn($s) => array_intersect_key((array) $s, ["expiration" => 1, "login" => 1]), (array) (get_user_meta(1, "session_tokens", true) ?: [])));');
+    file_put_contents($evidence, "== $label\n/wp-admin/network/: HTTP {$net['code']} {$net['location']}\nsession_tokens: $tokens\ncookies:\n"
+        . (string) @file_get_contents(__DIR__ . '/.cookies') . "\n", FILE_APPEND);
+    echo "     login evidence saved to scripts/smoke/.login-evidence.txt\n";
+};
+
+$login = static function (): void {
+    http('/wp-login.php');
+    $r = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1', 'redirect_to' => SITE . '/wp-admin/network/']);
+    check('multisite: network admin can log in', $r['code'] === 302, "HTTP {$r['code']}");
+};
+// ZAVYN_SMOKE_LOGIN_FIRST=1 replays the M3 order (log in straight after the conversion, then create the sites) and
+// checks the network admin still answers 200 after each step.
+$loginFirst = getenv('ZAVYN_SMOKE_LOGIN_FIRST') === '1';
+$probe = static function (string $step) use ($loginFirst): void {
+    if ($loginFirst) {
+        $code = http('/wp-admin/network/')['code'];
+        check("multisite: still logged in after $step", $code === 200, "HTTP $code");
+    }
+};
 
 cli('core multisite-convert --title=Network');
-// Sites first. One M3 run lost the session when logging in before the sites existed; T-35 could not reproduce it
-// (login straight after the conversion kept the session through every step), so this order is only a precaution.
+if ($loginFirst) {
+    $login();
+}
+// Sites first by default. One M3 run lost the session when logging in before the sites existed; T-35 and T-43 could
+// not reproduce it, so this order is only a precaution.
 cli('site create --slug=clientpro --title=ClientPro');
+$probe('site create');
 cli('site create --slug=clientfree --title=ClientFree');
 cli('site create --slug=clientold --title=ClientOld');
 cli('site archive ' . wp("echo get_id_from_blogname('clientold');"));
+$probe('site archive');
 
 // Zavyn is still active on the main site only (as smoke.sh left it): the network screen must refuse.
-http('/wp-login.php');
-$login = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1', 'redirect_to' => SITE . '/wp-admin/network/']);
-check('multisite: network admin can log in', $login['code'] === 302, "HTTP {$login['code']}");
+if (!$loginFirst) {
+    $login();
+}
 $page = http('/wp-admin/network/settings.php?page=zavyn-network-handover')['body'];
 check('multisite: screen refuses while Zavyn is active on the main site only', str_contains($page, 'Network-activate these plugins first') && !str_contains($page, 'name="zavyn_handover"'));
 
