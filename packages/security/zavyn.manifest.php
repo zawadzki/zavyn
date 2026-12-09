@@ -8,7 +8,7 @@ return [
     'name'        => 'Zavyn Security',
     'description' => 'XmlRpcProtection toggles and security defaults.',
     'package'     => 'zavyn/security',
-    'version'     => '1.0.0-rc.2',
+    'version'     => '1.0.0-rc.3',
     'module'      => SecurityModule::class,
     'priority'    => 10,
     'requires'    => ['core'],

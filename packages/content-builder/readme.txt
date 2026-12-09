@@ -4,7 +4,7 @@ Tags: acf, flexible content, page builder, layouts, secure custom fields
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.2
+Stable tag: 1.0.0-rc.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,11 @@ With an active Zavyn Pro licence, from the Zavyn store. The download link carrie
 
 == Changelog ==
 
+= 1.0.0-rc.3 =
+* New: blocks are styled on any theme, and accordion and FAQ answers open on click.
+* New: deleting the plugin removes its settings; your pages stay.
+* Fixed: the Quote layout field help is in English.
+
 = 1.0.0-rc.2 =
 * Maintenance release alongside Zavyn Core 1.0.0-rc.2. No changes to the content builder.
 
@@ -60,6 +65,9 @@ With an active Zavyn Pro licence, from the Zavyn store. The download link carrie
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.0-rc.3 =
+Third release candidate for 1.0.0. Test it on a staging site first.
 
 = 1.0.0-rc.2 =
 Second release candidate for 1.0.0. Test it on a staging site first.

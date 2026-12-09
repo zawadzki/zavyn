@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Zavyn Content Builder plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Zavyn Content Builder 1.0.0-rc.2\n"
+"Project-Id-Version: Zavyn Content Builder 1.0.0-rc.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/content-builder\n"
 "POT-Creation-Date: 2026-12-08T20:24:16+00:00\n"
 "PO-Revision-Date: 2025-12-21 21:38+0100\n"

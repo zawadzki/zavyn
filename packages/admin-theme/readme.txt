@@ -4,7 +4,7 @@ Tags: admin theme, branding, white label, login logo, acf
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.2
+Stable tag: 1.0.0-rc.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,11 @@ Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A
 
 == Changelog ==
 
+= 1.0.0-rc.3 =
+* New: deleting the plugin removes its settings.
+* Fixed: an empty admin footer keeps the WordPress text; no other company name is shown.
+* Fixed: settings switches say "On" or "Off".
+
 = 1.0.0-rc.2 =
 * Maintenance release alongside Zavyn Core 1.0.0-rc.2. No changes to the admin theme.
 
@@ -64,6 +69,9 @@ Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A
 * Custom admin footer text, Pro white-label.
 
 == Upgrade Notice ==
+
+= 1.0.0-rc.3 =
+Third release candidate for 1.0.0. Test it on a staging site first.
 
 = 1.0.0-rc.2 =
 Second release candidate for 1.0.0. Test it on a staging site first.

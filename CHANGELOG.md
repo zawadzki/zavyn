@@ -8,22 +8,55 @@ The four plugins carry their own version numbers, so each release has its own he
 that section next to the zip as `dist/<plugin>-<version>-CHANGELOG.md`.
 
 The 0.1.x versions are the first releases of the current code (Milestones 1 to 4, started on 2026-12-08). The
-1.0.0-rc.1 versions are the release candidate from Milestone 5, 1.0.0-rc.2 the one from Milestone 6. The milestone of each entry is in brackets.
+1.0.0-rc.1 versions are the release candidate from Milestone 5, 1.0.0-rc.2 the one from Milestone 6, 1.0.0-rc.3 the one from Milestone 7. The milestone of each entry is in brackets.
 
 ## [Unreleased]
 
+## [zavyn-core 1.0.0-rc.3] - 2026-12-09
+
 ### Added
 
-- Deleting a Zavyn plugin from the Plugins screen removes its data: settings, the licence key and state, saved handover profiles, report settings, the audit log (with its IP addresses), rate-limit transients and the Zavyn cron events, on every site of a network. Deactivating keeps everything. Pages built with Content Builder and images in the Media Library stay (M7).
+- Deleting the plugin from the Plugins screen removes its data on every site of a network; deactivating keeps everything (the licence key and state, saved handover profiles, report settings, the setup flag, feature and module switches, both cron events and the update cache) (M7).
 
 ### Fixed
 
-- Small fixes: the Quote layout field help is English ("Quote text", "Author or source") with a Polish translation; the network handover lists each site by title and address; the login form asks for "Username" while email login is off (M7).
-- Content Builder: blocks look finished on any theme. A small stylesheet and script load on pages that show the builder: accordion and FAQ answers open on click (before they could not be opened without theme code), pricing cards, the call to action box, slider arrows and image grids. Themes win over these styles, and `zavyn/content_builder/front_assets` turns them off. Content Builder now sets its plugin URL on every request, not only in wp-admin, so its files load on the site too (M7).
 - Plugin updates from the Zavyn store show in Dashboard → Updates right after a licence is activated, instead of up to 12 hours later; deactivating removes them at once (M7).
-- Settings page: the licence box, export and import, handover profile, saved profiles, report emails and diagnostics are on their own "Licence and tools" tab (address hash #tools), shown once and spaced like the other tabs, instead of under every module tab (M7).
-- Settings switches show "On" or "Off" next to them, following the switch, instead of "Enabled" whatever their state. The default avatar switch reads "Use for every user" (M7).
-- Admin Theme: an empty admin footer field keeps the WordPress footer text, as its help says; it no longer shows another company name. The right side of the footer reads "Zavyn Admin Theme <version>" instead of "Theme version" (hidden with white-label) (M7).
+- Settings page: the licence box, export and import, handover profile, saved profiles, report emails and diagnostics are on their own "Licence and tools" tab (hash #tools), shown once and spaced like the other tabs, instead of under every module tab (M7).
+- Settings switches show "On" or "Off", following the switch, instead of "Enabled" whatever their state (M7).
+- The network handover lists and reports each site by title and address (M7).
+
+## [zavyn-security 1.0.0-rc.3] - 2026-12-09
+
+### Added
+
+- Deleting the plugin from the Plugins screen removes its data on every site of a network; deactivating keeps everything (its settings, the audit log with its IP addresses, and the login, XML-RPC and CSP rate-limit transients) (M7).
+
+### Fixed
+
+- While email login is off, the login form asks for "Username" instead of "Username or Email Address" (M7).
+
+## [zavyn-admin-theme 1.0.0-rc.3] - 2026-12-09
+
+### Added
+
+- Deleting the plugin from the Plugins screen removes its data on every site of a network; deactivating keeps everything (its settings; logo and avatar images stay in the Media Library) (M7).
+
+### Fixed
+
+- An empty admin footer field keeps the WordPress footer text, as its help says; it no longer shows another company name. The right side reads "Zavyn Admin Theme <version>" instead of "Theme version" (hidden with white-label) (M7).
+- Styles for the "On"/"Off" text next to settings switches; the default avatar switch reads "Use for every user"; spacing for the "Licence and tools" tab (M7).
+
+## [zavyn-content-builder 1.0.0-rc.3] - 2026-12-09
+
+### Added
+
+- Deleting the plugin from the Plugins screen removes its data on every site of a network; deactivating keeps everything (its settings; pages and their blocks stay) (M7).
+- A small front-end stylesheet and script, loaded only on pages that show the builder: accordion and FAQ answers open on click, pricing cards, the call to action box, slider arrows and image grids. Themes win over these styles; `zavyn/content_builder/front_assets` turns them off (M7).
+
+### Fixed
+
+- The plugin URL is set on every request, not only in wp-admin, so the plugin's files load on the site (M7).
+- The Quote layout field help is English ("Quote text", "Author or source") and translatable (M7).
 
 ## [zavyn-core 1.0.0-rc.2] - 2026-12-09
 

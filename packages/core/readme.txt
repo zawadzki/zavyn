@@ -4,7 +4,7 @@ Tags: agency, white label, handover, settings export, admin
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.2
+Stable tag: 1.0.0-rc.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,13 @@ No. The licence key, the audit log, the users allowed to upload SVG files and th
 
 == Changelog ==
 
+= 1.0.0-rc.3 =
+* New: deleting the plugin removes its data (licence key, saved profiles, report settings, scheduled checks). Deactivate the licence first.
+* Fixed: store updates show in Dashboard → Updates right after you activate a licence.
+* Changed: the licence box and the site tools (export and import, handover, saved profiles, report emails, diagnostics) have their own "Licence and tools" tab.
+* Fixed: settings switches say "On" or "Off".
+* Fixed: the network handover lists sites by title.
+
 = 1.0.0-rc.2 =
 * New (Agency): hardening report emails. Turn them on to email a short plain-text status report, weekly or monthly, to up to three addresses you choose. No licence key, IP addresses, usernames or account details are included. Off by default.
 * New (Agency): on a multisite network, the network handover screen lists the main site's saved handover profiles and applies the one you choose to the selected sites. Each site's audit log names the profile.
@@ -107,6 +114,9 @@ No. The licence key, the audit log, the users allowed to upload SVG files and th
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.0-rc.3 =
+Third release candidate for 1.0.0. Test it on a staging site first.
 
 = 1.0.0-rc.2 =
 Second release candidate for 1.0.0. Test it on a staging site first.
