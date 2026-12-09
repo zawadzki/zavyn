@@ -46,7 +46,7 @@ final class ModulesProvider implements SettingsProvider
                 tabId: 'modules',
                 title: esc_html__('Modules', Package::TD),
                 description: esc_html__(
-                    'Enable or disable Zavyn modules. Dependency rules may keep required modules active.',
+                    'Enable or disable modules. Dependency rules may keep required modules active.',
                     Package::TD
                 ),
                 priority: 10

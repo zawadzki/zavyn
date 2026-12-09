@@ -226,6 +226,8 @@ check('simplified menu: no roles listed, every menu back', $menus(http('/wp-admi
 
 // --- 10b2. Site care widget lists every Security switch, On or Off as set (walkthrough finding 8) -----------------
 // Expected: each toggle on the Security tab with its stored state; seen: the widget's Hardening list.
+// Limit XML-RPC methods is on by default since 0.1.4: turn it off here so an Off switch is in the list.
+wp(SAVE . "\$o = get_option('zavyn_security'); update_option('zavyn_security', array_merge(\$o, ['xmlrpc_limited_mode' => 0, 'svg_allowed_users_csv' => implode(',', (array) (\$o['svg_allowed_users'] ?? []))]));");
 $care = wp("\$want = []; foreach (Zavyn\\Security\\Admin\\Settings\\SecurityProvider::fields() as \$f) { if (\$f->type === 'toggle') { \$want[] = html_entity_decode(\$f->label, ENT_QUOTES) . ': ' . (Zavyn\\Security\\Admin\\Settings\\SecurityOptions::enabled(\$f->id) ? 'On' : 'Off'); } } wp_set_current_user(1); ob_start(); Zavyn\\Core\\Admin\\SiteCareWidget::render(); preg_match('#<h3>Hardening</h3><ul>(.*?)</ul>#s', ob_get_clean(), \$m); preg_match_all('#<li>(.*?)</li>#s', \$m[1] ?? '', \$li); \$seen = array_map(static fn(string \$s): string => html_entity_decode(strip_tags(\$s), ENT_QUOTES), \$li[1]); echo wp_json_encode([\$want, \$seen]);");
 [$want, $seen] = json_decode($care, true) ?? [[], []];
 check('site care: every Security switch is listed with the state it has', count($want) === 10 && $seen === $want && in_array('Limit XML-RPC methods: Off', $seen, true), $care);

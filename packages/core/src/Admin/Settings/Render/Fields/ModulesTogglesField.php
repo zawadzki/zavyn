@@ -66,6 +66,9 @@ final class ModulesTogglesField
             $enabled = !array_key_exists($id, $normalized) ? true : $normalized[$id];
 
             $label = (string) ($m->name ?: $id);
+            if (\Zavyn\Core\Admin\Branding::whiteLabel()) {
+                $label = (string) preg_replace('/^Zavyn\s+/', '', $label); // white-label: no plugin brand on screen
+            }
             $desc  = $m->description ? (string) $m->description : '';
 
             $inputId = 'zavyn-mod-' . esc_attr($id);
