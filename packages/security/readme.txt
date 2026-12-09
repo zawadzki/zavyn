@@ -92,4 +92,4 @@ First release.
 
 == External services ==
 
-This plugin does not contact any external service itself.
+This plugin makes no request to any external service. The Content-Security-Policy report endpoint only receives reports that visitors' browsers send to your own site.

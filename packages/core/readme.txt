@@ -101,4 +101,4 @@ First release.
 
 == External services ==
 
-Zavyn Core does not contact any external service.
+Zavyn Core makes no request to any external service: no licence check, no update server, no usage data. The hardening report email (off by default) is sent with WordPress's own mail function to the addresses the site owner enters, through the site's own mail setup. Updates come the normal WordPress way.

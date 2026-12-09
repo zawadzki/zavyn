@@ -327,6 +327,13 @@ check('demo import: refuses to replace a hand-edited demo page without the force
 [$status, $out] = $demo('force');
 check('demo import: with force, the hand-edited page is replaced', $status === 0 && wp("echo get_the_title(" . explode('|', $demoIds())[0] . ");") !== 'Edited by hand', $out);
 
+// --- Privacy: no HTTP request from Zavyn code during the whole run (logged by smoke-mu.php) -------------------
+$calls = wp("echo implode(PHP_EOL, (array) get_option('zavyn_smoke_http', []));");
+check('privacy: no outbound HTTP request was made from Zavyn code during the run', $calls === '', $calls);
+// The logger itself: a request from a file under a Zavyn plugin folder is recorded.
+$probe = wp("\$f = WP_PLUGIN_DIR . '/zavyn-core/smoke-probe.php'; file_put_contents(\$f, '<?php wp_remote_get(\"http://127.0.0.1:9/zavyn-probe\", [\"timeout\" => 1]);'); include \$f; unlink(\$f); \$l = (array) get_option('zavyn_smoke_http', []); delete_option('zavyn_smoke_http'); echo count(\$l), '|', \$l[0] ?? '';");
+check('privacy: the request logger notices a call from a Zavyn plugin file', str_starts_with($probe, '1|http://127.0.0.1:9/zavyn-probe from '), $probe);
+
 // --- PHP notices from Zavyn code during the run --------------------------------------------------------------
 $log = wp("\$f = WP_CONTENT_DIR . '/debug.log'; if (is_file(\$f)) { foreach (file(\$f) as \$l) { if (stripos(\$l, 'zavyn') !== false) { echo \$l; } } }");
 check('no PHP errors or notices from Zavyn in debug.log', $log === '', substr($log, 0, 600));

@@ -79,6 +79,6 @@ First release.
 
 == External services ==
 
-This plugin's server code does not contact any external service.
+This plugin makes no request to any external service.
 
 The Crimson Text and Nunito fonts are bundled with the plugin (SIL Open Font License 1.1, texts in assets/fonts/) and served from your own site, so no font host is contacted.

@@ -74,6 +74,6 @@ First release.
 
 == External services ==
 
-The plugin's own server code does not contact any external service.
+The plugin itself makes no request to any external service.
 
 The Embed layout shows YouTube and Vimeo videos that an editor adds. Visitors' browsers then load the player from `www.youtube-nocookie.com` (YouTube's privacy-enhanced mode, by Google; terms: https://www.youtube.com/t/terms, privacy: https://policies.google.com/privacy) or `player.vimeo.com` (Vimeo; terms: https://vimeo.com/terms, privacy: https://vimeo.com/privacy), which receive the visitor's IP address and browser details. Nothing is loaded from these services unless an editor adds an Embed block.

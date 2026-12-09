@@ -100,7 +100,7 @@ final class Diagnostics
 
     /**
      * Replaces secret values: by key name (passwords, keys, salts, tokens, IPs), and anywhere by value (wp-config
-     * secrets, licence-key-shaped strings and bare IP addresses).
+     * secrets, key-shaped strings and bare IP addresses).
      *
      * @param array<mixed> $data
      * @return array<mixed>
