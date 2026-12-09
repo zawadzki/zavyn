@@ -192,5 +192,5 @@ msgid "Simplified menu roles (Agency)"
 msgstr "Role z uproszczonym menu (Agency)"
 
 #: src/Admin/Settings/AdminThemeProvider.php
-msgid "Comma-separated roles, for example editor, shop_manager. Users with one of these roles do not see the plugin settings and Debug menus. The pages stay reachable for users allowed to open them. Needs an Agency licence."
-msgstr "Role oddzielone przecinkami, na przykład editor, shop_manager. Użytkownicy z jedną z tych ról nie widzą menu ustawień wtyczki ani menu Debug. Strony pozostają dostępne dla użytkowników, którzy mają do nich uprawnienia. Wymaga licencji Agency."
+msgid "Comma-separated roles that can manage the site, for example administrator or a custom client-admin role. Users with one of these roles do not see the plugin settings and Debug menus; listing administrator hides them from you too. The settings stay at wp-admin/admin.php?page=zavyn. Needs an Agency licence."
+msgstr "Role oddzielone przecinkami, które mogą zarządzać stroną, na przykład administrator albo własna rola administratora klienta. Użytkownicy z jedną z tych ról nie widzą menu ustawień wtyczki ani menu Debug; wpisanie administrator ukrywa je także przed Tobą. Ustawienia pozostają pod adresem wp-admin/admin.php?page=zavyn. Wymaga licencji Agency."

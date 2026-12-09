@@ -173,7 +173,7 @@ final class AdminThemeProvider implements SettingsProvider
                 type: 'text',
                 default: (string) AdminThemePackage::DEFAULTS['simplified_menu_roles'],
                 args: [
-                    'help' => __('Comma-separated roles, for example editor, shop_manager. Users with one of these roles do not see the plugin settings and Debug menus. The pages stay reachable for users allowed to open them. Needs an Agency licence.', AdminThemePackage::TD),
+                    'help' => __('Comma-separated roles that can manage the site, for example administrator or a custom client-admin role. Users with one of these roles do not see the plugin settings and Debug menus; listing administrator hides them from you too. The settings stay at wp-admin/admin.php?page=zavyn. Needs an Agency licence.', AdminThemePackage::TD),
                 ],
                 priority: 80
             ),
