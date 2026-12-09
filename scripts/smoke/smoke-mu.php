@@ -8,6 +8,9 @@ if (is_string($env) && $env !== '' && !defined('WP_ENV')) {
     define('WP_ENV', $env);
 }
 
+// The stub store sells every licence at price_id 1: Pro sites in the smoke run are Agency unless zavyn_smoke_agency_price changes it.
+add_filter('zavyn/license/agency_price_ids', static fn(): array => [(string) get_option('zavyn_smoke_agency_price', '1')]);
+
 add_filter('zavyn/pro/checkout_url', static fn(): string => (string) get_option('zavyn_smoke_checkout_url', ''));
 
 // zavyn_smoke_client_ip = an IP that Zavyn Security should treat as the visitor's (as a proxy setup would).

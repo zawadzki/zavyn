@@ -42,13 +42,13 @@ $expires = $verdict === 'expired' ? '2020-01-01 23:59:59' : '2099-01-01 23:59:59
 
 $body = match ($action) {
     'activate_license' => $verdict === 'valid'
-        ? ['success' => true, 'license' => 'valid', 'expires' => $expires, 'license_limit' => 1, 'site_count' => 1, 'activations_left' => 0]
+        ? ['success' => true, 'license' => 'valid', 'expires' => $expires, 'license_limit' => 1, 'site_count' => 1, 'activations_left' => 0, 'price_id' => '1']
         : ['success' => false, 'license' => 'invalid', 'expires' => $expires, 'error' => [
             'expired' => 'expired', 'full' => 'no_activations_left', 'disabled' => 'disabled', 'invalid' => 'missing',
         ][$verdict]],
     'check_license' => ['success' => true, 'license' => [
         'valid' => 'valid', 'expired' => 'expired', 'full' => 'site_inactive', 'disabled' => 'disabled', 'invalid' => 'invalid',
-    ][$verdict], 'expires' => $expires],
+    ][$verdict], 'expires' => $expires, 'price_id' => '1'], // EDD sends the variable price the licence was bought at
     // Every plugin is at 9.9.0; the package is only offered to a valid licence, as EDD does.
     'get_version' => ['new_version' => '9.9.0', 'name' => (string) ($_REQUEST['item_name'] ?? ''), 'slug' => (string) ($_REQUEST['slug'] ?? ''),
         'homepage' => 'https://zavyn.test/', 'package' => $verdict === 'valid'

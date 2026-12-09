@@ -8,7 +8,8 @@ namespace Zavyn\Core\Services;
  * Requests: POST edd_action=activate_license|check_license|deactivate_license with license, item_id or
  * item_name, and url. Responses: JSON with success, license (valid, invalid, expired, disabled, inactive,
  * site_inactive, deactivated, failed), error on failed activations (expired, disabled, revoked, missing,
- * no_activations_left, key_mismatch, item_name_mismatch, invalid_item_id) and expires.
+ * no_activations_left, key_mismatch, item_name_mismatch, invalid_item_id), expires, and price_id (the variable
+ * price the licence was bought at, as a string; used for the Agency tier).
  */
 final class EddLicenseProvider implements LicenseProvider
 {
@@ -26,7 +27,7 @@ final class EddLicenseProvider implements LicenseProvider
             return ['status' => License::UNREACHABLE];
         }
         if (!empty($r['success']) && ($r['license'] ?? '') === 'valid') {
-            return self::withExpires(['status' => License::ACTIVE], $r);
+            return self::withStoreFields(['status' => License::ACTIVE], $r);
         }
 
         $status = match ((string) ($r['error'] ?? $r['license'] ?? '')) {
@@ -35,7 +36,7 @@ final class EddLicenseProvider implements LicenseProvider
             'disabled', 'revoked' => License::DISABLED,
             default               => License::INVALID,
         };
-        return self::withExpires(['status' => $status], $r);
+        return self::withStoreFields(['status' => $status], $r);
     }
 
     public function check(string $key, string $siteUrl): array
@@ -52,7 +53,7 @@ final class EddLicenseProvider implements LicenseProvider
             'inactive', 'site_inactive' => License::INACTIVE,
             default                     => License::INVALID,
         };
-        return self::withExpires(['status' => $status], $r);
+        return self::withStoreFields(['status' => $status], $r);
     }
 
     public function deactivate(string $key, string $siteUrl): array
@@ -98,11 +99,14 @@ final class EddLicenseProvider implements LicenseProvider
         return is_array($data) && array_intersect($answer, array_keys($data)) !== [] ? $data : null;
     }
 
-    /** @param array{status:string} $out @param array<string,mixed> $r @return array{status:string, expires?:string} */
-    private static function withExpires(array $out, array $r): array
+    /** @param array{status:string} $out @param array<string,mixed> $r @return array{status:string, expires?:string, price_id?:string} */
+    private static function withStoreFields(array $out, array $r): array
     {
         if (isset($r['expires']) && is_string($r['expires'])) {
             $out['expires'] = $r['expires'];
+        }
+        if (isset($r['price_id']) && is_scalar($r['price_id'])) {
+            $out['price_id'] = (string) $r['price_id'];
         }
         return $out;
     }

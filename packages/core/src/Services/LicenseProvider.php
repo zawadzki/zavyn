@@ -5,16 +5,16 @@ namespace Zavyn\Core\Services;
 
 /**
  * A remote licence server. Each call returns ['status' => License::STATUS_*] plus optional 'expires'
- * (store date string or 'lifetime'). Return License::UNREACHABLE when the server gave no usable answer,
+ * (store date string or 'lifetime') and 'price_id' (the store price the licence was bought at). Return License::UNREACHABLE when the server gave no usable answer,
  * so License keeps the last verdict and the offline grace applies.
  * Swap the provider with the zavyn/license/provider filter.
  */
 interface LicenseProvider
 {
-    /** @return array{status:string, expires?:string} */
+    /** @return array{status:string, expires?:string, price_id?:string} */
     public function activate(string $key, string $siteUrl): array;
 
-    /** @return array{status:string, expires?:string} */
+    /** @return array{status:string, expires?:string, price_id?:string} */
     public function check(string $key, string $siteUrl): array;
 
     /** @return array{status:string, expires?:string} */

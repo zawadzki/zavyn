@@ -469,3 +469,81 @@ msgstr ""
 
 #~ msgid "The Zavyn store did not offer this update."
 #~ msgstr "Sklep Zavyn nie udostępnił tej aktualizacji."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved handover profiles"
+msgstr "Zapisane profile przekazania"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "A library of saved handover profiles is part of the Agency licence."
+msgstr "Biblioteka zapisanych profili przekazania jest częścią licencji Agency."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile saved."
+msgstr "Zapisano profil."
+
+#. translators: %d: maximum number of saved profiles
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Not saved: give the profile a name. The library holds up to %d profiles."
+msgstr "Nie zapisano: nadaj profilowi nazwę. Biblioteka mieści do %d profili."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved profile applied."
+msgstr "Zastosowano zapisany profil."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved profile partly applied: a plugin it needs is not active on this site."
+msgstr "Zapisany profil zastosowano częściowo: potrzebna wtyczka nie jest aktywna na tej stronie."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile deleted."
+msgstr "Usunięto profil."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "That profile no longer exists."
+msgstr "Ten profil już nie istnieje."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved handover profiles need the Agency licence."
+msgstr "Zapisane profile przekazania wymagają licencji Agency."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "No saved profiles yet."
+msgstr "Brak zapisanych profili."
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile"
+msgstr "Profil"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved"
+msgstr "Zapisano"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Actions"
+msgstr "Akcje"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Apply"
+msgstr "Zastosuj"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Delete"
+msgstr "Usuń"
+
+#. translators: 1: Apply or Delete, 2: profile name
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile name"
+msgstr "Nazwa profilu"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile file (optional; without one, this site's current settings are saved)"
+msgstr "Plik profilu (opcjonalny; bez niego zapisywane są bieżące ustawienia tej strony)"
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Save to library"
+msgstr "Zapisz w bibliotece"

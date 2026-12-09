@@ -30,7 +30,7 @@ final class LicenseTest extends TestCase
         $test = $this;
         return new class ($test) implements LicenseProvider {
             public function __construct(private LicenseTest $test) {}
-            public function activate(string $key, string $siteUrl): array { return ['status' => $this->test->answer(), 'expires' => '2099-01-01']; }
+            public function activate(string $key, string $siteUrl): array { return ['status' => $this->test->answer(), 'expires' => '2099-01-01', 'price_id' => '2']; }
             public function check(string $key, string $siteUrl): array { return ['status' => $this->test->answer()]; }
             public function deactivate(string $key, string $siteUrl): array { return ['status' => License::INACTIVE]; }
             public function latest(string $key, string $siteUrl, string $slug, string $name): ?array { return null; }
@@ -144,6 +144,22 @@ final class LicenseTest extends TestCase
         self::assertSame(License::NO_SERVER, License::activate(self::KEY)['status']);
         $this->option(License::STATE_OPTION, ['status' => License::ACTIVE, 'key_hash' => hash('sha256', self::KEY), 'ok_at' => time()]);
         self::assertFalse(License::isPro(), 'a stored verdict alone is not enough');
+    }
+
+    public function testAgencyNeedsProAndAnAgencyPriceId(): void
+    {
+        self::assertSame('2', License::activate(self::KEY)['price_id'], 'the store price is kept');
+        self::assertTrue(License::isPro());
+        self::assertFalse(License::allows(License::AGENCY), 'no agency price IDs set: no site is Agency');
+
+        $this->filter('zavyn/license/agency_price_ids', static fn(): array => [3]);
+        self::assertFalse(License::allows(License::AGENCY), 'Pro at another price');
+
+        $this->filter('zavyn/license/agency_price_ids', static fn(): array => [2, 3]); // ints from config match the string
+        self::assertTrue(License::allows(License::AGENCY));
+
+        License::deactivate();
+        self::assertFalse(License::allows(License::AGENCY), 'Agency ends with Pro');
     }
 
     public function testEmptyKeyIsInvalid(): void

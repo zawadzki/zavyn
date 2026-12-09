@@ -24,6 +24,8 @@ final class License
     public const NO_SERVER = 'no_server';
 
     public const CRON = 'zavyn_license_check';
+    /** Agency tier: Pro bought at one of the store prices in zavyn/license/agency_price_ids. */
+    public const AGENCY = 'agency';
 
     /**
      * Daily re-check, so Pro does not lapse when the grace period ends. Runs on every request, not only in
@@ -71,11 +73,25 @@ final class License
     }
 
     /**
+     * Agency: Pro, and the store price of the licence (EDD price_id, kept from the last answer) is one of the IDs in
+     * zavyn/license/agency_price_ids. With no IDs set, no site is Agency.
+     */
+    public static function isAgency(): bool
+    {
+        $ids = array_map('strval', (array) apply_filters('zavyn/license/agency_price_ids', []));
+        $price = (string) (self::state()['price_id'] ?? '');
+        return $price !== '' && in_array($price, $ids, true) && self::isPro();
+    }
+
+    /**
      * A feature is Pro when its default is declared as ['default' => ..., 'requires_pro' => true]
-     * in zavyn/features/defaults. Unknown and free features are always allowed.
+     * in zavyn/features/defaults. Unknown and free features are always allowed. AGENCY needs the Agency tier.
      */
     public static function allows(string $feature): bool
     {
+        if ($feature === self::AGENCY) {
+            return self::isAgency();
+        }
         $def = Features::defaults()[$feature] ?? null;
         $requiresPro = is_array($def) && !empty($def['requires_pro']);
 
@@ -155,6 +171,7 @@ final class License
             $state = [
                 'status'     => $status,
                 'expires'    => (string) ($result['expires'] ?? ''),
+                'price_id'   => (string) ($result['price_id'] ?? ''),
                 'key_hash'   => self::keyHash(),
                 'checked_at' => time(),
                 'ok_at'      => $status === self::ACTIVE ? time() : 0,

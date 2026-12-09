@@ -5,6 +5,7 @@ namespace Zavyn\Core\Modules;
 
 use Zavyn\Core\Admin\Settings\Kernel\SettingsRegistrar;
 use Zavyn\Core\Admin\Settings\Store\SettingsStore;
+use Zavyn\Core\Admin\Settings\Store\HandoverLibrary;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
 use Zavyn\Core\Admin\Settings\Store\NetworkHandover;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
@@ -30,6 +31,7 @@ final class CoreAdminModule implements ZavynModule
         // Attach every provider sanitizer on all requests, so update_option() from WP-CLI, cron, REST or another
         // plugin is checked the same way as the settings form (admin_init only runs in wp-admin).
         add_action('init', [SettingsRegistrar::class, 'registerOptions'], 1);
+        add_action('init', [HandoverLibrary::class, 'registerOption'], 1);
 
         if (!is_admin()) return;
 
@@ -37,6 +39,7 @@ final class CoreAdminModule implements ZavynModule
         SettingsStore::register();
         SettingsTransfer::register();
         HandoverProfile::register();
+        HandoverLibrary::register();
         NetworkHandover::register();
         Diagnostics::register();
         Header::register();

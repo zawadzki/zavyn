@@ -384,3 +384,81 @@ msgstr ""
 #: zavyn-core.php:180
 msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
 msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved handover profiles"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "A library of saved handover profiles is part of the Agency licence."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile saved."
+msgstr ""
+
+#. translators: %d: maximum number of saved profiles
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Not saved: give the profile a name. The library holds up to %d profiles."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved profile applied."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved profile partly applied: a plugin it needs is not active on this site."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile deleted."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "That profile no longer exists."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved handover profiles need the Agency licence."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "No saved profiles yet."
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Saved"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Apply"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Delete"
+msgstr ""
+
+#. translators: 1: Apply or Delete, 2: profile name
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "%1$s %2$s"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile name"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Profile file (optional; without one, this site's current settings are saved)"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Save to library"
+msgstr ""

@@ -173,6 +173,28 @@ test('Pro: handover profile exports and applies branding and hardening', async (
     await expect(headersToggle()).toBeChecked(); // the recommended hardening is applied on top of the profile
 });
 
+test('Agency: save the current settings to the library, apply the saved profile, delete it', async () => {
+    await page.goto(SETTINGS);
+    const library = page.locator('.z-handover');
+    await expect(library).toContainText('No saved profiles yet.');
+    await library.locator('#zavyn-library-name').fill('Client <b>A</b>');
+    await library.getByRole('button', { name: 'Save to library' }).click();
+    await expect(library.locator('.notice-success')).toHaveText('Profile saved.');
+    await expect(library.locator('.z-handover-library tbody tr')).toHaveCount(1);
+    await expect(library.locator('.z-handover-library td').first()).toHaveText('Client A');
+    await expectAccessible(page, '.z-handover');
+
+    await library.getByRole('button', { name: 'Apply Client A' }).click();
+    await expect(library.locator('.notice-success')).toHaveText('Saved profile applied.');
+    await page.goto('/wp-admin/admin.php?page=zavyn-audit');
+    await expect(page.locator('.z-audit tbody tr').first()).toContainText('profile=Client A');
+
+    await page.goto(SETTINGS);
+    await library.getByRole('button', { name: 'Delete Client A' }).click();
+    await expect(library.locator('.notice-success')).toHaveText('Profile deleted.');
+    await expect(library).toContainText('No saved profiles yet.');
+});
+
 test('audit log page lists events, including the handover', async () => {
     await page.goto(SETTINGS);
     await page.getByRole('link', { name: 'View the audit log' }).click();

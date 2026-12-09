@@ -32,12 +32,18 @@ final class HandoverProfile
     public static function export(): void
     {
         self::guard(self::EXPORT);
-        SettingsTransfer::download('zavyn-handover', [
+        SettingsTransfer::download('zavyn-handover', self::current());
+    }
+
+    /** This site's branding and security settings as a handover profile. @return array<string,mixed> */
+    public static function current(): array
+    {
+        return [
             'zavyn_export' => 1,
             'profile'      => 'handover',
             'hardening'    => 'recommended',
             'options'      => SettingsTransfer::exportOptions(self::OPTIONS),
-        ]);
+        ];
     }
 
     public static function apply(): void
@@ -96,13 +102,14 @@ final class HandoverProfile
             submit_button(__('Apply handover profile', Package::TD), 'primary', 'submit', false);
             echo '</form>';
         }
+        HandoverLibrary::render();
         echo '</section>';
     }
 
     /** The uploaded handover profile, or null when the file is missing or not a handover profile. @return array<string,mixed>|null */
-    public static function readUpload(): ?array
+    public static function readUpload(string $field = 'zavyn_handover'): ?array
     {
-        $data = SettingsTransfer::readUpload('zavyn_handover');
+        $data = SettingsTransfer::readUpload($field);
         return $data !== null && ($data['profile'] ?? '') === 'handover' ? $data : null;
     }
 
@@ -111,10 +118,11 @@ final class HandoverProfile
      * site's provider sanitizers; the caller checks the licence.
      *
      * @param array<string,mixed> $data a profile from readUpload()
+     * @param string $name the saved profile's name (HandoverLibrary), for the audit event; '' for a file
      * @return list<string> sections (options) of the profile not applied: their plugin does not run in this request.
      *         The hardening counts as the zavyn_security section: with no Security running, it is skipped too.
      */
-    public static function applyProfile(array $data): array
+    public static function applyProfile(array $data, string $name = ''): array
     {
         $written = SettingsTransfer::importOptions((array) ($data['options'] ?? []), self::OPTIONS);
         $skipped = array_values(array_diff(self::sections($data), $written));
@@ -128,7 +136,7 @@ final class HandoverProfile
             update_option(SetupNotice::OPTION, 1, false); // fully set up; no first-run notice for the client
         }
         /** Security logs this to the audit log. */
-        do_action('zavyn/handover/applied', $written, $hardening, $skipped);
+        do_action('zavyn/handover/applied', $written, $hardening, $skipped, $name);
         return $skipped;
     }
 

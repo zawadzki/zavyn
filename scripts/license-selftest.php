@@ -133,6 +133,7 @@ namespace ZavynSelfTest {
     $s = License::activate(' ABCD-1234-EFGH-5678 ');
     $check('valid key: active and pro', $s['status'] === License::ACTIVE && License::isPro() && License::allows('pro_flag'));
     $check('valid key: expiry stored, key trimmed', $s['expires'] === '2099-01-01 23:59:59' && License::key() === 'ABCD-1234-EFGH-5678');
+    $check('valid key: store price_id kept (Agency tier)', $s['price_id'] === '1' && License::check()['price_id'] === '1');
     $check('pro: audit size clamped to 10..200', AuditLog::clampMax(200) === 200 && AuditLog::clampMax(500) === 200 && AuditLog::clampMax(1) === 10);
     $check('check keeps a valid key active', License::check()['status'] === License::ACTIVE && License::isPro());
 

@@ -57,6 +57,7 @@ for c in WP_ALLOW_MULTISITE MULTISITE SUBDOMAIN_INSTALL DOMAIN_CURRENT_SITE PATH
   npx -y @wordpress/env@12.2.0 run cli wp config delete "$c" --type=constant >/dev/null 2>&1 || true
 done
 wpenv clean development # fresh database every run
+wpenv run cli rm -f wp-content/debug.log # the log outlives the database; an earlier failed run would fail this one
 wpenv run cli wp plugin activate zavyn-core zavyn-security zavyn-admin-theme zavyn-content-builder
 # WordPress reaches the stub through Docker's host gateway, not loopback: wait (bounded) until it does.
 reach="echo is_wp_error(wp_remote_get(ZAVYN_LICENSE_SERVER . '?edd_action=check_license&license=PING', ['timeout' => 3])) ? '' : 'stub' . '-reached';" # the marker is built at run time: wp-env echoes the command
