@@ -73,6 +73,7 @@ start() {
     npx -y @wordpress/env@12.2.0 run cli wp config delete "$c" --type=constant >/dev/null 2>&1 || true
   done
   wpenv clean development
+  wpenv run cli cp wp-content/zavyn-demo/htaccess-single .htaccess # a network demo left its rules
   wpenv run cli rm -f wp-content/debug.log
   rm -f mail/*.txt
 
@@ -108,6 +109,12 @@ start() {
     wp plugin activate --network $PLUGINS secure-custom-fields
     wp site create --slug=client-a --title="Client A"
     wp site create --slug=client-b --title="Client B"
+    # Subdirectory sites need the network rewrite rules, or /client-a/wp-admin/ loops on itself.
+    wpenv run cli cp wp-content/zavyn-demo/htaccess-network .htaccess
+    for site in client-a client-b; do
+      code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/$site/wp-login.php")
+      [[ $code == 200 ]] || fail "$URL/$site/wp-login.php answered HTTP $code, expected 200"
+    done
     got=$(tier_now)
     [[ $got == agency ]] || fail "the main site reports tier '$got' after the network conversion, expected agency"
     # Licences are per site: Client A is Pro (it can receive a handover), Client B stays free (the network screen skips it).
