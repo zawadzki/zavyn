@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 const SITE = 'http://localhost:8890';
-const WPENV = 'npx -y @wordpress/env@12.2.0';
+// No npm update notice: npm prints it about once a week on stderr, which wp() captures, so one random check failed (M5 risk 5).
+const WPENV = 'NPM_CONFIG_UPDATE_NOTIFIER=false npx -y @wordpress/env@12.2.0';
 const PRO_KEY = 'ABCD-EFGH-IJKL-MNOP';
 // WP-CLI never runs admin_init, so attach the provider sanitizers the way the plugin does before update_option.
 const SAVE = 'Zavyn\\Core\\Admin\\Settings\\Kernel\\SettingsRegistrar::registerOptions(); ';
