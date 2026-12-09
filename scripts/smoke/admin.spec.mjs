@@ -101,9 +101,9 @@ test('security settings save a toggle and keep it after reload', async () => {
     expect(await headersToggle().isChecked()).toBe(before);
 });
 
-test('a11y: settings page, every tab (security, admin theme, content builder, tools)', async () => {
+test('a11y: settings page, every tab (modules, security, admin theme, content builder, tools)', async () => {
     await page.goto(SETTINGS);
-    expect(await expectAccessibleTabs(page, '#wpbody-content')).toEqual(['Security', 'Admin theme', 'Content builder', 'Tools']);
+    expect(await expectAccessibleTabs(page, '#wpbody-content')).toEqual(['Modules', 'Security', 'Admin theme', 'Content builder', 'Tools']);
 });
 
 test('settings page uses the screen width: wide on a large screen, no page scroll on a phone', async () => {
