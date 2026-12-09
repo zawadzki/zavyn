@@ -4,7 +4,8 @@
 
 Please do not report security problems in public issues, pull requests or discussions.
 
-Send the details privately to **[SECURITY CONTACT - owner to fill in]**. Include:
+Report it privately through GitHub: open the [Security tab](https://github.com/zawadzki/zavyn/security) and choose
+**Report a vulnerability** ([direct link](https://github.com/zawadzki/zavyn/security/advisories/new)). Include:
 
 - the plugin and version (Zavyn Core, Security, Admin Theme or Content Builder),
 - what an attacker can do, and what access they need (visitor, logged-in user, administrator),
