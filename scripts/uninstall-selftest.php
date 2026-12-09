@@ -105,6 +105,12 @@ $uninstall();
 $expect = array_merge(array_map(static fn($k) => "1:$k", $kept), ['1:cron:wp_version_check']);
 $check('single site: only non-Zavyn data left', $left() === $expect, implode(', ', array_diff($left(), $expect)));
 
+// Legacy licence data (paid tiers before 1.0.0) on a site that has nothing else from Zavyn: all of it goes.
+$GLOBALS['sites'] = [1 => ['blogname' => 'Site', 'zavyn_license_key' => 'ABCD-EFGH-IJKL-MNOP', 'zavyn_license_state' => ['status' => 'active'], '_site_transient_zavyn_updates' => [], '_site_transient_timeout_zavyn_updates' => 1]];
+$GLOBALS['cron'] = [1 => ['zavyn_license_check' => 1]];
+$uninstall();
+$check('legacy: licence key, licence state, licence cron and store update cache removed', $left() === ['1:blogname'], implode(', ', $left()));
+
 // Network with two sites.
 $GLOBALS['ms'] = true;
 $GLOBALS['sites'] = [1 => seed(), 2 => seed()];
