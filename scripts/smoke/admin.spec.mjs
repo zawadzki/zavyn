@@ -99,7 +99,7 @@ test('security settings save a toggle and keep it after reload', async () => {
 
 test('a11y: settings page on a free site, every tab (security, admin theme, content builder, licence box, export)', async () => {
     await page.goto(SETTINGS);
-    expect((await expectAccessibleTabs(page, '#wpbody-content')).length).toBeGreaterThan(1);
+    expect(await expectAccessibleTabs(page, '#wpbody-content')).toEqual(['Security', 'Admin theme', 'Content builder']);
 });
 
 test('free site: export works, import and handover apply are Pro', async () => {
