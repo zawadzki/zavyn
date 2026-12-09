@@ -138,6 +138,27 @@ if (!function_exists('__')) {
     }
 }
 
+if (!function_exists('admin_url')) {
+    function admin_url(string $path = ''): string
+    {
+        return 'https://site.test/wp-admin/' . ltrim($path, '/');
+    }
+}
+
+if (!function_exists('esc_attr__')) {
+    function esc_attr__(string $text, string $domain = 'default'): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES);
+    }
+}
+
+if (!function_exists('esc_html__')) {
+    function esc_html__(string $text, string $domain = 'default'): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES);
+    }
+}
+
 if (!function_exists('switch_to_blog')) {
     /** Each site keeps its own option store in $GLOBALS['wp_test']['blogs'][id]; the current one is 'options'. */
     function switch_to_blog(int $id): bool

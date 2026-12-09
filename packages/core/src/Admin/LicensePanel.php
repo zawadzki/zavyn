@@ -74,10 +74,12 @@ final class LicensePanel
     }
 
     /**
+     * Also the licence line of the site-care dashboard widget.
+     *
      * @param array<string,mixed> $state
      * @return array{0:string,1:string} notice type and text
      */
-    private static function status(string $key, array $state): array
+    public static function status(string $key, array $state): array
     {
         if (License::provider() === null) {
             return ['warning', __('No licence server is configured, so Pro features are off.', Package::TD)];

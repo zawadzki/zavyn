@@ -69,6 +69,12 @@ test('a11y: first-run notice', async () => {
     await expectAccessible(page, '.z-setup-notice');
 });
 
+test('free site: no site-care dashboard widget', async () => {
+    await page.goto('/wp-admin/');
+    await expect(page.locator('#wpbody-content')).toBeVisible();
+    await expect(page.locator('#zavyn_site_care')).toHaveCount(0);
+});
+
 test('first-run notice shows on the dashboard and Dismiss hides it for good', async () => {
     await page.goto('/wp-admin/');
     const notice = page.locator('.notice', { hasText: 'Welcome to Zavyn.' });
@@ -126,6 +132,21 @@ test('licence box activates a key against the stub store and never shows it', as
     await expect(page.locator('.z-license-status')).toHaveText(/^Active\./);
     await expect(page.locator('#zavyn-license-key')).toHaveAttribute('placeholder', '••••MNOP');
     expect(await page.content()).not.toContain(PRO_KEY);
+});
+
+test('Pro: site-care dashboard widget shows hardening, licence, updates and recent activity', async () => {
+    await page.goto('/wp-admin/');
+    const widget = page.locator('#zavyn_site_care');
+    await expect(widget).toBeVisible();
+    await expect(widget.locator('h2')).toContainText('Site care');
+    for (const heading of ['Hardening', 'Licence', 'WordPress updates', 'Recent activity']) {
+        await expect(widget.locator('h3', { hasText: heading })).toBeVisible();
+    }
+    await expect(widget).toContainText('Login throttle: On');
+    await expect(widget.locator('p').filter({ hasText: /^Active\./ })).toHaveCount(1); // the licence line
+    await expect(widget).toContainText(/WordPress [0-9.]+ is (up to date|available)|WordPress has not checked for updates yet\./);
+    await expect(widget.locator('.z-site-care li').last()).toBeVisible(); // the audit log has events by now
+    await expectAccessible(page, '#zavyn_site_care');
 });
 
 test('a11y: settings page with Pro (licence box, import, handover apply, diagnostics download)', async () => {

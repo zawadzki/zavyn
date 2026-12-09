@@ -13,6 +13,7 @@ use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
 use Zavyn\Security\Admin\AuditPage;
+use Zavyn\Security\Admin\SiteCare;
 use Zavyn\Security\Admin\Ajax\UserSearch;
 use Zavyn\Security\Admin\Settings\SecurityOptions;
 use Zavyn\Security\Admin\Settings\SecurityProvider;
@@ -53,6 +54,8 @@ final class SecurityModule implements ZavynModule
 
         if (is_admin()) {
             AuditPage::register(); // read-only audit log on every environment
+            $hooks->filter(SecurityPackage::ID, 'zavyn/site_care/hardening', [SiteCare::class, 'hardening'], 10, 1);
+            $hooks->filter(SecurityPackage::ID, 'zavyn/site_care/events', [SiteCare::class, 'events'], 10, 1);
             add_action('plugins_loaded', static function (): void {
                 AuditAdminActions::register();
             });

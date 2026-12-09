@@ -551,3 +551,49 @@ msgstr "Zapisz w bibliotece"
 #: src/Admin/Settings/Store/HandoverLibrary.php
 msgid "Download"
 msgstr "Pobierz"
+
+#: src/Admin/SiteCareWidget.php
+msgid "Site care"
+msgstr "Opieka nad stroną"
+
+#: src/Admin/SiteCareWidget.php
+msgid "Hardening"
+msgstr "Zabezpieczenia"
+
+#: src/Admin/SiteCareWidget.php
+msgid "No hardening information: the security plugin is not active."
+msgstr "Brak informacji o zabezpieczeniach: wtyczka bezpieczeństwa nie jest aktywna."
+
+#: src/Admin/SiteCareWidget.php
+msgid "On"
+msgstr "Włączone"
+
+#: src/Admin/SiteCareWidget.php
+msgid "Off"
+msgstr "Wyłączone"
+
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress updates"
+msgstr "Aktualizacje WordPressa"
+
+#: src/Admin/SiteCareWidget.php
+msgid "Recent activity"
+msgstr "Ostatnia aktywność"
+
+#: src/Admin/SiteCareWidget.php
+msgid "No recent activity recorded."
+msgstr "Brak zarejestrowanej aktywności."
+
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress has not checked for updates yet."
+msgstr "WordPress jeszcze nie sprawdził aktualizacji."
+
+#. translators: 1: available WordPress version, 2: installed version
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress %1$s is available. This site runs %2$s."
+msgstr "Dostępny jest WordPress %1$s. Ta strona używa wersji %2$s."
+
+#. translators: %s: installed WordPress version
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress %s is up to date."
+msgstr "WordPress %s jest aktualny."

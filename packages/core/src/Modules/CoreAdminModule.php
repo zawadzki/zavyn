@@ -12,6 +12,7 @@ use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\LicensePanel;
+use Zavyn\Core\Admin\SiteCareWidget;
 use Zavyn\Core\Services\License;
 use Zavyn\Core\Services\Updates;
 use Zavyn\Core\Admin\Menu;
@@ -36,6 +37,7 @@ final class CoreAdminModule implements ZavynModule
         if (!is_admin()) return;
 
         LicensePanel::register();
+        SiteCareWidget::register();
         SettingsStore::register();
         SettingsTransfer::register();
         HandoverProfile::register();

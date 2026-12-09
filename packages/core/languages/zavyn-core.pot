@@ -466,3 +466,49 @@ msgstr ""
 #: src/Admin/Settings/Store/HandoverLibrary.php
 msgid "Download"
 msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "Site care"
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "Hardening"
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "No hardening information: the security plugin is not active."
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "On"
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "Off"
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress updates"
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "Recent activity"
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "No recent activity recorded."
+msgstr ""
+
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress has not checked for updates yet."
+msgstr ""
+
+#. translators: 1: available WordPress version, 2: installed version
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress %1$s is available. This site runs %2$s."
+msgstr ""
+
+#. translators: %s: installed WordPress version
+#: src/Admin/SiteCareWidget.php
+msgid "WordPress %s is up to date."
+msgstr ""
