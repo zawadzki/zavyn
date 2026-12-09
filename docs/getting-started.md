@@ -72,7 +72,7 @@ plugin zips) from the WordPress root of a site with Zavyn Core, Zavyn Security, 
 wp eval-file <repository>/scripts/demo/import-demo.php
 ```
 
-It creates a published page, **Zavyn demo**, with one block of each layout and a generated image for the image
+It creates a published page, **Zavyn demo**, with one block of each layout except Embed (it would load a YouTube or Vimeo player) and a generated image for the image
 layouts, including the layout library (FAQ, Pricing table, Call to action), and turns Content Builder on for pages if
 it is off. It also applies the recommended hardening as a handover profile, so it changes the security settings like
 **Apply recommended hardening** does (including **Disable email login**) and writes a `handover_applied` audit event.

@@ -5,7 +5,8 @@
  *     wp eval-file scripts/demo/import-demo.php           # create or refresh the demo
  *     wp eval-file scripts/demo/import-demo.php force     # also when the demo page was edited by hand
  *
- * It creates one page, "Zavyn demo", with a sample of every Content Builder layout, the FAQ, pricing table and call
+ * It creates one page, "Zavyn demo", with a sample of every Content Builder layout except Embed (a YouTube or Vimeo
+ * player would make the demo load a third-party site), the FAQ, pricing table and call
  * to action included.
  * It then applies the recommended hardening as a handover profile (HandoverProfile::applyProfile(): provider
  * sanitizers, the recommended preset, the setup flag and a handover_applied audit event), the same path the
@@ -82,7 +83,7 @@ if (function_exists('imagecreatetruecolor')) {
 $link = static fn(string $title, string $url = '#'): array => ['title' => $title, 'url' => $url, 'target' => ''];
 $rows = [
     ['acf_fc_layout' => 'content__heading', 'content__heading' => 'Zavyn Content Builder demo', 'content__heading__size' => 'h2'],
-    ['acf_fc_layout' => 'content__text', 'content__text' => '<p>This page shows one block of each layout. Edit it in the page editor, or run the import again to reset it.</p>'],
+    ['acf_fc_layout' => 'content__text', 'content__text' => '<p>This page shows one block of each layout except Embed. Edit it in the page editor, or run the import again to reset it.</p>'],
     ['acf_fc_layout' => 'content__quote', 'content__quote__text' => 'A short quote set apart from the text.', 'content__quote__sign' => 'Sample author'],
     ['acf_fc_layout' => 'content__links', 'content__links' => [['content__links__link' => $link('First link')], ['content__links__link' => $link('Second link')]]],
     ['acf_fc_layout' => 'content__separator'],
@@ -90,7 +91,6 @@ $rows = [
         ['ui__accordion__title' => 'First panel', 'ui__accordion__text' => '<p>Text of the first panel.</p>'],
         ['ui__accordion__title' => 'Second panel', 'ui__accordion__text' => '<p>Text of the second panel.</p>'],
     ]],
-    ['acf_fc_layout' => 'media__embed', 'media__embed__source' => 'youtube', 'media__embed__youtube' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
 ];
 if ($image > 0) {
     $rows[] = ['acf_fc_layout' => 'media__photos', 'media__photos' => [['media__photos__photo' => $image]]];
