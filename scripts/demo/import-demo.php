@@ -27,8 +27,14 @@ use Zavyn\Security\Package as Security;
 const ZAVYN_DEMO_META = '_zavyn_demo';
 const ZAVYN_DEMO_FIELD = 'field_5ee6ab5b7f5de'; // the content_builder flexible content field
 
-if (!defined('WP_CLI') || !class_exists(HandoverProfile::class) || !class_exists(FieldGroups::class) || !function_exists('update_field')) {
-    fwrite(STDERR, "Run with WP-CLI on a site with Zavyn Core, Zavyn Security, Zavyn Content Builder and ACF Pro or Secure Custom Fields active.\n");
+$missing = array_keys(array_filter([
+    'WP-CLI' => !defined('WP_CLI'),
+    'Zavyn Core' => !class_exists(HandoverProfile::class),
+    'Zavyn Content Builder' => !class_exists(FieldGroups::class),
+    'ACF Pro or Secure Custom Fields' => !function_exists('update_field'),
+]));
+if ($missing !== []) {
+    fwrite(STDERR, "Run with WP-CLI on a site with Zavyn Core, Zavyn Security, Zavyn Content Builder and ACF Pro or Secure Custom Fields active. Missing: " . implode(', ', $missing) . ".\n");
     exit(1);
 }
 $force = in_array('force', (array) ($args ?? []), true);

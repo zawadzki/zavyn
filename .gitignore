@@ -100,3 +100,4 @@ scripts/demo/zips/
 scripts/demo/mail/
 scripts/demo/.stub.pid
 scripts/demo/.stub.log
+scripts/demo/.lock/

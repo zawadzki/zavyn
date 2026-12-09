@@ -78,8 +78,10 @@ start() {
 
   echo "== install the zips"
   for zip in zips/*.zip; do wp plugin install "wp-content/zavyn-demo/$zip" --force --activate; done
-  for slug in $PLUGINS; do
-    wp plugin is-active "$slug" || fail "$slug is not active after install"
+  # Content Builder needs ACF (Secure Custom Fields, from .wp-env.json); activate it here rather than rely on wp-env.
+  wp plugin activate secure-custom-fields
+  for slug in $PLUGINS secure-custom-fields; do
+    npx -y @wordpress/env@12.2.0 run cli wp plugin is-active "$slug" >/dev/null 2>&1 || fail "$slug is not active after install"
   done
   [[ $(wp_echo 'is_wp_error(wp_remote_get(ZAVYN_LICENSE_SERVER . "?edd_action=check_license&license=PING", ["timeout" => 3])) ? "no" : "yes"') == yes ]] \
     || fail "WordPress cannot reach the stub licence server at host.docker.internal:$STUB_PORT"
@@ -131,6 +133,12 @@ status() {
     echo "Stub licence server: not running"
   fi
 }
+
+# One run at a time: two starts (or a start and a stop) on the same env reset each other mid-way.
+if [[ ${1:-} == start || ${1:-} == stop ]]; then
+  mkdir .lock 2>/dev/null || fail "another scripts/demo.sh start or stop is running (if not, remove scripts/demo/.lock)"
+  trap 'rm -f "$log"; rmdir .lock' EXIT
+fi
 
 case "${1:-}" in
   start) start "${2:-}" ;;
