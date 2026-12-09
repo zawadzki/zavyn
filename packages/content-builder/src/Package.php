@@ -12,7 +12,7 @@ final class Package
     public const GROUP_SLUG       = 'zavyn_content_builder';
     public const PAGE_SLUG        = 'zavyn';
     public const SECTION_ID       = 'zavyn_content_builder';
-    private const FALLBACK_VERSION = '0.1.0';
+    private const FALLBACK_VERSION = '1.0.0-rc.1';
 
     public const DEFAULTS = [
         'cb_enabled_post_types'   => [],

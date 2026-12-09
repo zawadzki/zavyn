@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Zavyn Content Builder
  * Description:       ACF-powered content builder module for Zavyn.
- * Version:           0.1.0
+ * Version:           1.0.0-rc.1
  * Author:            Zawdam
  * Text Domain:       zavyn-content-builder
  * Requires PHP:      8.1
@@ -48,7 +48,7 @@ add_action('admin_init', static function (): void {
 
     \Zavyn\Core\Support\PackageBootstrap::defineConstants(
         'ZAVYN_CONTENT_BUILDER',
-        '0.1.0',
+        '1.0.0-rc.1',
         __FILE__,
         'zavyn-content-builder',
         false

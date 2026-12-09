@@ -7,25 +7,57 @@ The four plugins carry their own version numbers, so each release has its own he
 `scripts/release.sh` refuses to build a plugin without a heading for the version in its plugin header, and copies
 that section next to the zip as `dist/<plugin>-<version>-CHANGELOG.md`.
 
-The versions below are the first releases of the current code. They include the work of Milestones 1 to 3 and of
-Milestone 4 so far, all of which started on 2026-12-08 (first commit of each milestone). The milestone of each entry
-is in brackets.
+The 0.1.x versions are the first releases of the current code (Milestones 1 to 4, started on 2026-12-08). The
+1.0.0-rc.1 versions are the release candidate from Milestone 5. The milestone of each entry is in brackets.
 
 ## [Unreleased]
 
+## [zavyn-core 1.0.0-rc.1] - 2026-12-09
+
 ### Added
 
-- All four plugins: a LICENSE file with the GPL-2.0 text and the GPL notice in the main file; the release zips ship it (M5).
-
-### Changed
-
-- zavyn-admin-theme: the Crimson Text and Nunito fonts are bundled (SIL Open Font License 1.1) and served from the site; the admin, login screen and admin bar no longer load Google Fonts (M5).
-- zavyn-security: the report-only Content Security Policy no longer allows fonts.googleapis.com and fonts.gstatic.com (M5).
+- Saved handover profile library (Agency): save the current settings or a profile file under a name, then apply, download or delete it; the audit event names the profile (M5).
+- Agency tier: `License::allows('agency')` for Pro licences bought at a store price listed in `zavyn/license/agency_price_ids`; the EDD `price_id` is kept with the licence state (M5).
+- Site care dashboard widget (Pro): read-only hardening, licence, WordPress update and recent activity summary for the client (M5).
+- Simplified menu (Agency): users with a role listed in Admin Theme's setting do not see the Zavyn settings and Debug menus; the pages stay reachable (M5).
+- LICENSE file with the GPL-2.0 text and the GPL notice in the main file (M5).
 
 ### Fixed
 
-- zavyn-admin-theme: code samples in settings descriptions (the CSS variable names under the accent pickers) are no longer faded below 4.5:1 contrast (M5).
-- zavyn-core: a partly applied handover profile no longer marks the site as set up, and a profile with hardening but no Security running reports Security as skipped (M5).
+- A partly applied handover profile no longer marks the site as set up, and a profile with hardening but no Security running reports Security as skipped (M5).
+
+## [zavyn-security 1.0.0-rc.1] - 2026-12-09
+
+### Added
+
+- Hardening and recent activity rows for the core site care dashboard widget (M5).
+- The `handover_applied` audit event records the saved profile name (M5).
+- LICENSE file with the GPL-2.0 text and the GPL notice in the main file (M5).
+
+### Changed
+
+- The report-only Content Security Policy no longer allows fonts.googleapis.com and fonts.gstatic.com (M5).
+
+## [zavyn-admin-theme 1.0.0-rc.1] - 2026-12-09
+
+### Added
+
+- Simplified menu roles setting (Agency) in the white-label area (M5).
+- LICENSE file with the GPL-2.0 text and the GPL notice in the main file; the SIL Open Font License texts of the bundled fonts (M5).
+
+### Changed
+
+- The Crimson Text and Nunito fonts are bundled (SIL Open Font License 1.1) and served from the site; the admin, login screen and admin bar no longer load Google Fonts (M5).
+
+### Fixed
+
+- Code samples in settings descriptions (the CSS variable names under the accent pickers) are no longer faded below 4.5:1 contrast (M5).
+
+## [zavyn-content-builder 1.0.0-rc.1] - 2026-12-09
+
+### Added
+
+- LICENSE file with the GPL-2.0 text and the GPL notice in the main file (M5).
 
 ## [zavyn-core 0.1.0] - 2026-12-08
 

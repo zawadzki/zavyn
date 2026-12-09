@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Zavyn Security
  * Description:       Security module for Zavyn.
- * Version:           0.1.1
+ * Version:           1.0.0-rc.1
  * Author:            Zawdam
  * Text Domain:       zavyn-security
  * Requires PHP:      8.1
@@ -55,7 +55,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 
         \Zavyn\Core\Support\PackageBootstrap::defineConstants(
             'ZAVYN_SECURITY',
-            '0.1.1',
+            '1.0.0-rc.1',
             __FILE__,
             'zavyn-security',
             str_starts_with(wp_normalize_path(__FILE__), wp_normalize_path(WPMU_PLUGIN_DIR) . '/')

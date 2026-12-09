@@ -4,7 +4,7 @@ Tags: agency, white label, handover, settings export, admin
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 1.0.0-rc.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,14 @@ Zavyn is a set of WordPress plugins for agencies that build and hand over client
 * **Longer audit history** (up to 200 events instead of 50) in Zavyn Security.
 * **Diagnostics bundle** for support: one JSON file from the settings page (and the Debug panel) with versions, module states, flags and settings. The licence key, passwords, salts and IP addresses are removed.
 * **Updates from the Zavyn store** for Zavyn plugins installed as regular plugins (see the FAQ).
+* **Site care dashboard widget:** a read-only box on the WordPress dashboard for the client: which hardening is on, the licence status, whether a WordPress update is available and the last five audit events. It changes nothing and sends no request.
+
+= Zavyn Agency =
+
+The Agency licence includes everything in Pro, plus:
+
+* **Saved handover profile library:** save handover profiles under a name on your own site, then apply, download or delete them. A downloaded profile is applied on a client site with Apply handover profile.
+* **Simplified menu for client roles** (with Zavyn Admin Theme): users with a role you list, such as a client administrator, do not see the Zavyn settings and Debug menus. The pages stay reachable by their address.
 
 Pro needs a licence key, entered and activated in the **Zavyn Pro licence** box on the settings page.
 
@@ -80,10 +88,16 @@ No. The licence key, the audit log, the users allowed to upload SVG files and th
 
 == Changelog ==
 
+= 1.0.0-rc.1 =
+* Release candidate for 1.0.0. See CHANGELOG.md in the plugin repository for the full list.
+
 = 0.1.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.0-rc.1 =
+Release candidate for 1.0.0. Test it on a staging site first.
 
 = 0.1.0 =
 First release.

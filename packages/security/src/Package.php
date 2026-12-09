@@ -13,7 +13,7 @@ final class Package
     public const GROUP_SLUG        = 'zavyn_security';
     public const PAGE_SLUG         = 'zavyn';
     public const SECTION_ID        = 'zavyn_security_section';
-    private const FALLBACK_VERSION = '0.1.1';
+    private const FALLBACK_VERSION = '1.0.0-rc.1';
 
     public const DEFAULTS = [
         'svg_uploads'            => 0,

@@ -4,7 +4,7 @@ Tags: security, hardening, xml-rpc, svg, audit log
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.1
+Stable tag: 1.0.0-rc.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Zavyn Security is a module of the Zavyn suite and needs Zavyn Core. Every option
 
 * **Longer audit history:** keep up to 200 events.
 * The security settings are part of the Pro **handover profile** (see Zavyn Core).
+* The hardening and recent activity rows of the Pro **Site care** dashboard widget (see Zavyn Core).
 
 == Installation ==
 
@@ -64,10 +65,16 @@ No. Audit events never leave the site, in a settings export or a handover profil
 
 == Changelog ==
 
+= 1.0.0-rc.1 =
+* Release candidate for 1.0.0. See CHANGELOG.md in the plugin repository for the full list.
+
 = 0.1.1 =
 * DOM allow-list SVG sanitizer, audit log stored outside the settings option, case-insensitive users REST block, Pro audit history.
 
 == Upgrade Notice ==
+
+= 1.0.0-rc.1 =
+Release candidate for 1.0.0. Test it on a staging site first.
 
 = 0.1.1 =
 First release.
