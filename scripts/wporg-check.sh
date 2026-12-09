@@ -2,7 +2,8 @@
 # WordPress.org readiness check for the four plugins. Fails (exit 1) on any readme.txt rule:
 # - Stable tag equals the plugin header Version (and ZAVYN_CORE_VERSION for core); the readme name equals Plugin Name
 # - Contributors, Requires at least, Tested up to, Requires PHP and License: GPL-2.0-or-later are set (License also in the
-#   plugin header, Requires PHP equal to it)
+#   plugin header, Requires PHP equal to it); License URI is the GPL-2.0 page in both, the main file has the GPL notice
+#   comment, and the plugin folder has a git-tracked LICENSE with the GPL-2.0 text (release.sh ships it)
 # - the short description (first paragraph after the header block) is under 150 characters
 # - sections Description, Installation, Frequently Asked Questions, Changelog, Upgrade Notice and External services
 #   exist, and External services names the licence store and what is sent (licence key and site URL)
@@ -35,6 +36,12 @@ for pkg in core security admin-theme content-builder; do
   done
   [[ $(field License) == GPL-2.0-or-later ]] || bad "$readme: License is '$(field License)', expected GPL-2.0-or-later"
   [[ $(header License) == GPL-2.0-or-later ]] || bad "$main: plugin header License is '$(header License)', expected GPL-2.0-or-later"
+  gpl=https://www.gnu.org/licenses/gpl-2.0.html
+  [[ $(field 'License URI') == "$gpl" ]] || bad "$readme: License URI is '$(field 'License URI')', expected $gpl"
+  [[ $(header 'License URI') == "$gpl" ]] || bad "$main: plugin header License URI is '$(header 'License URI')', expected $gpl"
+  grep -q 'either version 2 of the License, or (at your option) any later' "$main" || bad "$main: GPL notice comment missing"
+  { grep -q 'GNU GENERAL PUBLIC LICENSE' "$dir/LICENSE" && grep -q 'Version 2, June 1991' "$dir/LICENSE"; } 2>/dev/null || bad "$dir/LICENSE: missing or not the GPL-2.0 text"
+  git ls-files --error-unmatch "$dir/LICENSE" >/dev/null 2>&1 || bad "$dir/LICENSE: not tracked by git, so release.sh leaves it out of the zip"
   [[ $(field 'Requires PHP') == "$(header 'Requires PHP')" ]] || bad "$readme: Requires PHP '$(field 'Requires PHP')' differs from the plugin header '$(header 'Requires PHP')'"
 
   # Short description: the first non-empty line after the blank line that ends the header block.

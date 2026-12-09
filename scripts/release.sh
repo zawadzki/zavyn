@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 export TZ=UTC LC_ALL=C
 
 # Shipped paths per package; everything else (tests, build tools, READMEs for developers, source maps) stays out.
-common="zavyn.manifest.php readme.txt src languages assets/dist"
+common="zavyn.manifest.php readme.txt LICENSE src languages assets/dist"
 packages="core security admin-theme content-builder"
 changelog=${ZAVYN_CHANGELOG:-CHANGELOG.md}
 

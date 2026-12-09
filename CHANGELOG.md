@@ -13,6 +13,10 @@ is in brackets.
 
 ## [Unreleased]
 
+### Added
+
+- All four plugins: a LICENSE file with the GPL-2.0 text and the GPL notice in the main file; the release zips ship it (M5).
+
 ### Fixed
 
 - zavyn-core: a partly applied handover profile no longer marks the site as set up, and a profile with hardening but no Security running reports Security as skipped (M5).
