@@ -12,6 +12,26 @@ The 0.1.x versions are the first releases of the current code (Milestones 1 to 4
 
 ## [Unreleased]
 
+All features are now free: Free, Pro and Agency are one plugin set. Zavyn is open source under GPL-2.0-or-later and
+has no licence, store or paid version (M8).
+
+### Changed
+
+- All four plugins: every feature that needed a Pro or Agency licence is on for everyone. That covers settings
+  import, applying a handover profile, the saved profile library, the network handover (every chosen site, no
+  per-site licence), white-label, the simplified menu by role, the site care widget, hardening report emails, the
+  diagnostics bundle, the layout library (FAQ, pricing table, call to action) and an audit log of up to 200 events.
+  Stored settings and option names are unchanged (M8).
+- Settings page: the "Licence and tools" tab is now "Tools"; no Pro, Agency or licence labels are left in the admin,
+  the readmes or the translations (M8).
+
+### Removed
+
+- The licence box, the licence key and state, the daily licence check, the connection to the licence store, the
+  store update channel, the upgrade link and the Pro and Agency notices. Updates come the normal WordPress way.
+  Uninstall still deletes the old licence options, cron event and update cache on sites that had them (M8).
+- The site care widget, the report email and the diagnostics bundle no longer contain a licence status (M8).
+
 ## [zavyn-core 1.0.0-rc.3] - 2026-12-09
 
 ### Added

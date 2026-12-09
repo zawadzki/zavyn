@@ -58,9 +58,9 @@ final class Strings
         __('Highlight this plan', ContentBuilderPackage::TD);
         __('Add plan', ContentBuilderPackage::TD);
         __('Call to action', ContentBuilderPackage::TD);
-        __('Questions and answers, shown as an accordion and published as FAQ structured data for search engines (Pro).', ContentBuilderPackage::TD);
-        __('Compare plans side by side (Pro).', ContentBuilderPackage::TD);
-        __('A highlighted box with a heading, a short text and one button (Pro).', ContentBuilderPackage::TD);
+        __('Questions and answers, shown as an accordion and published as FAQ structured data for search engines.', ContentBuilderPackage::TD);
+        __('Compare plans side by side.', ContentBuilderPackage::TD);
+        __('A highlighted box with a heading, a short text and one button.', ContentBuilderPackage::TD);
 
         // Button labels
         __('Add block', ContentBuilderPackage::TD);

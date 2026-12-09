@@ -147,7 +147,7 @@
   gap: 0.5em 1em;
 }
 
-/* Pricing table (Pro) */
+/* Pricing table */
 :where(.l-pricing) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -190,7 +190,7 @@
   text-decoration: none;
 }
 
-/* Call to action (Pro) */
+/* Call to action */
 :where(.l-cta) {
   padding: 2rem;
   border-radius: 8px;

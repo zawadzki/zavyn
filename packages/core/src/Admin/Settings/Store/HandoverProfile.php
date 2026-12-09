@@ -120,7 +120,7 @@ final class HandoverProfile
         if ($message !== null) {
             echo '<div class="notice notice-' . esc_attr($message[0]) . ' inline"><p>' . esc_html($message[1]) . '</p></div>';
         }
-        echo '<p class="description">' . esc_html__('Set up client sites in one step. The profile holds this site\'s admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users, the licence key and the audit log are not included.', Package::TD) . '</p>';
+        echo '<p class="description">' . esc_html__('Set up client sites in one step. The profile holds this site\'s admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users and the audit log are not included.', Package::TD) . '</p>';
         echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=' . self::EXPORT), self::EXPORT)) . '">'
             . esc_html__('Export handover profile', Package::TD) . '</a></p>';
 

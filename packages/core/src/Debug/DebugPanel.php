@@ -82,7 +82,7 @@ final class DebugPanel
 
         echo '<div class="z-wrap z-wrap--full-width zavyn-debug">';
 
-        // Support bundle (Pro): the data below as one redacted JSON file.
+        // Support bundle: the data below as one redacted JSON file.
         echo '<div class="z-diagnostics">';
         Diagnostics::button();
         echo '</div>';

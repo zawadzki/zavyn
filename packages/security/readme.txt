@@ -12,22 +12,16 @@ Practical WordPress hardening for client sites: XML-RPC, login throttling, user 
 
 == Description ==
 
-Zavyn Security is a module of the Zavyn suite and needs Zavyn Core. Every option is a switch on the **Zavyn → Security** tab, and the first-run notice can turn on the recommended set in one click.
-
-= Free =
+Zavyn Security is a module of the free, open-source Zavyn suite and needs Zavyn Core. Every option is a switch on the **Zavyn → Security** tab, and the first-run notice can turn on the recommended set in one click.
 
 * **XML-RPC hardening:** login rate limits, `system.multicall` protection, pingbacks off, and an optional method allow-list.
 * **Login:** login throttling per username and per IP address, and an option to turn off login with an email address.
 * **User enumeration protection:** blocks `?author=N` scans, author archives for visitors, the public users REST route and the users sitemap, and removes author names from oEmbed responses.
 * **Security headers** and a CSP report endpoint.
 * **Safe SVG uploads** for the users you choose. Every file is cleaned against an allow-list; scripts, event handlers and external references are removed, and unsafe files are rejected.
-* **Audit log** of logins, XML-RPC calls and blocked requests, kept for the last 50 events. Read it under **Zavyn → Audit log** on any site.
-
-= Zavyn Pro =
-
-* **Longer audit history:** keep up to 200 events.
-* The security settings are part of the Pro **handover profile** (see Zavyn Core).
-* The hardening and recent activity rows of the Pro **Site care** dashboard widget (see Zavyn Core).
+* **Audit log** of logins, XML-RPC calls and blocked requests: the last 50 events by default, up to 200. Read it under **Zavyn → Audit log** on any site.
+* The security settings are part of the **handover profile** (see Zavyn Core).
+* The hardening and recent activity rows of the **Site care** dashboard widget (see Zavyn Core).
 
 == Installation ==
 
@@ -49,9 +43,9 @@ It turns off login with an email address, so users must log in with their userna
 
 Only if WordPress sees each visitor's own IP. If every request arrives with the proxy's IP, 20 failed logins from anyone lock every login, admins included. Make your proxy restore the visitor IP, or return it from the `zavyn/security/client_ip` filter.
 
-= Does it update itself from the Zavyn store? =
+= How is it updated? =
 
-Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A copy in `mu-plugins` gets no store updates, because WordPress never updates must-use plugins; update it with Composer or by copying the new version.
+Like any other WordPress plugin installed in `wp-content/plugins`. WordPress never updates must-use plugins, so a copy in `mu-plugins` is updated with Composer or by copying the new version.
 
 = Is the audit log exported? =
 
@@ -80,7 +74,7 @@ No. Audit events never leave the site, in a settings export or a handover profil
 * Changed: the report-only Content Security Policy no longer allows Google Fonts, which the admin theme no longer loads.
 
 = 0.1.1 =
-* DOM allow-list SVG sanitizer, audit log stored outside the settings option, case-insensitive users REST block, Pro audit history.
+* DOM allow-list SVG sanitizer, audit log stored outside the settings option, case-insensitive users REST block, longer audit history.
 
 == Upgrade Notice ==
 

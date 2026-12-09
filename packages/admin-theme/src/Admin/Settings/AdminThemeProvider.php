@@ -144,12 +144,12 @@ final class AdminThemeProvider implements SettingsProvider
             new Field(
                 id: 'white_label',
                 sectionId: AdminThemePackage::SECTION_ID,
-                label: __('White-label (Pro)', AdminThemePackage::TD),
+                label: __('White-label', AdminThemePackage::TD),
                 type: 'toggle',
                 default: (int) AdminThemePackage::DEFAULTS['white_label'],
                 args: [
-                    'help' => __('Hides the plugin branding in wp-admin: the menu and page names, the logo link, the footer credit and the first-run notice. Needs an active Pro licence.', AdminThemePackage::TD),
-                    'desc' => __('Hides the plugin branding in wp-admin: the menu and page names, the logo link, the footer credit and the first-run notice. Needs an active Pro licence.', AdminThemePackage::TD),
+                    'help' => __('Hides the plugin branding in wp-admin: the menu and page names, the logo link, the footer credit and the first-run notice.', AdminThemePackage::TD),
+                    'desc' => __('Hides the plugin branding in wp-admin: the menu and page names, the logo link, the footer credit and the first-run notice.', AdminThemePackage::TD),
                 ],
                 priority: 60
             ),
@@ -169,11 +169,11 @@ final class AdminThemeProvider implements SettingsProvider
             new Field(
                 id: 'simplified_menu_roles',
                 sectionId: AdminThemePackage::SECTION_ID,
-                label: __('Simplified menu roles (Agency)', AdminThemePackage::TD),
+                label: __('Simplified menu roles', AdminThemePackage::TD),
                 type: 'text',
                 default: (string) AdminThemePackage::DEFAULTS['simplified_menu_roles'],
                 args: [
-                    'help' => __('Comma-separated roles that can manage the site, for example administrator or a custom client-admin role. Users with one of these roles do not see the plugin settings and Debug menus; listing administrator hides them from you too. The settings stay at wp-admin/admin.php?page=zavyn. Needs an Agency licence.', AdminThemePackage::TD),
+                    'help' => __('Comma-separated roles that can manage the site, for example administrator or a custom client-admin role. Users with one of these roles do not see the plugin settings and Debug menus; listing administrator hides them from you too. The settings stay at wp-admin/admin.php?page=zavyn.', AdminThemePackage::TD),
                 ],
                 priority: 80
             ),

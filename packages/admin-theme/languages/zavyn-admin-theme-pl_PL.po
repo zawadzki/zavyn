@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Admin Theme 1.0.0-rc.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-theme\n"
-"POT-Creation-Date: 2026-12-08T19:09:32+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
 "PO-Revision-Date: 2025-12-21 19:51+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
-#: zavyn-admin-theme.php zavyn-admin-theme.php:28
+#: zavyn-admin-theme.php zavyn-admin-theme.php:45
 msgid "Zavyn Admin Theme"
 msgstr "Zavyn – Motyw panelu administracyjnego"
 
@@ -45,14 +45,14 @@ msgstr "Zmiany wyglądu dla panelu administracyjnego."
 msgid "For dark background"
 msgstr "Dla ciemnego tła"
 
-#: src/Admin/Settings/AdminThemeProvider.php:78
-msgid "For light background"
-msgstr "Dla jasnego tła"
-
 #: src/Admin/Settings/AdminThemeProvider.php:68
 #: src/Admin/Settings/AdminThemeProvider.php:85
 msgid "CSS vars:"
 msgstr "Zmienne CSS:"
+
+#: src/Admin/Settings/AdminThemeProvider.php:78
+msgid "For light background"
+msgstr "Dla jasnego tła"
 
 #: src/Admin/Settings/AdminThemeProvider.php:95
 msgid "Admin screen logo"
@@ -116,19 +116,17 @@ msgstr ""
 "WordPressa."
 
 #: src/Admin/Settings/AdminThemeProvider.php:147
-msgid "White-label (Pro)"
-msgstr "White-label (Pro)"
+msgid "White-label"
+msgstr "White-label"
 
 #: src/Admin/Settings/AdminThemeProvider.php:151
 #: src/Admin/Settings/AdminThemeProvider.php:152
 msgid ""
 "Hides the plugin branding in wp-admin: the menu and page names, the logo "
-"link, the footer credit and the first-run notice. Needs an active Pro "
-"licence."
+"link, the footer credit and the first-run notice."
 msgstr ""
 "Ukrywa oznaczenia wtyczki w panelu: nazwy menu i stron, link z logo, stopkę "
-"z autorem i powiadomienie przy pierwszym uruchomieniu. Wymaga aktywnej "
-"licencji Pro."
+"z autorem i powiadomienie przy pierwszym uruchomieniu."
 
 #: src/Admin/Settings/AdminThemeProvider.php:160
 msgid "White-label menu name"
@@ -142,51 +140,36 @@ msgstr ""
 "Nazwa menu i stron, gdy white-label jest włączony. Zostaw puste, aby użyć "
 "„Ustawienia witryny”."
 
+#: src/Admin/Settings/AdminThemeProvider.php:172
+msgid "Simplified menu roles"
+msgstr "Role z uproszczonym menu"
+
+#: src/Admin/Settings/AdminThemeProvider.php:176
+msgid ""
+"Comma-separated roles that can manage the site, for example administrator or "
+"a custom client-admin role. Users with one of these roles do not see the "
+"plugin settings and Debug menus; listing administrator hides them from you "
+"too. The settings stay at wp-admin/admin.php?page=zavyn."
+msgstr ""
+"Role oddzielone przecinkami, które mogą zarządzać stroną, na przykład "
+"administrator albo własna rola administratora klienta. Użytkownicy z jedną z "
+"tych ról nie widzą menu ustawień wtyczki ani menu Debug; wpisanie "
+"administrator ukrywa je także przed Tobą. Ustawienia pozostają pod adresem "
+"wp-admin/admin.php?page=zavyn."
+
 #. translators: %s: version number of the Zavyn Admin Theme plugin
 #: src/Setup.php:311
 msgid "Zavyn Admin Theme %s"
 msgstr "Zavyn Admin Theme %s"
 
-#: src/Setup.php:347
+#: src/Setup.php:338
 msgid "Word count:"
 msgstr "Liczba słów:"
 
-#: src/Setup.php:348
+#: src/Setup.php:339
 msgid "Characters:"
 msgstr "Znaki:"
 
-#: zavyn-admin-theme.php:29
+#: zavyn-admin-theme.php:46
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."
-
-#~ msgid ""
-#~ "Hides Zavyn branding in wp-admin: the menu name, the logo bar, the footer "
-#~ "credit and the first-run notice. Needs an active Zavyn Pro licence."
-#~ msgstr ""
-#~ "Ukrywa oznaczenia Zavyn w panelu: nazwę menu, pasek z logo, stopkę z "
-#~ "autorem i powiadomienie przy pierwszym uruchomieniu. Wymaga aktywnej "
-#~ "licencji Zavyn Pro."
-
-#~ msgid ""
-#~ "Shown instead of \"Zavyn\" while white-label is on. Leave empty for "
-#~ "\"Site settings\"."
-#~ msgstr ""
-#~ "Wyświetlana zamiast „Zavyn”, gdy white-label jest włączony. Zostaw puste, "
-#~ "aby użyć „Ustawienia witryny”."
-
-#~ msgid "For light background color"
-#~ msgstr "Dla jasnego tła"
-
-#~ msgid "You do not have permission to manage Zavyn settings."
-#~ msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
-
-#~ msgid "Zavyn Admin Theme:"
-#~ msgstr "Zavyn – Motyw panelu:"
-
-#: src/Admin/Settings/AdminThemeProvider.php
-msgid "Simplified menu roles (Agency)"
-msgstr "Role z uproszczonym menu (Agency)"
-
-#: src/Admin/Settings/AdminThemeProvider.php
-msgid "Comma-separated roles that can manage the site, for example administrator or a custom client-admin role. Users with one of these roles do not see the plugin settings and Debug menus; listing administrator hides them from you too. The settings stay at wp-admin/admin.php?page=zavyn. Needs an Agency licence."
-msgstr "Role oddzielone przecinkami, które mogą zarządzać stroną, na przykład administrator albo własna rola administratora klienta. Użytkownicy z jedną z tych ról nie widzą menu ustawień wtyczki ani menu Debug; wpisanie administrator ukrywa je także przed Tobą. Ustawienia pozostają pod adresem wp-admin/admin.php?page=zavyn. Wymaga licencji Agency."

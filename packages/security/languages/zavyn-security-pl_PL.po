@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Security 1.0.0-rc.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security\n"
-"POT-Creation-Date: 2026-12-09T04:05:31+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
 "PO-Revision-Date: 2025-12-21 18:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -30,7 +30,7 @@ msgid "Zawdam"
 msgstr "Zawdam"
 
 #: src/Admin/AuditPage.php:27 src/Admin/AuditPage.php:28
-#: src/Admin/AuditPage.php:64 src/Admin/Settings/SecurityProvider.php:145
+#: src/Admin/AuditPage.php:64 src/Admin/Settings/SecurityProvider.php:143
 msgid "Audit log"
 msgstr "Dziennik audytu"
 
@@ -75,36 +75,31 @@ msgstr ""
 "Wyświetlono ostatnie zdarzenia: %1$d. Liczbę przechowywanych zdarzeń "
 "zmienisz w %2$s → Bezpieczeństwo."
 
-#. translators: 1: free maximum, 2: Pro maximum
 #: src/Admin/AuditPage.php:74
-msgid "Free sites keep up to %1$d events; Zavyn Pro keeps up to %2$d."
-msgstr "Wersja darmowa przechowuje do %1$d zdarzeń; Zavyn Pro do %2$d."
-
-#: src/Admin/AuditPage.php:82
 msgid "No audit events recorded."
 msgstr "Nie zarejestrowano żadnych zdarzeń."
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Time"
 msgstr "Czas"
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Event"
 msgstr "Zdarzenie"
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "User"
 msgstr "Użytkownik"
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "IP address"
 msgstr "Adres IP"
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Address"
 msgstr "Adres"
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Details"
 msgstr "Szczegóły"
 
@@ -117,53 +112,46 @@ msgstr "Bezpieczeństwo"
 msgid "Security options for this site."
 msgstr "Opcje bezpieczeństwa tej witryny."
 
-#: src/Admin/Settings/SecurityProvider.php:58
+#: src/Admin/Settings/SecurityProvider.php:57
 msgid "How many events to keep (ring buffer). Recommended: 50."
 msgstr "Ile zdarzeń przechowywać (bufor cykliczny). Zalecane: 50."
 
-#: src/Admin/Settings/SecurityProvider.php:59
-msgid ""
-"How many events to keep (ring buffer), up to 50. Zavyn Pro keeps up to 200."
-msgstr ""
-"Ile zdarzeń przechowywać (bufor cykliczny), maksymalnie 50. Zavyn Pro "
-"przechowuje do 200."
-
-#: src/Admin/Settings/SecurityProvider.php:65
+#: src/Admin/Settings/SecurityProvider.php:63
 msgid "Allow SVG uploads"
 msgstr "Zezwól na przesyłanie plików SVG"
 
-#: src/Admin/Settings/SecurityProvider.php:66
+#: src/Admin/Settings/SecurityProvider.php:64
 msgid "SVG is XML and can be unsafe. Only enable for trusted users."
 msgstr ""
 "SVG jest formatem XML i może być niebezpieczny. Włączaj tylko dla zaufanych "
 "użytkowników."
 
-#: src/Admin/Settings/SecurityProvider.php:72
+#: src/Admin/Settings/SecurityProvider.php:70
 msgid "Users allowed to upload SVG files"
 msgstr "Użytkownicy uprawnieni do przesyłania plików SVG"
 
-#: src/Admin/Settings/SecurityProvider.php:77
+#: src/Admin/Settings/SecurityProvider.php:75
 msgid "Search users…"
 msgstr "Szukaj użytkowników…"
 
-#: src/Admin/Settings/SecurityProvider.php:78
+#: src/Admin/Settings/SecurityProvider.php:76
 msgid "No users selected"
 msgstr "Nie wybrano żadnych użytkowników"
 
-#: src/Admin/Settings/SecurityProvider.php:79
+#: src/Admin/Settings/SecurityProvider.php:77
 msgid "Remove"
 msgstr "Usuń"
 
-#: src/Admin/Settings/SecurityProvider.php:80
-#: src/Admin/Settings/SecurityProvider.php:81
+#: src/Admin/Settings/SecurityProvider.php:78
+#: src/Admin/Settings/SecurityProvider.php:79
 msgid "Only these users can upload SVG."
 msgstr "Tylko ci użytkownicy mogą przesyłać pliki SVG."
 
-#: src/Admin/Settings/SecurityProvider.php:89
+#: src/Admin/Settings/SecurityProvider.php:87
 msgid "XML-RPC hardening"
 msgstr "Wzmocnienie zabezpieczeń XML-RPC"
 
-#: src/Admin/Settings/SecurityProvider.php:90
+#: src/Admin/Settings/SecurityProvider.php:88
 msgid ""
 "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force "
 "abuse."
@@ -171,22 +159,22 @@ msgstr ""
 "Ogranicza częstotliwość uwierzytelniania XML-RPC i chroni system.multicall "
 "przed atakami brute force."
 
-#: src/Admin/Settings/SecurityProvider.php:96
+#: src/Admin/Settings/SecurityProvider.php:94
 msgid "Block XML-RPC pingbacks"
 msgstr "Blokuj pingbacki XML-RPC"
 
-#: src/Admin/Settings/SecurityProvider.php:97
+#: src/Admin/Settings/SecurityProvider.php:95
 msgid ""
 "Disables pingback methods and removes X-Pingback header (common abuse "
 "vector)."
 msgstr ""
 "Wyłącza metody pingback i usuwa nagłówek X-Pingback (częsty wektor nadużyć)."
 
-#: src/Admin/Settings/SecurityProvider.php:103
+#: src/Admin/Settings/SecurityProvider.php:101
 msgid "Limit XML-RPC methods"
 msgstr "Ogranicz metody XML-RPC"
 
-#: src/Admin/Settings/SecurityProvider.php:104
+#: src/Admin/Settings/SecurityProvider.php:102
 msgid ""
 "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy "
 "clients)."
@@ -194,56 +182,56 @@ msgstr ""
 "Zezwala tylko na metody XML-RPC wp.*, jetpack.* oraz system.* (może wpłynąć "
 "na starsze klienty)."
 
-#: src/Admin/Settings/SecurityProvider.php:110
+#: src/Admin/Settings/SecurityProvider.php:108
 msgid "Disable email login"
 msgstr "Wyłącz logowanie e-mailem"
 
-#: src/Admin/Settings/SecurityProvider.php:111
+#: src/Admin/Settings/SecurityProvider.php:109
 msgid "Forces login by username only."
 msgstr "Wymusza logowanie wyłącznie przy użyciu nazwy użytkownika."
 
-#: src/Admin/Settings/SecurityProvider.php:117
+#: src/Admin/Settings/SecurityProvider.php:115
 msgid "Login throttle"
 msgstr "Ograniczanie prób logowania"
 
-#: src/Admin/Settings/SecurityProvider.php:118
+#: src/Admin/Settings/SecurityProvider.php:116
 msgid "Rate-limits login attempts to slow brute-force attacks."
 msgstr ""
 "Ogranicza liczbę prób logowania w celu spowolnienia ataków typu brute force."
 
-#: src/Admin/Settings/SecurityProvider.php:124
+#: src/Admin/Settings/SecurityProvider.php:122
 msgid "Security headers"
 msgstr "Nagłówki bezpieczeństwa"
 
-#: src/Admin/Settings/SecurityProvider.php:125
+#: src/Admin/Settings/SecurityProvider.php:123
 msgid "Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.)."
 msgstr ""
 "Dodaje nagłówki wzmacniające bezpieczeństwo (X-Content-Type-Options, "
 "Referrer-Policy itd.)."
 
-#: src/Admin/Settings/SecurityProvider.php:131
+#: src/Admin/Settings/SecurityProvider.php:129
 msgid "CSP report endpoint"
 msgstr "Endpoint raportów CSP"
 
-#: src/Admin/Settings/SecurityProvider.php:132
+#: src/Admin/Settings/SecurityProvider.php:130
 msgid ""
 "Enables the REST endpoint that receives Content-Security-Policy violation "
 "reports."
 msgstr ""
 "Włącza endpoint REST odbierający raporty naruszeń Content-Security-Policy."
 
-#: src/Admin/Settings/SecurityProvider.php:138
+#: src/Admin/Settings/SecurityProvider.php:136
 msgid "User enumeration hardening"
 msgstr "Ochrona przed enumeracją użytkowników"
 
-#: src/Admin/Settings/SecurityProvider.php:139
+#: src/Admin/Settings/SecurityProvider.php:137
 msgid ""
 "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
 msgstr ""
 "Zabezpiecza typowe wektory enumeracji użytkowników (np. ?author=, ekspozycja "
 "użytkowników w REST)."
 
-#: src/Admin/Settings/SecurityProvider.php:146
+#: src/Admin/Settings/SecurityProvider.php:144
 msgid ""
 "Stores the last events (login failures/success, XML-RPC hits, blocked "
 "requests)."
@@ -251,11 +239,11 @@ msgstr ""
 "Przechowuje ostatnie zdarzenia (nieudane i udane logowania, wywołania XML-"
 "RPC, zablokowane żądania)."
 
-#: src/Admin/Settings/SecurityProvider.php:147
+#: src/Admin/Settings/SecurityProvider.php:145
 msgid "View the audit log"
 msgstr "Zobacz dziennik audytu"
 
-#: src/Admin/Settings/SecurityProvider.php:153
+#: src/Admin/Settings/SecurityProvider.php:151
 msgid "Audit log size"
 msgstr "Rozmiar dziennika audytu"
 
@@ -273,7 +261,7 @@ msgstr ""
 "adresem e-mail, więc użytkownicy muszą logować się nazwą użytkownika. Opcje "
 "już włączone pozostają włączone; przesyłanie SVG nie jest zmieniane."
 
-#: src/Wp/AuthPolicy.php:37
+#: src/Wp/AuthPolicy.php:47
 msgid "Logging in with email is disabled."
 msgstr "Logowanie przy użyciu adresu e-mail jest wyłączone."
 
@@ -317,14 +305,3 @@ msgstr ""
 #: zavyn-security.php:46
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."
-
-#~ msgid "Security-related options for the Zavyn stack."
-#~ msgstr "Moduł bezpieczeństwa dla Zavyn."
-
-#, php-format
-#~ msgid ""
-#~ "Showing the latest %d events. Change how many are kept under Zavyn → "
-#~ "Security."
-#~ msgstr ""
-#~ "Wyświetlono ostatnie zdarzenia: %d. Liczbę przechowywanych zdarzeń "
-#~ "zmienisz w Zavyn → Bezpieczeństwo."

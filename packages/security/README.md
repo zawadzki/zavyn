@@ -21,7 +21,7 @@ Hardening module for the Zavyn suite. It needs **Zavyn Core**.
 | User enumeration protection | on | Blocks `?author=N` redirects, hides author archives from visitors, blocks `/wp/v2/users` for visitors, removes the users sitemap and the author name and URL from oEmbed responses |
 | SVG uploads | off | Lets the listed users upload `.svg` files |
 | Audit log | on | Keeps the latest login, XML-RPC and blocked-request events. Read them under **Zavyn → Audit log** (any site, `manage_options`) |
-| Audit log size | 50 | Up to 50 events, or up to 200 with Zavyn Pro |
+| Audit log size | 50 | How many events to keep, 10 to 200 |
 
 The first-run notice's **Apply recommended hardening** button turns on every option whose default is on, including **Disable email login**. It does not change SVG uploads.
 

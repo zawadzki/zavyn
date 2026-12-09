@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T04:05:31+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:53:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: zavyn-core\n"
@@ -35,108 +35,16 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Admin/Branding.php:34
+#: src/Admin/Branding.php:33
 msgid "Zavyn"
 msgstr ""
 
-#: src/Admin/Branding.php:37
+#: src/Admin/Branding.php:36
 msgid "Site settings"
 msgstr ""
 
-#: src/Admin/LicensePanel.php:24
-#: src/Admin/Notices/SetupNotice.php:71
-#: src/Admin/Settings/Store/HandoverLibrary.php:134
-#: src/Admin/Settings/Store/HandoverProfile.php:198
-#: src/Admin/Settings/Store/NetworkHandover.php:116
-#: src/Admin/Settings/Store/SettingsTransfer.php:214
-#: src/Debug/Diagnostics.php:70
-#: src/Services/ReportEmail.php:150
-msgid "You do not have permission to do this."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:51
-#: src/Admin/SiteCareWidget.php:50
-#: src/Services/ReportEmail.php:253
-msgid "Licence"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:51
-msgid "Zavyn Pro licence"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:57
-msgid "Get Zavyn Pro"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:63
-msgid "Licence key"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:68
-msgid "Activate"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:71
-msgid "Deactivate"
-msgstr ""
-
-#: src/Admin/LicensePanel.php:85
-msgid "No licence server is configured, so Pro features are off."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:88
-msgid "Enter your licence key to turn on Pro features."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:88
-msgid "Not activated on this site."
-msgstr ""
-
-#. translators: %s: date the offline grace period ends
-#: src/Admin/LicensePanel.php:96
-msgid "Active, but the licence server could not be reached. Pro stays on until %s unless a check succeeds."
-msgstr ""
-
-#. translators: %s: licence expiry date
-#: src/Admin/LicensePanel.php:103
-msgid "Active. Renews or expires on %s."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:104
-msgid "Active."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:109
-msgid "Pro features are off. Click Activate to check this licence again."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:110
-msgid "This licence has expired. Renew it to turn Pro features back on."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:111
-msgid "This licence is already active on its maximum number of sites. Deactivate it on another site first."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:112
-msgid "This licence has been disabled."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:113
-msgid "This licence is not active on this site. Click Activate."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:114
-msgid "The licence server could not be reached. Try again later."
-msgstr ""
-
-#: src/Admin/LicensePanel.php:115
-msgid "This licence key is not valid."
-msgstr ""
-
-#: src/Admin/Menu.php:39
-#: src/Admin/Menu.php:40
-#: src/Admin/Settings/Render/SettingsPage.php:56
+#: src/Admin/Menu.php:38 src/Admin/Menu.php:39
+#: src/Admin/Settings/Render/SettingsPage.php:58
 msgid "Settings"
 msgstr ""
 
@@ -162,7 +70,8 @@ msgid "Welcome to Zavyn."
 msgstr ""
 
 #: src/Admin/Notices/SetupNotice.php:50
-msgid "Apply the recommended hardening now, or review each option in the settings."
+msgid ""
+"Apply the recommended hardening now, or review each option in the settings."
 msgstr ""
 
 #: src/Admin/Notices/SetupNotice.php:59
@@ -177,6 +86,15 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
+#: src/Admin/Notices/SetupNotice.php:71
+#: src/Admin/Settings/Store/HandoverLibrary.php:129
+#: src/Admin/Settings/Store/HandoverProfile.php:186
+#: src/Admin/Settings/Store/NetworkHandover.php:109
+#: src/Admin/Settings/Store/SettingsTransfer.php:200
+#: src/Debug/Diagnostics.php:59 src/Services/ReportEmail.php:148
+msgid "You do not have permission to do this."
+msgstr ""
+
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
 msgid "Upload"
 msgstr ""
@@ -184,6 +102,16 @@ msgstr ""
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:25
 #: src/Admin/Settings/Render/Fields/UserPickerField.php:40
 msgid "Remove"
+msgstr ""
+
+#: src/Admin/Settings/Render/Fields/ToggleField.php:18
+#: src/Admin/SiteCareWidget.php:40 src/Services/ReportEmail.php:238
+msgid "On"
+msgstr ""
+
+#: src/Admin/Settings/Render/Fields/ToggleField.php:19
+#: src/Admin/SiteCareWidget.php:40 src/Services/ReportEmail.php:238
+msgid "Off"
 msgstr ""
 
 #: src/Admin/Settings/Render/Fields/UserPickerField.php:39
@@ -195,441 +123,404 @@ msgid "Search users…"
 msgstr ""
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:48
+#: src/Admin/Settings/Render/SettingsPage.php:50
 msgid "You do not have permission to manage %s settings."
 msgstr ""
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:61
+#: src/Admin/Settings/Render/SettingsPage.php:63
 msgid "%s settings"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:87
+#: src/Admin/Settings/Render/SettingsPage.php:78
+msgid "Tools"
+msgstr ""
+
+#: src/Admin/Settings/Render/SettingsPage.php:92
 msgid "No provider registered for this tab."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:169
+#: src/Admin/Settings/Store/HandoverLibrary.php:162
 msgid "Saved handover profiles"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:171
-msgid "A library of saved handover profiles is part of the Agency licence."
-msgstr ""
-
-#: src/Admin/Settings/Store/HandoverLibrary.php:176
+#: src/Admin/Settings/Store/HandoverLibrary.php:165
 msgid "Profile saved."
 msgstr ""
 
 #. translators: %d: maximum number of saved profiles
-#: src/Admin/Settings/Store/HandoverLibrary.php:177
-msgid "Not saved: give the profile a name. The library holds up to %d profiles."
+#: src/Admin/Settings/Store/HandoverLibrary.php:166
+msgid ""
+"Not saved: give the profile a name. The library holds up to %d profiles."
 msgstr ""
 
 #. translators: %d: maximum number of saved profiles
-#: src/Admin/Settings/Store/HandoverLibrary.php:178
-#: src/Admin/Settings/Store/HandoverProfile.php:112
-#: src/Admin/Settings/Store/NetworkHandover.php:200
+#: src/Admin/Settings/Store/HandoverLibrary.php:167
+#: src/Admin/Settings/Store/HandoverProfile.php:105
+#: src/Admin/Settings/Store/NetworkHandover.php:193
 msgid "The file is not a handover profile."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:179
+#: src/Admin/Settings/Store/HandoverLibrary.php:168
 msgid "Saved profile applied."
 msgstr ""
 
 #. translators: %s: comma-separated plugin names
-#: src/Admin/Settings/Store/HandoverLibrary.php:180
-msgid "Saved profile partly applied. These settings were skipped because their plugin is not active on this site: %s"
+#: src/Admin/Settings/Store/HandoverLibrary.php:169
+msgid ""
+"Saved profile partly applied. These settings were skipped because their "
+"plugin is not active on this site: %s"
 msgstr ""
 
 #. translators: %s: comma-separated plugin names
-#: src/Admin/Settings/Store/HandoverLibrary.php:181
+#: src/Admin/Settings/Store/HandoverLibrary.php:170
 msgid "Profile deleted."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:182
+#: src/Admin/Settings/Store/HandoverLibrary.php:171
 msgid "That profile no longer exists."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:183
-msgid "Saved handover profiles need the Agency licence."
-msgstr ""
-
-#: src/Admin/Settings/Store/HandoverLibrary.php:193
+#: src/Admin/Settings/Store/HandoverLibrary.php:181
 msgid "No saved profiles yet."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:195
+#: src/Admin/Settings/Store/HandoverLibrary.php:183
 msgid "Profile"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:196
+#: src/Admin/Settings/Store/HandoverLibrary.php:184
 msgid "Saved"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:196
+#: src/Admin/Settings/Store/HandoverLibrary.php:184
 msgid "Actions"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:199
+#: src/Admin/Settings/Store/HandoverLibrary.php:187
 msgid "Apply"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:199
+#: src/Admin/Settings/Store/HandoverLibrary.php:187
 msgid "Download"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:199
+#: src/Admin/Settings/Store/HandoverLibrary.php:187
 msgid "Delete"
 msgstr ""
 
 #. translators: 1: Apply, Download or Delete, 2: profile name
-#: src/Admin/Settings/Store/HandoverLibrary.php:205
+#: src/Admin/Settings/Store/HandoverLibrary.php:193
 msgid "%1$s %2$s"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:216
+#: src/Admin/Settings/Store/HandoverLibrary.php:204
 msgid "Profile name"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:218
-msgid "Profile file (optional; without one, this site's current settings are saved)"
+#: src/Admin/Settings/Store/HandoverLibrary.php:206
+msgid ""
+"Profile file (optional; without one, this site's current settings are saved)"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverLibrary.php:220
+#: src/Admin/Settings/Store/HandoverLibrary.php:208
 msgid "Save to library"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:106
+#: src/Admin/Settings/Store/HandoverProfile.php:99
 msgid "Handover profile applied."
 msgstr ""
 
 #. translators: %s: comma-separated plugin names
-#: src/Admin/Settings/Store/HandoverProfile.php:109
-msgid "Handover profile partly applied. These settings were skipped because their plugin is not active on this site: %s"
+#: src/Admin/Settings/Store/HandoverProfile.php:102
+msgid ""
+"Handover profile partly applied. These settings were skipped because their "
+"plugin is not active on this site: %s"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:113
-msgid "Applying a handover profile requires Zavyn Pro."
-msgstr ""
-
-#: src/Admin/Settings/Store/HandoverProfile.php:127
-#: src/Admin/Settings/Store/NetworkHandover.php:40
-#: src/Admin/Settings/Store/NetworkHandover.php:153
+#: src/Admin/Settings/Store/HandoverProfile.php:119
+#: src/Admin/Settings/Store/NetworkHandover.php:38
+#: src/Admin/Settings/Store/NetworkHandover.php:146
 msgid "Handover profile"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:131
-msgid "Set up client sites in one step. The profile holds this site's admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users, the licence key and the audit log are not included."
+#: src/Admin/Settings/Store/HandoverProfile.php:123
+msgid ""
+"Set up client sites in one step. The profile holds this site's admin "
+"branding and security settings. Applying it saves them and turns on the "
+"recommended hardening. Images, SVG upload users and the audit log are not "
+"included."
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:133
+#: src/Admin/Settings/Store/HandoverProfile.php:125
 msgid "Export handover profile"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:136
-msgid "Applying a handover profile is a Zavyn Pro feature."
-msgstr ""
-
-#: src/Admin/Settings/Store/HandoverProfile.php:145
-#: src/Admin/Settings/Store/NetworkHandover.php:183
+#: src/Admin/Settings/Store/HandoverProfile.php:134
+#: src/Admin/Settings/Store/NetworkHandover.php:176
 msgid "Handover profile file"
 msgstr ""
 
-#: src/Admin/Settings/Store/HandoverProfile.php:147
+#: src/Admin/Settings/Store/HandoverProfile.php:136
 msgid "Apply handover profile"
 msgstr ""
 
 #. translators: %s: comma-separated plugin names
+#: src/Admin/Settings/Store/NetworkHandover.php:153
+msgid ""
+"Network-activate these plugins first: %s. They are active only on the main "
+"site, so the client sites would get the settings without the plugins that "
+"use them."
+msgstr ""
+
 #: src/Admin/Settings/Store/NetworkHandover.php:160
-msgid "Network-activate these plugins first: %s. They are active only on the main site, so the client sites would get the settings without the plugins that use them."
+msgid ""
+"Apply one handover profile (admin branding and security settings, plus the "
+"recommended hardening) to several sites at once. Values are checked by each "
+"site's own settings rules, and each site records the handover in its audit "
+"log."
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:167
-msgid "Apply one handover profile (admin branding and security settings, plus the recommended hardening) to several sites at once. Each site needs its own active Pro licence; sites without one are skipped. Values are checked by each site's own settings rules, and each site records the handover in its audit log."
-msgstr ""
-
-#: src/Admin/Settings/Store/NetworkHandover.php:168
+#: src/Admin/Settings/Store/NetworkHandover.php:161
 msgid "Export the main site's handover profile"
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:174
+#: src/Admin/Settings/Store/NetworkHandover.php:167
 msgid "Saved profile (main site library)"
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:176
+#: src/Admin/Settings/Store/NetworkHandover.php:169
 msgid "None: use the profile file below"
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:185
+#: src/Admin/Settings/Store/NetworkHandover.php:178
 msgid "Sites"
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:186
+#: src/Admin/Settings/Store/NetworkHandover.php:179
 msgid "All sites"
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:192
+#: src/Admin/Settings/Store/NetworkHandover.php:185
 msgid "Apply to the selected sites"
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:202
-msgid "Nothing was applied: that saved profile no longer exists, or the main site has no Agency licence."
+#: src/Admin/Settings/Store/NetworkHandover.php:195
+msgid "Nothing was applied: that saved profile no longer exists."
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:204
+#: src/Admin/Settings/Store/NetworkHandover.php:197
 msgid "Choose at least one site."
 msgstr ""
 
-#: src/Admin/Settings/Store/NetworkHandover.php:206
+#: src/Admin/Settings/Store/NetworkHandover.php:199
 msgid "Nothing was applied: the Zavyn plugins are not network-activated."
 msgstr ""
 
 #. translators: %d: number of sites
-#: src/Admin/Settings/Store/NetworkHandover.php:215
+#: src/Admin/Settings/Store/NetworkHandover.php:208
 msgid "Handover profile applied to %d site."
 msgid_plural "Handover profile applied to %d sites."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped
-#: src/Admin/Settings/Store/NetworkHandover.php:225
-msgid "Partly applied, these settings were skipped because their plugin is not network-activated: %s"
+#: src/Admin/Settings/Store/NetworkHandover.php:217
+msgid ""
+"Partly applied, these settings were skipped because their plugin is not "
+"network-activated: %s"
 msgstr ""
 
-#. translators: %s: comma-separated list of sites
-#: src/Admin/Settings/Store/NetworkHandover.php:234
-msgid "Skipped, no active Pro licence on the site: %s"
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:159
+#: src/Admin/Settings/Store/SettingsTransfer.php:150
 msgid "Settings imported."
 msgstr ""
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:160
+#: src/Admin/Settings/Store/SettingsTransfer.php:151
 msgid "The file is not a valid settings export."
 msgstr ""
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:161
-msgid "Importing settings requires Zavyn Pro."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:166
+#: src/Admin/Settings/Store/SettingsTransfer.php:156
 msgid "Export and import"
 msgstr ""
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:172
-msgid "Copy these settings to another site. The licence key, the audit log, SVG upload users and the login logo and default avatar images are not included."
+#: src/Admin/Settings/Store/SettingsTransfer.php:162
+msgid ""
+"Copy these settings to another site. The audit log, SVG upload users and the "
+"login logo and default avatar images are not included."
 msgstr ""
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:174
+#: src/Admin/Settings/Store/SettingsTransfer.php:164
 msgid "Export settings"
 msgstr ""
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:177
-msgid "Importing settings is a Zavyn Pro feature."
-msgstr ""
-
-#: src/Admin/Settings/Store/SettingsTransfer.php:182
+#: src/Admin/Settings/Store/SettingsTransfer.php:169
 msgid "Settings export file"
 msgstr ""
 
-#: src/Admin/Settings/Store/SettingsTransfer.php:184
+#: src/Admin/Settings/Store/SettingsTransfer.php:171
 msgid "Import settings"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:27
+#: src/Admin/SiteCareWidget.php:22
 msgid "Site care"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:36
-#: src/Services/ReportEmail.php:242
+#: src/Admin/SiteCareWidget.php:31 src/Services/ReportEmail.php:231
 msgid "Hardening"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:40
-#: src/Services/ReportEmail.php:246
+#: src/Admin/SiteCareWidget.php:35 src/Services/ReportEmail.php:235
 msgid "No hardening information: the security plugin is not active."
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:45
-#: src/Services/ReportEmail.php:249
-msgid "On"
-msgstr ""
-
-#: src/Admin/SiteCareWidget.php:45
-#: src/Services/ReportEmail.php:249
-msgid "Off"
-msgstr ""
-
-#: src/Admin/SiteCareWidget.php:53
-#: src/Services/ReportEmail.php:254
+#: src/Admin/SiteCareWidget.php:45 src/Services/ReportEmail.php:241
 msgid "WordPress updates"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:56
+#: src/Admin/SiteCareWidget.php:48
 msgid "Recent activity"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:60
-#: src/Services/ReportEmail.php:260
+#: src/Admin/SiteCareWidget.php:52 src/Services/ReportEmail.php:247
 msgid "No recent activity recorded."
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:83
+#: src/Admin/SiteCareWidget.php:75
 msgid "WordPress has not checked for updates yet."
 msgstr ""
 
 #. translators: 1: available WordPress version, 2: installed version
-#: src/Admin/SiteCareWidget.php:88
+#: src/Admin/SiteCareWidget.php:80
 msgid "WordPress %1$s is available. This site runs %2$s."
 msgstr ""
 
 #. translators: %s: installed WordPress version
-#: src/Admin/SiteCareWidget.php:92
+#: src/Admin/SiteCareWidget.php:84
 msgid "WordPress %s is up to date."
 msgstr ""
 
-#: src/Debug/Diagnostics.php:48
+#: src/Debug/Diagnostics.php:40
 msgid "Download diagnostics bundle"
 msgstr ""
 
-#: src/Debug/Diagnostics.php:49
-msgid "One JSON file for support. Licence key, passwords, salts and IP addresses are removed."
+#: src/Debug/Diagnostics.php:41
+msgid ""
+"One JSON file for support. Passwords, salts, keys and IP addresses are "
+"removed."
 msgstr ""
 
 #: src/Debug/Diagnostics.php:51
-msgid "The diagnostics bundle for support is a Pro feature."
-msgstr ""
-
-#: src/Debug/Diagnostics.php:62
 msgid "Support diagnostics"
 msgstr ""
 
-#: src/Debug/Diagnostics.php:74
-msgid "The diagnostics bundle needs an active Pro licence."
-msgstr ""
-
-#: src/Services/ReportEmail.php:31
+#: src/Services/ReportEmail.php:29
 msgid "Once a month (Zavyn)"
 msgstr ""
 
 #. translators: %s: site name
-#: src/Services/ReportEmail.php:138
+#: src/Services/ReportEmail.php:136
 msgid "[%s] Hardening report"
 msgstr ""
 
-#: src/Services/ReportEmail.php:178
+#: src/Services/ReportEmail.php:173
 msgid "Hardening report emails"
 msgstr ""
 
-#: src/Services/ReportEmail.php:180
-msgid "Scheduled hardening report emails are part of the Agency licence."
-msgstr ""
-
-#: src/Services/ReportEmail.php:185
+#: src/Services/ReportEmail.php:175
 msgid "Report settings saved."
 msgstr ""
 
+#: src/Services/ReportEmail.php:176
+msgid ""
+"Saved, but no report will be sent until you enter at least one valid email "
+"address."
+msgstr ""
+
+#: src/Services/ReportEmail.php:185
+msgid ""
+"WP-Cron does not run on page visits on this site (DISABLE_WP_CRON). Reports "
+"are sent only if a server cron job calls wp-cron.php."
+msgstr ""
+
 #: src/Services/ReportEmail.php:186
-msgid "Saved, but no report will be sent until you enter at least one valid email address."
+msgid ""
+"The report is not scheduled yet. It is scheduled again on the next page "
+"load; if this notice stays, WP-Cron is not running."
 msgstr ""
 
 #: src/Services/ReportEmail.php:187
-msgid "Hardening report emails need the Agency licence."
-msgstr ""
-
-#: src/Services/ReportEmail.php:196
-msgid "WP-Cron does not run on page visits on this site (DISABLE_WP_CRON). Reports are sent only if a server cron job calls wp-cron.php."
-msgstr ""
-
-#: src/Services/ReportEmail.php:197
-msgid "The report is not scheduled yet. It is scheduled again on the next page load; if this notice stays, WP-Cron is not running."
-msgstr ""
-
-#: src/Services/ReportEmail.php:198
 msgid "The report is overdue by more than two periods: WP-Cron has not run."
 msgstr ""
 
-#: src/Services/ReportEmail.php:200
-msgid "Set up a server cron job that calls WordPress cron every 15 minutes, for example:"
+#: src/Services/ReportEmail.php:189
+msgid ""
+"Set up a server cron job that calls WordPress cron every 15 minutes, for "
+"example:"
 msgstr ""
 
 #. translators: %s: "Zavyn", or "the plugin author" on a white-labelled site
-#: src/Services/ReportEmail.php:206
-msgid "The hardening report emails a short status summary of this site to the addresses you choose: the site address, which protections are on, the licence status (never the licence key), the WordPress update status, and the dates and types of the last five security events. It does not include IP addresses, usernames, account details or passwords. The report is sent with WordPress's own mail function, so the mail passes through your mail provider. Nothing is sent to %s. All recipients are in one To line, so each of them sees the other addresses."
+#: src/Services/ReportEmail.php:195
+msgid ""
+"The hardening report emails a short status summary of this site to the "
+"addresses you choose: the site address, which protections are on, the "
+"WordPress update status, and the dates and types of the last five security "
+"events. It does not include IP addresses, usernames, account details or "
+"passwords. The report is sent with WordPress's own mail function, so the "
+"mail passes through your mail provider. Nothing is sent to %s. All "
+"recipients are in one To line, so each of them sees the other addresses."
 msgstr ""
 
-#: src/Services/ReportEmail.php:207
+#: src/Services/ReportEmail.php:196
 msgid "the plugin author"
 msgstr ""
 
-#: src/Services/ReportEmail.php:214
+#: src/Services/ReportEmail.php:203
 msgid "Email a hardening report"
 msgstr ""
 
-#: src/Services/ReportEmail.php:215
+#: src/Services/ReportEmail.php:204
 msgid "How often"
 msgstr ""
 
-#: src/Services/ReportEmail.php:217
+#: src/Services/ReportEmail.php:206
 msgid "Weekly"
 msgstr ""
 
-#: src/Services/ReportEmail.php:217
+#: src/Services/ReportEmail.php:206
 msgid "Monthly"
 msgstr ""
 
 #. translators: %d: maximum number of recipients
-#: src/Services/ReportEmail.php:223
+#: src/Services/ReportEmail.php:212
 msgid "Recipients (up to %d email addresses, separated by commas or new lines)"
 msgstr ""
 
-#: src/Services/ReportEmail.php:227
+#: src/Services/ReportEmail.php:216
 msgid "Save report settings"
 msgstr ""
 
 #. translators: 1: site name, 2: site address
-#: src/Services/ReportEmail.php:238
+#: src/Services/ReportEmail.php:227
 msgid "Hardening report for %1$s (%2$s)"
 msgstr ""
 
 #. translators: 1: date and time, 2: weekly or monthly
-#: src/Services/ReportEmail.php:240
+#: src/Services/ReportEmail.php:229
 msgid "Date: %1$s. Sent %2$s."
 msgstr ""
 
 #. translators: 1: date and time, 2: weekly or monthly
-#: src/Services/ReportEmail.php:240
+#: src/Services/ReportEmail.php:229
 msgid "monthly"
 msgstr ""
 
 #. translators: 1: date and time, 2: weekly or monthly
-#: src/Services/ReportEmail.php:240
+#: src/Services/ReportEmail.php:229
 msgid "weekly"
 msgstr ""
 
-#: src/Services/ReportEmail.php:252
-msgid "Free"
-msgstr ""
-
-#: src/Services/ReportEmail.php:256
+#: src/Services/ReportEmail.php:243
 msgid "Last security events"
-msgstr ""
-
-#: src/Services/Updates.php:117
-msgid "This update link has expired. Reload the page and try again."
-msgstr ""
-
-#: src/Services/Updates.php:123
-msgid "This update link is for another plugin."
-msgstr ""
-
-#: src/Services/Updates.php:128
-msgid "These updates need an active Pro licence."
-msgstr ""
-
-#: src/Services/Updates.php:135
-msgid "The licence store did not offer this update."
 msgstr ""
 
 #: zavyn-core.php:105
@@ -641,9 +532,7 @@ msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr ""
 
 #: zavyn-core.php:191
-msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
-msgstr ""
-
-#: src/Admin/Settings/Render/SettingsPage.php:79
-msgid "Licence and tools"
+msgid ""
+"Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run "
+"composer install."
 msgstr ""

@@ -1,8 +1,8 @@
-// Customer walkthrough: a buyer's path through Zavyn on the demo site, one screenshot per screen into dev/walkthrough/
+// Customer walkthrough: a site owner's path through Zavyn on the demo site, one screenshot per screen into dev/walkthrough/
 // (named <phase>-<nn>-<step>.png) and a log of what each step saw or could not do (dev/walkthrough/<phase>.log).
 // Steps never stop the run: a failed action is logged and the walkthrough goes on, so one broken screen still leaves
-// the rest documented. PHASE (free, pro, agency, report, uninstall, network) picks the steps; scripts/walkthrough.sh
-// starts the demo at the right tier before each phase.
+// the rest documented. PHASE (single, report, uninstall, network) picks the steps; scripts/walkthrough.sh
+// starts the demo in the right mode before each phase.
 import { test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,9 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const out = path.join(root, 'dev/walkthrough');
-const PHASE = process.env.PHASE ?? 'free';
+const PHASE = process.env.PHASE ?? 'single';
 const SETTINGS = '/wp-admin/admin.php?page=zavyn';
-const KEYS = { pro: 'DEMO-PRO1-0000-0000', agency: 'DEMO-AGCY-0000-0000' };
 
 fs.mkdirSync(out, { recursive: true });
 const logFile = path.join(out, `${PHASE}.log`);
@@ -62,7 +61,7 @@ async function tab(name) {
 }
 
 async function section(heading) {
-    await page.goto(SETTINGS + '#tools'); // the Licence and tools tab
+    await page.goto(SETTINGS + '#tools'); // the Tools tab
     await page.locator('h2, h3', { hasText: heading }).first().scrollIntoViewIfNeeded();
 }
 
@@ -82,12 +81,12 @@ test.beforeAll(async ({ browser }) => {
 test(`walkthrough: ${PHASE}`, async ({ browser }) => {
     log(`== ${PHASE} ${new Date().toISOString()}`);
 
-    if (PHASE === 'free') {
+    if (PHASE === 'single') {
         await step('login-screen', () => page.goto('/wp-login.php'));
         await login();
         await step('dashboard-first-run', async () => { await page.goto('/wp-admin/'); await notices(); });
         await step('plugins', () => page.goto('/wp-admin/plugins.php'));
-        // Install as a buyer would: remove Content Builder, upload its zip, activate it.
+        // Install as a site owner would: remove Content Builder, upload its zip, activate it.
         await step('plugin-deactivate', async () => {
             await page.locator('tr[data-slug="zavyn-content-builder"] .deactivate a').click();
             await notices();
@@ -113,7 +112,6 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
         await step('settings-content-builder', () => tab('Content builder'));
         await step('settings-export-import', () => section('Export and import'));
         await step('settings-handover', () => section('Handover profile'));
-        await step('licence-box-empty', () => section('licence'));
         await step('audit-log', () => page.goto('/wp-admin/admin.php?page=zavyn-audit'));
         await step('debug-panel', () => page.goto('/wp-admin/tools.php?page=zavyn-debug'));
         await step('demo-page', () => page.goto('/zavyn-demo/'));
@@ -121,47 +119,21 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
             await page.goto('/wp-admin/edit.php?post_type=page');
             await page.locator('a.row-title', { hasText: 'Zavyn demo' }).click();
         });
-        await step('licence-invalid-key', async () => {
-            await page.goto(SETTINGS + '#tools');
-            await page.locator('#zavyn-license-key').first().fill('not-a-key');
-            await page.locator('.z-license').first().getByRole('button', { name: 'Activate', exact: true }).click();
-            await notices();
-        });
-        await step('licence-activate-pro', async () => {
-            await page.goto(SETTINGS + '#tools');
-            await page.locator('#zavyn-license-key').first().fill(KEYS.pro);
-            await page.locator('.z-license').first().getByRole('button', { name: 'Activate', exact: true }).click();
-            await notices();
-            log(`     status: ${await page.locator('.z-license-status').first().innerText().catch(() => 'none')}`);
-        });
-        await step('updates-after-activation', async () => {
-            await page.goto('/wp-admin/update-core.php');
-            log(`     plugins section: ${(await page.locator('#update-plugins-table, .wrap h2:has-text("Plugins") + p').first().innerText().catch(() => 'none')).replace(/\s+/g, ' ').slice(0, 200)}`);
-        });
-    }
-
-    if (PHASE === 'pro') {
-        await login();
         await step('dashboard-site-care', () => page.goto('/wp-admin/'));
-        await step('settings-licence-active', () => section('licence'));
-        await step('settings-security', () => tab('Security'));
-        await step('settings-admin-theme', () => tab('Admin theme'));
-        await step('settings-content-builder', () => tab('Content builder'));
         await step('white-label-on', () => saveAdminTheme(async () => {
             await page.locator('label[for="white_label"]').last().click();
             await page.locator('input[name="zavyn_admin_theme[white_label_name]"]').fill('Demo Agency');
         }));
         await step('white-label-menu', () => page.goto('/wp-admin/'));
-        await step('settings-export-import', () => section('Export and import'));
         await step('handover-export', async () => {
             await section('Handover profile');
             const [d] = await Promise.all([page.waitForEvent('download'), page.locator('.z-handover').first().getByRole('link').first().click()]);
             log(`     downloaded ${d.suggestedFilename()}`);
-            await d.saveAs(path.join(out, 'pro-handover.json'));
+            await d.saveAs(path.join(out, 'handover.json'));
         });
         await step('handover-apply', async () => {
             await section('Handover profile');
-            await page.locator('input[type=file][name=zavyn_handover]').first().setInputFiles(path.join(out, 'pro-handover.json'));
+            await page.locator('input[type=file][name=zavyn_handover]').first().setInputFiles(path.join(out, 'handover.json'));
             await page.locator('.z-handover').first().getByRole('button', { name: 'Apply handover profile' }).click();
             await notices();
         });
@@ -172,31 +144,13 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
             log(`     downloaded ${d.suggestedFilename()}`);
         });
         await step('audit-log', () => page.goto('/wp-admin/admin.php?page=zavyn-audit'));
-        await step('demo-page-pro-layouts', () => page.goto('/zavyn-demo/'));
+        await step('demo-page-library-layouts', () => page.goto('/zavyn-demo/'));
         await step('login-screen-branded', async () => {
             const p = await (await browser.newContext()).newPage();
             await p.goto('/wp-login.php');
             await p.screenshot({ path: path.join(out, `${PHASE}-${String(n).padStart(2, '0')}-login-screen-branded-logged-out.png`) });
             await p.context().close();
         });
-        await step('updates', async () => { await page.goto('/wp-admin/update-core.php?force-check=1'); });
-        await step('plugin-update', async () => {
-            await page.goto('/wp-admin/plugins.php');
-            await page.locator('tr.plugin-update-tr[data-slug="zavyn-security"] a.update-link').click();
-            await page.waitForTimeout(8000);
-            log(`     row: ${(await page.locator('tr.plugin-update-tr[data-slug="zavyn-security"]').innerText().catch(() => '')).replace(/\s+/g, ' ')}`);
-        });
-        await step('licence-deactivate', async () => {
-            await page.goto(SETTINGS + '#tools');
-            await page.locator('.z-license').first().getByRole('button', { name: 'Deactivate' }).click();
-            await notices();
-        });
-        await step('after-deactivate-dashboard', () => page.goto('/wp-admin/'));
-    }
-
-    if (PHASE === 'agency') {
-        await login();
-        await step('settings-licence-agency', () => section('licence'));
         await step('library-empty', () => section('Saved handover profiles'));
         await step('library-save', async () => {
             await section('Saved handover profiles');

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Customer walkthrough on the demo (scripts/demo.sh): starts the demo at each tier, runs the matching phase of
+# Customer walkthrough on the demo (scripts/demo.sh): starts the demo in each mode, runs the matching phase of
 # scripts/walkthrough/walkthrough.spec.mjs (screenshots and logs into dev/walkthrough/) and stops the demo at the end.
 # Steps that fail are logged, not fatal: read dev/walkthrough/*.log for FAIL lines. Only one demo run at a time.
 #   scripts/walkthrough.sh              every phase
-#   scripts/walkthrough.sh pro network  only these phases (free pro agency network; agency includes report and uninstall)
+#   scripts/walkthrough.sh network      only these phases (single network; single includes report and uninstall)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-phases=${*:-free pro agency network}
+phases=${*:-single network}
 out=dev/walkthrough
 mkdir -p "$out"
 cli() { (cd scripts/demo && NPM_CONFIG_UPDATE_NOTIFIER=false npx -y @wordpress/env@12.2.0 run cli wp "$@" 2>/dev/null) | grep -v '^ℹ' || true; }
@@ -18,10 +18,10 @@ for phase in $phases; do
   echo "== $phase"
   scripts/demo.sh start "$phase" | tail -n 1
   run "$phase"
-  if [[ $phase == agency ]]; then
+  if [[ $phase == single ]]; then
     # The report email: run its cron event now (WP-Cron would wait a week) and keep the captured mail.
-    cli cron event run zavyn_report_send > "$out/agency-report-cron.txt"
-    cat scripts/demo/mail/*.txt > "$out/agency-report-mail.txt" 2>/dev/null || echo "(no mail captured)" > "$out/agency-report-mail.txt"
+    cli cron event run zavyn_report_send > "$out/single-report-cron.txt"
+    cat scripts/demo/mail/*.txt > "$out/single-report-mail.txt" 2>/dev/null || echo "(no mail captured)" > "$out/single-report-mail.txt"
     run report
     run uninstall
     # What a deleted Zavyn leaves in the database.

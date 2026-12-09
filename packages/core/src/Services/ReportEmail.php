@@ -192,7 +192,7 @@ final class ReportEmail
 
         echo '<p class="description">' . esc_html(sprintf(
             /* translators: %s: "Zavyn", or "the plugin author" on a white-labelled site */
-            __('The hardening report emails a short status summary of this site to the addresses you choose: the site address, which protections are on, the licence status (never the licence key), the WordPress update status, and the dates and types of the last five security events. It does not include IP addresses, usernames, account details or passwords. The report is sent with WordPress\'s own mail function, so the mail passes through your mail provider. Nothing is sent to %s. All recipients are in one To line, so each of them sees the other addresses.', Package::TD),
+            __('The hardening report emails a short status summary of this site to the addresses you choose: the site address, which protections are on, the WordPress update status, and the dates and types of the last five security events. It does not include IP addresses, usernames, account details or passwords. The report is sent with WordPress\'s own mail function, so the mail passes through your mail provider. Nothing is sent to %s. All recipients are in one To line, so each of them sees the other addresses.', Package::TD),
             Branding::whiteLabel() ? __('the plugin author', Package::TD) : 'Zavyn'
         )) . '</p>';
 

@@ -244,9 +244,10 @@ $e = wp("\$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo \$e['type'],
 check('report: audit event report_sent with the recipient count only', $e === 'report_sent|{"recipients":"1"}', $e);
 check('report: turning it off clears the event', wp("update_option('zavyn_report', ['enabled' => 0]); echo (int) (bool) wp_next_scheduled('zavyn_report_send');") === '0');
 
-// --- 11. No licence box, store link or Pro notice on the settings page ----------------------------------------
+// --- 11. No licence box, store link or tier wording on the settings page (every tab is in the page) -----------
 $page = http('/wp-admin/admin.php?page=zavyn')['body'];
-check('settings page: no licence box, upgrade link or Pro-only notice', !str_contains($page, 'zavyn_license') && !str_contains($page, 'Get Zavyn Pro') && !str_contains($page, 'is a Zavyn Pro feature'));
+$tiers = array_values(array_filter(['zavyn_license', 'Get Zavyn Pro', 'Zavyn Pro', '(Pro)', '(Agency)', 'Pro licence', 'Agency licence', 'Licence and tools'], static fn(string $w): bool => str_contains($page, $w)));
+check('settings page: no licence box, upgrade link or Pro and Agency wording on any tab', $tiers === [], implode(', ', $tiers));
 
 // --- 12. Audit log page on a production site (WP_ENV=production through smoke-mu.php) ----------------------------
 wp("update_option('zavyn_smoke_env', 'production');");

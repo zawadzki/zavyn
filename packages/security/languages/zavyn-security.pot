@@ -9,14 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T04:05:31+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: zavyn-security\n"
 
 #. Plugin Name of the plugin
-#: zavyn-security.php
-#: zavyn-security.php:45
+#: zavyn-security.php zavyn-security.php:45
 msgid "Zavyn Security"
 msgstr ""
 
@@ -30,10 +29,8 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Admin/AuditPage.php:27
-#: src/Admin/AuditPage.php:28
-#: src/Admin/AuditPage.php:64
-#: src/Admin/Settings/SecurityProvider.php:145
+#: src/Admin/AuditPage.php:27 src/Admin/AuditPage.php:28
+#: src/Admin/AuditPage.php:64 src/Admin/Settings/SecurityProvider.php:143
 msgid "Audit log"
 msgstr ""
 
@@ -65,46 +62,42 @@ msgstr ""
 msgid "Hardening report emailed"
 msgstr ""
 
-#: src/Admin/AuditPage.php:58
-#: src/Audit/AuditAdminActions.php:19
+#: src/Admin/AuditPage.php:58 src/Audit/AuditAdminActions.php:19
 msgid "You do not have permission to do this."
 msgstr ""
 
 #. translators: 1: number of events shown, 2: menu name, "Zavyn" or the agency's white-label name
 #: src/Admin/AuditPage.php:67
-msgid "Showing the latest %1$d events. Change how many are kept under %2$s → Security."
+msgid ""
+"Showing the latest %1$d events. Change how many are kept under %2$s → "
+"Security."
 msgstr ""
 
-#. translators: 1: free maximum, 2: Pro maximum
 #: src/Admin/AuditPage.php:74
-msgid "Free sites keep up to %1$d events; Zavyn Pro keeps up to %2$d."
-msgstr ""
-
-#: src/Admin/AuditPage.php:82
 msgid "No audit events recorded."
 msgstr ""
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Time"
 msgstr ""
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Event"
 msgstr ""
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "User"
 msgstr ""
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "IP address"
 msgstr ""
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Address"
 msgstr ""
 
-#: src/Admin/AuditPage.php:87
+#: src/Admin/AuditPage.php:79
 msgid "Details"
 msgstr ""
 
@@ -117,124 +110,136 @@ msgstr ""
 msgid "Security options for this site."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:58
+#: src/Admin/Settings/SecurityProvider.php:57
 msgid "How many events to keep (ring buffer). Recommended: 50."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:59
-msgid "How many events to keep (ring buffer), up to 50. Zavyn Pro keeps up to 200."
-msgstr ""
-
-#: src/Admin/Settings/SecurityProvider.php:65
+#: src/Admin/Settings/SecurityProvider.php:63
 msgid "Allow SVG uploads"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:66
+#: src/Admin/Settings/SecurityProvider.php:64
 msgid "SVG is XML and can be unsafe. Only enable for trusted users."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:72
+#: src/Admin/Settings/SecurityProvider.php:70
 msgid "Users allowed to upload SVG files"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:77
+#: src/Admin/Settings/SecurityProvider.php:75
 msgid "Search users…"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:78
+#: src/Admin/Settings/SecurityProvider.php:76
 msgid "No users selected"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:79
+#: src/Admin/Settings/SecurityProvider.php:77
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:80
-#: src/Admin/Settings/SecurityProvider.php:81
+#: src/Admin/Settings/SecurityProvider.php:78
+#: src/Admin/Settings/SecurityProvider.php:79
 msgid "Only these users can upload SVG."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:89
+#: src/Admin/Settings/SecurityProvider.php:87
 msgid "XML-RPC hardening"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:90
-msgid "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force abuse."
+#: src/Admin/Settings/SecurityProvider.php:88
+msgid ""
+"Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force "
+"abuse."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:96
+#: src/Admin/Settings/SecurityProvider.php:94
 msgid "Block XML-RPC pingbacks"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:97
-msgid "Disables pingback methods and removes X-Pingback header (common abuse vector)."
+#: src/Admin/Settings/SecurityProvider.php:95
+msgid ""
+"Disables pingback methods and removes X-Pingback header (common abuse "
+"vector)."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:103
+#: src/Admin/Settings/SecurityProvider.php:101
 msgid "Limit XML-RPC methods"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:104
-msgid "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy clients)."
+#: src/Admin/Settings/SecurityProvider.php:102
+msgid ""
+"Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy "
+"clients)."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:110
+#: src/Admin/Settings/SecurityProvider.php:108
 msgid "Disable email login"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:111
+#: src/Admin/Settings/SecurityProvider.php:109
 msgid "Forces login by username only."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:117
+#: src/Admin/Settings/SecurityProvider.php:115
 msgid "Login throttle"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:118
+#: src/Admin/Settings/SecurityProvider.php:116
 msgid "Rate-limits login attempts to slow brute-force attacks."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:124
+#: src/Admin/Settings/SecurityProvider.php:122
 msgid "Security headers"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:125
+#: src/Admin/Settings/SecurityProvider.php:123
 msgid "Adds hardening headers (X-Content-Type-Options, Referrer-Policy, etc.)."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:131
+#: src/Admin/Settings/SecurityProvider.php:129
 msgid "CSP report endpoint"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:132
-msgid "Enables the REST endpoint that receives Content-Security-Policy violation reports."
+#: src/Admin/Settings/SecurityProvider.php:130
+msgid ""
+"Enables the REST endpoint that receives Content-Security-Policy violation "
+"reports."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:138
+#: src/Admin/Settings/SecurityProvider.php:136
 msgid "User enumeration hardening"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:139
-msgid "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
+#: src/Admin/Settings/SecurityProvider.php:137
+msgid ""
+"Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:146
-msgid "Stores the last events (login failures/success, XML-RPC hits, blocked requests)."
+#: src/Admin/Settings/SecurityProvider.php:144
+msgid ""
+"Stores the last events (login failures/success, XML-RPC hits, blocked "
+"requests)."
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:147
+#: src/Admin/Settings/SecurityProvider.php:145
 msgid "View the audit log"
 msgstr ""
 
-#: src/Admin/Settings/SecurityProvider.php:153
+#: src/Admin/Settings/SecurityProvider.php:151
 msgid "Audit log size"
 msgstr ""
 
 #: src/SecurityModule.php:45
-msgid "Apply turns on XML-RPC hardening and pingback blocking, login throttling, user enumeration protection, security headers, CSP reports and the audit log. It also disables login with an email address, so users must log in with their username. Options that are already on stay on; SVG uploads are not changed."
+msgid ""
+"Apply turns on XML-RPC hardening and pingback blocking, login throttling, "
+"user enumeration protection, security headers, CSP reports and the audit "
+"log. It also disables login with an email address, so users must log in with "
+"their username. Options that are already on stay on; SVG uploads are not "
+"changed."
 msgstr ""
 
-#: src/Wp/AuthPolicy.php:37
+#: src/Wp/AuthPolicy.php:47
 msgid "Logging in with email is disabled."
 msgstr ""
 
@@ -244,7 +249,8 @@ msgid "Too many login attempts. Try again in %d minute(s)."
 msgstr ""
 
 #: src/Wp/SvgUploads.php:81
-msgid "SVG files cannot be uploaded through this method. Use the media library."
+msgid ""
+"SVG files cannot be uploaded through this method. Use the media library."
 msgstr ""
 
 #: src/Wp/SvgUploads.php:125

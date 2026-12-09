@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Content Builder 1.0.0-rc.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/content-builder\n"
-"POT-Creation-Date: 2026-12-08T20:24:16+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
 "PO-Revision-Date: 2025-12-21 21:38+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: zavyn-content-builder\n"
 
 #. Plugin Name of the plugin
-#: zavyn-content-builder.php zavyn-content-builder.php:24
+#: zavyn-content-builder.php zavyn-content-builder.php:42
 msgid "Zavyn Content Builder"
 msgstr "Zavyn – Kreator Treści"
 
@@ -59,28 +59,28 @@ msgstr "Włączone typy treści"
 msgid "Per post type"
 msgstr "Dla każdego typu treści"
 
-#: src/Admin/Settings/ContentBuilderProvider.php:96 src/I18n/Strings.php:85
+#: src/Admin/Settings/ContentBuilderProvider.php:96 src/I18n/Strings.php:87
 msgid "Content"
 msgstr "Treść"
 
-#: src/Admin/Settings/ContentBuilderProvider.php:97 src/I18n/Strings.php:86
+#: src/Admin/Settings/ContentBuilderProvider.php:97 src/I18n/Strings.php:88
 msgid "Media"
 msgstr "Media"
 
-#: src/Admin/Settings/ContentBuilderProvider.php:98 src/I18n/Strings.php:87
+#: src/Admin/Settings/ContentBuilderProvider.php:98 src/I18n/Strings.php:89
 msgid "UI"
 msgstr "UI"
 
 #: src/Admin/Settings/ContentBuilderProvider.php:99 src/I18n/Strings.php:25
-#: src/I18n/Strings.php:88
+#: src/I18n/Strings.php:90
 msgid "Files"
 msgstr "Pliki"
 
-#: src/Admin/Settings/ContentBuilderProvider.php:100 src/I18n/Strings.php:89
+#: src/Admin/Settings/ContentBuilderProvider.php:100 src/I18n/Strings.php:91
 msgid "Other"
 msgstr "Pozostałe"
 
-#: src/ContentBuilderModule.php:115
+#: src/ContentBuilderModule.php:114
 msgid ""
 "Zavyn Content Builder requires Advanced Custom Fields or Secure Custom "
 "Fields."
@@ -228,112 +228,119 @@ msgstr "Tytuł"
 msgid "Signature"
 msgstr "Podpis"
 
-#: src/I18n/Strings.php:42
+#: src/I18n/Strings.php:40
+msgid "Quote text"
+msgstr "Treść cytatu"
+
+#: src/I18n/Strings.php:41
+msgid "Author or source"
+msgstr "Autor lub źródło"
+
+#: src/I18n/Strings.php:44
 msgid "FAQ"
 msgstr "FAQ"
 
-#: src/I18n/Strings.php:43
+#: src/I18n/Strings.php:45
 msgid "Questions"
 msgstr "Pytania"
 
-#: src/I18n/Strings.php:44
+#: src/I18n/Strings.php:46
 msgid "Question"
 msgstr "Pytanie"
 
-#: src/I18n/Strings.php:45
+#: src/I18n/Strings.php:47
 msgid "Answer"
 msgstr "Odpowiedź"
 
-#: src/I18n/Strings.php:46
+#: src/I18n/Strings.php:48
 msgid "Add question"
 msgstr "Dodaj pytanie"
 
-#: src/I18n/Strings.php:47
+#: src/I18n/Strings.php:49
 msgid "Pricing table"
 msgstr "Cennik"
 
-#: src/I18n/Strings.php:48
+#: src/I18n/Strings.php:50
 msgid "Plans"
 msgstr "Plany"
 
-#: src/I18n/Strings.php:49
+#: src/I18n/Strings.php:51
 msgid "Plan name"
 msgstr "Nazwa planu"
 
-#: src/I18n/Strings.php:50
+#: src/I18n/Strings.php:52
 msgid "Price"
 msgstr "Cena"
 
-#: src/I18n/Strings.php:51
+#: src/I18n/Strings.php:53
 msgid "Billing period"
 msgstr "Okres rozliczeniowy"
 
-#: src/I18n/Strings.php:52
+#: src/I18n/Strings.php:54
 msgid "Features"
 msgstr "Funkcje"
 
-#: src/I18n/Strings.php:53
+#: src/I18n/Strings.php:55
 msgid "One feature per line."
 msgstr "Jedna funkcja w wierszu."
 
-#: src/I18n/Strings.php:54
+#: src/I18n/Strings.php:56
 msgid "Button"
 msgstr "Przycisk"
 
-#: src/I18n/Strings.php:55
+#: src/I18n/Strings.php:57
 msgid "Highlight"
 msgstr "Wyróżnienie"
 
-#: src/I18n/Strings.php:56
+#: src/I18n/Strings.php:58
 msgid "Highlight this plan"
 msgstr "Wyróżnij ten plan"
 
-#: src/I18n/Strings.php:57
+#: src/I18n/Strings.php:59
 msgid "Add plan"
 msgstr "Dodaj plan"
 
-#: src/I18n/Strings.php:58
+#: src/I18n/Strings.php:60
 msgid "Call to action"
 msgstr "Wezwanie do działania"
 
-#: src/I18n/Strings.php:59
+#: src/I18n/Strings.php:61
 msgid ""
 "Questions and answers, shown as an accordion and published as FAQ structured "
-"data for search engines (Pro)."
+"data for search engines."
 msgstr ""
 "Pytania i odpowiedzi wyświetlane jako akordeon i publikowane jako dane "
-"strukturalne FAQ dla wyszukiwarek (Pro)."
+"strukturalne FAQ dla wyszukiwarek."
 
-#: src/I18n/Strings.php:60
-msgid "Compare plans side by side (Pro)."
-msgstr "Porównanie planów obok siebie (Pro)."
+#: src/I18n/Strings.php:62
+msgid "Compare plans side by side."
+msgstr "Porównanie planów obok siebie."
 
-#: src/I18n/Strings.php:61
-msgid "A highlighted box with a heading, a short text and one button (Pro)."
-msgstr ""
-"Wyróżnione pole z nagłówkiem, krótkim tekstem i jednym przyciskiem (Pro)."
+#: src/I18n/Strings.php:63
+msgid "A highlighted box with a heading, a short text and one button."
+msgstr "Wyróżnione pole z nagłówkiem, krótkim tekstem i jednym przyciskiem."
 
-#: src/I18n/Strings.php:64
+#: src/I18n/Strings.php:66
 msgid "Add block"
 msgstr "Dodaj blok"
 
-#: src/I18n/Strings.php:65
+#: src/I18n/Strings.php:67
 msgid "Add link"
 msgstr "Dodaj link"
 
-#: src/I18n/Strings.php:66
+#: src/I18n/Strings.php:68
 msgid "Add file"
 msgstr "Dodaj plik"
 
-#: src/I18n/Strings.php:67
+#: src/I18n/Strings.php:69
 msgid "Add photo"
 msgstr "Dodaj zdjęcie"
 
-#: src/I18n/Strings.php:68
+#: src/I18n/Strings.php:70
 msgid "Add another item"
 msgstr "Dodaj kolejny element"
 
-#: src/I18n/Strings.php:71
+#: src/I18n/Strings.php:73
 msgid ""
 "A short text encouraging the user to visit the <strong>Post</strong>/"
 "<strong>Page</strong>."
@@ -341,30 +348,30 @@ msgstr ""
 "Krótki tekst zachęcający użytkownika do odwiedzenia <strong>wpisu</strong> "
 "lub <strong>strony</strong>."
 
-#: src/I18n/Strings.php:72
+#: src/I18n/Strings.php:74
 msgid "Used as a subtitle for the <strong>Text</strong> block."
 msgstr "Używane jako podtytuł dla bloku <strong>Tekst</strong>."
 
-#: src/I18n/Strings.php:73
+#: src/I18n/Strings.php:75
 msgid "Layout used to display rich text blocks."
 msgstr "Układ służący do wyświetlania bloków tekstu sformatowanego."
 
-#: src/I18n/Strings.php:74
+#: src/I18n/Strings.php:76
 msgid "Layout used for internal or external links."
 msgstr "Układ służący do wyświetlania linków wewnętrznych lub zewnętrznych."
 
-#: src/I18n/Strings.php:75
+#: src/I18n/Strings.php:77
 msgid "Layout used to attach downloadable files (.pdf, .doc, etc.)."
 msgstr "Układ służący do dołączania plików do pobrania (.pdf, .doc itp.)."
 
-#: src/I18n/Strings.php:76
+#: src/I18n/Strings.php:78
 msgid ""
 "Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
 msgstr ""
 "Układ do wyświetlania 1–2 zdjęć. Dla większej liczby użyj <strong>Galerii</"
 "strong>."
 
-#: src/I18n/Strings.php:77
+#: src/I18n/Strings.php:79
 msgid ""
 "Layout used to display more than 2 photos (best with an <strong>even</"
 "strong> number of photos)."
@@ -372,15 +379,15 @@ msgstr ""
 "Układ do wyświetlania więcej niż 2 zdjęć (najlepiej przy <strong>parzystej</"
 "strong> liczbie)."
 
-#: src/I18n/Strings.php:78
+#: src/I18n/Strings.php:80
 msgid "Show navigation arrows"
 msgstr "Pokaż strzałki nawigacji"
 
-#: src/I18n/Strings.php:79
+#: src/I18n/Strings.php:81
 msgid "Show navigation dots"
 msgstr "Pokaż kropki nawigacji"
 
-#: src/I18n/Strings.php:80
+#: src/I18n/Strings.php:82
 msgid ""
 "Layout used to display YouTube videos. Provide the video <strong>URL</"
 "strong>."
@@ -388,14 +395,14 @@ msgstr ""
 "Układ służący do wyświetlania filmów z YouTube. Podaj <strong>adres URL</"
 "strong> filmu."
 
-#: src/I18n/Strings.php:81
+#: src/I18n/Strings.php:83
 msgid ""
 "Layout used to display Vimeo videos. Provide the video <strong>URL</strong>."
 msgstr ""
 "Układ służący do wyświetlania filmów z Vimeo. Podaj <strong>adres URL</"
 "strong> filmu."
 
-#: src/I18n/Strings.php:82
+#: src/I18n/Strings.php:84
 msgid "Helps separate blocks to improve content readability."
 msgstr "Pomaga oddzielać bloki i poprawia czytelność treści."
 
@@ -407,39 +414,6 @@ msgstr "Poprzedni slajd"
 msgid "Next slide"
 msgstr "Następny slajd"
 
-#: zavyn-content-builder.php:25
+#: zavyn-content-builder.php:43
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."
-
-#~ msgid "YouTube"
-#~ msgstr "YouTube"
-
-#~ msgid "YouTube ID"
-#~ msgstr "YouTube ID"
-
-#~ msgid ""
-#~ "Layout used to display YouTube videos. Provide the video <strong>ID</"
-#~ "strong> (e.g. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</"
-#~ "strong>)."
-#~ msgstr ""
-#~ "Układ do wyświetlania filmów YouTube. Podaj <strong>ID</strong> filmu "
-#~ "(np. https://www.youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong>)."
-
-#~ msgid "Control panel for blocks availability customizable per post type."
-#~ msgstr ""
-#~ "Panel sterowania dostępnością bloków konfigurowaną osobno dla każdego "
-#~ "typu treści."
-
-#~ msgid "You do not have permission to manage Zavyn settings."
-#~ msgstr "Nie masz uprawnień do zarządzania ustawieniami Zavyn."
-
-#~ msgid "Zavyn Content Builder requires Zavyn Core to be active."
-#~ msgstr "Zavyn Content Builder wymaga aktywnego Zavyn Core."
-
-#: src/I18n/Strings.php:40
-msgid "Quote text"
-msgstr "Treść cytatu"
-
-#: src/I18n/Strings.php:41
-msgid "Author or source"
-msgstr "Autor lub źródło"

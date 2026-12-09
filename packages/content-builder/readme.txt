@@ -12,19 +12,13 @@ A flexible-content page builder on ACF Pro or Secure Custom Fields, with ready l
 
 == Description ==
 
-Zavyn Content Builder is a module of the Zavyn suite and needs Zavyn Core, plus ACF Pro or Secure Custom Fields.
-
-= Free =
+Zavyn Content Builder is a module of the free, open-source Zavyn suite and needs Zavyn Core, plus ACF Pro or Secure Custom Fields.
 
 * **Layouts:** heading, text, quote, links, separator, attachments, YouTube and Vimeo embeds, gallery, logos, photos, slider and accordion.
 * **Per-post-type settings:** choose which post types use the builder, and which layouts and fields each one gets.
 * **Templates** you can override in your theme.
+* **Layout library:** FAQ (with FAQ structured data for search engines), pricing table and call to action.
 * English and Polish.
-
-= Zavyn Pro =
-
-* **Layout library:** FAQ (with FAQ structured data for search engines), pricing table and call to action. Pages that already use them keep showing them if the licence ends.
-* **Updates from the Zavyn store.** Content Builder is a regular plugin, so WordPress offers its new versions in Dashboard → Updates while the Pro licence is active.
 
 == Installation ==
 
@@ -38,9 +32,9 @@ Zavyn Content Builder is a module of the Zavyn suite and needs Zavyn Core, plus 
 
 It needs the flexible content field, so use ACF Pro or Secure Custom Fields.
 
-= Where do updates come from? =
+= How is it updated? =
 
-With an active Zavyn Pro licence, from the Zavyn store. The download link carries your licence key and site URL, and is only used with the Zavyn store.
+Like any other WordPress plugin installed in `wp-content/plugins`. WordPress never updates must-use plugins, so a copy in `mu-plugins` is updated with Composer or by copying the new version.
 
 == Screenshots ==
 

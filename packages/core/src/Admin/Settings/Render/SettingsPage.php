@@ -15,7 +15,7 @@ use Zavyn\Core\Services\ReportEmail;
 
 final class SettingsPage
 {
-    /** Tab key of the licence and tools panel (also its URL hash: admin.php?page=zavyn#tools). */
+    /** Tab key of the tools panel (also its URL hash: admin.php?page=zavyn#tools). */
     public const TOOLS_TAB = 'tools';
 
     public static function register(): void
@@ -73,9 +73,9 @@ final class SettingsPage
             echo '</button>';
             $first = false;
         }
-        // Licence and the site-wide tools get one tab of their own instead of sitting under every module tab.
+        // The site-wide tools get one tab of their own instead of sitting under every module tab.
         echo '<button type="button" class="z-tab" role="tab" data-tab="' . self::TOOLS_TAB . '" aria-controls="zavyn-panel-' . self::TOOLS_TAB . '"'
-            . ' aria-selected="' . ($first ? 'true' : 'false') . '">' . esc_html__('Licence and tools', Package::TD) . '</button>';
+            . ' aria-selected="' . ($first ? 'true' : 'false') . '">' . esc_html__('Tools', Package::TD) . '</button>';
         echo '</nav>';
 
         foreach ($tabs as $t) {

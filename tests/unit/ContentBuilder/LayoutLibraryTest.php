@@ -9,7 +9,7 @@ use Zavyn\ContentBuilder\I18n\AcfTranslations;
 use Zavyn\ContentBuilder\Render\Normalizer;
 use Zavyn\Tests\TestCase;
 
-/** The layout library (Pro): FAQ, pricing table and call to action, rendered with the shipped views. */
+/** The layout library: FAQ, pricing table and call to action, rendered with the shipped views. */
 final class LayoutLibraryTest extends TestCase
 {
     private const VIEWS = __DIR__ . '/../../../packages/content-builder/views/blocks/content-builder/';

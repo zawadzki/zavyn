@@ -103,7 +103,7 @@ test('security settings save a toggle and keep it after reload', async () => {
 
 test('a11y: settings page, every tab (security, admin theme, content builder, tools)', async () => {
     await page.goto(SETTINGS);
-    expect(await expectAccessibleTabs(page, '#wpbody-content')).toEqual(['Security', 'Admin theme', 'Content builder', 'Licence and tools']);
+    expect(await expectAccessibleTabs(page, '#wpbody-content')).toEqual(['Security', 'Admin theme', 'Content builder', 'Tools']);
 });
 
 test('export works, and the import and handover apply forms are there', async () => {

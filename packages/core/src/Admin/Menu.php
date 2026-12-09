@@ -47,7 +47,7 @@ final class Menu
     }
 
     /**
-     * Agency: users with a role listed in zavyn/menu/simplified_roles (Admin Theme's setting) do not see the Zavyn
+     * Users with a role listed in zavyn/menu/simplified_roles (Admin Theme's setting) do not see the Zavyn
      * settings and Debug menus. Hidden, not blocked: remove_menu_page() keeps the pages registered, so a direct URL
      * still opens them for users whose capabilities allow it.
      */

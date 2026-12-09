@@ -16,4 +16,4 @@ A flexible-content page builder for the Zavyn suite, built on ACF. It needs **Za
 
 ## Export and import
 
-These settings are included in the Zavyn settings export, and Zavyn Pro can import them.
+These settings are included in the Zavyn settings export and import.

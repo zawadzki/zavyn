@@ -47,17 +47,17 @@ final class AcfTranslations
         // ─────────────────────────────────────────────
         // Layout library: FAQ, pricing table, call to action
         // ─────────────────────────────────────────────
-        'field_67a1c0f4a1b02' => ['label' => 'Questions', 'button_label' => 'Add question', 'instructions' => 'Questions and answers, shown as an accordion and published as FAQ structured data for search engines (Pro).'],
+        'field_67a1c0f4a1b02' => ['label' => 'Questions', 'button_label' => 'Add question', 'instructions' => 'Questions and answers, shown as an accordion and published as FAQ structured data for search engines.'],
         'field_67a1c0f4a1b03' => ['label' => 'Question'],
         'field_67a1c0f4a1b04' => ['label' => 'Answer'],
-        'field_67a1c0f4a1b11' => ['label' => 'Plans', 'button_label' => 'Add plan', 'instructions' => 'Compare plans side by side (Pro).'],
+        'field_67a1c0f4a1b11' => ['label' => 'Plans', 'button_label' => 'Add plan', 'instructions' => 'Compare plans side by side.'],
         'field_67a1c0f4a1b12' => ['label' => 'Plan name'],
         'field_67a1c0f4a1b13' => ['label' => 'Price'],
         'field_67a1c0f4a1b14' => ['label' => 'Billing period'],
         'field_67a1c0f4a1b15' => ['label' => 'Features', 'instructions' => 'One feature per line.'],
         'field_67a1c0f4a1b16' => ['label' => 'Button'],
         'field_67a1c0f4a1b17' => ['label' => 'Highlight', 'message' => 'Highlight this plan'],
-        'field_67a1c0f4a1b21' => ['label' => 'Heading', 'instructions' => 'A highlighted box with a heading, a short text and one button (Pro).'],
+        'field_67a1c0f4a1b21' => ['label' => 'Heading', 'instructions' => 'A highlighted box with a heading, a short text and one button.'],
         'field_67a1c0f4a1b22' => ['label' => 'Text'],
         'field_67a1c0f4a1b23' => ['label' => 'Button'],
 

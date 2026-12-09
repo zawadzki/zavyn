@@ -740,7 +740,7 @@
   .z-wrap #submit:hover { background: oklch(from var(--latte-accent) min(l, 0.42) c h); }
 }
 
-/* Licence and tools tab: one block after the other, separated like the module sections. */
+/* Tools tab: one block after the other, separated like the module sections. */
 .z-tools-panel .z-panel + .z-panel {
   margin-top: 32px;
   padding-top: 24px;

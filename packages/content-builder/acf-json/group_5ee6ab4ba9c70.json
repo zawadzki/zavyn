@@ -713,7 +713,7 @@
                             "name": "content__faq",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Questions and answers, shown as an accordion and published as FAQ structured data for search engines (Pro).",
+                            "instructions": "Questions and answers, shown as an accordion and published as FAQ structured data for search engines.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -790,7 +790,7 @@
                             "name": "content__pricing",
                             "aria-label": "",
                             "type": "repeater",
-                            "instructions": "Compare plans side by side (Pro).",
+                            "instructions": "Compare plans side by side.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -951,7 +951,7 @@
                             "name": "content__cta__heading",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "A highlighted box with a heading, a short text and one button (Pro).",
+                            "instructions": "A highlighted box with a heading, a short text and one button.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {

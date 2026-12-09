@@ -12,20 +12,15 @@ A cleaner wp-admin for client sites, tuned for ACF and the Classic Editor, with 
 
 == Description ==
 
-Zavyn Admin Theme is a module of the Zavyn suite and needs Zavyn Core.
-
-= Free =
+Zavyn Admin Theme is a module of the free, open-source Zavyn suite and needs Zavyn Core. Every feature is included.
 
 * **Accent colours** for light and dark backgrounds.
 * **Login screen logo.**
 * **Default avatar**, optionally used for every user.
 * **Custom admin footer text.**
-
-= Zavyn Pro =
-
-* **White-label:** your own name in the admin menu and header instead of Zavyn, with no Zavyn logo, footer credit or version, and no first-run notice. It is off until you turn it on, and the Zavyn branding comes back if the licence lapses.
-* The branding settings are part of the Pro **handover profile** (see Zavyn Core). Images are not: the login logo and default avatar must be chosen on each site.
-* **Simplified menu roles** (Agency licence): users with a role you list, such as a client administrator, do not see the Zavyn settings and Debug menus. The pages stay reachable by their address.
+* **White-label:** your own name in the admin menu and header instead of Zavyn, with no Zavyn logo, footer credit or version, and no first-run notice. It is off until you turn it on.
+* The branding settings are part of the **handover profile** (see Zavyn Core). Images are not: the login logo and default avatar must be chosen on each site.
+* **Simplified menu roles:** users with a role you list, such as a client administrator, do not see the Zavyn settings and Debug menus. The pages stay reachable by their address.
 
 == Installation ==
 
@@ -39,9 +34,9 @@ Zavyn Admin Theme is a module of the Zavyn suite and needs Zavyn Core.
 
 WordPress shows plugin names from each plugin's own header, so the Plugins screen, the update screens and Zavyn Content Builder's "requires ACF" notice still say Zavyn; white-label cannot rename them. Technical PHP class names in the Debug panel tables also stay.
 
-= Does it update itself from the Zavyn store? =
+= How is it updated? =
 
-Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A copy in `mu-plugins` gets no store updates, because WordPress never updates must-use plugins; update it with Composer or by copying the new version.
+Like any other WordPress plugin installed in `wp-content/plugins`. WordPress never updates must-use plugins, so a copy in `mu-plugins` is updated with Composer or by copying the new version.
 
 == Screenshots ==
 
@@ -60,13 +55,13 @@ Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A
 * Maintenance release alongside Zavyn Core 1.0.0-rc.2. No changes to the admin theme.
 
 = 1.0.0-rc.1 =
-* New (Agency): a "Simplified menu roles" setting in the white-label area.
+* New: a "Simplified menu roles" setting in the white-label area.
 * New: the GPL-2.0 licence text and the SIL Open Font License texts of the bundled fonts ship with the plugin.
 * Changed: the Crimson Text and Nunito fonts are bundled and served from your site. The admin, the login screen and the admin bar no longer load Google Fonts.
 * Fixed: code samples in settings descriptions are no longer too faint to read (contrast below 4.5:1).
 
 = 0.1.2 =
-* Custom admin footer text, Pro white-label.
+* Custom admin footer text, white-label.
 
 == Upgrade Notice ==
 
