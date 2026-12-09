@@ -3,7 +3,7 @@
  * Plugin Name:       Zavyn Core
  * Plugin URI:        https://zawdam.dev
  * Description:       Core framework for Zavyn suite.
- * Version:           1.0.0-rc.3
+ * Version:           1.0.0
  * Author:            Zawdam
  * Author URI:        https://zawdam.dev
  * Text Domain:       zavyn-core
@@ -12,7 +12,6 @@
  * Requires PHP:      8.1
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Update URI:        https://zawdam.dev/zavyn-core
  *
  * Copyright (C) 2026 Zawdam
  *
@@ -39,7 +38,7 @@ if (!defined('ABSPATH')) {
 // -----------------------------------------------------------------------------
 // Constants
 // -----------------------------------------------------------------------------
-const ZAVYN_CORE_VERSION = '1.0.0-rc.3';
+const ZAVYN_CORE_VERSION = '1.0.0';
 
 if (!defined('ZAVYN_CORE_DIR')) {
     define('ZAVYN_CORE_DIR', __DIR__);

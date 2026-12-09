@@ -4,7 +4,7 @@ Tags: agency, white label, handover, settings export, admin
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.3
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,12 @@ The audit log, the users allowed to upload SVG files and the login logo and avat
 
 == Changelog ==
 
+= 1.0.0 =
+* All features are free: settings import, applying a handover profile, the saved profile library, the network handover (to every chosen site), white-label, the simplified menu, the site care widget, report emails and the diagnostics bundle need no licence.
+* Removed: the licence box, licence checks, the store update channel and the upgrade link. The plugin makes no request to external services.
+* Changed: the "Licence and tools" tab is now "Tools".
+* Fixed: the site care widget and the hardening report list every security switch as On or Off.
+
 = 1.0.0-rc.3 =
 * New: deleting the plugin removes its data (saved profiles, report settings, scheduled events).
 * Changed: the site tools (export and import, handover, saved profiles, report emails, diagnostics) have their own tab.
@@ -86,6 +92,9 @@ The audit log, the users allowed to upload SVG files and the login logo and avat
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+First stable release. Every feature is free: the licence box is gone and nothing needs to be activated. Settings are kept.
 
 = 1.0.0-rc.3 =
 Third release candidate for 1.0.0. Test it on a staging site first.

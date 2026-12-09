@@ -4,7 +4,7 @@ Tags: admin theme, branding, white label, login logo, acf
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.3
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ Like any other WordPress plugin installed in `wp-content/plugins`. WordPress nev
 
 == Changelog ==
 
+= 1.0.0 =
+* All features are free: white-label and simplified menu roles need no licence.
+* Fixed: the settings page uses the width of the screen and fits a phone without page scroll.
+
 = 1.0.0-rc.3 =
 * New: deleting the plugin removes its settings.
 * Fixed: an empty admin footer keeps the WordPress text; no other company name is shown.
@@ -64,6 +68,9 @@ Like any other WordPress plugin installed in `wp-content/plugins`. WordPress nev
 * Custom admin footer text, white-label.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+First stable release. Every feature is free: the licence box is gone and nothing needs to be activated. Settings are kept.
 
 = 1.0.0-rc.3 =
 Third release candidate for 1.0.0. Test it on a staging site first.

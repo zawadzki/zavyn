@@ -4,7 +4,7 @@ Tags: acf, flexible content, page builder, layouts, secure custom fields
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.3
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,10 @@ Like any other WordPress plugin installed in `wp-content/plugins`. WordPress nev
 
 == Changelog ==
 
+= 1.0.0 =
+* All features are free: FAQ, pricing table and call to action are in the Add block menu on every site.
+* Fixed: accordion and FAQ answers are visible when JavaScript is off.
+
 = 1.0.0-rc.3 =
 * New: blocks are styled on any theme, and accordion and FAQ answers open on click.
 * New: deleting the plugin removes its settings; your pages stay.
@@ -59,6 +63,9 @@ Like any other WordPress plugin installed in `wp-content/plugins`. WordPress nev
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+First stable release. Every feature is free: the licence box is gone and nothing needs to be activated. Settings are kept.
 
 = 1.0.0-rc.3 =
 Third release candidate for 1.0.0. Test it on a staging site first.

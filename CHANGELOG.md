@@ -8,38 +8,91 @@ The four plugins carry their own version numbers, so each release has its own he
 that section next to the zip as `dist/<plugin>-<version>-CHANGELOG.md`.
 
 The 0.1.x versions are the first releases of the current code (Milestones 1 to 4, started on 2026-12-08). The
-1.0.0-rc.1 versions are the release candidate from Milestone 5, 1.0.0-rc.2 the one from Milestone 6, 1.0.0-rc.3 the one from Milestone 7. The milestone of each entry is in brackets.
+1.0.0-rc.1 versions are the release candidate from Milestone 5, 1.0.0-rc.2 the one from Milestone 6, 1.0.0-rc.3 the one from Milestone 7, and 1.0.0 is the first stable release (Milestone 8). The milestone of each entry is in brackets.
 
 ## [Unreleased]
 
-All features are now free: Free, Pro and Agency are one plugin set. Zavyn is open source under GPL-2.0-or-later and
-has no licence, store or paid version (M8).
+## [zavyn-core 1.0.0] - 2026-12-09
+
+First stable release. All features are now free: Free, Pro and Agency are one plugin set. Zavyn is open source under
+GPL-2.0-or-later and has no licence, store or paid version (M8).
 
 ### Changed
 
-- All four plugins: every feature that needed a Pro or Agency licence is on for everyone. That covers settings
-  import, applying a handover profile, the saved profile library, the network handover (every chosen site, no
-  per-site licence), white-label, the simplified menu by role, the site care widget, hardening report emails, the
-  diagnostics bundle, the layout library (FAQ, pricing table, call to action) and an audit log of up to 200 events.
-  Stored settings and option names are unchanged (M8).
+- Every feature that needed a Pro or Agency licence is on for everyone: settings import, applying a handover profile,
+  the saved profile library, the network handover (to every chosen site, no per-site licence), white-label, the
+  simplified menu by role, the site care widget, hardening report emails and the diagnostics bundle. Stored settings
+  and option names are unchanged (M8).
 - Settings page: the "Licence and tools" tab is now "Tools"; no Pro, Agency or licence labels are left in the admin,
-  the readmes or the translations (M8).
+  the readme or the translations (M8).
 
 ### Removed
 
 - The licence box, the licence key and state, the daily licence check, the connection to the licence store, the
-  store update channel, the upgrade link and the Pro and Agency notices. Updates come the normal WordPress way.
-  Uninstall still deletes the old licence options, cron event and update cache on sites that had them (M8).
-- The site care widget, the report email and the diagnostics bundle no longer contain a licence status (M8).
+  store update channel, the upgrade link and the Pro and Agency notices. The plugin header no longer sets an Update URI,
+  so updates come the normal WordPress way. Uninstall still deletes the old licence options, cron event and update
+  cache on sites that had them (M8).
+- The site care widget, the report email and the diagnostics bundle no longer contain a licence status. The plugin
+  makes no request to external services (M8).
+
+### Fixed
+
+- Site care widget and hardening report: every Security switch is listed as On or Off; switches that are off are no
+  longer left out (M8).
+
+## [zavyn-security 1.0.0] - 2026-12-09
+
+First stable release. All features are free (M8).
+
+### Changed
+
+- The audit log keeps 10 to 200 events on every site (it was 50 without a Pro licence). Stored settings are
+  unchanged (M8).
+- No Pro labels or licence notes in the settings, the audit log page, the readme or the translations (M8).
+
+### Removed
+
+- The plugin header no longer sets an Update URI, so updates come the normal WordPress way (M8).
+
+### Fixed
+
+- The site care widget and the hardening report list every Security switch, also the ones that are off (M8).
+
+## [zavyn-admin-theme 1.0.0] - 2026-12-09
+
+First stable release. All features are free (M8).
+
+### Changed
+
+- White-label and simplified menu roles work without a licence; their settings lose the "(Pro)" and "(Agency)"
+  labels and licence notes (M8).
+
+### Removed
+
+- The plugin header no longer sets an Update URI, so updates come the normal WordPress way (M8).
 
 ### Fixed
 
 - Settings page: the settings box uses the width of the screen (up to 1200 px) instead of about 800 px, and fits a
   phone without page scroll (M8).
-- Site care widget and hardening report: every Security switch is listed as On or Off; switches that are off are no
-  longer left out (M8).
-- Content Builder: accordion and FAQ answers are visible when JavaScript is off; with JavaScript they start closed and
-  open on click as before (M8).
+
+## [zavyn-content-builder 1.0.0] - 2026-12-09
+
+First stable release. All features are free (M8).
+
+### Changed
+
+- The layout library (FAQ, pricing table, call to action) is in the Add block menu on every site; the field help
+  loses its "(Pro)" labels (M8).
+
+### Removed
+
+- The plugin header no longer sets an Update URI, so updates come the normal WordPress way (M8).
+
+### Fixed
+
+- Accordion and FAQ answers are visible when JavaScript is off; with JavaScript they start closed and open on click as
+  before (M8).
 
 ## [zavyn-core 1.0.0-rc.3] - 2026-12-09
 

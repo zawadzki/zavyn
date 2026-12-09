@@ -2,13 +2,12 @@
 /**
  * Plugin Name:       Zavyn Content Builder
  * Description:       ACF-powered content builder module for Zavyn.
- * Version:           1.0.0-rc.3
+ * Version:           1.0.0
  * Author:            Zawdam
  * Text Domain:       zavyn-content-builder
  * Requires PHP:      8.1
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Update URI:        https://zawdam.dev/zavyn-content-builder
  *
  * Copyright (C) 2026 Zawdam
  *
@@ -49,7 +48,7 @@ add_action('plugins_loaded', static function (): void {
 
     \Zavyn\Core\Support\PackageBootstrap::defineConstants(
         'ZAVYN_CONTENT_BUILDER',
-        '1.0.0-rc.3',
+        '1.0.0',
         __FILE__,
         'zavyn-content-builder',
         false

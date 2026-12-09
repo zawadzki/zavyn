@@ -4,13 +4,12 @@ declare(strict_types=1);
 /**
  * Plugin Name:       Zavyn Admin Theme
  * Description:       Styling layer for WordPress + ACF + Classic Editor.
- * Version:           1.0.0-rc.3
+ * Version:           1.0.0
  * Author:            Zawdam
  * Text Domain:       zavyn-admin-theme
  * Requires PHP:      8.1
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Update URI:        https://zawdam.dev/zavyn-admin-theme
  *
  * Copyright (C) 2026 Zawdam
  *
@@ -55,7 +54,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 
         \Zavyn\Core\Support\PackageBootstrap::defineConstants(
             'ZAVYN_ADMIN_THEME',
-            '1.0.0-rc.3',
+            '1.0.0',
             __FILE__,
             'zavyn-admin-theme',
             str_starts_with(wp_normalize_path(__FILE__), wp_normalize_path(WPMU_PLUGIN_DIR) . '/')

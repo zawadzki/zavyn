@@ -4,7 +4,7 @@ Tags: security, hardening, xml-rpc, svg, audit log
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.3
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,10 @@ No. Audit events never leave the site, in a settings export or a handover profil
 
 == Changelog ==
 
+= 1.0.0 =
+* All features are free: the audit log keeps 10 to 200 events on every site.
+* Fixed: the site care widget and the hardening report list every switch, also the ones that are off.
+
 = 1.0.0-rc.3 =
 * New: deleting the plugin removes its settings and the audit log.
 * Fixed: the login form asks for "Username" while email login is off.
@@ -77,6 +81,9 @@ No. Audit events never leave the site, in a settings export or a handover profil
 * DOM allow-list SVG sanitizer, audit log stored outside the settings option, case-insensitive users REST block, longer audit history.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+First stable release. Every feature is free: the licence box is gone and nothing needs to be activated. Settings are kept.
 
 = 1.0.0-rc.3 =
 Third release candidate for 1.0.0. Test it on a staging site first.
