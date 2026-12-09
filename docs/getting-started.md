@@ -57,8 +57,8 @@ It does not turn options off, and it does not change **Allow SVG uploads** or **
 ## Settings
 
 Everything is under the **Zavyn** admin menu, with one tab per module. The page needs the `manage_options` capability.
-Below the tabs are the licence box, settings export and import, the handover profile and, with Pro, support
-diagnostics. Each module page describes its tab:
+The last tab, **Licence and tools**, holds the licence box, settings export and import, the handover profile, saved
+profiles and report emails (Agency) and support diagnostics (Pro). Each module page describes its tab:
 
 - [Core](modules/core.md), [Security](modules/security.md), [Admin Theme](modules/admin-theme.md),
   [Content Builder](modules/content-builder.md)

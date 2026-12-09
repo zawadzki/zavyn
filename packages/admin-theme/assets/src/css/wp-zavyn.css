@@ -736,3 +736,18 @@
   .z-user-picker__result:hover { background: oklch(from var(--latte-accent) min(l, 0.47) c h); }
   .z-wrap #submit:hover { background: oklch(from var(--latte-accent) min(l, 0.42) c h); }
 }
+
+/* Licence and tools tab: one block after the other, separated like the module sections. */
+.z-tools-panel .z-panel + .z-panel {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--latte-surface0);
+}
+
+.z-tools-panel .z-panel h2 {
+  margin-bottom: 8px;
+}
+
+.z-tools-panel .z-handover h3 {
+  margin-top: 28px;
+}

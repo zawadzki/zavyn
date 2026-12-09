@@ -62,7 +62,7 @@ async function tab(name) {
 }
 
 async function section(heading) {
-    await page.goto(SETTINGS);
+    await page.goto(SETTINGS + '#tools'); // the Licence and tools tab
     await page.locator('h2, h3', { hasText: heading }).first().scrollIntoViewIfNeeded();
 }
 
@@ -122,13 +122,13 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
             await page.locator('a.row-title', { hasText: 'Zavyn demo' }).click();
         });
         await step('licence-invalid-key', async () => {
-            await page.goto(SETTINGS);
+            await page.goto(SETTINGS + '#tools');
             await page.locator('#zavyn-license-key').first().fill('not-a-key');
             await page.locator('.z-license').first().getByRole('button', { name: 'Activate', exact: true }).click();
             await notices();
         });
         await step('licence-activate-pro', async () => {
-            await page.goto(SETTINGS);
+            await page.goto(SETTINGS + '#tools');
             await page.locator('#zavyn-license-key').first().fill(KEYS.pro);
             await page.locator('.z-license').first().getByRole('button', { name: 'Activate', exact: true }).click();
             await notices();
@@ -166,7 +166,7 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
             await notices();
         });
         await step('diagnostics', async () => {
-            await page.goto(SETTINGS);
+            await page.goto(SETTINGS + '#tools');
             await page.locator('.z-diagnostics').first().scrollIntoViewIfNeeded();
             const [d] = await Promise.all([page.waitForEvent('download'), page.locator('.z-diagnostics').first().getByRole('link').first().click()]);
             log(`     downloaded ${d.suggestedFilename()}`);
@@ -187,7 +187,7 @@ test(`walkthrough: ${PHASE}`, async ({ browser }) => {
             log(`     row: ${(await page.locator('tr.plugin-update-tr[data-slug="zavyn-security"]').innerText().catch(() => '')).replace(/\s+/g, ' ')}`);
         });
         await step('licence-deactivate', async () => {
-            await page.goto(SETTINGS);
+            await page.goto(SETTINGS + '#tools');
             await page.locator('.z-license').first().getByRole('button', { name: 'Deactivate' }).click();
             await notices();
         });

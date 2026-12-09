@@ -70,7 +70,7 @@ Zavyn Security, the hardening and activity parts say there is nothing to show.
 
 ## Hardening report emails (Agency)
 
-With an Agency licence (`License::allows('agency')`), the **Hardening report emails** box on the Zavyn settings page
+With an Agency licence (`License::allows('agency')`), the **Hardening report emails** box on the **Licence and tools** tab of the Zavyn settings page
 emails a short plain-text status report, weekly or monthly, to up to three addresses you type in. It is off by default
 on every site, nothing is filled in for you (not even the site's admin email), and only users with `manage_options`
 can change it. Turning it off removes the scheduled send. The settings are kept in the `zavyn_report` option, which is

@@ -643,3 +643,7 @@ msgstr ""
 #: zavyn-core.php:191
 msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
 msgstr ""
+
+#: src/Admin/Settings/Render/SettingsPage.php:79
+msgid "Licence and tools"
+msgstr ""

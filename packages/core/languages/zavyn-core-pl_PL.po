@@ -789,3 +789,7 @@ msgstr ""
 #~ msgstr ""
 #~ "Zapisany profil zastosowano częściowo: potrzebna wtyczka nie jest aktywna "
 #~ "na tej stronie."
+
+#: src/Admin/Settings/Render/SettingsPage.php:79
+msgid "Licence and tools"
+msgstr "Licencja i narzędzia"
