@@ -188,6 +188,13 @@ if (!function_exists('switch_to_blog')) {
     }
 }
 
+if (!function_exists('get_main_site_id')) {
+    function get_main_site_id(): int
+    {
+        return 1;
+    }
+}
+
 if (!function_exists('restore_current_blog')) {
     function restore_current_blog(): bool
     {

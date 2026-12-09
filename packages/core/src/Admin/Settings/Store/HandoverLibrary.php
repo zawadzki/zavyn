@@ -10,8 +10,8 @@ use Zavyn\Core\Services\License;
  * Agency: a library of named handover profiles kept on the agency's own site. Save the current branding and
  * security settings (or an exported profile file) under a name, then apply, download or delete any saved profile.
  * The library is per site. A profile moves to another site as a downloaded file: a normal handover profile file,
- * applied there with Apply handover profile (Pro) or to many sites with the network handover, which does not read
- * the library itself (planned for Milestone 6).
+ * applied there with Apply handover profile (Pro). On a multisite network, the network handover lists the main site's
+ * library and applies a saved profile to many sites (NetworkHandover::library()).
  * Applying goes through HandoverProfile::applyProfile(), so the client site's sanitizers, the hardening preset and
  * the handover_applied audit event (with the profile name) are the same as for a single profile file.
  * Gated by License::allows('agency').

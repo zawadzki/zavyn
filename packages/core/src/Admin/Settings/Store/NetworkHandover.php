@@ -13,11 +13,14 @@ use Zavyn\Core\Services\Updates;
  * Settings → Handover profile. Each site is switched to in turn, so its own licence is checked (the licence is
  * stored per site), its own provider sanitizers clean the values, and its own audit log gets the event.
  * Single sites never see this. The Zavyn plugins must be network-activated, so their hooks run here.
+ * Agency: the profile can also come from the main site's saved profile library (HandoverLibrary), when the main
+ * site's own licence allows Agency. Each site's audit event then names the profile.
  */
 final class NetworkHandover
 {
     public const SLUG = 'zavyn-network-handover';
     private const ACTION = 'zavyn_network_handover';
+    private const LIBRARY_FIELD = 'library_profile';
     private const MAX_SITES = 10000;
     private const RESULT = 'zavyn_network_handover_'; // + user ID: site transient with the last result
     /** Live sites only: archived, spam and deleted sites are neither listed nor changed by "All sites". */
@@ -60,11 +63,12 @@ final class NetworkHandover
      *
      * @param array<string,mixed> $data a profile from HandoverProfile::readUpload()
      * @param list<int> $siteIds
+     * @param string $name the saved profile's name (main site library), for each site's audit event; '' for a file
      * @return array{applied:list<int>, partial:array<int,list<string>>, skipped:list<int>} applied: every section of the
      *         profile; partial: site ID => sections not applied (their plugin is not network-activated, so it does not
      *         run here); skipped: no Pro licence on that site
      */
-    public static function applyToSites(array $data, array $siteIds): array
+    public static function applyToSites(array $data, array $siteIds, string $name = ''): array
     {
         $out = ['applied' => [], 'partial' => [], 'skipped' => []];
         foreach ($siteIds as $id) {
@@ -72,7 +76,7 @@ final class NetworkHandover
             Features::resetCache(); // flags are per site
             try {
                 if (License::allows(HandoverProfile::PRO_FEATURE)) {
-                    $missing = HandoverProfile::applyProfile($data);
+                    $missing = HandoverProfile::applyProfile($data, $name);
                     if ($missing === []) {
                         $out['applied'][] = $id;
                     } else {
@@ -89,6 +93,23 @@ final class NetworkHandover
         return $out;
     }
 
+    /**
+     * The main site's saved profile library, or [] when the main site's own licence does not allow Agency.
+     *
+     * @return array<string, array{name:string, created:int, profile:array<string,mixed>}>
+     */
+    public static function library(): array
+    {
+        switch_to_blog(get_main_site_id());
+        Features::resetCache();
+        try {
+            return License::allows(License::AGENCY) ? HandoverLibrary::all() : [];
+        } finally {
+            restore_current_blog();
+            Features::resetCache();
+        }
+    }
+
     public static function handle(): void
     {
         if (!current_user_can('manage_network_options')) {
@@ -101,15 +122,20 @@ final class NetworkHandover
             ? $all
             : array_values(array_intersect($all, array_map('intval', (array) ($_POST['sites'] ?? []))));
 
-        $args = ['zavyn_network_handover' => 'invalid'];
+        // A saved profile from the main site's library when one is chosen, otherwise the uploaded file.
+        $saved = sanitize_key((string) wp_unslash($_POST[self::LIBRARY_FIELD] ?? ''));
+        $entry = $saved !== '' ? (self::library()[$saved] ?? null) : null;
+        $data = $saved !== '' ? $entry['profile'] ?? null : HandoverProfile::readUpload();
+
+        $args = ['zavyn_network_handover' => $saved !== '' ? 'missing' : 'invalid'];
         if (self::notNetworkActive() !== []) {
             $args['zavyn_network_handover'] = 'network';
-        } elseif (($data = HandoverProfile::readUpload()) !== null) {
+        } elseif ($data !== null) {
             if ($chosen === []) {
                 $args['zavyn_network_handover'] = 'none';
             } else {
                 // The result goes to a short-lived transient: thousands of skipped IDs would not fit in a URL.
-                set_site_transient(self::RESULT . get_current_user_id(), self::applyToSites($data, $chosen), 600);
+                set_site_transient(self::RESULT . get_current_user_id(), self::applyToSites($data, $chosen, $entry['name'] ?? ''), 600);
                 $args['zavyn_network_handover'] = 'done';
             }
         }
@@ -143,8 +169,19 @@ final class NetworkHandover
 
         echo '<form method="post" enctype="multipart/form-data" action="' . esc_url(network_admin_url('edit.php?action=' . self::ACTION)) . '">';
         wp_nonce_field(self::ACTION);
+        $library = self::library();
+        if ($library !== []) {
+            echo '<p><label for="zavyn-network-handover-saved">' . esc_html__('Saved profile (main site library)', Package::TD) . '</label><br />';
+            echo '<select id="zavyn-network-handover-saved" name="' . self::LIBRARY_FIELD . '">';
+            echo '<option value="">' . esc_html__('None: use the profile file below', Package::TD) . '</option>';
+            foreach ($library as $id => $entry) {
+                echo '<option value="' . esc_attr($id) . '">' . esc_html($entry['name']) . '</option>';
+            }
+            echo '</select></p>';
+        }
+        // With a library the file is optional: a saved profile can be chosen instead.
         echo '<p><label for="zavyn-network-handover-file">' . esc_html__('Handover profile file', Package::TD) . '</label><br />';
-        echo '<input type="file" id="zavyn-network-handover-file" name="zavyn_handover" accept="application/json,.json" required /></p>';
+        echo '<input type="file" id="zavyn-network-handover-file" name="zavyn_handover" accept="application/json,.json"' . ($library === [] ? ' required' : '') . ' /></p>';
         echo '<fieldset><legend>' . esc_html__('Sites', Package::TD) . '</legend>';
         echo '<p><label><input type="checkbox" name="all_sites" value="1" /> ' . esc_html__('All sites', Package::TD) . '</label></p>';
         foreach (get_sites(['number' => self::MAX_SITES] + self::LIVE) as $site) {
@@ -161,6 +198,8 @@ final class NetworkHandover
         $status = isset($_GET['zavyn_network_handover']) && is_string($_GET['zavyn_network_handover']) ? $_GET['zavyn_network_handover'] : '';
         if ($status === 'invalid') {
             echo '<div class="notice notice-error"><p>' . esc_html__('The file is not a handover profile.', Package::TD) . '</p></div>';
+        } elseif ($status === 'missing') {
+            echo '<div class="notice notice-error"><p>' . esc_html__('Nothing was applied: that saved profile no longer exists, or the main site has no Agency licence.', Package::TD) . '</p></div>';
         } elseif ($status === 'none') {
             echo '<div class="notice notice-error"><p>' . esc_html__('Choose at least one site.', Package::TD) . '</p></div>';
         } elseif ($status === 'network') {

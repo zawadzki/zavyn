@@ -6,6 +6,7 @@ namespace Zavyn\Tests\Settings;
 use Zavyn\AdminTheme\Admin\Settings\AdminThemeProvider;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderProvider;
 use Zavyn\Core\Admin\Notices\SetupNotice;
+use Zavyn\Core\Admin\Settings\Store\HandoverLibrary;
 use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
 use Zavyn\Core\Admin\Settings\Store\NetworkHandover;
 use Zavyn\Core\Services\License;
@@ -136,6 +137,46 @@ final class NetworkHandoverTest extends SettingsTestCase
         self::assertSame(['zavyn_admin_theme', 'zavyn_security'], HandoverProfile::sections($this->profile()));
         self::assertSame(['zavyn_security'], HandoverProfile::sections(['options' => ['zavyn_security' => [], 'zavyn_admin_theme' => 'x', 'zavyn_content_builder' => []]]));
         self::assertSame([], HandoverProfile::sections([]));
+    }
+
+    /** Site 1 (the main site) gets an Agency licence of its own and a saved profile in its library. */
+    private function agencyMainSite(): string
+    {
+        $this->filter('zavyn/license/agency_price_ids', static fn(): array => ['2']);
+        HandoverLibrary::registerOption();
+        $this->option(License::OPTION, 'KEY1-AAAA-BBBB-CCCC');
+        $this->option(License::STATE_OPTION, ['status' => License::ACTIVE, 'key_hash' => hash('sha256', 'KEY1-AAAA-BBBB-CCCC'), 'ok_at' => time(), 'price_id' => '2']);
+        return (string) HandoverLibrary::save('Agency default', $this->profile());
+    }
+
+    public function testASavedProfileFromTheMainSiteLibraryAppliesToTwoSitesAndNamesTheProfile(): void
+    {
+        $id = $this->agencyMainSite();
+        $names = [];
+        add_action('zavyn/handover/applied', static function (array $written, bool $hardening, array $skipped, string $name) use (&$names): void {
+            $names[] = $name;
+        }, 10, 4);
+        $GLOBALS['wp_test']['blog'] = 3; // the network admin screen may run on any site: the library is the main site's
+        $GLOBALS['wp_test']['blogs'][1] = $GLOBALS['wp_test']['options'];
+        $GLOBALS['wp_test']['options'] = $GLOBALS['wp_test']['blogs'][3];
+
+        $library = NetworkHandover::library();
+        self::assertSame(['Agency default'], array_column($library, 'name'));
+        self::assertSame(3, $GLOBALS['wp_test']['blog'], 'switched back');
+
+        $result = NetworkHandover::applyToSites($library[$id]['profile'], [2, 4], $library[$id]['name']);
+
+        self::assertSame(['applied' => [2, 4], 'partial' => [], 'skipped' => []], $result);
+        self::assertSame(['Agency default', 'Agency default'], $names, 'each site\'s audit event names the profile');
+        self::assertStringStartsWith('Built by Agency', $this->siteOption(4, 'zavyn_admin_theme')['default_admin_footer']);
+    }
+
+    public function testWithoutAgencyOnTheMainSiteThereIsNoLibrary(): void
+    {
+        $this->agencyMainSite();
+        $this->filter('zavyn/license/agency_price_ids', static fn(): array => []); // the gate is off
+
+        self::assertSame([], NetworkHandover::library());
     }
 
     public function testTheNetworkAdminsSiteIsRestoredAndUntouched(): void
