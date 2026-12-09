@@ -33,26 +33,34 @@ final class FieldGroups
     }
 
     /**
-     * update_field() with the field names of a layout (the shape before the per-layout clone groups, used by imports and
-     * themes) would save empty values, since the subfields now sit inside the layout's clone field. Wrap such rows in
-     * the clone field name; rows posted by the editor (field keys) are left alone. Stored meta keys are the same either way.
+     * update_field() with the field names of a layout (imports, the demo, themes) saves nothing for a layout whose clone
+     * SCF keeps as a clone field instead of expanding it seamlessly (it does so for some layouts, see
+     * Normalizer::flattenScfCloneWrappers). For those layouts the row is wrapped in the clone field name; expanded
+     * layouts and rows posted by the editor (field keys) are left alone. Stored meta keys are the same either way.
      */
     public static function wrapFlatRowsInClone(mixed $value, mixed $postId = null, array $field = []): mixed
     {
         if (($field['name'] ?? '') !== self::FLEX_FIELD_NAME || !is_array($value)) {
             return $value;
         }
+        $clones = []; // layout name => clone field name, only where the layout still holds an unexpanded clone
+        foreach ((array) ($field['layouts'] ?? []) as $layout) {
+            foreach ((array) ($layout['sub_fields'] ?? []) as $sub) {
+                if (($sub['type'] ?? '') === 'clone' && str_starts_with((string) ($sub['name'] ?? ''), 'cb_clone__')) {
+                    $clones[(string) ($layout['name'] ?? '')] = (string) $sub['name'];
+                }
+            }
+        }
         foreach ($value as $i => $row) {
-            $layout = is_array($row) ? (string) ($row['acf_fc_layout'] ?? '') : '';
-            if ($layout === '') {
+            $clone = is_array($row) ? ($clones[(string) ($row['acf_fc_layout'] ?? '')] ?? '') : '';
+            if ($clone === '' || isset($row[$clone])) {
                 continue;
             }
-            $clone = 'cb_clone__' . str_replace('__', '_', $layout);
             $rest = array_diff_key($row, ['acf_fc_layout' => 1]);
-            if (isset($row[$clone]) || $rest === [] || array_filter(array_keys($rest), static fn($k): bool => str_starts_with((string) $k, 'field_')) !== []) {
+            if ($rest === [] || array_filter(array_keys($rest), static fn($k): bool => str_starts_with((string) $k, 'field_')) !== []) {
                 continue;
             }
-            $value[$i] = ['acf_fc_layout' => $layout, $clone => $rest];
+            $value[$i] = ['acf_fc_layout' => $row['acf_fc_layout'], $clone => $rest];
         }
         return $value;
     }

@@ -29,10 +29,14 @@ final class LayoutLibraryTest extends TestCase
 
     public function testFlatRowsAreWrappedInTheLayoutCloneOnSave(): void
     {
-        $field = ['name' => 'content_builder'];
-        $flat = [['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'H'], ['acf_fc_layout' => 'content__separator']];
+        // content__cta keeps its clone field; content__heading was expanded seamlessly (its own fields are flat).
+        $field = ['name' => 'content_builder', 'layouts' => [
+            ['name' => 'content__cta', 'sub_fields' => [['name' => 'cb_clone__content_cta', 'type' => 'clone']]],
+            ['name' => 'content__heading', 'sub_fields' => [['name' => 'content__heading', 'type' => 'text']]],
+        ]];
+        $flat = [['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'H'], ['acf_fc_layout' => 'content__heading', 'content__heading' => 'T']];
         self::assertSame(
-            [['acf_fc_layout' => 'content__cta', 'cb_clone__content_cta' => ['content__cta__heading' => 'H']], ['acf_fc_layout' => 'content__separator']],
+            [['acf_fc_layout' => 'content__cta', 'cb_clone__content_cta' => ['content__cta__heading' => 'H']], ['acf_fc_layout' => 'content__heading', 'content__heading' => 'T']],
             FieldGroups::wrapFlatRowsInClone($flat, 1, $field)
         );
 
