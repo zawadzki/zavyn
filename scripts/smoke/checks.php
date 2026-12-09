@@ -224,6 +224,12 @@ check('simplified menu: hidden, not blocked (the settings URL still opens)', $di
 $roles('');
 check('simplified menu: no roles listed, every menu back', $menus(http('/wp-admin/')['body']) === [true, true, true]);
 
+// --- 10b2. Site care widget lists every Security switch, On or Off as set (walkthrough finding 8) -----------------
+// Expected: each toggle on the Security tab with its stored state; seen: the widget's Hardening list.
+$care = wp("\$want = []; foreach (Zavyn\\Security\\Admin\\Settings\\SecurityProvider::fields() as \$f) { if (\$f->type === 'toggle') { \$want[] = html_entity_decode(\$f->label, ENT_QUOTES) . ': ' . (Zavyn\\Security\\Admin\\Settings\\SecurityOptions::enabled(\$f->id) ? 'On' : 'Off'); } } wp_set_current_user(1); ob_start(); Zavyn\\Core\\Admin\\SiteCareWidget::render(); preg_match('#<h3>Hardening</h3><ul>(.*?)</ul>#s', ob_get_clean(), \$m); preg_match_all('#<li>(.*?)</li>#s', \$m[1] ?? '', \$li); \$seen = array_map(static fn(string \$s): string => html_entity_decode(strip_tags(\$s), ENT_QUOTES), \$li[1]); echo wp_json_encode([\$want, \$seen]);");
+[$want, $seen] = json_decode($care, true) ?? [[], []];
+check('site care: every Security switch is listed with the state it has', count($want) === 10 && $seen === $want && in_array('Limit XML-RPC methods: Off', $seen, true), $care);
+
 // --- 10c. Hardening report emails. Mail is captured with pre_wp_mail and never sent ------------------------------
 $page = http('/wp-admin/admin.php?page=zavyn')['body'];
 check('report: settings box shows the privacy note', str_contains($page, 'z-report') && str_contains($page, 'Nothing is sent to Zavyn') && str_contains($page, 'one To line'));
@@ -239,6 +245,7 @@ check('report: a lost event is scheduled again on the next request', wp("echo (i
 $mail = json_decode(wp("add_filter('pre_wp_mail', static function (\$null, array \$atts): bool { echo wp_json_encode(\$atts); return true; }, 10, 2); do_action('zavyn_report_send');"), true);
 $body = (string) ($mail['message'] ?? '');
 check('report: cron event mails the report to the recipient', ($mail['to'] ?? null) === ['owner@client.test'] && str_contains($body, 'Hardening report for') && str_contains($body, "Last security events\n- "), substr($body, 0, 300));
+check('report: every Security switch is listed, the off ones as Off', substr_count($body, ': On') + substr_count($body, ': Off') === 10 && str_contains($body, '- Limit XML-RPC methods: Off'), substr($body, 0, 600));
 check('report: body has no licence, IP address or username', $body !== '' && !str_contains($body, 'Licence') && !preg_match('/\b\d{1,3}(\.\d{1,3}){3}\b|[0-9a-f]{0,4}:[0-9a-f]{0,4}:[0-9a-f:]+/i', $body) && !preg_match('/\badmin\b/', $body) && !str_contains($body, '@'), $body);
 $e = wp("\$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo \$e['type'], '|', wp_json_encode(\$e['meta']);");
 check('report: audit event report_sent with the recipient count only', $e === 'report_sent|{"recipients":"1"}', $e);

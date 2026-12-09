@@ -24,7 +24,7 @@ final class SiteCareTest extends TestCase
         self::assertSame('WordPress 7.2 is up to date.', SiteCareWidget::coreUpdate($stale, '7.2'));
     }
 
-    public function testHardeningListsTheRecommendedTogglesWithTheirState(): void
+    public function testHardeningListsEverySwitchWithItsState(): void
     {
         $this->option('zavyn_security', ['headers' => 0, 'login_throttle' => 1, 'svg_uploads' => 1]);
 
@@ -33,7 +33,8 @@ final class SiteCareTest extends TestCase
         self::assertFalse($rows['Security headers']);
         self::assertTrue($rows['Login throttle']);
         self::assertTrue($rows['XML-RPC hardening'], 'unset values fall back to the default (on)');
-        self::assertArrayNotHasKey('Allow SVG uploads', $rows, 'SVG uploads are not part of the recommended hardening');
-        self::assertArrayNotHasKey('Limit XML-RPC methods', $rows, 'off by default, so not listed');
+        self::assertTrue($rows['Allow SVG uploads'], 'a switch that is off by default is listed too');
+        self::assertFalse($rows['Limit XML-RPC methods'], 'unset and off by default: listed as off');
+        self::assertCount(10, $rows, 'every Security switch');
     }
 }
