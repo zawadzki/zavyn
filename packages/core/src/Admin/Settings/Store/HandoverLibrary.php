@@ -8,7 +8,10 @@ use Zavyn\Core\Services\License;
 
 /**
  * Agency: a library of named handover profiles kept on the agency's own site. Save the current branding and
- * security settings (or an exported profile file) under a name, then apply, or delete, any saved profile.
+ * security settings (or an exported profile file) under a name, then apply, download or delete any saved profile.
+ * The library is per site. A profile moves to another site as a downloaded file: a normal handover profile file,
+ * applied there with Apply handover profile (Pro) or to many sites with the network handover, which does not read
+ * the library itself (planned for Milestone 6).
  * Applying goes through HandoverProfile::applyProfile(), so the client site's sanitizers, the hardening preset and
  * the handover_applied audit event (with the profile name) are the same as for a single profile file.
  * Gated by License::allows('agency').
@@ -21,6 +24,7 @@ final class HandoverLibrary
     private const SAVE = 'zavyn_library_save';
     private const APPLY = 'zavyn_library_apply';
     private const DELETE = 'zavyn_library_delete';
+    private const DOWNLOAD = 'zavyn_library_download';
     private const FILE = 'zavyn_library_file';
 
     public static function register(): void
@@ -28,7 +32,7 @@ final class HandoverLibrary
         add_filter('zavyn/features/defaults', static fn(array $d): array => $d + [
             License::AGENCY => ['default' => true, 'requires_pro' => true],
         ]);
-        foreach ([self::SAVE, self::APPLY, self::DELETE] as $action) {
+        foreach ([self::SAVE, self::APPLY, self::DOWNLOAD, self::DELETE] as $action) {
             add_action('admin_post_' . $action, [self::class, 'handle']);
         }
     }
@@ -139,6 +143,11 @@ final class HandoverLibrary
             $profile = !empty($_FILES[self::FILE]['tmp_name']) ? HandoverProfile::readUpload(self::FILE) : HandoverProfile::current();
             $name = (string) wp_unslash($_POST['profile_name'] ?? '');
             $result = $profile === null ? 'invalid' : (self::save($name, $profile) !== null ? 'saved' : 'not_saved');
+        } elseif ($action === self::DOWNLOAD && ($entry = self::all()[$id] ?? null) !== null) {
+            SettingsTransfer::download('zavyn-handover-' . sanitize_title($entry['name']), $entry['profile']); // exits
+            return;
+        } elseif ($action === self::DOWNLOAD) {
+            $result = 'missing';
         } elseif ($action === self::APPLY) {
             $skipped = self::apply($id);
             $result = $skipped === null ? 'missing' : ($skipped === [] ? 'applied' : 'partial');
@@ -187,12 +196,12 @@ final class HandoverLibrary
                 . '</th><th scope="col">' . esc_html__('Saved', Package::TD) . '</th><th scope="col">' . esc_html__('Actions', Package::TD) . '</th></tr></thead><tbody>';
             foreach ($all as $id => $entry) {
                 echo '<tr><td>' . esc_html($entry['name']) . '</td><td>' . esc_html(wp_date((string) get_option('date_format'), $entry['created']) ?: '') . '</td><td>';
-                foreach ([self::APPLY => __('Apply', Package::TD), self::DELETE => __('Delete', Package::TD)] as $action => $label) {
+                foreach ([self::APPLY => __('Apply', Package::TD), self::DOWNLOAD => __('Download', Package::TD), self::DELETE => __('Delete', Package::TD)] as $action => $label) {
                     echo '<form method="post" action="' . $post . '" style="display:inline">';
                     echo '<input type="hidden" name="action" value="' . esc_attr($action) . '" />';
                     echo '<input type="hidden" name="profile_id" value="' . esc_attr($id) . '" />';
                     wp_nonce_field($action);
-                    /* translators: 1: Apply or Delete, 2: profile name */
+                    /* translators: 1: Apply, Download or Delete, 2: profile name */
                     echo '<button type="submit" class="button' . ($action === self::APPLY ? ' button-primary' : '') . '" aria-label="' . esc_attr(sprintf(__('%1$s %2$s', Package::TD), $label, $entry['name'])) . '">' . esc_html($label) . '</button> ';
                     echo '</form>';
                 }

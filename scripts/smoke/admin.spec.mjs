@@ -189,7 +189,20 @@ test('Agency: save the current settings to the library, apply the saved profile,
     await page.goto('/wp-admin/admin.php?page=zavyn-audit');
     await expect(page.locator('.z-audit tbody tr').first()).toContainText('profile=Client A');
 
+    // Round trip: the downloaded file is a normal handover profile, applied through Apply handover profile.
     await page.goto(SETTINGS);
+    const [download] = await Promise.all([page.waitForEvent('download'), library.getByRole('button', { name: 'Download Client A' }).click()]);
+    expect(download.suggestedFilename()).toMatch(/^zavyn-handover-client-a-localhost-\d{4}-\d{2}-\d{2}\.json$/);
+    const chunks = [];
+    for await (const chunk of await download.createReadStream()) chunks.push(chunk);
+    const json = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    expect(json.profile).toBe('handover');
+    json.options.zavyn_admin_theme = { ...json.options.zavyn_admin_theme, default_admin_footer: 'From the saved library' };
+    await uploadJson('zavyn_handover', 'Apply handover profile', json);
+    await expect(page.locator('.z-handover .notice-success').first()).toHaveText('Handover profile applied.');
+    await expect(page.locator('#footer-left')).toContainText('From the saved library');
+
+    await page.goto(SETTINGS); // drop the apply notice from the URL
     await library.getByRole('button', { name: 'Delete Client A' }).click();
     await expect(library.locator('.notice-success')).toHaveText('Profile deleted.');
     await expect(library).toContainText('No saved profiles yet.');

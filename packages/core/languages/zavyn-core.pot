@@ -446,7 +446,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#. translators: 1: Apply or Delete, 2: profile name
+#. translators: 1: Apply, Download or Delete, 2: profile name
 #: src/Admin/Settings/Store/HandoverLibrary.php
 msgid "%1$s %2$s"
 msgstr ""
@@ -461,4 +461,8 @@ msgstr ""
 
 #: src/Admin/Settings/Store/HandoverLibrary.php
 msgid "Save to library"
+msgstr ""
+
+#: src/Admin/Settings/Store/HandoverLibrary.php
+msgid "Download"
 msgstr ""

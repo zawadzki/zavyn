@@ -31,6 +31,16 @@ Applying saves both settings through the client site's own sanitizers, turns on 
 first-run **Apply recommended hardening** does, including **Disable email login**), marks the site as set up so the
 first-run notice is not shown, and writes a `handover_applied` event to the client site's audit log.
 
+## Saved profile library (Agency)
+
+With an Agency licence (`License::allows('agency')`), the **Handover profile** panel also keeps a library of named
+profiles: save this site's current settings, or a profile file, under a name, then **Apply**, **Download** or
+**Delete** any saved profile. Applying writes the same `handover_applied` audit event, with the profile name.
+
+The library is per site: it lives on the site where you saved the profiles. To use a saved profile on a client site,
+click **Download** and apply the file there with **Apply handover profile**, or to many sites with the network handover.
+The network handover does not read the library itself yet (planned for Milestone 6).
+
 ## White-label
 
 With **White-label (Pro)** on in **Zavyn → Admin theme**, the client sees your name instead of Zavyn in the admin menu,
