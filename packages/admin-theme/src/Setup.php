@@ -297,18 +297,7 @@ final class Setup
         $opt = is_array($opt) ? $opt : [];
 
         $custom = trim((string) ($opt['default_admin_footer'] ?? ''));
-        if ($custom === '' && Branding::whiteLabel()) {
-            return (string) $text; // WordPress default instead of the vendor credit
-        }
-        if ($custom === '') {
-            return sprintf(
-                '%s &copy; %s',
-                esc_html__('FCG APPS', AdminThemePackage::TD),
-                esc_html(wp_date('Y'))
-            );
-        }
-
-        return $custom;
+        return $custom === '' ? (string) $text : $custom; // empty: WordPress's own footer text
     }
 
     public static function rightAdminFooter(?string $text): string
@@ -318,8 +307,8 @@ final class Setup
         }
 
         return sprintf(
-            /* translators: %s: current version of Admin Theme module  */
-            esc_html__('Theme version %s', AdminThemePackage::TD),
+            /* translators: %s: version number of the Zavyn Admin Theme plugin */
+            esc_html__('Zavyn Admin Theme %s', AdminThemePackage::TD),
             esc_html((string) AdminThemePackage::version())
         );
     }

@@ -142,14 +142,10 @@ msgstr ""
 "Nazwa menu i stron, gdy white-label jest włączony. Zostaw puste, aby użyć "
 "„Ustawienia witryny”."
 
-#: src/Setup.php:304
-msgid "FCG APPS"
-msgstr "FCG APPS"
-
-#. translators: %s: current version of Admin Theme module
-#: src/Setup.php:320
-msgid "Theme version %s"
-msgstr "Wersja motywu %s"
+#. translators: %s: version number of the Zavyn Admin Theme plugin
+#: src/Setup.php:311
+msgid "Zavyn Admin Theme %s"
+msgstr "Zavyn Admin Theme %s"
 
 #: src/Setup.php:347
 msgid "Word count:"

@@ -276,11 +276,13 @@ check('handover apply refused for free', str_contains($r['location'], 'zavyn_han
 $branded = static fn(string $html): bool => str_contains($html, "wp-menu-name'>Zavyn<") && str_contains($html, 'https://zawdam.dev');
 $whiteLabel = static fn(int $on): string => wp(SAVE . "update_option('zavyn_admin_theme', array_merge(get_option('zavyn_admin_theme'), ['white_label' => $on, 'white_label_name' => 'Agency Tools'])); delete_option('zavyn_setup_done');");
 setPro(true);
-check('white-label off by default on Pro: branded', $branded(http('/wp-admin/admin.php?page=zavyn')['body']));
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('white-label off by default on Pro: branded', $branded($page));
+check('default footer: no vendor text on the left, plugin name and version on the right', !str_contains($page, 'FCG APPS') && preg_match('/Zavyn Admin Theme \d/', $page) === 1);
 $whiteLabel(1);
 $page = http('/wp-admin/admin.php?page=zavyn')['body'];
 check('white-label on (Pro): agency name in menu and header', str_contains($page, "wp-menu-name'>Agency Tools<") && str_contains($page, '<h1>Agency Tools</h1>'));
-check('white-label on (Pro): no Zavyn menu, logo link, setup notice or footer credit', !$branded($page) && !str_contains($page, "wp-menu-name'>Zavyn<") && !str_contains($page, 'Welcome to Zavyn.') && !str_contains($page, 'FCG APPS') && !str_contains($page, 'Theme version'));
+check('white-label on (Pro): no Zavyn menu, logo link, setup notice or footer credit', !$branded($page) && !str_contains($page, "wp-menu-name'>Zavyn<") && !str_contains($page, 'Welcome to Zavyn.') && !str_contains($page, 'Zavyn Admin Theme'));
 check('white-label on (Pro): debug menu and admin bar renamed', str_contains($page, 'Agency Tools Debug') && str_contains($page, 'ab-label">Agency Tools<'));
 // Visible text and labels of every Zavyn admin screen: no "Zavyn" left (class names, ids and scripts are not text).
 $visible = static function (string $html): string {

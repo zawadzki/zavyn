@@ -10,7 +10,7 @@ A restyled wp-admin and login screen for client sites, tuned for ACF and the Cla
 | Accent colours: For dark background, For light background | `accent`, `latte_accent` | Accent colour for the dark theme (`accent`) and the light theme (`latte_accent`), exposed as CSS variables |
 | Admin screen logo | `login_logo_id` | Logo on the admin and login screens |
 | Default avatar | `default_avatar_id`, `default_avatar_force` | Used when a user has no avatar; with **Enabled**, used for every user |
-| Admin footer text | `default_admin_footer` | Text in the admin footer (HTML is cleaned) |
+| Admin footer text | `default_admin_footer` | Text in the admin footer (HTML is cleaned); empty keeps the WordPress footer |
 | White-label (Pro) | `white_label` | Hides Zavyn branding in wp-admin (see below) |
 | White-label menu name | `white_label_name` | The name shown instead of Zavyn while white-label is on (default "Site settings") |
 | Simplified menu roles (Agency) | `simplified_menu_roles` | Comma-separated roles that do not see the Zavyn settings and Debug menus ([details](../agency-handover.md#simplified-menu-for-client-roles-agency)) |

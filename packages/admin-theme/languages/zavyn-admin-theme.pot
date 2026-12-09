@@ -128,13 +128,9 @@ msgstr ""
 msgid "The menu and page name while white-label is on. Leave empty for \"Site settings\"."
 msgstr ""
 
-#: src/Setup.php:304
-msgid "FCG APPS"
-msgstr ""
-
-#. translators: %s: current version of Admin Theme module
-#: src/Setup.php:320
-msgid "Theme version %s"
+#. translators: %s: version number of the Zavyn Admin Theme plugin
+#: src/Setup.php:311
+msgid "Zavyn Admin Theme %s"
 msgstr ""
 
 #: src/Setup.php:347
