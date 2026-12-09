@@ -51,11 +51,12 @@ final class SecurityModule implements ZavynModule
         UserSearch::register($hooks);
 
         AuditHooks::register();
+        // Read-only rows for the site-care widget and the report email, which WP-Cron sends outside wp-admin.
+        $hooks->filter(SecurityPackage::ID, 'zavyn/site_care/hardening', [SiteCare::class, 'hardening'], 10, 1);
+        $hooks->filter(SecurityPackage::ID, 'zavyn/site_care/events', [SiteCare::class, 'events'], 10, 1);
 
         if (is_admin()) {
             AuditPage::register(); // read-only audit log on every environment
-            $hooks->filter(SecurityPackage::ID, 'zavyn/site_care/hardening', [SiteCare::class, 'hardening'], 10, 1);
-            $hooks->filter(SecurityPackage::ID, 'zavyn/site_care/events', [SiteCare::class, 'events'], 10, 1);
             add_action('plugins_loaded', static function (): void {
                 AuditAdminActions::register();
             });

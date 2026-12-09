@@ -47,6 +47,7 @@ final class AuditPage
             AuditLog::TYPE_BLOCKED      => __('Blocked request', SecurityPackage::TD),
             AuditLog::TYPE_HANDOVER     => __('Handover profile applied', SecurityPackage::TD),
             AuditLog::TYPE_DIAGNOSTICS  => __('Diagnostics bundle downloaded', SecurityPackage::TD),
+            AuditLog::TYPE_REPORT       => __('Hardening report emailed', SecurityPackage::TD),
             default                     => $type,
         };
     }

@@ -14,6 +14,7 @@ use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\LicensePanel;
 use Zavyn\Core\Admin\SiteCareWidget;
 use Zavyn\Core\Services\License;
+use Zavyn\Core\Services\ReportEmail;
 use Zavyn\Core\Services\Updates;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
@@ -33,6 +34,8 @@ final class CoreAdminModule implements ZavynModule
         // plugin is checked the same way as the settings form (admin_init only runs in wp-admin).
         add_action('init', [SettingsRegistrar::class, 'registerOptions'], 1);
         add_action('init', [HandoverLibrary::class, 'registerOption'], 1);
+        ReportEmail::register(); // sent by WP-Cron, which runs outside wp-admin
+        add_action('init', [ReportEmail::class, 'registerOption'], 1);
 
         if (!is_admin()) return;
 

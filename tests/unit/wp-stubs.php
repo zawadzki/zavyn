@@ -74,7 +74,9 @@ if (!function_exists('home_url')) {
 if (!function_exists('wp_clear_scheduled_hook')) {
     function wp_clear_scheduled_hook(string $hook): int
     {
-        return 0;
+        $had = isset($GLOBALS['wp_test']['cron'][$hook]);
+        unset($GLOBALS['wp_test']['cron'][$hook]);
+        return (int) $had;
     }
 }
 
@@ -260,5 +262,65 @@ if (!function_exists('get_current_screen')) {
     function get_current_screen(): ?object
     {
         return $GLOBALS['wp_test']['screen'] ?? null;
+    }
+}
+
+if (!function_exists('is_email')) {
+    function is_email(string $email): string|false
+    {
+        return filter_var($email, FILTER_VALIDATE_EMAIL) !== false ? $email : false;
+    }
+}
+
+if (!function_exists('sanitize_email')) {
+    function sanitize_email(string $email): string
+    {
+        return trim($email);
+    }
+}
+
+if (!function_exists('wp_mail')) {
+    /** As WordPress: pre_wp_mail can short-circuit. Tests capture mail there; nothing is ever sent. */
+    function wp_mail(string|array $to, string $subject, string $message, string|array $headers = '', array $attachments = []): bool
+    {
+        $pre = apply_filters('pre_wp_mail', null, compact('to', 'subject', 'message', 'headers', 'attachments'));
+        return $pre !== null ? (bool) $pre : false;
+    }
+}
+
+if (!function_exists('wp_schedule_event')) {
+    /** Records the event in $GLOBALS['wp_test']['cron'][hook] = [timestamp, recurrence]. */
+    function wp_schedule_event(int $timestamp, string $recurrence, string $hook): bool
+    {
+        $GLOBALS['wp_test']['cron'][$hook] = [$timestamp, $recurrence];
+        return true;
+    }
+}
+
+if (!function_exists('get_bloginfo')) {
+    function get_bloginfo(string $show = ''): string
+    {
+        return ['name' => 'Client &amp; Co', 'version' => '6.9'][$show] ?? '';
+    }
+}
+
+if (!function_exists('wp_specialchars_decode')) {
+    function wp_specialchars_decode(string $text, int $quote = ENT_NOQUOTES): string
+    {
+        return htmlspecialchars_decode($text, $quote);
+    }
+}
+
+if (!function_exists('wp_date')) {
+    function wp_date(string $format, ?int $timestamp = null): string
+    {
+        return gmdate('Y-m-d H:i', $timestamp ?? time());
+    }
+}
+
+if (!function_exists('get_site_transient')) {
+    function get_site_transient(string $name): mixed
+    {
+        return $GLOBALS['wp_test']['site_transients'][$name] ?? false;
     }
 }

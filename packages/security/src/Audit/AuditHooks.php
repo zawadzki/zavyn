@@ -52,6 +52,11 @@ final class AuditHooks
             ]);
         }, 10, 4);
 
+        // Hardening report emailed (core, WP-Cron): the number of recipients only, never their addresses
+        add_action('zavyn/report/sent', static function (int $recipients): void {
+            AuditLog::add(AuditLog::TYPE_REPORT, ['meta' => ['recipients' => (string) $recipients]]);
+        }, 10, 1);
+
         // Successful login
         add_action('wp_login', static function (string $user_login, $user): void {
             AuditLog::add(AuditLog::TYPE_LOGIN_OK, [

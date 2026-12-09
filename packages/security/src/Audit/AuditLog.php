@@ -14,6 +14,7 @@ final class AuditLog
     public const TYPE_BLOCKED      = 'blocked';
     public const TYPE_HANDOVER     = 'handover_applied';
     public const TYPE_DIAGNOSTICS  = 'diagnostics_exported';
+    public const TYPE_REPORT       = 'report_sent';
 
     /** Pro feature: keep more than FREE_MAX events. */
     public const PRO_FEATURE = 'audit_history_extended';
