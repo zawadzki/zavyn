@@ -13,6 +13,10 @@ is in brackets.
 
 ## [Unreleased]
 
+### Fixed
+
+- zavyn-core: a partly applied handover profile no longer marks the site as set up, and a profile with hardening but no Security running reports Security as skipped (M5).
+
 ## [zavyn-core 0.1.0] - 2026-12-08
 
 ### Added

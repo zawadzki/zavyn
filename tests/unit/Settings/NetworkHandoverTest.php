@@ -115,6 +115,20 @@ final class NetworkHandoverTest extends SettingsTestCase
         self::assertSame([[['zavyn_admin_theme'], ['zavyn_security']]], $logged, 'one event for site 2, with the skipped section');
         self::assertStringStartsWith('Built by Agency', $this->siteOption(2, 'zavyn_admin_theme')['default_admin_footer']);
         self::assertSame(30, $this->siteOption(2, 'zavyn_security')['audit_max'], 'security values left as they were');
+        self::assertFalse($this->siteOption(2, SetupNotice::OPTION), 'partly applied: not set up, the first-run notice still shows');
+    }
+
+    public function testHardeningWithoutSecurityRunningIsSkippedNotApplied(): void
+    {
+        $this->providers = [AdminThemeProvider::class, ContentBuilderProvider::class]; // Security not network-activated
+        unset($GLOBALS['wp_test']['actions']['zavyn/setup/apply_recommended']);
+        $profile = $this->profile();
+        unset($profile['options']['zavyn_security']); // hardening only, no security section
+
+        $result = NetworkHandover::applyToSites($profile, [2]);
+
+        self::assertSame(['applied' => [], 'partial' => [2 => ['zavyn_security']], 'skipped' => []], $result);
+        self::assertFalse($this->siteOption(2, SetupNotice::OPTION));
     }
 
     public function testSectionsAreTheHandoverOptionsTheProfileCarries(): void

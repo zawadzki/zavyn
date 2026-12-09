@@ -111,17 +111,22 @@ final class HandoverProfile
      * site's provider sanitizers; the caller checks the licence.
      *
      * @param array<string,mixed> $data a profile from readUpload()
-     * @return list<string> sections (options) of the profile not applied: their plugin does not run in this request
+     * @return list<string> sections (options) of the profile not applied: their plugin does not run in this request.
+     *         The hardening counts as the zavyn_security section: with no Security running, it is skipped too.
      */
     public static function applyProfile(array $data): array
     {
         $written = SettingsTransfer::importOptions((array) ($data['options'] ?? []), self::OPTIONS);
         $skipped = array_values(array_diff(self::sections($data), $written));
         $hardening = ($data['hardening'] ?? '') === 'recommended';
-        if ($hardening) {
+        if ($hardening && has_action('zavyn/setup/apply_recommended')) {
             do_action('zavyn/setup/apply_recommended');
+        } elseif ($hardening && !in_array('zavyn_security', $skipped, true)) {
+            $skipped[] = 'zavyn_security'; // only Security hardens
         }
-        update_option(SetupNotice::OPTION, 1, false); // the site is set up; no first-run notice for the client
+        if ($skipped === []) {
+            update_option(SetupNotice::OPTION, 1, false); // fully set up; no first-run notice for the client
+        }
         /** Security logs this to the audit log. */
         do_action('zavyn/handover/applied', $written, $hardening, $skipped);
         return $skipped;

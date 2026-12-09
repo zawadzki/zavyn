@@ -59,7 +59,8 @@ Each chosen site is switched to in turn:
 - **Partly applied sites:** a plugin that is active on some sites but not network-activated does not run in the network
   admin, so its part of the profile (Admin Theme or Security settings) cannot be applied there. The site is then listed
   as **partly applied** with the skipped plugin named, it is not counted in "applied to N sites", its own values for
-  that part are left as they were, and its audit event lists the skipped part. Network-activate the plugin and apply
-  again.
+  that part are left as they were, and its audit event lists the skipped part. It is not marked as set up, so its
+  first-run notice still shows. A profile with the recommended hardening but no Security running counts Security as
+  skipped, because only Security hardens. Network-activate the plugin and apply again.
 
 Single sites never see this screen.

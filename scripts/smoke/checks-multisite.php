@@ -86,7 +86,7 @@ check('multisite: main site untouched', !str_contains(wp("echo (string) (get_opt
 
 // Admin Theme active on the Pro client only (not network): it does not run in the network admin, so its section is
 // skipped and named; the site counts as partly applied, not applied. Security still applies and logs the outcome.
-wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Client own footer']));", $pro);
+wp(SAVE . "update_option('zavyn_admin_theme', array_merge((array) get_option('zavyn_admin_theme', []), ['default_admin_footer' => 'Client own footer'])); delete_option('zavyn_setup_done');", $pro);
 cli('plugin deactivate --network zavyn-admin-theme');
 cli('plugin activate zavyn-admin-theme --url=' . $pro);
 file_put_contents($file, json_encode(['zavyn_export' => 1, 'profile' => 'handover', 'hardening' => 'recommended', 'options' => [
@@ -104,6 +104,8 @@ check('multisite: a section whose plugin is not network-activated is reported as
 check('multisite: a partly applied site is not counted as applied', str_contains($notice, 'Handover profile applied to 0 sites.'));
 $p = wp("\$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', \$e['type'], '|', \$e['meta']['options'] ?? '', '|', \$e['meta']['skipped'] ?? '';", $pro);
 check('multisite: skipped section left as it was, audit event names it', $p === 'Client own footer|handover_applied|zavyn_security|zavyn_admin_theme', $p);
+$setup = wp("echo (int) get_option('zavyn_setup_done'), '|'; wp_set_current_user(1); Zavyn\\Core\\Admin\\Notices\\SetupNotice::render();", $pro);
+check('multisite: a partly applied site is not marked set up and shows the first-run notice again', str_starts_with($setup, '0|') && str_contains($setup, 'z-setup-notice'), substr($setup, 0, 80));
 cli('plugin deactivate zavyn-admin-theme --url=' . $pro);
 cli('plugin activate --network zavyn-admin-theme');
 

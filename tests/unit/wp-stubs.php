@@ -57,6 +57,13 @@ if (!function_exists('do_action')) {
     }
 }
 
+if (!function_exists('has_action')) {
+    function has_action(string $hook): bool
+    {
+        return !empty($GLOBALS['wp_test']['actions'][$hook]);
+    }
+}
+
 if (!function_exists('home_url')) {
     function home_url(string $path = ''): string
     {
