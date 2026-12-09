@@ -43,6 +43,7 @@ Deactivating keeps all settings. Deleting a plugin from **Plugins** removes its 
 Core removes the licence key and state, saved handover profiles, report settings and its scheduled checks; Security
 removes its settings and the audit log (with the IP addresses in it); Admin Theme and Content Builder remove their
 settings. Pages you built and images in the Media Library stay. Plugins in `mu-plugins` are never deleted this way.
+Deactivate the licence in the licence box first: deleting does not free the site's activation on the store.
 
 ### How do I move from must-use plugins to regular plugins?
 
