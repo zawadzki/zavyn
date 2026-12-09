@@ -314,6 +314,28 @@ wp("delete_option('zavyn_smoke_agency_price');");
 $roles('');
 setPro(false);
 
+// --- 10c. Hardening report emails (Agency). Mail is captured with pre_wp_mail and never sent ----------------------
+setPro(true);
+$page = http('/wp-admin/admin.php?page=zavyn')['body'];
+check('report: settings box shows the privacy note', str_contains($page, 'z-report') && str_contains($page, 'Nothing is sent to Zavyn') && str_contains($page, 'one To line'));
+preg_match('/name="_wpnonce" value="([^"]+)"/', substr($page, (int) strpos($page, 'value="zavyn_report_save"')), $m);
+$r = http('/wp-admin/admin-post.php', [
+    'action' => 'zavyn_report_save', '_wpnonce' => $m[1] ?? '', 'report_enabled' => '1', 'report_frequency' => 'weekly',
+    'report_recipients' => "owner@client.test, not-an-address\nowner@client.test",
+], ['Referer: ' . SITE . '/wp-admin/admin.php?page=zavyn']);
+$saved = wp("echo implode(',', get_option('zavyn_report')['recipients']), '|', (int) (bool) wp_next_scheduled('zavyn_report_send');");
+check('report: enabled from the form, recipients sanitized, event scheduled', str_contains($r['location'], 'zavyn_report=saved') && $saved === 'owner@client.test|1', $saved);
+wp("wp_clear_scheduled_hook('zavyn_report_send');");
+check('report: a lost event is scheduled again on the next request', wp("echo (int) (bool) wp_next_scheduled('zavyn_report_send');") === '1');
+$mail = json_decode(wp("add_filter('pre_wp_mail', static function (\$null, array \$atts): bool { echo wp_json_encode(\$atts); return true; }, 10, 2); do_action('zavyn_report_send');"), true);
+$body = (string) ($mail['message'] ?? '');
+check('report: cron event mails the report to the recipient', ($mail['to'] ?? null) === ['owner@client.test'] && str_contains($body, 'Hardening report for') && str_contains($body, "Last security events\n- "), substr($body, 0, 300));
+check('report: body has no licence key, IP address or username', $body !== '' && !str_contains($body, PRO_KEY) && !preg_match('/\b\d{1,3}(\.\d{1,3}){3}\b|[0-9a-f]{0,4}:[0-9a-f]{0,4}:[0-9a-f:]+/i', $body) && !preg_match('/\badmin\b/', $body) && !str_contains($body, '@'), $body);
+$e = wp("\$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo \$e['type'], '|', wp_json_encode(\$e['meta']);");
+check('report: audit event report_sent with the recipient count only', $e === 'report_sent|{"recipients":"1"}', $e);
+check('report: turning it off clears the event', wp("update_option('zavyn_report', ['enabled' => 0]); echo (int) (bool) wp_next_scheduled('zavyn_report_send');") === '0');
+setPro(false);
+
 // --- 11. Pro upgrade link (checkout URL from zavyn/pro/checkout_url, set here through smoke-mu.php) ---------------
 $upgrade = static fn(): bool => str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'href="https://store.test/zavyn-pro"');
 check('upgrade link hidden when no checkout URL is set', !$upgrade() && !str_contains(http('/wp-admin/admin.php?page=zavyn')['body'], 'Get Zavyn Pro'));

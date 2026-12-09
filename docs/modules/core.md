@@ -13,6 +13,7 @@ The page needs `manage_options`. Below the tabs:
 | Zavyn Pro licence | key, Activate, Deactivate, status | the same |
 | Export and import | **Export settings** | **Import settings** |
 | Handover profile | **Export handover profile** | **Apply handover profile**; with Agency, the saved profile library |
+| Hardening report emails | a note that this is an Agency feature | with Agency: weekly or monthly report email to up to three addresses, see [Agency handover](../agency-handover.md#hardening-report-emails-agency) |
 | Support diagnostics | a note that this is a Pro feature | **Download diagnostics bundle** |
 
 ## Settings export and import

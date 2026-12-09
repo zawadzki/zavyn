@@ -324,3 +324,10 @@ if (!function_exists('get_site_transient')) {
         return $GLOBALS['wp_test']['site_transients'][$name] ?? false;
     }
 }
+
+if (!function_exists('wp_next_scheduled')) {
+    function wp_next_scheduled(string $hook): int|false
+    {
+        return $GLOBALS['wp_test']['cron'][$hook][0] ?? false;
+    }
+}

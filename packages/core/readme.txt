@@ -39,6 +39,7 @@ The Agency licence includes everything in Pro, plus:
 
 * **Saved handover profile library:** save handover profiles under a name on your own site, then apply, download or delete them. A downloaded profile is applied on a client site with Apply handover profile.
 * **Simplified menu for client roles** (with Zavyn Admin Theme): users with a role you list, such as a client administrator, do not see the Zavyn settings and Debug menus. The pages stay reachable by their address.
+* **Hardening report emails:** off by default. When you turn it on, WP-Cron emails a short plain-text report, weekly or monthly, to up to three addresses you type in: the site address, which protections are on, the licence status (never the key), the WordPress update status and the dates and types of the last five security events. No IP addresses, usernames or account details. It is sent with WordPress's own mail function; nothing is sent to Zavyn.
 
 Pro needs a licence key, entered and activated in the **Zavyn Pro licence** box on the settings page.
 

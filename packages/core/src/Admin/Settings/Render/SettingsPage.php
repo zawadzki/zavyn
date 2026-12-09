@@ -12,6 +12,7 @@ use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Debug\Diagnostics;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
+use Zavyn\Core\Services\ReportEmail;
 
 final class SettingsPage
 {
@@ -148,6 +149,7 @@ final class SettingsPage
         LicensePanel::render();
         SettingsTransfer::render();
         HandoverProfile::render();
+        ReportEmail::render();
         Diagnostics::render();
 
         echo '</div>';

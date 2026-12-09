@@ -106,4 +106,18 @@ final class ReportEmailTest extends TestCase
         ReportEmail::schedule();
         self::assertArrayNotHasKey(ReportEmail::CRON, $GLOBALS['wp_test']['cron'] ?? []);
     }
+
+    public function testTheScreenNamesAMissingOrOverdueEvent(): void
+    {
+        self::assertSame('missing', ReportEmail::cronProblem(), 'on, with recipients, but no event');
+
+        ReportEmail::schedule();
+        self::assertSame('', ReportEmail::cronProblem());
+
+        $GLOBALS['wp_test']['cron'][ReportEmail::CRON][0] = time() - 2 * 604800 - 60;
+        self::assertSame('overdue', ReportEmail::cronProblem(), 'more than two weekly periods late');
+
+        $this->option(ReportEmail::OPTION, ['enabled' => 0]);
+        self::assertSame('', ReportEmail::cronProblem(), 'no notice while the report is off');
+    }
 }

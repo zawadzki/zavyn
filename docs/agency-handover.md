@@ -1,8 +1,8 @@
 # Agency handover
 
 How to set up client sites the same way and hand them over: licences and the Agency tier, settings transfer, handover
-profiles and the saved profile library, white-label, the site-care dashboard widget, the simplified client menu and
-multisite.
+profiles and the saved profile library, white-label, the site-care dashboard widget, hardening report emails, the
+simplified client menu and multisite.
 
 ## Licences are per site
 
@@ -70,6 +70,36 @@ WordPress dashboard, meant for the client:
 
 The widget changes nothing and sends no request. Its title has no Zavyn name, so it suits white-labelled sites. Without
 Zavyn Security, the hardening and activity parts say there is nothing to show.
+
+## Hardening report emails (Agency)
+
+With an Agency licence (`License::allows('agency')`), the **Hardening report emails** box on the Zavyn settings page
+emails a short plain-text status report, weekly or monthly, to up to three addresses you type in. It is off by default
+on every site, nothing is filled in for you (not even the site's admin email), and only users with `manage_options`
+can change it. Turning it off removes the scheduled send. The settings are kept in the `zavyn_report` option, which is
+not part of settings exports, handover profiles or the diagnostics bundle. Each report sent adds a `report_sent` event
+to the audit log with the number of recipients, never their addresses.
+
+**What the report contains (privacy note):** the hardening report emails a short status summary of this site to the
+addresses you choose: the site address, which protections are on, the licence status (never the licence key), the
+WordPress update status, and the dates and types of the last five security events. It does not include IP addresses,
+usernames, account details or passwords. Zavyn sends the report with WordPress's own mail function, so the mail passes
+through your mail provider. Nothing is sent to Zavyn.
+
+All recipients are in one To line, so each of them sees the other addresses. Choose them with care: a forwarded report
+can reach people you did not intend. The licence line can include the renewal date, or the date Pro ends if the licence
+server cannot be reached.
+
+**WP-Cron and the server cron fallback:** the report is sent by WP-Cron (`zavyn_report_send`), which runs when someone
+visits the site. On a site with few visits, or with `DISABLE_WP_CRON` set, the box shows a notice when cron is turned
+off, the send is not scheduled, or it is more than two periods late. Then add a server cron job that calls WordPress
+cron, for example every 15 minutes:
+
+```
+*/15 * * * * wget -q -O - https://example.com/wp-cron.php?doing_wp_cron >/dev/null 2>&1
+```
+
+or, with WP-CLI on the server: `wp cron event run --due-now`. No report is sent from an admin page load.
 
 ## Simplified menu for client roles (Agency)
 
