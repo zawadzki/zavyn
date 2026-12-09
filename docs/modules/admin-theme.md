@@ -13,6 +13,7 @@ A restyled wp-admin and login screen for client sites, tuned for ACF and the Cla
 | Admin footer text | `default_admin_footer` | Text in the admin footer (HTML is cleaned) |
 | White-label (Pro) | `white_label` | Hides Zavyn branding in wp-admin (see below) |
 | White-label menu name | `white_label_name` | The name shown instead of Zavyn while white-label is on (default "Site settings") |
+| Simplified menu roles (Agency) | `simplified_menu_roles` | Comma-separated roles that do not see the Zavyn settings and Debug menus ([details](../agency-handover.md#simplified-menu-for-client-roles-agency)) |
 
 **Contrast.** Buttons and switches in the accent colour keep readable text with any accent in browsers that support
 CSS relative colours. Older browsers use a darkened accent that is readable with the default accent.
@@ -46,3 +47,4 @@ make no request to Google Fonts or any other font host.
 | Item | Gate |
 |---|---|
 | White-label | `License::allows('white_label')` |
+| Simplified menu roles | `License::allows('agency')` |

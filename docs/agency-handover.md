@@ -1,7 +1,8 @@
 # Agency handover
 
-How to set up client sites the same way and hand them over: licences, settings transfer, handover profiles,
-white-label and multisite.
+How to set up client sites the same way and hand them over: licences and the Agency tier, settings transfer, handover
+profiles and the saved profile library, white-label, the site-care dashboard widget, the simplified client menu and
+multisite.
 
 ## Licences are per site
 
@@ -9,6 +10,22 @@ A Zavyn Pro licence is activated for one site: the key and the activation answer
 (`zavyn_license_key`, `zavyn_license_state`). Each client site needs its own activation, within the number of sites
 the licence allows; when it is full, the licence box says the licence is already active on its maximum number of sites; deactivate it on another site first. On multisite, each site of the
 network is activated separately. Every Pro feature checks `License::allows()` on the site where it runs.
+
+## Agency licence
+
+Some features are for agencies: the saved profile library and the simplified client menu
+(`License::allows('agency')`). A site is Agency when it is Pro and its licence was bought at one of the store prices you
+mark as Agency prices. The licence store reports that price as the EDD `price_id` on every activation and daily check,
+and the site keeps it with the licence state (`zavyn_license_state`).
+
+List your Agency price IDs with the `zavyn/license/agency_price_ids` filter, for example in a must-use plugin:
+
+```php
+add_filter('zavyn/license/agency_price_ids', static fn(): array => [3]); // EDD variable price ID of the Agency licence
+```
+
+With no IDs listed, no site is Agency. The price IDs are a store setting you choose when you create the prices in Easy
+Digital Downloads.
 
 ## Settings export and import
 
@@ -41,6 +58,28 @@ The library is per site: it lives on the site where you saved the profiles. To u
 click **Download** and apply the file there with **Apply handover profile**, or to many sites with the network handover.
 The network handover does not read the library itself yet (planned for Milestone 6).
 
+## Site-care dashboard widget (Pro)
+
+On Pro sites (`License::allows('site_care')`), users with `manage_options` get a read-only **Site care** box on the
+WordPress dashboard, meant for the client:
+
+- **Hardening:** each recommended Security setting, by its settings name, with On or Off.
+- **Licence:** the same status line as the licence box.
+- **WordPress updates:** whether a newer WordPress version is available, from WordPress's own cached update check.
+- **Recent activity:** the last five audit log events.
+
+The widget changes nothing and sends no request. Its title has no Zavyn name, so it suits white-labelled sites. Without
+Zavyn Security, the hardening and activity parts say there is nothing to show.
+
+## Simplified menu for client roles (Agency)
+
+**Simplified menu roles (Agency)** in **Zavyn → Admin theme** (`simplified_menu_roles`) takes comma-separated roles that
+can manage the site, for example `administrator` or a custom client-admin role with `manage_options`. Other roles never
+see these menus anyway. Users with a listed role do not see the Zavyn settings menu, the Debug menu or the Debug link in
+the admin bar. Listing `administrator` hides the menus from you too. The pages are hidden, not blocked: the settings stay
+at `wp-admin/admin.php?page=zavyn` for anyone allowed to open them. The setting is part of the Admin Theme settings, so
+it travels in handover profiles, and it only works with an Agency licence on the site.
+
 ## White-label
 
 With **White-label (Pro)** on in **Zavyn → Admin theme**, the client sees your name instead of Zavyn in the admin menu,
@@ -69,8 +108,8 @@ Each chosen site is switched to in turn:
 - **Partly applied sites:** a plugin that is active on some sites but not network-activated does not run in the network
   admin, so its part of the profile (Admin Theme or Security settings) cannot be applied there. The site is then listed
   as **partly applied** with the skipped plugin named, it is not counted in "applied to N sites", its own values for
-  that part are left as they were, and its audit event lists the skipped part. It is not marked as set up, so its
-  first-run notice still shows. A profile with the recommended hardening but no Security running counts Security as
+  that part are left as they were, and its audit event lists the skipped part. This apply does not mark it as set up, so
+  a site that was not set up before still shows its first-run notice. A profile with the recommended hardening but no Security running counts Security as
   skipped, because only Security hardens. Network-activate the plugin and apply again.
 
 Single sites never see this screen.
