@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Quality gate: php -l on PHP files changed since main (or every file with --all), TypeScript check,
 # asset build, the assert-based self-tests in scripts/*-selftest.php and PHPUnit (tests/unit) when installed. Exits non-zero on the first failure.
-# --smoke also runs the live WordPress smoke test (scripts/smoke.sh, needs Docker).
+# --smoke also runs the live WordPress smoke test (scripts/smoke.sh, needs Docker). --php81 also runs php -l and PHPUnit on PHP 8.1 (Docker).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -51,6 +51,17 @@ echo "== release zips reproducible (two runs of scripts/release.sh)"
 first=$(scripts/release.sh)
 [[ "$(scripts/release.sh)" == "$first" ]] || { echo "FAIL release zips differ between two runs"; exit 1; }
 echo "ok"
+
+# --php81: php -l on every tracked PHP file and PHPUnit on PHP 8.1 (the lowest Requires PHP), in the php:8.1-cli image.
+if [[ " $* " == *" --php81 "* ]]; then
+  echo "== PHP 8.1 (docker php:8.1-cli)"
+  if ! docker info >/dev/null 2>&1; then
+    echo "skipped: Docker is not running"
+  else
+    git ls-files -z '*.php' | docker run --rm -i -v "$PWD":/app -w /app php:8.1-cli \
+      sh -c 'if ! xargs -0 -n1 php -l >/tmp/lint 2>&1; then grep -v "^No syntax errors" /tmp/lint; exit 1; fi; echo "ok   php -l"; if [ -x vendor/bin/phpunit ]; then vendor/bin/phpunit --no-progress --colors=never; else echo "phpunit: skipped (vendor/bin/phpunit missing)"; fi'
+  fi
+fi
 
 if [[ " $* " == *" --smoke "* ]]; then
   scripts/smoke.sh
