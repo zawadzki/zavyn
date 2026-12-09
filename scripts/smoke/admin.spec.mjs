@@ -106,6 +106,19 @@ test('a11y: settings page, every tab (security, admin theme, content builder, to
     expect(await expectAccessibleTabs(page, '#wpbody-content')).toEqual(['Security', 'Admin theme', 'Content builder', 'Tools']);
 });
 
+test('settings page uses the screen width: wide on a large screen, no page scroll on a phone', async () => {
+    const width = async () => page.locator('.z-wrap').first().evaluate((el) => el.getBoundingClientRect().width);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(SETTINGS);
+    expect(await width()).toBeGreaterThan(1100); // was about 800 px (walkthrough finding 12)
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const hash of ['#security', '#tools']) {
+        await page.goto(SETTINGS + hash);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+    await page.setViewportSize({ width: 1280, height: 720 }); // the config's default, for the tests that follow
+});
+
 test('export works, and the import and handover apply forms are there', async () => {
     await page.goto(TOOLS);
     await expect(page.locator('input[type=file][name=zavyn_import]')).toHaveCount(1);
