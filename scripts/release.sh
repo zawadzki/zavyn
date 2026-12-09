@@ -33,7 +33,7 @@ for pkg in $packages; do
   slug="zavyn-$pkg"
   src="packages/$pkg"
   version=$(version_of "$pkg")
-  extra=""; [[ $pkg == content-builder ]] && extra="views acf-json"
+  extra=""; [[ $pkg == content-builder ]] && extra="views acf-json"; [[ $pkg == admin-theme ]] && extra="assets/fonts" # OFL licence texts of the bundled fonts
   out="dist/$slug-$version.zip"
   stage="$tmp/$slug"
   mkdir -p "$stage"

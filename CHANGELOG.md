@@ -17,6 +17,11 @@ is in brackets.
 
 - All four plugins: a LICENSE file with the GPL-2.0 text and the GPL notice in the main file; the release zips ship it (M5).
 
+### Changed
+
+- zavyn-admin-theme: the Crimson Text and Nunito fonts are bundled (SIL Open Font License 1.1) and served from the site; the admin, login screen and admin bar no longer load Google Fonts (M5).
+- zavyn-security: the report-only Content Security Policy no longer allows fonts.googleapis.com and fonts.gstatic.com (M5).
+
 ### Fixed
 
 - zavyn-core: a partly applied handover profile no longer marks the site as set up, and a profile with hardening but no Security running reports Security as skipped (M5).

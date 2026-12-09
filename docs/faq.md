@@ -82,9 +82,8 @@ Zavyn admin screens uses your name.
 
 ### Does Zavyn contact third-party services?
 
-Core contacts the Zavyn licence store only (see above). The Admin Theme stylesheet loads fonts from Google Fonts in the
-browsers of people who see wp-admin, the login screen or the admin bar. The Content Builder **Media Embed** layout loads
-YouTube or Vimeo players in visitors' browsers when an editor adds one.
+Core contacts the Zavyn licence store only (see above). The Admin Theme fonts are bundled and served from your own
+site. The Content Builder **Media Embed** layout loads YouTube or Vimeo players in visitors' browsers when an editor adds one.
 
 ### Does the audit log work on SQLite?
 

@@ -58,9 +58,9 @@ final class Headers
             // WP (report-only, so this is for telemetry not enforcement)
             "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
 
-            // Google Fonts
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-            "font-src 'self' data: https://fonts.gstatic.com",
+            // Fonts are self-hosted (Admin Theme), so no font host is allowed.
+            "style-src 'self' 'unsafe-inline'",
+            "font-src 'self' data:",
 
             // Gravatar
             "img-src 'self' data: blob: https://secure.gravatar.com",

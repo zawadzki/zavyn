@@ -35,11 +35,11 @@ screens and Content Builder's "requires ACF" notice still say Zavyn. PHP class n
 The settings are part of the settings export and of the handover profile. The logo and avatar are media items that only
 exist on the source site, so import and handover keep the target site's own logo and avatar.
 
-## Fonts loaded from Google
+## Fonts
 
-The admin stylesheet loads the Crimson Text and Nunito fonts from Google Fonts (`fonts.googleapis.com` and
-`fonts.gstatic.com`). It is used in wp-admin, on the login screen and on front-end pages that show the admin bar, so
-those visitors' browsers contact Google. The fonts are not bundled with the plugin; bundling them is an open decision.
+The admin stylesheet uses the Crimson Text and Nunito fonts. They are bundled with the plugin (SIL Open Font License
+1.1, licence texts in `assets/fonts/`) and served from your own site, so wp-admin, the login screen and the admin bar
+make no request to Google Fonts or any other font host.
 
 ## Pro items
 

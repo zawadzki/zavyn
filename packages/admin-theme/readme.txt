@@ -62,4 +62,4 @@ First release.
 
 This plugin's server code does not contact any external service. With a Zavyn Pro licence, Zavyn Core checks the licence and offers updates for it through the Zavyn licence store, sending the licence key, the site URL and the plugin's name; see the External services section of Zavyn Core.
 
-The admin theme stylesheet loads the Crimson Text and Nunito fonts from Google Fonts (`fonts.googleapis.com` and `fonts.gstatic.com`, by Google; terms: https://policies.google.com/terms, privacy: https://policies.google.com/privacy). The stylesheet is used in wp-admin, on the login screen and on front-end pages that show the admin bar, so the browsers of those visitors send their IP address and browser details to Google when they load the fonts.
+The Crimson Text and Nunito fonts are bundled with the plugin (SIL Open Font License 1.1, texts in assets/fonts/) and served from your own site, so no font host is contacted.

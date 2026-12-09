@@ -47,6 +47,22 @@ test.afterAll(async () => {
     await page.close();
 });
 
+test('fonts are self-hosted: no font host is contacted from the login screen or wp-admin', async ({ browser }) => {
+    const hosts = /fonts\.(googleapis|gstatic)\.com/;
+    const login = await (await browser.newContext()).newPage(); // logged out
+    const seen = [];
+    for (const p of [login, page]) p.on('request', (r) => hosts.test(r.url()) && seen.push(r.url()));
+    await login.goto('/wp-login.php', { waitUntil: 'networkidle' });
+    await page.goto('/wp-admin/', { waitUntil: 'networkidle' });
+    await page.goto(SETTINGS, { waitUntil: 'networkidle' });
+    for (const p of [login, page]) {
+        // The bundled files load: the browser has Nunito ready (a broken URL leaves it unloaded).
+        expect(await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Nunito' && f.status === 'loaded'); })).toBe(true);
+    }
+    await login.context().close();
+    expect(seen).toEqual([]);
+});
+
 test('a11y: first-run notice', async () => {
     await page.goto('/wp-admin/');
     await expect(page.locator('.z-setup-notice')).toBeVisible();
