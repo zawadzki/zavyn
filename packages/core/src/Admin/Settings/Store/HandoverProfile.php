@@ -17,6 +17,10 @@ final class HandoverProfile
     public const PRO_FEATURE = 'handover_profile';
     /** Branding (admin theme) and hardening (security). Other modules' settings are not part of a handover. */
     public const OPTIONS = ['zavyn_admin_theme', 'zavyn_security'];
+    /** The plugin that owns each section, for notices about skipped sections. */
+    public const PLUGINS = ['zavyn_admin_theme' => 'Zavyn Admin Theme', 'zavyn_security' => 'Zavyn Security'];
+    /** Query argument with the skipped sections after an apply (comma-separated OPTIONS). */
+    public const SKIPPED_ARG = 'zavyn_skipped';
     private const EXPORT = 'zavyn_handover_export';
     private const APPLY = 'zavyn_handover_apply';
 
@@ -50,19 +54,62 @@ final class HandoverProfile
     {
         self::guard(self::APPLY);
 
-        $result = 'ok';
+        $args = ['zavyn_handover' => 'ok'];
 
         if (!License::allows(self::PRO_FEATURE)) {
-            $result = 'pro';
+            $args['zavyn_handover'] = 'pro';
         } elseif (($data = self::readUpload()) === null) {
-            $result = 'invalid';
+            $args['zavyn_handover'] = 'invalid';
         } else {
-            self::applyProfile($data);
+            $args = self::resultArgs('zavyn_handover', self::applyProfile($data), 'ok');
         }
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
-        wp_safe_redirect(add_query_arg('zavyn_handover', $result, $back));
+        wp_safe_redirect(add_query_arg($args, remove_query_arg(self::SKIPPED_ARG, $back)));
         exit;
+    }
+
+    /**
+     * Redirect arguments after an apply: $key => $full, or $key => 'partial' plus the skipped sections.
+     *
+     * @param list<string> $skipped
+     * @return array<string,string>
+     */
+    public static function resultArgs(string $key, array $skipped, string $full): array
+    {
+        return $skipped === [] ? [$key => $full] : [$key => 'partial', self::SKIPPED_ARG => implode(',', $skipped)];
+    }
+
+    /** The plugin names of the skipped sections in this request's SKIPPED_ARG, comma-separated; unknown values are dropped. */
+    public static function skippedFromQuery(): string
+    {
+        $raw = isset($_GET[self::SKIPPED_ARG]) && is_string($_GET[self::SKIPPED_ARG]) ? $_GET[self::SKIPPED_ARG] : '';
+        return self::pluginNames(explode(',', $raw));
+    }
+
+    /** @param list<string> $sections @return string plugin names of the known sections, comma-separated */
+    public static function pluginNames(array $sections): string
+    {
+        return implode(', ', array_values(array_intersect_key(self::PLUGINS, array_flip($sections))));
+    }
+
+    /**
+     * The notice for an apply result: [type, text], or null for an unknown status.
+     *
+     * @return array{0:string, 1:string}|null
+     */
+    public static function message(string $status, string $skippedPlugins = ''): ?array
+    {
+        return [
+            'ok'      => ['success', __('Handover profile applied.', Package::TD)],
+            'partial' => ['warning', sprintf(
+                /* translators: %s: comma-separated plugin names */
+                __('Handover profile partly applied. These settings were skipped because their plugin is not active on this site: %s', Package::TD),
+                $skippedPlugins
+            )],
+            'invalid' => ['error', __('The file is not a handover profile.', Package::TD)],
+            'pro'     => ['error', __('Applying a handover profile requires Zavyn Pro.', Package::TD)],
+        ][$status] ?? null;
     }
 
     public static function render(): void
@@ -71,17 +118,13 @@ final class HandoverProfile
             return;
         }
 
-        $messages = [
-            'ok'      => ['success', __('Handover profile applied.', Package::TD)],
-            'invalid' => ['error', __('The file is not a handover profile.', Package::TD)],
-            'pro'     => ['error', __('Applying a handover profile requires Zavyn Pro.', Package::TD)],
-        ];
         $status = isset($_GET['zavyn_handover']) && is_string($_GET['zavyn_handover']) ? $_GET['zavyn_handover'] : '';
+        $message = self::message($status, self::skippedFromQuery());
 
         echo '<section class="z-panel z-handover">';
         echo '<h2>' . esc_html__('Handover profile', Package::TD) . '</h2>';
-        if (isset($messages[$status])) {
-            echo '<div class="notice notice-' . esc_attr($messages[$status][0]) . ' inline"><p>' . esc_html($messages[$status][1]) . '</p></div>';
+        if ($message !== null) {
+            echo '<div class="notice notice-' . esc_attr($message[0]) . ' inline"><p>' . esc_html($message[1]) . '</p></div>';
         }
         echo '<p class="description">' . esc_html__('Set up client sites in one step. The profile holds this site\'s admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users, the licence key and the audit log are not included.', Package::TD) . '</p>';
         echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=' . self::EXPORT), self::EXPORT)) . '">'

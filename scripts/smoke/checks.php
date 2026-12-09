@@ -261,6 +261,12 @@ $after = wp("echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', 
 check('handover apply: footer sanitized, recommended hardening on, setup done', $after === 'Built by Agency|1|1', $after);
 $types = wp("echo implode(',', array_column(Zavyn\\Security\\Audit\\AuditLog::recent(5), 'type'));");
 check('handover apply logged to the audit log', str_contains($types, 'handover_applied'), $types);
+// Security inactive: the security section and the hardening are skipped, and the notice says so (M5 risk 6).
+wp("deactivate_plugins('zavyn-security/zavyn-security.php');");
+$r = $applyProfile();
+$partial = http(substr($r['location'], (int) strpos($r['location'], '/wp-admin/')))['body'];
+wp("activate_plugin('zavyn-security/zavyn-security.php');");
+check('handover apply with Security inactive says partly applied and names it', str_contains($r['location'], 'zavyn_handover=partial') && str_contains($partial, 'notice-warning') && str_contains($partial, 'partly applied') && str_contains($partial, 'not active on this site: Zavyn Security') && !str_contains($partial, 'Handover profile applied.'), $r['location']);
 setPro(false);
 $r = $applyProfile();
 check('handover apply refused for free', str_contains($r['location'], 'zavyn_handover=pro'), $r['location']);

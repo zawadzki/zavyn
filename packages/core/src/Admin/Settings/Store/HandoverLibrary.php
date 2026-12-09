@@ -150,13 +150,13 @@ final class HandoverLibrary
             $result = 'missing';
         } elseif ($action === self::APPLY) {
             $skipped = self::apply($id);
-            $result = $skipped === null ? 'missing' : ($skipped === [] ? 'applied' : 'partial');
+            $result = $skipped === null ? 'missing' : 'applied';
         } else {
             $result = self::delete($id) ? 'deleted' : 'missing';
         }
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
-        wp_safe_redirect(add_query_arg('zavyn_library', $result, $back));
+        wp_safe_redirect(add_query_arg(HandoverProfile::resultArgs('zavyn_library', $skipped ?? [], $result), remove_query_arg(HandoverProfile::SKIPPED_ARG, $back)));
         exit;
     }
 
@@ -177,7 +177,7 @@ final class HandoverLibrary
             'not_saved' => ['error', sprintf(/* translators: %d: maximum number of saved profiles */ __('Not saved: give the profile a name. The library holds up to %d profiles.', Package::TD), self::MAX)],
             'invalid'   => ['error', __('The file is not a handover profile.', Package::TD)],
             'applied'   => ['success', __('Saved profile applied.', Package::TD)],
-            'partial'   => ['warning', __('Saved profile partly applied: a plugin it needs is not active on this site.', Package::TD)],
+            'partial'   => ['warning', sprintf(/* translators: %s: comma-separated plugin names */ __('Saved profile partly applied. These settings were skipped because their plugin is not active on this site: %s', Package::TD), HandoverProfile::skippedFromQuery())],
             'deleted'   => ['success', __('Profile deleted.', Package::TD)],
             'missing'   => ['error', __('That profile no longer exists.', Package::TD)],
             'agency'    => ['error', __('Saved handover profiles need the Agency licence.', Package::TD)],

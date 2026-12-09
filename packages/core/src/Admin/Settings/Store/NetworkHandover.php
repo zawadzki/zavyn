@@ -22,8 +22,6 @@ final class NetworkHandover
     private const RESULT = 'zavyn_network_handover_'; // + user ID: site transient with the last result
     /** Live sites only: archived, spam and deleted sites are neither listed nor changed by "All sites". */
     private const LIVE = ['archived' => 0, 'spam' => 0, 'deleted' => 0];
-    /** Profile sections (HandoverProfile::OPTIONS) by the plugin that owns them, for the result notice. */
-    private const SECTIONS = ['zavyn_admin_theme' => 'Zavyn Admin Theme', 'zavyn_security' => 'Zavyn Security'];
 
     public static function register(): void
     {
@@ -181,7 +179,7 @@ final class NetworkHandover
                 $rows = [];
                 foreach ($partial as $id => $sections) {
                     $site = get_site((int) $id);
-                    $rows[] = (string) ($site?->domain . $site?->path) . ' (' . implode(', ', array_map(static fn($s): string => self::SECTIONS[$s] ?? (string) $s, $sections)) . ')';
+                    $rows[] = (string) ($site?->domain . $site?->path) . ' (' . HandoverProfile::pluginNames($sections) . ')';
                 }
                 echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(
                     /* translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped */
