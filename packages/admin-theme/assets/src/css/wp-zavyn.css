@@ -258,11 +258,14 @@
   transform: translateY(2px);
 }
 
+/* Columns, not a fixed-height wrapping flex box: the card grows with any number of layouts per group. */
 .z-cb-groups {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  height: 325px;
+  columns: 3 200px;
+  column-gap: 1rem;
+}
+
+.z-cb-groups > .z-cb-group {
+  break-inside: avoid;
 }
 
 #zavyn-panel-content-builder .form-table th[scope="row"] {
