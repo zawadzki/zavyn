@@ -192,7 +192,7 @@ $branded = static fn(string $html): bool => str_contains($html, "wp-menu-name'>Z
 $whiteLabel = static fn(int $on): string => wp(SAVE . "update_option('zavyn_admin_theme', array_merge(get_option('zavyn_admin_theme'), ['white_label' => $on, 'white_label_name' => 'Agency Tools'])); delete_option('zavyn_setup_done');");
 $page = http('/wp-admin/admin.php?page=zavyn')['body'];
 check('white-label off by default: branded', $branded($page));
-check('default footer: the WordPress text on the left, plugin name and version on the right', str_contains($page, 'Thank you for creating with') && preg_match('/Zavyn Admin Theme \d/', $page) === 1);
+check('footer: the configured text on the left (no other company name), plugin name and version on the right', str_contains($page, wp("echo esc_html(get_option('zavyn_admin_theme')['default_admin_footer'] ?? '');")) && preg_match('/Zavyn Admin Theme \d/', $page) === 1);
 $whiteLabel(1);
 $page = http('/wp-admin/admin.php?page=zavyn')['body'];
 check('white-label on: agency name in menu and header', str_contains($page, "wp-menu-name'>Agency Tools<") && str_contains($page, '<h1>Agency Tools</h1>'));
