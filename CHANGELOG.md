@@ -17,6 +17,15 @@ The 0.1.x versions are the first releases of the current code (Milestones 1 to 4
 First stable release. All features are now free: Free, Pro and Agency are one plugin set. Zavyn is open source under
 GPL-2.0-or-later and has no licence, store or paid version (M8).
 
+### Added
+
+- Modules are kernel-managed units with a Modules tab to turn them on and off; dependency rules keep required modules
+  on (merged from main).
+- The Debug panel can run on production when the Debug module is enabled, for users who manage Zavyn;
+  `ZAVYN_DEBUG_PANEL_DISABLED` turns it off everywhere (merged from main).
+- `scripts/dist.sh` builds one self-contained bundle (MU plugins, loader and autoload bridge) with a signed checksum
+  file; `minisign.pub` is the release key. More Polish translations (merged from main).
+
 ### Changed
 
 - Every feature that needed a Pro or Agency licence is on for everyone: settings import, applying a handover profile,
@@ -46,6 +55,8 @@ First stable release. All features are free (M8).
 
 ### Changed
 
+- Limit XML-RPC methods and the SVG upload switch are on by default; nobody can upload SVG files until users are
+  listed. Apply recommended hardening also limits XML-RPC methods and still leaves SVG uploads alone (merged from main).
 - The audit log keeps 10 to 200 events on every site (it was 50 without a Pro licence). Stored settings are
   unchanged (M8).
 - No Pro labels or licence notes in the settings, the audit log page, the readme or the translations (M8).
@@ -79,6 +90,15 @@ First stable release. All features are free (M8).
 ## [zavyn-content-builder 1.0.0] - 2026-12-09
 
 First stable release. All features are free (M8).
+
+### Added
+
+- Two columns and masthead layouts; gallery lightbox, Swiper slider, click-to-play YouTube and Vimeo embeds and an
+  accessible accordion (content-builder-ui.js, loaded only on pages that render the builder). Nothing is loaded from
+  YouTube or Vimeo until the visitor clicks Play (merged from main).
+- Layout registry with one ACF JSON group per layout (cloned into the builder field), a normalized blocks cache and a
+  read-only REST export at `zavyn/v1/content-builder/<id>` (published, viewable and not password-protected posts,
+  otherwise editors only) (merged from main).
 
 ### Changed
 

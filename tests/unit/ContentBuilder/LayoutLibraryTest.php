@@ -27,6 +27,20 @@ final class LayoutLibraryTest extends TestCase
         return (string) ob_get_clean();
     }
 
+    public function testFlatRowsAreWrappedInTheLayoutCloneOnSave(): void
+    {
+        $field = ['name' => 'content_builder'];
+        $flat = [['acf_fc_layout' => 'content__cta', 'content__cta__heading' => 'H'], ['acf_fc_layout' => 'content__separator']];
+        self::assertSame(
+            [['acf_fc_layout' => 'content__cta', 'cb_clone__content_cta' => ['content__cta__heading' => 'H']], ['acf_fc_layout' => 'content__separator']],
+            FieldGroups::wrapFlatRowsInClone($flat, 1, $field)
+        );
+
+        $editor = [['acf_fc_layout' => 'content__cta', 'field_cb_clone_content_cta' => ['field_x' => 'H']]];
+        self::assertSame($editor, FieldGroups::wrapFlatRowsInClone($editor, 1, $field), 'editor rows (field keys) untouched');
+        self::assertSame($flat, FieldGroups::wrapFlatRowsInClone($flat, 1, ['name' => 'other']), 'other fields untouched');
+    }
+
     public function testPanelsAreNotClosedWhenTheFrontAssetsAreOff(): void
     {
         $this->filter('zavyn/content_builder/front_assets', static fn(): bool => false); // a theme drives the accordion itself

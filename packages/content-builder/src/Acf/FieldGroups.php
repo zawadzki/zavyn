@@ -21,6 +21,7 @@ final class FieldGroups
         $hooks->filter(ContentBuilderPackage::ID, 'acf/json/save_file', [self::class, 'filterJsonSaveFile'], 10, 2);
         $hooks->action(ContentBuilderPackage::ID, 'acf/init', [self::class, 'reregisterFieldGroupsDeterministic'], 99, 0);
         $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field/type=clone', [self::class, 'normalizeCloneFieldForScf'], 9998, 1);
+        $hooks->filter(ContentBuilderPackage::ID, 'acf/update_value/type=flexible_content', [self::class, 'wrapFlatRowsInClone'], 5, 3);
 
         // Group location + rule matching
         $hooks->filter(ContentBuilderPackage::ID, 'acf/load_field_group', [self::class, 'applyContentBuilderLocation'], 999, 1);
@@ -29,6 +30,31 @@ final class FieldGroups
         // Layouts unticked for the post type: not offered for new blocks. The field
         // definition always keeps every layout: ACF needs it to load, show, save and render stored blocks.
         $hooks->action(ContentBuilderPackage::ID, 'acf/input/admin_head', [self::class, 'hideUntickedLayouts'], 10, 0);
+    }
+
+    /**
+     * update_field() with the field names of a layout (the shape before the per-layout clone groups, used by imports and
+     * themes) would save empty values, since the subfields now sit inside the layout's clone field. Wrap such rows in
+     * the clone field name; rows posted by the editor (field keys) are left alone. Stored meta keys are the same either way.
+     */
+    public static function wrapFlatRowsInClone(mixed $value, mixed $postId = null, array $field = []): mixed
+    {
+        if (($field['name'] ?? '') !== self::FLEX_FIELD_NAME || !is_array($value)) {
+            return $value;
+        }
+        foreach ($value as $i => $row) {
+            $layout = is_array($row) ? (string) ($row['acf_fc_layout'] ?? '') : '';
+            if ($layout === '') {
+                continue;
+            }
+            $clone = 'cb_clone__' . str_replace('__', '_', $layout);
+            $rest = array_diff_key($row, ['acf_fc_layout' => 1]);
+            if (isset($row[$clone]) || $rest === [] || array_filter(array_keys($rest), static fn($k): bool => str_starts_with((string) $k, 'field_')) !== []) {
+                continue;
+            }
+            $value[$i] = ['acf_fc_layout' => $layout, $clone => $rest];
+        }
+        return $value;
     }
 
     public static function normalizeCloneFieldForScf(array $field): array
