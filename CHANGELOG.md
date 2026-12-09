@@ -24,6 +24,7 @@ is in brackets.
 
 ### Fixed
 
+- zavyn-admin-theme: code samples in settings descriptions (the CSS variable names under the accent pickers) are no longer faded below 4.5:1 contrast (M5).
 - zavyn-core: a partly applied handover profile no longer marks the site as set up, and a profile with hardening but no Security running reports Security as skipped (M5).
 
 ## [zavyn-core 0.1.0] - 2026-12-08

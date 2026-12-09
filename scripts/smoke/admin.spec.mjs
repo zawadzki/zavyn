@@ -1,7 +1,7 @@
 // Admin screens in a real browser, in order, as one admin session. smoke.sh resets the state first: first-run
 // notice not dismissed, no licence, stub licence server on host.docker.internal:8899.
 import { test, expect } from '@playwright/test';
-import { expectAccessible } from './a11y.mjs';
+import { expectAccessible, expectAccessibleTabs } from './a11y.mjs';
 
 const PRO_KEY = 'ABCD-EFGH-IJKL-MNOP'; // the stub server answers "valid" for any well-formed key
 const SETTINGS = '/wp-admin/admin.php?page=zavyn';
@@ -97,9 +97,9 @@ test('security settings save a toggle and keep it after reload', async () => {
     expect(await headersToggle().isChecked()).toBe(before);
 });
 
-test('a11y: settings page on a free site (security settings, licence box, export)', async () => {
+test('a11y: settings page on a free site, every tab (security, admin theme, content builder, licence box, export)', async () => {
     await page.goto(SETTINGS);
-    await expectAccessible(page, '#wpbody-content');
+    expect((await expectAccessibleTabs(page, '#wpbody-content')).length).toBeGreaterThan(1);
 });
 
 test('free site: export works, import and handover apply are Pro', async () => {
@@ -131,7 +131,7 @@ test('licence box activates a key against the stub store and never shows it', as
 test('a11y: settings page with Pro (licence box, import, handover apply, diagnostics download)', async () => {
     await page.goto(SETTINGS);
     await expect(page.locator('.z-diagnostics')).toBeVisible();
-    await expectAccessible(page, '#wpbody-content');
+    console.log('a11y tabs checked:', (await expectAccessibleTabs(page, '#wpbody-content')).join(', '));
 });
 
 test('Pro: settings import goes through the sanitizer', async () => {

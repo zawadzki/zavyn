@@ -112,8 +112,9 @@ setPro(false);
 check('free: audit_max clamped to 50', wp($setMax) === '50');
 $rows = wp("for (\$i = 0; \$i < 60; \$i++) { Zavyn\\Security\\Audit\\AuditLog::add('blocked', ['i' => \$i]); } echo count(Zavyn\\Security\\Audit\\AuditLog::recent());");
 check('free: 60 events keep at most 50', $rows === '50', $rows);
-setPro(true);
-check('Pro: audit_max 200 kept', wp($setMax) === '200');
+$status = setPro(true);
+$max = wp($setMax);
+check('Pro: audit_max 200 kept', $max === '200', "audit_max=$max, licence activation=$status");
 setPro(false);
 
 // --- 6. Remote licence activation (stub EDD server) ----------------------------------------------------------
