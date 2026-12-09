@@ -7,6 +7,7 @@
 # - the short description (first paragraph after the header block) is under 150 characters
 # - sections Description, Installation, Frequently Asked Questions, Changelog, Upgrade Notice and External services
 #   exist, and External services names the licence store and what is sent (licence key and site URL)
+# - the Changelog has an entry for the current Version and no repository links (plain text for customers)
 # Then lists every License::allows() call and requires_pro flag per plugin (Pro-gated surfaces; report only).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -55,6 +56,11 @@ for pkg in core security admin-theme content-builder; do
   for word in 'licence store' 'licence key' 'site URL'; do
     grep -qi "$word" <<<"$ext" || bad "$readme: External services does not mention '$word'"
   done
+  # Customers read the changelog in the plugin screen: plain text, an entry for the current version, no links to a
+  # repository they cannot open.
+  log=$(awk '/^== Changelog ==$/ { on = 1; next } on && /^== / { exit } on' "$readme")
+  grep -qx "= $version =" <<<"$log" || bad "$readme: Changelog has no '= $version =' entry"
+  ! grep -qiE 'CHANGELOG\.md|repositor|https?://' <<<"$log" || bad "$readme: Changelog points to a repository or a link; write the changes as plain text"
 done
 
 echo "== Pro-gated surfaces (License::allows() calls and requires_pro flags; report only)"

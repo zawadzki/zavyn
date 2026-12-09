@@ -51,8 +51,14 @@ Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A
 
 == Changelog ==
 
+= 1.0.0-rc.2 =
+* Maintenance release alongside Zavyn Core 1.0.0-rc.2. No changes to the admin theme.
+
 = 1.0.0-rc.1 =
-* Release candidate for 1.0.0. See CHANGELOG.md in the plugin repository for the full list.
+* New (Agency): a "Simplified menu roles" setting in the white-label area.
+* New: the GPL-2.0 licence text and the SIL Open Font License texts of the bundled fonts ship with the plugin.
+* Changed: the Crimson Text and Nunito fonts are bundled and served from your site. The admin, the login screen and the admin bar no longer load Google Fonts.
+* Fixed: code samples in settings descriptions are no longer too faint to read (contrast below 4.5:1).
 
 = 0.1.2 =
 * Custom admin footer text, Pro white-label.

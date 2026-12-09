@@ -50,8 +50,11 @@ With an active Zavyn Pro licence, from the Zavyn store. The download link carrie
 
 == Changelog ==
 
+= 1.0.0-rc.2 =
+* Maintenance release alongside Zavyn Core 1.0.0-rc.2. No changes to the content builder.
+
 = 1.0.0-rc.1 =
-* Release candidate for 1.0.0. See CHANGELOG.md in the plugin repository for the full list.
+* New: the GPL-2.0 licence text ships with the plugin.
 
 = 0.1.0 =
 * First release.

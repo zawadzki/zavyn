@@ -65,8 +65,15 @@ No. Audit events never leave the site, in a settings export or a handover profil
 
 == Changelog ==
 
+= 1.0.0-rc.2 =
+* New: a "Hardening report emailed" audit log event when Zavyn Core sends a hardening report. It records how many people got the report, never their addresses.
+* Changed: the hardening and recent activity rows for the Site care box are also available to the scheduled report, which runs outside the admin screens.
+
 = 1.0.0-rc.1 =
-* Release candidate for 1.0.0. See CHANGELOG.md in the plugin repository for the full list.
+* New: hardening and recent activity rows for the Site care dashboard box in Zavyn Core.
+* New: the "Handover profile applied" audit event records the name of the saved profile.
+* New: the GPL-2.0 licence text ships with the plugin.
+* Changed: the report-only Content Security Policy no longer allows Google Fonts, which the admin theme no longer loads.
 
 = 0.1.1 =
 * DOM allow-list SVG sanitizer, audit log stored outside the settings option, case-insensitive users REST block, Pro audit history.

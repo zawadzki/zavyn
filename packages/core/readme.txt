@@ -89,8 +89,19 @@ No. The licence key, the audit log, the users allowed to upload SVG files and th
 
 == Changelog ==
 
+= 1.0.0-rc.2 =
+* New (Agency): hardening report emails. Turn them on to email a short plain-text status report, weekly or monthly, to up to three addresses you choose. No licence key, IP addresses, usernames or account details are included. Off by default.
+* New (Agency): on a multisite network, the network handover screen lists the main site's saved handover profiles and applies the one you choose to the selected sites. Each site's audit log names the profile.
+* Fixed: applying a handover profile on a single site now says "partly applied" and names the plugin when a part was skipped because its plugin is not active, instead of "applied".
+* Fixed: the result message of a handover apply no longer shows again after a later action on the same page.
+
 = 1.0.0-rc.1 =
-* Release candidate for 1.0.0. See CHANGELOG.md in the plugin repository for the full list.
+* New (Agency): a library of saved handover profiles. Save the current settings or a profile file under a name, then apply, download or delete it. The audit log names the profile when you apply it.
+* New (Agency): an Agency licence tier for agencies that hand over client sites.
+* New (Pro): a read-only Site care box on the WordPress dashboard for your client: which hardening is on, the licence status, whether a WordPress update is available and the last five audit events.
+* New (Agency): hide the Zavyn settings and Debug menus from the client roles you choose. The pages stay reachable by their address.
+* New: the GPL-2.0 licence text ships with the plugin.
+* Fixed: a partly applied handover profile no longer marks the site as fully set up.
 
 = 0.1.0 =
 * First release.
