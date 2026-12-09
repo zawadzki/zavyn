@@ -1,0 +1,75 @@
+{
+  "key": "group_cb_layout_content_cta",
+  "title": "CB / Layout / Call to action",
+  "fields": [
+    {
+      "key": "field_67a1c0f4a1b21",
+      "label": "Heading",
+      "name": "content__cta__heading",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "A highlighted box with a heading, a short text and one button.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 1,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_67a1c0f4a1b22",
+      "label": "Text",
+      "name": "content__cta__text",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "allow_in_bindings": 1,
+      "maxlength": "",
+      "rows": 3,
+      "placeholder": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_67a1c0f4a1b23",
+      "label": "Button",
+      "name": "content__cta__link",
+      "aria-label": "",
+      "type": "link",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array",
+      "allow_in_bindings": 1
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

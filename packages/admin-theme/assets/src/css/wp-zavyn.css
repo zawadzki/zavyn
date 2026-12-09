@@ -281,11 +281,24 @@
   display: flex;
   flex-direction: row;
   margin-bottom: 0;
+  flex-wrap: wrap;
+  row-gap: 10px;
 }
 
 .z-cb-enabled-post-types .z-cb-enabled-layouts__list .z-checkbox__item {
   margin-bottom: 0;
   margin-right: 25px;
+  width: calc(33.333% - 25px);
+}
+
+.z-cb-enabled-post-types .z-cb-enabled-layouts__list .z-checkbox__item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: auto;
+}
+
+.z-cb-enabled-post-types .z-cb-enabled-layouts__list .z-checkbox__item label {
+  min-width: 70px;
 }
 
 .z-cb-by-post-type > .z-cb-group {
@@ -300,7 +313,6 @@
   background: var(--latte-crust);
   padding: 1rem;
   margin-bottom: 0;
-  order: 1;
   border-bottom: 1px solid var(--latte-surface1);
 }
 
@@ -314,12 +326,10 @@
 
 .z-cb-by-post-type .z-cb-groups {
   padding: 1rem 1rem 12px 1rem;
-  order: 2;
 }
 
 .z-cb-by-post-type > .z-cb-group > .z-checkbox__item {
   padding-left: 1rem;
-  order: 3;
 }
 
 .z-cb-by-post-type > .z-cb-group {
@@ -544,6 +554,32 @@
   color: var(--latte-red);
 }
 
+.zavyn-debug .wp_debug.is-true span,
+.zavyn-debug .script_debug.is-true span {
+  border-color: rgb(from var(--latte-green) r g b / 0.35);
+  background: rgb(from var(--latte-green) r g b / 0.25);
+  color: var(--latte-green);
+}
+
+.zavyn-debug .wp_debug.is-false span,
+.zavyn-debug .script_debug.is-false span {
+  border-color: rgb(from var(--latte-red) r g b / 0.35);
+  background: rgb(from var(--latte-red) r g b / 0.25);
+  color: var(--latte-red);
+}
+
+.zavyn-debug .zavyn_cb_cache.is-true span {
+  border-color: rgb(from var(--latte-red) r g b / 0.35);
+  background: rgb(from var(--latte-red) r g b / 0.25);
+  color: var(--latte-red);
+}
+
+.zavyn-debug .zavyn_cb_cache.is-false span {
+  border-color: rgb(from var(--latte-green) r g b / 0.35);
+  background: rgb(from var(--latte-green) r g b / 0.25);
+  color: var(--latte-green);
+}
+
 .zavyn-debug .login_ok {
   background: rgb(from var(--latte-green) r g b / 0.3);
   color: var(--latte-green);
@@ -752,4 +788,15 @@
 
 .z-tools-panel .z-handover h3 {
   margin-top: 28px;
+}
+
+.z-checkbox__item__wrapper .z-checkbox__item {
+  margin-bottom: 0;
+}
+
+.z-modules-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 40px;
 }

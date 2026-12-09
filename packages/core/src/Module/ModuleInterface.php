@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Zavyn\Core\Contracts;
+namespace Zavyn\Core\Module;
 
-interface ZavynModule
+interface ModuleInterface
 {
-    // Attach actions/filters
+    // Register providers
     public static function register(): void;
 
     // Runtime boot

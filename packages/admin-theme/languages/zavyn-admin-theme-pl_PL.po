@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Admin Theme 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-theme\n"
-"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:47:44+00:00\n"
 "PO-Revision-Date: 2025-12-21 19:51+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
-#: zavyn-admin-theme.php zavyn-admin-theme.php:45
+#: zavyn-admin-theme.php zavyn-admin-theme.php:44
 msgid "Zavyn Admin Theme"
 msgstr "Zavyn – Motyw panelu administracyjnego"
 
@@ -170,6 +170,6 @@ msgstr "Liczba słów:"
 msgid "Characters:"
 msgstr "Znaki:"
 
-#: zavyn-admin-theme.php:46
+#: zavyn-admin-theme.php:45
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."

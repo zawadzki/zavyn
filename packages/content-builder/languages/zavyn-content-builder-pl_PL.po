@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Content Builder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/content-builder\n"
-"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:47:44+00:00\n"
 "PO-Revision-Date: 2025-12-21 21:38+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: zavyn-content-builder\n"
 
 #. Plugin Name of the plugin
-#: zavyn-content-builder.php zavyn-content-builder.php:42
+#: zavyn-content-builder.php zavyn-content-builder.php:41
 msgid "Zavyn Content Builder"
 msgstr "Zavyn – Kreator Treści"
 
@@ -38,7 +38,7 @@ msgstr "Włącz przynajmniej jeden typ treści powyżej."
 msgid "No layouts found in ACF JSON."
 msgstr "Nie znaleziono szablonu w ACF JSON."
 
-#: src/Admin/Settings/ContentBuilderOptions.php:191
+#: src/Admin/Settings/ContentBuilderOptions.php:192
 msgid "Content Lead"
 msgstr "Lead treści"
 
@@ -80,7 +80,7 @@ msgstr "Pliki"
 msgid "Other"
 msgstr "Pozostałe"
 
-#: src/ContentBuilderModule.php:114
+#: src/ContentBuilderModule.php:120
 msgid ""
 "Zavyn Content Builder requires Advanced Custom Fields or Secure Custom "
 "Fields."
@@ -406,14 +406,18 @@ msgstr ""
 msgid "Helps separate blocks to improve content readability."
 msgstr "Pomaga oddzielać bloki i poprawia czytelność treści."
 
-#: views/blocks/content-builder/media__slider.php:37
+#: views/blocks/content-builder/media__embed.php:19
+msgid "Play video"
+msgstr "Odtwórz wideo"
+
+#: views/blocks/content-builder/media__slider.php:24
 msgid "Previous slide"
 msgstr "Poprzedni slajd"
 
-#: views/blocks/content-builder/media__slider.php:41
+#: views/blocks/content-builder/media__slider.php:28
 msgid "Next slide"
 msgstr "Następny slajd"
 
-#: zavyn-content-builder.php:43
+#: zavyn-content-builder.php:42
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."

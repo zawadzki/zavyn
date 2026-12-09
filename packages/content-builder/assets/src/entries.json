@@ -2,5 +2,6 @@
   "dist/js/content-builder-settings.js": "js/admin/content-builder-settings.ts",
   "dist/js/content-builder-editor.js": "js/admin/content-builder-editor.ts",
   "dist/js/content-builder.js": "js/front/content-builder.ts",
-  "dist/css/content-builder.css": "css/content-builder.css"
+  "dist/css/content-builder.css": "css/content-builder.css",
+  "dist/js/content-builder-ui.js": "ui/index.ts"
 }

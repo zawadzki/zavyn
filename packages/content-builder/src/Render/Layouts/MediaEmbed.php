@@ -5,6 +5,11 @@ namespace Zavyn\ContentBuilder\Render\Layouts;
 
 final class MediaEmbed
 {
+    /**
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $base
+     * @param array<string,mixed> $raw
+     * @return array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null
+     */
     public static function normalize(array $base, array $raw): ?array
     {
         $source = isset($raw['media__embed__source']) ? (string) $raw['media__embed__source'] : '';
@@ -41,6 +46,41 @@ final class MediaEmbed
         ];
 
         return $base;
+    }
+
+    /**
+     * Layout-specific contract validation
+     *
+     * @param array<string,mixed> $data
+     * @param array<string,mixed> $block Full normalized block (envelope)
+     * @return list<string>
+     */
+    public static function validate(array $data, array $block = []): array
+    {
+        $errors = [];
+
+        if (!isset($data['provider']) || !is_string($data['provider'])) {
+            $errors[] = 'media__embed.data.provider must be string';
+        } else {
+            $allowed = ['youtube', 'vimeo'];
+            if (!in_array($data['provider'], $allowed, true)) {
+                $errors[] = 'media__embed.data.provider must be one of: ' . implode(', ', $allowed);
+            }
+        }
+
+        if (!isset($data['id']) || !is_string($data['id']) || trim($data['id']) === '') {
+            $errors[] = 'media__embed.data.id must be non-empty string';
+        }
+
+        if (!isset($data['embed_url']) || !is_string($data['embed_url']) || trim($data['embed_url']) === '') {
+            $errors[] = 'media__embed.data.embed_url must be non-empty string';
+        }
+
+        if (array_key_exists('loading', $data) && !is_string($data['loading'])) {
+            $errors[] = 'media__embed.data.loading must be string';
+        }
+
+        return $errors;
     }
 
     private static function youtubeIdFromUrl(string $url): ?string

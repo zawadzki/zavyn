@@ -1,0 +1,71 @@
+{
+  "key": "group_cb_layout_content_masthead",
+  "title": "CB / Layout / Masthead",
+  "fields": [
+    {
+      "key": "field_6949768d6ad02",
+      "label": "Masthead",
+      "name": "content__masthead",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "layout": "block",
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Add Item",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_694976b76ad03",
+          "label": "Title",
+          "name": "content__masthead__title",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": { "width": "50", "class": "", "id": "" },
+          "default_value": "",
+          "maxlength": "",
+          "allow_in_bindings": 0,
+          "rows": 2,
+          "placeholder": "",
+          "new_lines": "br",
+          "parent_repeater": "field_6949768d6ad02"
+        },
+        {
+          "key": "field_694976e16ad04",
+          "label": "Text",
+          "name": "content__masthead__text",
+          "aria-label": "",
+          "type": "wysiwyg",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": { "width": "50", "class": "", "id": "" },
+          "default_value": "",
+          "allow_in_bindings": 0,
+          "tabs": "all",
+          "toolbar": "basic",
+          "media_upload": 0,
+          "delay": 0,
+          "parent_repeater": "field_6949768d6ad02"
+        }
+      ]
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

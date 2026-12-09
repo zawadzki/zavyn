@@ -10,16 +10,18 @@ use Zavyn\Core\Admin\Settings\Store\HandoverProfile;
 use Zavyn\Core\Admin\Settings\Store\NetworkHandover;
 use Zavyn\Core\Admin\Settings\Store\SettingsTransfer;
 use Zavyn\Core\Admin\Branding;
+use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
+use Zavyn\Core\Admin\Settings\ModulesProvider;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\SiteCareWidget;
 use Zavyn\Core\Services\ReportEmail;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Notices\IntegrityNotices;
 use Zavyn\Core\Admin\Notices\SetupNotice;
-use Zavyn\Core\Contracts\ZavynModule;
 use Zavyn\Core\Debug\Diagnostics;
+use Zavyn\Core\Module\ModuleInterface;
 
-final class CoreAdminModule implements ZavynModule
+final class CoreAdminModule implements ModuleInterface
 {
     public static function register(): void
     {
@@ -40,6 +42,9 @@ final class CoreAdminModule implements ZavynModule
         HandoverLibrary::register();
         NetworkHandover::register();
         Diagnostics::register();
+        add_action('zavyn/settings/register_providers', static function (ProvidersRegistry $r): void {
+            $r->addProvider(ModulesProvider::class);
+        }, 5);
         Header::register();
         Menu::register();
         IntegrityNotices::register();

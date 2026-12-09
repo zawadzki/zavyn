@@ -29,6 +29,10 @@ final class FieldRenderer
                 Fields\ToggleField::render($meta, $f, $value);
                 return;
 
+            case 'modules_toggles':
+                Fields\ModulesTogglesField::render($meta, $f, $value);
+                return;
+
             case 'media_image':
                 Fields\MediaImageField::render($meta, $f, $value);
                 return;

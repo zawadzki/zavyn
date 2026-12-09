@@ -7,12 +7,12 @@ use Zavyn\AdminTheme\Package as AdminThemePackage;
 use Zavyn\AdminTheme\Admin\Settings\AdminThemeProvider;
 use Zavyn\AdminTheme\Support\AccentCssVars;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
-use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Module\ModuleInterface;
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
 
-final class AdminThemeModule implements ZavynModule
+final class AdminThemeModule implements ModuleInterface
 {
     public static function register(): void
     {

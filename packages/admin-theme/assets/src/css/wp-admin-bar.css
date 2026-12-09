@@ -100,6 +100,21 @@
 }
 
 /* Avatar Styling */
+#wpadminbar .quicklinks li#wp-admin-bar-my-account.with-avatar > a.ab-item {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  column-gap: 5px;
+}
+
+#wpadminbar .quicklinks li#wp-admin-bar-my-account.with-avatar > a.ab-item img {
+  border: 0;
+  height: 20px;
+  border-radius: 50%;
+  background: transparent;
+  margin: auto;
+}
+
 #wpadminbar .quicklinks li#wp-admin-bar-my-account.with-avatar > a img,
 #wp-admin-bar-user-info .avatar {
     border-radius: 50%;

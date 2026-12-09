@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Security 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security\n"
-"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:47:44+00:00\n"
 "PO-Revision-Date: 2025-12-21 18:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
-#: zavyn-security.php zavyn-security.php:45
+#: zavyn-security.php zavyn-security.php:44
 msgid "Zavyn Security"
 msgstr "Zavyn Security"
 
@@ -261,6 +261,10 @@ msgstr ""
 "adresem e-mail, więc użytkownicy muszą logować się nazwą użytkownika. Opcje "
 "już włączone pozostają włączone; przesyłanie SVG nie jest zmieniane."
 
+#: src/Wp/AuthPolicy.php:26
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
 #: src/Wp/AuthPolicy.php:47
 msgid "Logging in with email is disabled."
 msgstr "Logowanie przy użyciu adresu e-mail jest wyłączone."
@@ -302,6 +306,6 @@ msgid "XML-RPC multicall temporarily blocked. Try again later."
 msgstr ""
 "XML-RPC multicall zostało tymczasowo zablokowane. Spróbuj ponownie później."
 
-#: zavyn-security.php:46
+#: zavyn-security.php:45
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."

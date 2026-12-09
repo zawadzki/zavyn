@@ -5,6 +5,11 @@ namespace Zavyn\ContentBuilder\Render\Layouts;
 
 final class FilesAttachments
 {
+    /**
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $base
+     * @param array<string,mixed> $raw
+     * @return array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null
+     */
     public static function normalize(array $base, array $raw): ?array
     {
         $rows = $raw['files__attachments'] ?? null;
@@ -54,5 +59,44 @@ final class FilesAttachments
         ];
 
         return $base;
+    }
+
+    /**
+     * @param array<string,mixed> $data
+     * @param array<string,mixed> $block
+     * @return list<string>
+     */
+    public static function validate(array $data, array $block = []): array
+    {
+        $errors = [];
+
+        if (!isset($data['items']) || !is_array($data['items']) || $data['items'] === []) {
+            $errors[] = 'files__attachments.data.items must be non-empty array';
+            return $errors;
+        }
+
+        foreach ($data['items'] as $i => $item) {
+            if (!is_array($item)) {
+                $errors[] = "files__attachments.data.items[$i] must be array";
+                continue;
+            }
+
+            if (empty($item['url']) || !is_string($item['url'])) {
+                $errors[] = "files__attachments.data.items[$i].url must be non-empty string";
+            }
+            if (empty($item['title']) || !is_string($item['title'])) {
+                $errors[] = "files__attachments.data.items[$i].title must be non-empty string";
+            }
+
+            if (array_key_exists('ext', $item) && $item['ext'] !== null && !is_string($item['ext'])) {
+                $errors[] = "files__attachments.data.items[$i].ext must be string|null";
+            }
+
+            if (array_key_exists('size', $item) && $item['size'] !== null && !is_string($item['size'])) {
+                $errors[] = "files__attachments.data.items[$i].size must be string|null";
+            }
+        }
+
+        return $errors;
     }
 }

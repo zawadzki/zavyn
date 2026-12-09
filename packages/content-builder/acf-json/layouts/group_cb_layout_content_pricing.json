@@ -1,0 +1,167 @@
+{
+  "key": "group_cb_layout_content_pricing",
+  "title": "CB / Layout / Pricing table",
+  "fields": [
+    {
+      "key": "field_67a1c0f4a1b11",
+      "label": "Plans",
+      "name": "content__pricing",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "Compare plans side by side.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Add plan",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_67a1c0f4a1b12",
+          "label": "Plan name",
+          "name": "content__pricing__name",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "allow_in_bindings": 1,
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_67a1c0f4a1b11"
+        },
+        {
+          "key": "field_67a1c0f4a1b13",
+          "label": "Price",
+          "name": "content__pricing__price",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "allow_in_bindings": 1,
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_67a1c0f4a1b11"
+        },
+        {
+          "key": "field_67a1c0f4a1b14",
+          "label": "Billing period",
+          "name": "content__pricing__period",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "allow_in_bindings": 1,
+          "placeholder": "",
+          "prepend": "",
+          "append": "",
+          "parent_repeater": "field_67a1c0f4a1b11"
+        },
+        {
+          "key": "field_67a1c0f4a1b15",
+          "label": "Features",
+          "name": "content__pricing__features",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "One feature per line.",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "allow_in_bindings": 1,
+          "maxlength": "",
+          "rows": 5,
+          "placeholder": "",
+          "new_lines": "",
+          "parent_repeater": "field_67a1c0f4a1b11"
+        },
+        {
+          "key": "field_67a1c0f4a1b16",
+          "label": "Button",
+          "name": "content__pricing__link",
+          "aria-label": "",
+          "type": "link",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "allow_in_bindings": 1,
+          "parent_repeater": "field_67a1c0f4a1b11"
+        },
+        {
+          "key": "field_67a1c0f4a1b17",
+          "label": "Highlight",
+          "name": "content__pricing__featured",
+          "aria-label": "",
+          "type": "true_false",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "message": "Highlight this plan",
+          "default_value": 0,
+          "allow_in_bindings": 1,
+          "ui": 1,
+          "ui_on_text": "",
+          "ui_off_text": "",
+          "parent_repeater": "field_67a1c0f4a1b11"
+        }
+      ]
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

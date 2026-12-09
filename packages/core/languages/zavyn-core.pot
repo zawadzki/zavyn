@@ -9,10 +9,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T13:53:12+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:47:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
-"X-Domain: zavyn-core\n"
 
 #. Plugin Name of the plugin
 #: zavyn-core.php
@@ -43,8 +42,9 @@ msgstr ""
 msgid "Site settings"
 msgstr ""
 
-#: src/Admin/Menu.php:38 src/Admin/Menu.php:39
-#: src/Admin/Settings/Render/SettingsPage.php:58
+#: src/Admin/Menu.php:38
+#: src/Admin/Menu.php:39
+#: src/Admin/Settings/Render/SettingsPage.php:59
 msgid "Settings"
 msgstr ""
 
@@ -70,8 +70,7 @@ msgid "Welcome to Zavyn."
 msgstr ""
 
 #: src/Admin/Notices/SetupNotice.php:50
-msgid ""
-"Apply the recommended hardening now, or review each option in the settings."
+msgid "Apply the recommended hardening now, or review each option in the settings."
 msgstr ""
 
 #: src/Admin/Notices/SetupNotice.php:59
@@ -91,8 +90,26 @@ msgstr ""
 #: src/Admin/Settings/Store/HandoverProfile.php:186
 #: src/Admin/Settings/Store/NetworkHandover.php:109
 #: src/Admin/Settings/Store/SettingsTransfer.php:200
-#: src/Debug/Diagnostics.php:59 src/Services/ReportEmail.php:148
+#: src/Debug/Diagnostics.php:59
+#: src/Services/ReportEmail.php:148
 msgid "You do not have permission to do this."
+msgstr ""
+
+#: src/Admin/Settings/ModulesProvider.php:34
+#: src/Admin/Settings/ModulesProvider.php:47
+msgid "Modules"
+msgstr ""
+
+#: src/Admin/Settings/ModulesProvider.php:48
+msgid "Enable or disable Zavyn modules. Dependency rules may keep required modules active."
+msgstr ""
+
+#: src/Admin/Settings/ModulesProvider.php:63
+msgid "Module toggles"
+msgstr ""
+
+#: src/Admin/Settings/ModulesProvider.php:69
+msgid "Changes apply on the next page load. Disabled modules remain installed but will not boot."
 msgstr ""
 
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
@@ -105,12 +122,14 @@ msgid "Remove"
 msgstr ""
 
 #: src/Admin/Settings/Render/Fields/ToggleField.php:18
-#: src/Admin/SiteCareWidget.php:40 src/Services/ReportEmail.php:238
+#: src/Admin/SiteCareWidget.php:40
+#: src/Services/ReportEmail.php:238
 msgid "On"
 msgstr ""
 
 #: src/Admin/Settings/Render/Fields/ToggleField.php:19
-#: src/Admin/SiteCareWidget.php:40 src/Services/ReportEmail.php:238
+#: src/Admin/SiteCareWidget.php:40
+#: src/Services/ReportEmail.php:238
 msgid "Off"
 msgstr ""
 
@@ -123,20 +142,20 @@ msgid "Search users…"
 msgstr ""
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:50
+#: src/Admin/Settings/Render/SettingsPage.php:51
 msgid "You do not have permission to manage %s settings."
 msgstr ""
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:63
+#: src/Admin/Settings/Render/SettingsPage.php:64
 msgid "%s settings"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:78
+#: src/Admin/Settings/Render/SettingsPage.php:79
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/Settings/Render/SettingsPage.php:92
+#: src/Admin/Settings/Render/SettingsPage.php:93
 msgid "No provider registered for this tab."
 msgstr ""
 
@@ -150,8 +169,7 @@ msgstr ""
 
 #. translators: %d: maximum number of saved profiles
 #: src/Admin/Settings/Store/HandoverLibrary.php:166
-msgid ""
-"Not saved: give the profile a name. The library holds up to %d profiles."
+msgid "Not saved: give the profile a name. The library holds up to %d profiles."
 msgstr ""
 
 #. translators: %d: maximum number of saved profiles
@@ -167,9 +185,7 @@ msgstr ""
 
 #. translators: %s: comma-separated plugin names
 #: src/Admin/Settings/Store/HandoverLibrary.php:169
-msgid ""
-"Saved profile partly applied. These settings were skipped because their "
-"plugin is not active on this site: %s"
+msgid "Saved profile partly applied. These settings were skipped because their plugin is not active on this site: %s"
 msgstr ""
 
 #. translators: %s: comma-separated plugin names
@@ -219,8 +235,7 @@ msgid "Profile name"
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverLibrary.php:206
-msgid ""
-"Profile file (optional; without one, this site's current settings are saved)"
+msgid "Profile file (optional; without one, this site's current settings are saved)"
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverLibrary.php:208
@@ -233,9 +248,7 @@ msgstr ""
 
 #. translators: %s: comma-separated plugin names
 #: src/Admin/Settings/Store/HandoverProfile.php:102
-msgid ""
-"Handover profile partly applied. These settings were skipped because their "
-"plugin is not active on this site: %s"
+msgid "Handover profile partly applied. These settings were skipped because their plugin is not active on this site: %s"
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverProfile.php:119
@@ -245,11 +258,7 @@ msgid "Handover profile"
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverProfile.php:123
-msgid ""
-"Set up client sites in one step. The profile holds this site's admin "
-"branding and security settings. Applying it saves them and turns on the "
-"recommended hardening. Images, SVG upload users and the audit log are not "
-"included."
+msgid "Set up client sites in one step. The profile holds this site's admin branding and security settings. Applying it saves them and turns on the recommended hardening. Images, SVG upload users and the audit log are not included."
 msgstr ""
 
 #: src/Admin/Settings/Store/HandoverProfile.php:125
@@ -267,18 +276,11 @@ msgstr ""
 
 #. translators: %s: comma-separated plugin names
 #: src/Admin/Settings/Store/NetworkHandover.php:153
-msgid ""
-"Network-activate these plugins first: %s. They are active only on the main "
-"site, so the client sites would get the settings without the plugins that "
-"use them."
+msgid "Network-activate these plugins first: %s. They are active only on the main site, so the client sites would get the settings without the plugins that use them."
 msgstr ""
 
 #: src/Admin/Settings/Store/NetworkHandover.php:160
-msgid ""
-"Apply one handover profile (admin branding and security settings, plus the "
-"recommended hardening) to several sites at once. Values are checked by each "
-"site's own settings rules, and each site records the handover in its audit "
-"log."
+msgid "Apply one handover profile (admin branding and security settings, plus the recommended hardening) to several sites at once. Values are checked by each site's own settings rules, and each site records the handover in its audit log."
 msgstr ""
 
 #: src/Admin/Settings/Store/NetworkHandover.php:161
@@ -326,9 +328,7 @@ msgstr[1] ""
 
 #. translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped
 #: src/Admin/Settings/Store/NetworkHandover.php:217
-msgid ""
-"Partly applied, these settings were skipped because their plugin is not "
-"network-activated: %s"
+msgid "Partly applied, these settings were skipped because their plugin is not network-activated: %s"
 msgstr ""
 
 #: src/Admin/Settings/Store/SettingsTransfer.php:150
@@ -344,9 +344,7 @@ msgid "Export and import"
 msgstr ""
 
 #: src/Admin/Settings/Store/SettingsTransfer.php:162
-msgid ""
-"Copy these settings to another site. The audit log, SVG upload users and the "
-"login logo and default avatar images are not included."
+msgid "Copy these settings to another site. The audit log, SVG upload users and the login logo and default avatar images are not included."
 msgstr ""
 
 #: src/Admin/Settings/Store/SettingsTransfer.php:164
@@ -365,15 +363,18 @@ msgstr ""
 msgid "Site care"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:31 src/Services/ReportEmail.php:231
+#: src/Admin/SiteCareWidget.php:31
+#: src/Services/ReportEmail.php:231
 msgid "Hardening"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:35 src/Services/ReportEmail.php:235
+#: src/Admin/SiteCareWidget.php:35
+#: src/Services/ReportEmail.php:235
 msgid "No hardening information: the security plugin is not active."
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:45 src/Services/ReportEmail.php:241
+#: src/Admin/SiteCareWidget.php:45
+#: src/Services/ReportEmail.php:241
 msgid "WordPress updates"
 msgstr ""
 
@@ -381,7 +382,8 @@ msgstr ""
 msgid "Recent activity"
 msgstr ""
 
-#: src/Admin/SiteCareWidget.php:52 src/Services/ReportEmail.php:247
+#: src/Admin/SiteCareWidget.php:52
+#: src/Services/ReportEmail.php:247
 msgid "No recent activity recorded."
 msgstr ""
 
@@ -404,9 +406,7 @@ msgid "Download diagnostics bundle"
 msgstr ""
 
 #: src/Debug/Diagnostics.php:41
-msgid ""
-"One JSON file for support. Passwords, salts, keys and IP addresses are "
-"removed."
+msgid "One JSON file for support. Passwords, salts, keys and IP addresses are removed."
 msgstr ""
 
 #: src/Debug/Diagnostics.php:51
@@ -431,21 +431,15 @@ msgid "Report settings saved."
 msgstr ""
 
 #: src/Services/ReportEmail.php:176
-msgid ""
-"Saved, but no report will be sent until you enter at least one valid email "
-"address."
+msgid "Saved, but no report will be sent until you enter at least one valid email address."
 msgstr ""
 
 #: src/Services/ReportEmail.php:185
-msgid ""
-"WP-Cron does not run on page visits on this site (DISABLE_WP_CRON). Reports "
-"are sent only if a server cron job calls wp-cron.php."
+msgid "WP-Cron does not run on page visits on this site (DISABLE_WP_CRON). Reports are sent only if a server cron job calls wp-cron.php."
 msgstr ""
 
 #: src/Services/ReportEmail.php:186
-msgid ""
-"The report is not scheduled yet. It is scheduled again on the next page "
-"load; if this notice stays, WP-Cron is not running."
+msgid "The report is not scheduled yet. It is scheduled again on the next page load; if this notice stays, WP-Cron is not running."
 msgstr ""
 
 #: src/Services/ReportEmail.php:187
@@ -453,21 +447,12 @@ msgid "The report is overdue by more than two periods: WP-Cron has not run."
 msgstr ""
 
 #: src/Services/ReportEmail.php:189
-msgid ""
-"Set up a server cron job that calls WordPress cron every 15 minutes, for "
-"example:"
+msgid "Set up a server cron job that calls WordPress cron every 15 minutes, for example:"
 msgstr ""
 
 #. translators: %s: "Zavyn", or "the plugin author" on a white-labelled site
 #: src/Services/ReportEmail.php:195
-msgid ""
-"The hardening report emails a short status summary of this site to the "
-"addresses you choose: the site address, which protections are on, the "
-"WordPress update status, and the dates and types of the last five security "
-"events. It does not include IP addresses, usernames, account details or "
-"passwords. The report is sent with WordPress's own mail function, so the "
-"mail passes through your mail provider. Nothing is sent to %s. All "
-"recipients are in one To line, so each of them sees the other addresses."
+msgid "The hardening report emails a short status summary of this site to the addresses you choose: the site address, which protections are on, the WordPress update status, and the dates and types of the last five security events. It does not include IP addresses, usernames, account details or passwords. The report is sent with WordPress's own mail function, so the mail passes through your mail provider. Nothing is sent to %s. All recipients are in one To line, so each of them sees the other addresses."
 msgstr ""
 
 #: src/Services/ReportEmail.php:196
@@ -523,16 +508,18 @@ msgstr ""
 msgid "Last security events"
 msgstr ""
 
-#: zavyn-core.php:105
+#: src/Support/PackageBootstrap.php:83
+msgid "Zavyn Core is required."
+msgstr ""
+
+#: zavyn-core.php:98
 msgid "Composer autoload not found."
 msgstr ""
 
-#: zavyn-core.php:121
+#: zavyn-core.php:114
 msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr ""
 
-#: zavyn-core.php:191
-msgid ""
-"Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run "
-"composer install."
+#: zavyn-core.php:184
+msgid "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run composer install."
 msgstr ""

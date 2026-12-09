@@ -7,16 +7,18 @@ use Zavyn\ContentBuilder\Debug\ContentBuilderDebug;
 use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Acf\FieldGroups;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderProvider;
+use Zavyn\ContentBuilder\Rest\ContentBuilderController;
+use Zavyn\ContentBuilder\Render\SourceCache;
 use Zavyn\ContentBuilder\Cpt\NewsPostType;
 use Zavyn\ContentBuilder\I18n\AcfTranslations;
 use Zavyn\ContentBuilder\Shortcode\ContentBuilderShortcode;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
-use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Module\ModuleInterface;
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
 
-final class ContentBuilderModule implements ZavynModule
+final class ContentBuilderModule implements ModuleInterface
 {
     public static function register(): void
     {
@@ -52,9 +54,13 @@ final class ContentBuilderModule implements ZavynModule
 
         // Module wiring
         Setup::register($hooks);
+        SourceCache::register();
         NewsPostType::register($hooks);
         ContentBuilderShortcode::register($hooks);
         AcfTranslations::register($hooks);
+
+        // Headless export surface (REST)
+        ContentBuilderController::register();
 
         add_filter('zavyn/debug/modules', static function (array $modules): array {
             if (!is_admin()) return $modules;

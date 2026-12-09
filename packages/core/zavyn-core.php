@@ -29,7 +29,6 @@ declare(strict_types=1);
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Modules\RegisterCoreModules;
 use Zavyn\Core\Support\I18n;
-use Zavyn\Core\Support\PackageBootstrap;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -46,20 +45,15 @@ if (!defined('ZAVYN_CORE_DIR')) {
 
 // Handles symlinks + non-standard slugs
 if (!defined('ZAVYN_CORE_URL')) {
-    $url = '';
-    if (class_exists(PackageBootstrap::class)) {
-        $url = (new \ReflectionClass(PackageBootstrap::class))->getFileName() ? '' : '';
-    }
-    $fileReal   = wp_normalize_path((string) realpath(__FILE__));
-    if ($fileReal === '' || !is_file($fileReal)) {
-        $fileReal = wp_normalize_path(__FILE__);
-    }
+    $file = wp_normalize_path(__FILE__);
     $contentDir = wp_normalize_path((string) WP_CONTENT_DIR);
-    if ($contentDir !== '' && str_starts_with($fileReal, $contentDir . '/')) {
-        $rel    = ltrim(substr($fileReal, strlen($contentDir)), '/');
-        $relDir = trailingslashit(dirname($rel));
-        $url    = content_url($relDir);
+
+    $url = '';
+    if ($contentDir !== '' && str_starts_with($file, $contentDir . '/')) {
+        $rel = ltrim(substr($file, strlen($contentDir)), '/');
+        $url = content_url(trailingslashit(dirname($rel)));
     }
+
     if ($url === '') {
         // Fallback for a symlinked or moved folder: plugins_url() resolves symlinks of regular plugins.
         $url = str_starts_with(wp_normalize_path(__FILE__), wp_normalize_path(WPMU_PLUGIN_DIR) . '/')

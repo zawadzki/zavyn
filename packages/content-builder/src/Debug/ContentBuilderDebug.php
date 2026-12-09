@@ -4,33 +4,93 @@ declare(strict_types=1);
 namespace Zavyn\ContentBuilder\Debug;
 
 use Zavyn\ContentBuilder\Render\Normalizer;
+use Zavyn\ContentBuilder\Render\Source;
 
 final class ContentBuilderDebug
 {
     /** @return array<string,mixed> */
-    /** @return array<string,mixed> */
     public static function collect(bool $includeRaw = false): array
     {
-        $postId = self::detectPostId();
+        $ctx = Source::rowsFromContext();
+        $postId = $ctx['post_id'];
+        $rawBlocks = $ctx['rows'];
+
+        $cache = [
+            'stats' => Source::stats(),
+            'post'  => [
+                'rows'       => Source::peekRowsCache($postId),
+                'normalized' => Source::peekNormalizedCache($postId),
+            ],
+        ];
+
         if ($postId <= 0) {
             return [
                 'post_id' => 0,
                 'reason'  => 'no_post_context',
                 'blocks'  => [],
-            ];
-        }
-
-        $rawBlocks = function_exists('get_field') ? get_field('content_builder', $postId) : null;
-
-        if (!is_array($rawBlocks) || $rawBlocks === []) {
-            return [
-                'post_id' => $postId,
-                'reason'  => 'empty',
-                'blocks'  => [],
+                'cache'   => [
+                    'stats' => Source::stats(),
+                    'post'  => [
+                        'rows'       => Source::peekRowsCache(0),
+                        'normalized' => Source::peekNormalizedCache(0),
+                    ],
+                ],
             ];
         }
 
         $maxBlocks = 80;
+
+        // Fast path: normalized only
+        if (!$includeRaw) {
+            $normalizedBlocks = Source::normalizedForPost($postId);
+
+            if ($normalizedBlocks === []) {
+                return [
+                    'post_id' => $postId,
+                    'reason'  => 'empty',
+                    'blocks'  => [],
+                    'cache'   => $cache,
+                ];
+            }
+
+            $blocks = [];
+
+            foreach ($normalizedBlocks as $b) {
+                if (!is_array($b)) continue;
+
+                $entry = [
+                    'index'      => (int) ($b['index'] ?? 0),
+                    'layout'     => (string) ($b['layout'] ?? ''),
+                    'id'         => (string) ($b['id'] ?? ''),
+                    'normalized' => self::sanitizeForDebug($b),
+                ];
+
+                $blocks[] = $entry;
+
+                if (count($blocks) >= $maxBlocks) {
+                    $blocks[] = ['_notice' => "Truncated to first {$maxBlocks} blocks."];
+                    break;
+                }
+            }
+
+            return [
+                'post_id' => $postId,
+                'count'   => count($blocks),
+                'blocks'  => $blocks,
+                'cache'   => $cache,
+            ];
+        }
+
+        // Slow path: raw requested
+        if ($rawBlocks === []) {
+            return [
+                'post_id' => $postId,
+                'reason'  => 'empty',
+                'blocks'  => [],
+                'cache'   => $cache,
+            ];
+        }
+
         $blocks = [];
 
         foreach ($rawBlocks as $i => $raw) {
@@ -44,11 +104,8 @@ final class ContentBuilderDebug
                 'layout'     => (string) ($normalized['layout'] ?? ''),
                 'id'         => (string) ($normalized['id'] ?? ''),
                 'normalized' => self::sanitizeForDebug($normalized),
+                'raw'        => self::sanitizeRawForDebug($raw),
             ];
-
-            if ($includeRaw) {
-                $entry['raw'] = self::sanitizeRawForDebug($raw);
-            }
 
             $blocks[] = $entry;
 
@@ -62,28 +119,12 @@ final class ContentBuilderDebug
             'post_id' => $postId,
             'count'   => count($blocks),
             'blocks'  => $blocks,
+            'cache'   => $cache,
         ];
     }
 
-    private static function detectPostId(): int
-    {
-        if (!is_admin()) return 0;
-
-        if (isset($_GET['post'])) {
-            $id = (int) $_GET['post'];
-            if ($id > 0) return $id;
-        }
-
-        if (isset($_POST['post_ID'])) {
-            $id = (int) $_POST['post_ID'];
-            if ($id > 0) return $id;
-        }
-
-        return 0;
-    }
-
     /**
-     * @param array{layout:string,id:string,index:int,data:array<string,mixed>} $b
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $b
      * @return array<string,mixed>
      */
     private static function sanitizeForDebug(array $b): array
@@ -97,7 +138,6 @@ final class ContentBuilderDebug
     /** @param array<string,mixed> $raw @return array<string,mixed> */
     private static function sanitizeRawForDebug(array $raw): array
     {
-        // Remove the largest fields if you want; otherwise just truncate strings.
         return self::truncateStrings($raw, 400);
     }
 

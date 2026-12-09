@@ -1,0 +1,30 @@
+{
+  "key": "group_cb_layout_content_separator",
+  "title": "CB / Layout / Separator",
+  "fields": [
+    {
+      "key": "field_601ca46415c23",
+      "label": "Separator",
+      "name": "",
+      "aria-label": "",
+      "type": "message",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "message": "Helps separate blocks to improve content readability.",
+      "new_lines": "wpautop",
+      "esc_html": 0
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

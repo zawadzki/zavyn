@@ -4,11 +4,11 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "60128eec7d8f105975f159ba3322a8ad",
+    "content-hash": "d66e9833f15bf26776cf83d613e51a87",
     "packages": [
         {
             "name": "zavyn/admin-theme",
-            "version": "dev-main",
+            "version": "dev-zawadzki/zavyn-growth",
             "dist": {
                 "type": "path",
                 "url": "packages/admin-theme",
@@ -34,7 +34,7 @@
         },
         {
             "name": "zavyn/content-builder",
-            "version": "dev-main",
+            "version": "dev-zawadzki/zavyn-growth",
             "dist": {
                 "type": "path",
                 "url": "packages/content-builder",
@@ -59,7 +59,7 @@
         },
         {
             "name": "zavyn/core",
-            "version": "dev-main",
+            "version": "dev-zawadzki/zavyn-growth",
             "dist": {
                 "type": "path",
                 "url": "packages/core",
@@ -84,7 +84,7 @@
         },
         {
             "name": "zavyn/security",
-            "version": "dev-main",
+            "version": "dev-zawadzki/zavyn-growth",
             "dist": {
                 "type": "path",
                 "url": "packages/security",
@@ -348,6 +348,59 @@
             },
             "time": "2022-02-21T01:04:05+00:00",
             "published-time": "2022-02-21T01:04:30+00:00"
+        },
+        {
+            "name": "php-stubs/wordpress-stubs",
+            "version": "v6.9.12",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-stubs/wordpress-stubs.git",
+                "reference": "e102df157accb00e2ca4e2da2bcba93d4c81c841"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-stubs/wordpress-stubs/zipball/e102df157accb00e2ca4e2da2bcba93d4c81c841",
+                "reference": "e102df157accb00e2ca4e2da2bcba93d4c81c841",
+                "shasum": ""
+            },
+            "conflict": {
+                "phpdocumentor/reflection-docblock": "5.6.1"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "nikic/php-parser": "^5.5",
+                "php": "^7.4 || ^8.0",
+                "php-stubs/generator": "^0.8.6",
+                "phpdocumentor/reflection-docblock": "^6.0",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^9.5",
+                "symfony/polyfill-php80": "*",
+                "szepeviktor/phpcs-psr-12-neutron-hybrid-ruleset": "^1.2",
+                "wp-coding-standards/wpcs": "3.4.1 as 2.3.0"
+            },
+            "suggest": {
+                "paragonie/sodium_compat": "Pure PHP implementation of libsodium",
+                "symfony/polyfill-php80": "Symfony polyfill backporting some PHP 8.0+ features to lower PHP versions",
+                "szepeviktor/phpstan-wordpress": "WordPress extensions for PHPStan"
+            },
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "WordPress function and class declaration stubs for static analysis.",
+            "homepage": "https://github.com/php-stubs/wordpress-stubs",
+            "keywords": [
+                "PHPStan",
+                "static analysis",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/php-stubs/wordpress-stubs/issues",
+                "source": "https://github.com/php-stubs/wordpress-stubs/tree/v6.9.12"
+            },
+            "time": "2026-12-08T18:53:54+00:00",
+            "published-time": "2026-12-08T18:55:17+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",

@@ -73,7 +73,7 @@ final class ContentBuilderShortcode
     }
 
     /**
-     * Base styles and the accordion and slider script, only on pages that render the builder (printed in the footer,
+     * Base styles, the FAQ script and the UI script for galleries, sliders, embeds and accordions, only on pages that render the builder (printed in the footer,
      * since the shortcode runs inside the content). A theme with its own styles for these blocks returns false from
      * zavyn/content_builder/front_assets.
      */
@@ -84,5 +84,10 @@ final class ContentBuilderShortcode
         }
         Assets::enqueueStyle('zavyn-content-builder', 'assets/dist/css/content-builder.css');
         Assets::enqueueScript('zavyn-content-builder', 'assets/dist/js/content-builder.js');
+        // Galleries, sliders, video embeds and accordions (ovee.js components).
+        Assets::enqueueScript('zavyn-content-builder-ui', 'assets/dist/js/content-builder-ui.js');
+        if (is_file(ContentBuilderPackage::dir() . '/assets/dist/js/content-builder-ui.css')) {
+            Assets::enqueueStyle('zavyn-content-builder-ui', 'assets/dist/js/content-builder-ui.css');
+        }
     }
 }

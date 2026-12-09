@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zavyn Core 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
-"POT-Creation-Date: 2026-12-09T13:53:12+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:47:43+00:00\n"
 "PO-Revision-Date: 2025-12-21 02:54+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -46,7 +46,7 @@ msgid "Site settings"
 msgstr "Ustawienia witryny"
 
 #: src/Admin/Menu.php:38 src/Admin/Menu.php:39
-#: src/Admin/Settings/Render/SettingsPage.php:58
+#: src/Admin/Settings/Render/SettingsPage.php:59
 msgid "Settings"
 msgstr "Ustawienia"
 
@@ -99,6 +99,31 @@ msgstr "Odrzuć"
 msgid "You do not have permission to do this."
 msgstr "Nie masz uprawnień do wykonania tej operacji."
 
+#: src/Admin/Settings/ModulesProvider.php:34
+#: src/Admin/Settings/ModulesProvider.php:47
+msgid "Modules"
+msgstr "Moduły"
+
+#: src/Admin/Settings/ModulesProvider.php:48
+msgid ""
+"Enable or disable Zavyn modules. Dependency rules may keep required modules "
+"active."
+msgstr ""
+"Włącz lub wyłącz moduły. Zależności mogą wymuszać aktywność wymaganych "
+"modułów."
+
+#: src/Admin/Settings/ModulesProvider.php:63
+msgid "Module toggles"
+msgstr "Przełączniki modułów"
+
+#: src/Admin/Settings/ModulesProvider.php:69
+msgid ""
+"Changes apply on the next page load. Disabled modules remain installed but "
+"will not boot."
+msgstr ""
+"Zmiany zostaną zastosowane przy następnym załadowaniu strony. Wyłączone "
+"moduły pozostają zainstalowane, ale nie będą uruchamiane."
+
 #: src/Admin/Settings/Render/Fields/MediaImageField.php:24
 msgid "Upload"
 msgstr "Prześlij"
@@ -127,20 +152,20 @@ msgid "Search users…"
 msgstr "Szukaj użytkowników…"
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:50
+#: src/Admin/Settings/Render/SettingsPage.php:51
 msgid "You do not have permission to manage %s settings."
 msgstr "Nie masz uprawnień do zarządzania ustawieniami: %s."
 
 #. translators: %s: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/Settings/Render/SettingsPage.php:63
+#: src/Admin/Settings/Render/SettingsPage.php:64
 msgid "%s settings"
 msgstr "Ustawienia: %s"
 
-#: src/Admin/Settings/Render/SettingsPage.php:78
+#: src/Admin/Settings/Render/SettingsPage.php:79
 msgid "Tools"
 msgstr "Narzędzia"
 
-#: src/Admin/Settings/Render/SettingsPage.php:92
+#: src/Admin/Settings/Render/SettingsPage.php:93
 msgid "No provider registered for this tab."
 msgstr "Brak zarejestrowanego dostawcy dla tej zakładki."
 
@@ -574,15 +599,19 @@ msgstr "co tydzień"
 msgid "Last security events"
 msgstr "Ostatnie zdarzenia bezpieczeństwa"
 
-#: zavyn-core.php:105
+#: src/Support/PackageBootstrap.php:83
+msgid "Zavyn Core is required."
+msgstr "Wymagany jest Zavyn Core."
+
+#: zavyn-core.php:98
 msgid "Composer autoload not found."
 msgstr "Nie znaleziono autoloadera Composera."
 
-#: zavyn-core.php:121
+#: zavyn-core.php:114
 msgid "Zavyn Core requires PHP 8.1 or newer."
 msgstr "Zavyn Core wymaga PHP w wersji 8.1 lub nowszej."
 
-#: zavyn-core.php:191
+#: zavyn-core.php:184
 msgid ""
 "Zavyn Core failed to boot (missing autoload or Zavyn\\Core\\Kernel). Run "
 "composer install."

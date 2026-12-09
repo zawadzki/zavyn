@@ -9,12 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:47:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 
 #. Plugin Name of the plugin
-#: zavyn-content-builder.php zavyn-content-builder.php:42
+#: zavyn-content-builder.php
+#: zavyn-content-builder.php:41
 msgid "Zavyn Content Builder"
 msgstr ""
 
@@ -36,7 +37,7 @@ msgstr ""
 msgid "No layouts found in ACF JSON."
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderOptions.php:191
+#: src/Admin/Settings/ContentBuilderOptions.php:192
 msgid "Content Lead"
 msgstr ""
 
@@ -57,31 +58,34 @@ msgstr ""
 msgid "Per post type"
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderProvider.php:96 src/I18n/Strings.php:87
+#: src/Admin/Settings/ContentBuilderProvider.php:96
+#: src/I18n/Strings.php:87
 msgid "Content"
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderProvider.php:97 src/I18n/Strings.php:88
+#: src/Admin/Settings/ContentBuilderProvider.php:97
+#: src/I18n/Strings.php:88
 msgid "Media"
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderProvider.php:98 src/I18n/Strings.php:89
+#: src/Admin/Settings/ContentBuilderProvider.php:98
+#: src/I18n/Strings.php:89
 msgid "UI"
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderProvider.php:99 src/I18n/Strings.php:25
+#: src/Admin/Settings/ContentBuilderProvider.php:99
+#: src/I18n/Strings.php:25
 #: src/I18n/Strings.php:90
 msgid "Files"
 msgstr ""
 
-#: src/Admin/Settings/ContentBuilderProvider.php:100 src/I18n/Strings.php:91
+#: src/Admin/Settings/ContentBuilderProvider.php:100
+#: src/I18n/Strings.php:91
 msgid "Other"
 msgstr ""
 
-#: src/ContentBuilderModule.php:114
-msgid ""
-"Zavyn Content Builder requires Advanced Custom Fields or Secure Custom "
-"Fields."
+#: src/ContentBuilderModule.php:120
+msgid "Zavyn Content Builder requires Advanced Custom Fields or Secure Custom Fields."
 msgstr ""
 
 #: src/Cpt/NewsPostType.php:31
@@ -104,7 +108,8 @@ msgctxt "Add New on Toolbar"
 msgid "News item"
 msgstr ""
 
-#: src/Cpt/NewsPostType.php:35 src/Cpt/NewsPostType.php:36
+#: src/Cpt/NewsPostType.php:35
+#: src/Cpt/NewsPostType.php:36
 msgid "Add news"
 msgstr ""
 
@@ -301,9 +306,7 @@ msgid "Call to action"
 msgstr ""
 
 #: src/I18n/Strings.php:61
-msgid ""
-"Questions and answers, shown as an accordion and published as FAQ structured "
-"data for search engines."
+msgid "Questions and answers, shown as an accordion and published as FAQ structured data for search engines."
 msgstr ""
 
 #: src/I18n/Strings.php:62
@@ -335,9 +338,7 @@ msgid "Add another item"
 msgstr ""
 
 #: src/I18n/Strings.php:73
-msgid ""
-"A short text encouraging the user to visit the <strong>Post</strong>/"
-"<strong>Page</strong>."
+msgid "A short text encouraging the user to visit the <strong>Post</strong>/<strong>Page</strong>."
 msgstr ""
 
 #: src/I18n/Strings.php:74
@@ -357,14 +358,11 @@ msgid "Layout used to attach downloadable files (.pdf, .doc, etc.)."
 msgstr ""
 
 #: src/I18n/Strings.php:78
-msgid ""
-"Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
+msgid "Layout used to display 1–2 photos. For more, use <strong>Gallery</strong>."
 msgstr ""
 
 #: src/I18n/Strings.php:79
-msgid ""
-"Layout used to display more than 2 photos (best with an <strong>even</"
-"strong> number of photos)."
+msgid "Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos)."
 msgstr ""
 
 #: src/I18n/Strings.php:80
@@ -376,28 +374,29 @@ msgid "Show navigation dots"
 msgstr ""
 
 #: src/I18n/Strings.php:82
-msgid ""
-"Layout used to display YouTube videos. Provide the video <strong>URL</"
-"strong>."
+msgid "Layout used to display YouTube videos. Provide the video <strong>URL</strong>."
 msgstr ""
 
 #: src/I18n/Strings.php:83
-msgid ""
-"Layout used to display Vimeo videos. Provide the video <strong>URL</strong>."
+msgid "Layout used to display Vimeo videos. Provide the video <strong>URL</strong>."
 msgstr ""
 
 #: src/I18n/Strings.php:84
 msgid "Helps separate blocks to improve content readability."
 msgstr ""
 
-#: views/blocks/content-builder/media__slider.php:37
+#: views/blocks/content-builder/media__embed.php:19
+msgid "Play video"
+msgstr ""
+
+#: views/blocks/content-builder/media__slider.php:24
 msgid "Previous slide"
 msgstr ""
 
-#: views/blocks/content-builder/media__slider.php:41
+#: views/blocks/content-builder/media__slider.php:28
 msgid "Next slide"
 msgstr ""
 
-#: zavyn-content-builder.php:43
+#: zavyn-content-builder.php:42
 msgid "Zavyn Core is required."
 msgstr ""

@@ -1,0 +1,33 @@
+{
+  "key": "group_cb_layout_content_text",
+  "title": "CB / Layout / Text",
+  "fields": [
+    {
+      "key": "field_5ee6ab827f5df",
+      "label": "Text",
+      "name": "content__text",
+      "aria-label": "",
+      "type": "wysiwyg",
+      "instructions": "Layout used to display rich text blocks.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "default_value": "",
+      "allow_in_bindings": 1,
+      "tabs": "all",
+      "toolbar": "full",
+      "media_upload": 0,
+      "delay": 0
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

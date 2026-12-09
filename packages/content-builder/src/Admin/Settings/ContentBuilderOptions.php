@@ -178,7 +178,8 @@ final class ContentBuilderOptions
             foreach (self::ALLOWED_FIELDS as $fieldKey) {
                 // allow unchecked submit
                 printf(
-                    '<input type="hidden" name="%s[cb_fields_by_post_type][%s][%s]" value="0" />',
+                    '
+                                <input type="hidden" name="%s[cb_fields_by_post_type][%s][%s]" value="0" />',
                     esc_attr(ContentBuilderPackage::OPTION),
                     esc_attr($pt),
                     esc_attr($fieldKey)
@@ -192,10 +193,17 @@ final class ContentBuilderOptions
                     : $fieldKey;
 
                 printf(
-                    '<div class="z-checkbox__item">
-                        <span>%s</span>
-                        <input type="checkbox" name="%s[cb_fields_by_post_type][%s][%s]" id="%s" value="1" %s />
-                        <label for="%s"></label>
+                    '<div class="z-cb-groups">
+                        <div class="z-cb-group">
+                            <div class="z-cb-group__header"><h3 class="z-cb-group__title">'.esc_html($fieldLabel).'</h3></div>
+                            <div class="z-cb-group__list">
+                                <div class="z-checkbox__item">
+                                    <span>%s</span>
+                                    <input type="checkbox" name="%s[cb_fields_by_post_type][%s][%s]" id="%s" value="1" %s />
+                                    <label for="%s"></label>
+                                </div>
+                            </div>
+                        </div>
                     </div>',
                     esc_html($fieldLabel),
                     esc_attr(ContentBuilderPackage::OPTION),
@@ -206,13 +214,6 @@ final class ContentBuilderOptions
                     esc_attr($id)
                 );
             }
-
-            // Allow “no layout selected” submit
-            printf(
-                '<input type="hidden" name="%s[cb_layouts_by_post_type][%s]" value="" />',
-                esc_attr(ContentBuilderPackage::OPTION),
-                esc_attr($pt)
-            );
 
             echo '<div class="z-cb-enabled-layouts__list">';
 
@@ -245,6 +246,14 @@ final class ContentBuilderOptions
             }
 
             echo '</div>';
+
+            // Allow “no layout selected” submit
+            printf(
+                '<input type="hidden" name="%s[cb_layouts_by_post_type][%s][]" value="" />',
+                esc_attr(ContentBuilderPackage::OPTION),
+                esc_attr($pt)
+            );
+
             echo '</div>';
         }
 

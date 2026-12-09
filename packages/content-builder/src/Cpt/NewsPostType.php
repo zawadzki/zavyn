@@ -57,7 +57,7 @@ final class NewsPostType
             'capability_type'    => 'post',
             'map_meta_cap'       => true,
 
-            'has_archive'        => true,
+            'has_archive'        => false,
             'hierarchical'       => false,
 
             'menu_position'      => 5,

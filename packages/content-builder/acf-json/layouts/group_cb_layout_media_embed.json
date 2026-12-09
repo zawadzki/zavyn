@@ -1,0 +1,74 @@
+{
+  "key": "group_cb_layout_media_embed",
+  "title": "CB / Layout / Media Embed",
+  "fields": [
+    {
+      "key": "field_5f8c65ab3df0a",
+      "label": "YouTube",
+      "name": "media__embed__youtube",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "Layout used to display YouTube videos. Provide the video <strong>URL</strong>.",
+      "required": 0,
+      "conditional_logic": [
+        [
+          { "field": "field_694850c0c1c72", "operator": "==", "value": "youtube" }
+        ]
+      ],
+      "wrapper": { "width": "75", "class": "", "id": "" },
+      "default_value": "",
+      "allow_in_bindings": 0,
+      "placeholder": ""
+    },
+    {
+      "key": "field_6948507bc1c71",
+      "label": "Vimeo",
+      "name": "media__embed__vimeo",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "Layout used to display Vimeo videos. Provide the video <strong>URL</strong>.",
+      "required": 0,
+      "conditional_logic": [
+        [
+          { "field": "field_694850c0c1c72", "operator": "==", "value": "vimeo" }
+        ]
+      ],
+      "wrapper": { "width": "75", "class": "", "id": "" },
+      "default_value": "",
+      "allow_in_bindings": 0,
+      "placeholder": ""
+    },
+    {
+      "key": "field_694850c0c1c72",
+      "label": "Source",
+      "name": "media__embed__source",
+      "aria-label": "",
+      "type": "select",
+      "instructions": "Source",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "25", "class": "", "id": "" },
+      "choices": { "youtube": "YouTube", "vimeo": "Vimeo" },
+      "default_value": "youtube",
+      "return_format": "value",
+      "multiple": 0,
+      "allow_null": 0,
+      "allow_in_bindings": 0,
+      "ui": 0,
+      "ajax": 0,
+      "placeholder": "",
+      "create_options": 0,
+      "save_options": 0
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

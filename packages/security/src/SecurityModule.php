@@ -8,7 +8,7 @@ use Zavyn\Security\Audit\AuditHooks;
 use Zavyn\Security\Audit\AuditLog;
 use Zavyn\Security\Package as SecurityPackage;
 use Zavyn\Core\Admin\Settings\Kernel\ProvidersRegistry;
-use Zavyn\Core\Contracts\ZavynModule;
+use Zavyn\Core\Module\ModuleInterface;
 use Zavyn\Core\Kernel;
 use Zavyn\Core\Services\Features;
 use Zavyn\Core\Support\Hooks;
@@ -20,7 +20,7 @@ use Zavyn\Security\Admin\Settings\SecurityProvider;
 use Zavyn\Security\Install\Defaults;
 use Zavyn\Security\Wp\Security;
 
-final class SecurityModule implements ZavynModule
+final class SecurityModule implements ModuleInterface
 {
     public static function register(): void
     {
@@ -70,11 +70,11 @@ final class SecurityModule implements ZavynModule
     {
         return $defaults + [
                 'security_enabled'    => true,
-                'svg_uploads'         => false,
+                'svg_uploads'         => true,
                 'disable_email_login' => true,
                 'login_throttle'      => true,
                 'headers'             => true,
-                'csp_report'          => false,
+                'csp_report'          => true,
                 'user_enumeration'    => true,
             ];
     }

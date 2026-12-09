@@ -9,13 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T13:53:13+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:47:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
-"X-Domain: zavyn-security\n"
 
 #. Plugin Name of the plugin
-#: zavyn-security.php zavyn-security.php:45
+#: zavyn-security.php
+#: zavyn-security.php:44
 msgid "Zavyn Security"
 msgstr ""
 
@@ -29,8 +29,10 @@ msgstr ""
 msgid "Zawdam"
 msgstr ""
 
-#: src/Admin/AuditPage.php:27 src/Admin/AuditPage.php:28
-#: src/Admin/AuditPage.php:64 src/Admin/Settings/SecurityProvider.php:143
+#: src/Admin/AuditPage.php:27
+#: src/Admin/AuditPage.php:28
+#: src/Admin/AuditPage.php:64
+#: src/Admin/Settings/SecurityProvider.php:143
 msgid "Audit log"
 msgstr ""
 
@@ -62,15 +64,14 @@ msgstr ""
 msgid "Hardening report emailed"
 msgstr ""
 
-#: src/Admin/AuditPage.php:58 src/Audit/AuditAdminActions.php:19
+#: src/Admin/AuditPage.php:58
+#: src/Audit/AuditAdminActions.php:19
 msgid "You do not have permission to do this."
 msgstr ""
 
 #. translators: 1: number of events shown, 2: menu name, "Zavyn" or the agency's white-label name
 #: src/Admin/AuditPage.php:67
-msgid ""
-"Showing the latest %1$d events. Change how many are kept under %2$s → "
-"Security."
+msgid "Showing the latest %1$d events. Change how many are kept under %2$s → Security."
 msgstr ""
 
 #: src/Admin/AuditPage.php:74
@@ -148,9 +149,7 @@ msgid "XML-RPC hardening"
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:88
-msgid ""
-"Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force "
-"abuse."
+msgid "Rate-limits XML-RPC auth and protects system.multicall to reduce brute-force abuse."
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:94
@@ -158,9 +157,7 @@ msgid "Block XML-RPC pingbacks"
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:95
-msgid ""
-"Disables pingback methods and removes X-Pingback header (common abuse "
-"vector)."
+msgid "Disables pingback methods and removes X-Pingback header (common abuse vector)."
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:101
@@ -168,9 +165,7 @@ msgid "Limit XML-RPC methods"
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:102
-msgid ""
-"Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy "
-"clients)."
+msgid "Allows only wp.* + jetpack.* + system.* XML-RPC methods (may affect legacy clients)."
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:108
@@ -202,9 +197,7 @@ msgid "CSP report endpoint"
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:130
-msgid ""
-"Enables the REST endpoint that receives Content-Security-Policy violation "
-"reports."
+msgid "Enables the REST endpoint that receives Content-Security-Policy violation reports."
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:136
@@ -212,14 +205,11 @@ msgid "User enumeration hardening"
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:137
-msgid ""
-"Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
+msgid "Hardens common user enumeration vectors (e.g. ?author=, REST users exposure)."
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:144
-msgid ""
-"Stores the last events (login failures/success, XML-RPC hits, blocked "
-"requests)."
+msgid "Stores the last events (login failures/success, XML-RPC hits, blocked requests)."
 msgstr ""
 
 #: src/Admin/Settings/SecurityProvider.php:145
@@ -231,12 +221,11 @@ msgid "Audit log size"
 msgstr ""
 
 #: src/SecurityModule.php:45
-msgid ""
-"Apply turns on XML-RPC hardening and pingback blocking, login throttling, "
-"user enumeration protection, security headers, CSP reports and the audit "
-"log. It also disables login with an email address, so users must log in with "
-"their username. Options that are already on stay on; SVG uploads are not "
-"changed."
+msgid "Apply turns on XML-RPC hardening and pingback blocking, login throttling, user enumeration protection, security headers, CSP reports and the audit log. It also disables login with an email address, so users must log in with their username. Options that are already on stay on; SVG uploads are not changed."
+msgstr ""
+
+#: src/Wp/AuthPolicy.php:26
+msgid "Username"
 msgstr ""
 
 #: src/Wp/AuthPolicy.php:47
@@ -249,8 +238,7 @@ msgid "Too many login attempts. Try again in %d minute(s)."
 msgstr ""
 
 #: src/Wp/SvgUploads.php:81
-msgid ""
-"SVG files cannot be uploaded through this method. Use the media library."
+msgid "SVG files cannot be uploaded through this method. Use the media library."
 msgstr ""
 
 #: src/Wp/SvgUploads.php:125
@@ -277,6 +265,6 @@ msgstr ""
 msgid "XML-RPC multicall temporarily blocked. Try again later."
 msgstr ""
 
-#: zavyn-security.php:46
+#: zavyn-security.php:45
 msgid "Zavyn Core is required."
 msgstr ""

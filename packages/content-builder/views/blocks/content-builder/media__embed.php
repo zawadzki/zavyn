@@ -3,20 +3,21 @@ if (!defined('ABSPATH')) exit;
 
 /** @var array $block */
 $data = $block['data'] ?? [];
-$embedUrl = isset($data['embed_url']) ? (string) $data['embed_url'] : '';
-if ($embedUrl === '') return;
-
-$loading = isset($data['loading']) ? (string) $data['loading'] : 'lazy';
+$provider = isset($data['provider']) ? (string) $data['provider'] : '';
+$id = isset($data['id']) ? (string) $data['id'] : '';
+if ($provider === '' || $id === '') return;
 ?>
 <div class="l-article__media">
     <figure>
-        <iframe
-            src="<?= esc_url($embedUrl); ?>"
-            frameborder="0"
-            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            loading="<?= esc_attr($loading); ?>">
-        </iframe>
+        <div
+            data-ui="media-embed"
+            data-ui-media-embed
+            data-provider="<?= esc_attr($provider); ?>"
+            data-id="<?= esc_attr($id); ?>">
+            <button type="button" class="c-button" data-embed-trigger>
+                <i class="icon icon-play"></i>
+                <span><?= esc_html__('Play video', 'zavyn-content-builder'); ?></span>
+            </button>
+        </div>
     </figure>
 </div>

@@ -12,6 +12,7 @@ use Zavyn\Core\Debug\Diagnostics;
 use Zavyn\Core\Package;
 use Zavyn\Core\Services\Capabilities;
 use Zavyn\Core\Services\ReportEmail;
+use Zavyn\Core\Support\Asset;
 
 final class SettingsPage
 {
@@ -29,7 +30,7 @@ final class SettingsPage
             return;
         }
 
-        \Zavyn\Core\Support\Asset::enqueueCoreScript(
+        Asset::enqueueCoreScript(
             'zavyn-settings-hub',
             'assets/dist/js/settings-hub.js',
             [],
@@ -125,7 +126,10 @@ final class SettingsPage
 
                 echo '<table class="form-table" role="presentation">';
                 foreach ($fields as $f) {
-                    $value = array_key_exists($f->id, $opt) ? $opt[$f->id] : $f->default;
+                    $useRootValue = !empty($f->args['store_root']);
+                    $value = $useRootValue
+                        ? $opt
+                        : (array_key_exists($f->id, $opt) ? $opt[$f->id] : $f->default);
 
                     echo '<tr>';
                     echo '<th scope="row">';

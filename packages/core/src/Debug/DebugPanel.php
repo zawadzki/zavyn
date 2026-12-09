@@ -9,6 +9,7 @@ use Zavyn\Core\Admin\Branding;
 use Zavyn\Core\Admin\Header;
 use Zavyn\Core\Admin\Menu;
 use Zavyn\Core\Admin\Screen;
+use Zavyn\Core\Environment;
 use Zavyn\Core\Kernel\ModuleState;
 
 final class DebugPanel
@@ -54,10 +55,15 @@ final class DebugPanel
 
     public static function render(): void
     {
+        $isDev = Environment::isDevelopment();
         $snap = Snapshot::collect();
 
         // Small helper renderers
         $h = static fn($s) => esc_html((string) $s);
+
+        $redact = static function (string $s): string {
+            return preg_replace('~([?&](?:token|key|api_key|secret|signature|sig|auth|password)=)[^&]+~i', '$1***', $s) ?? $s;
+        };
 
         $boolClassEnv = static function ($v): string {
             if ($v === true)  return 'is-false';
@@ -100,7 +106,7 @@ final class DebugPanel
 
             echo '<tr>';
             echo '<th style="width:240px;">' . $h($k) . '</th>';
-            echo '<td class="' . esc_attr($cls) . '">' . $cell($h($val)) . '</td>';
+            echo '<td class="' . esc_attr($h($k)) . ' ' . esc_attr($cls) . '">' . $cell($h($redact($val))) . '</td>';
             echo '</tr>';
         }
 
@@ -782,6 +788,53 @@ final class DebugPanel
                 echo '</details>';
             }
 
+            echo '</details>';
+        }
+
+        if (isset($payload['data']['cache']) && is_array($payload['data']['cache'])) {
+            $cache = $payload['data']['cache'];
+
+            $stats = (isset($cache['stats']) && is_array($cache['stats'])) ? $cache['stats'] : [];
+            $post  = (isset($cache['post']) && is_array($cache['post'])) ? $cache['post'] : [];
+
+            $postRows = (isset($post['rows']) && is_array($post['rows'])) ? $post['rows'] : [];
+            $postNorm = (isset($post['normalized']) && is_array($post['normalized'])) ? $post['normalized'] : [];
+
+            $open = (!empty($postRows['hit']) || !empty($postNorm['hit'])) ? ' open' : '';
+
+            echo '<details' . $open . '>';
+            echo '<summary><strong>Cache</strong></summary>';
+            echo '<table class="widefat striped"><tbody>';
+
+            foreach ([
+                         // Global stats
+                         'enabled' => $stats['enabled'] ?? null,
+                         'hits'    => $stats['hits'] ?? null,
+                         'misses'  => $stats['misses'] ?? null,
+                         'sets'    => $stats['sets'] ?? null,
+                         'deletes' => $stats['deletes'] ?? null,
+
+                         // Raw rows cache
+                         'post.rows.enabled'    => $postRows['enabled'] ?? null,
+                         'post.rows.hit'        => $postRows['hit'] ?? null,
+                         'post.rows.rows_count' => $postRows['rows_count'] ?? null,
+                         'post.rows.key'        => $postRows['key'] ?? null,
+
+                         // Normalized cache
+                         'post.normalized.enabled'      => $postNorm['enabled'] ?? null,
+                         'post.normalized.hit'          => $postNorm['hit'] ?? null,
+                         'post.normalized.blocks_count' => $postNorm['blocks_count'] ?? null,
+                         'post.normalized.key'          => $postNorm['key'] ?? null,
+                     ] as $k => $v) {
+                $val = is_bool($v) ? ($v ? 'true' : 'false') : ($v ?? 'null');
+
+                echo '<tr>';
+                echo '<th style="width:240px;">' . $h($k) . '</th>';
+                echo '<td>' . $cell($h($val)) . '</td>';
+                echo '</tr>';
+            }
+
+            echo '</tbody></table>';
             echo '</details>';
         }
     }

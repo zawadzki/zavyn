@@ -28,6 +28,21 @@ dist-cache/
 .cache/
 
 ###############################################################################
+# Distribution / release artifacts
+###############################################################################
+
+# Staging directory used by dist script
+/dist/
+
+# Final zipped bundles
+release/
+*.zip
+
+# Release metadata
+*.sha256
+*.sig
+
+###############################################################################
 # Logs
 ###############################################################################
 
@@ -52,9 +67,7 @@ pnpm-debug.log*
 Thumbs.db
 
 .idea/
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
+.vscode/
 
 ###############################################################################
 # WordPress specific

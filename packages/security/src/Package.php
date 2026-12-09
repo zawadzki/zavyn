@@ -16,11 +16,11 @@ final class Package
     private const FALLBACK_VERSION = '1.0.0';
 
     public const DEFAULTS = [
-        'svg_uploads'            => 0,
+        'svg_uploads'            => 1,
         'svg_allowed_users'      => [],
         'xmlrpc_harden'          => 1,
         'xmlrpc_block_pingbacks' => 1,
-        'xmlrpc_limited_mode'    => 0,
+        'xmlrpc_limited_mode'    => 1,
         'disable_email_login'    => 1,
         'login_throttle'         => 1,
         'headers'                => 1,

@@ -1,0 +1,40 @@
+{
+  "key": "group_cb_layout_media_gallery",
+  "title": "CB / Layout / Gallery",
+  "fields": [
+    {
+      "key": "field_5f354fe55960f",
+      "label": "Gallery",
+      "name": "media__gallery",
+      "aria-label": "",
+      "type": "gallery",
+      "instructions": "Layout used to display more than 2 photos (best with an <strong>even</strong> number of photos).",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": { "width": "", "class": "", "id": "" },
+      "return_format": "array",
+      "library": "all",
+      "min": "",
+      "max": "",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": "jpg,jpeg,png,webp",
+      "insert": "append",
+      "preview_size": "medium"
+    }
+  ],
+  "location": [],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0
+}

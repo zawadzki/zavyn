@@ -3,10 +3,16 @@ declare(strict_types=1);
 
 namespace Zavyn\ContentBuilder\Render\Layouts;
 
+use Zavyn\ContentBuilder\Render\Contract;
 use Zavyn\ContentBuilder\Render\Util\ImageItem;
 
 final class MediaPhotos
 {
+    /**
+     * @param array{layout:string,id:string,index:int,v:int,data:array<string,mixed>} $base
+     * @param array<string,mixed> $raw
+     * @return array{layout:string,id:string,index:int,v:int,data:array<string,mixed>}|null
+     */
     public static function normalize(array $base, array $raw): ?array
     {
         $rows = $raw['media__photos'] ?? null;
@@ -44,5 +50,32 @@ final class MediaPhotos
         ];
 
         return $base;
+    }
+
+    /**
+     * @param array<string,mixed> $data
+     * @param array<string,mixed> $block
+     * @return list<string>
+     */
+    public static function validate(array $data, array $block = []): array
+    {
+        $errors = [];
+
+        if (!isset($data['items']) || !is_array($data['items']) || $data['items'] === []) {
+            $errors[] = 'media__photos.data.items must be non-empty array';
+            return $errors;
+        }
+
+        foreach ($data['items'] as $i => $item) {
+            foreach (Contract::validateImageItem($item, "media__photos.data.items[$i]", requireHref: true) as $e) {
+                $errors[] = $e;
+            }
+        }
+
+        if (array_key_exists('multi', $data) && !is_bool($data['multi'])) {
+            $errors[] = 'media__photos.data.multi must be bool';
+        }
+
+        return $errors;
     }
 }
