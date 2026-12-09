@@ -61,6 +61,15 @@ theme as `zavyn/content-builder/blocks/content-builder/<name>.php` (child theme 
 `zavyn/content-builder/views/theme_base` filter changes the `zavyn/content-builder` folder name. Templates print plain
 markup with `l-` classes (for example `l-faq`, `l-pricing`, `l-cta`) for the theme to style.
 
+On pages that show the blocks, the plugin loads a small stylesheet and script (`assets/dist/css/content-builder.css` and
+`assets/dist/js/content-builder.js`): readable spacing, pricing cards, the call to action box, accordion and FAQ panels
+that open on click, and slider arrows. The styles are weak on purpose (`:where()`), so a theme that styles the same
+classes wins. A theme with its own styles and scripts for these blocks can turn them off:
+
+```php
+add_filter('zavyn/content_builder/front_assets', '__return_false');
+```
+
 ## Translations
 
 Strings use the `zavyn-content-builder` text domain. A Polish translation is included.

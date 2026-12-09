@@ -32,7 +32,8 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
 }
 
-add_action('admin_init', static function (): void {
+// plugins_loaded, not admin_init: the front end needs the URL constant too (the block styles and script, T-74).
+add_action('plugins_loaded', static function (): void {
     if (!class_exists(\Zavyn\Core\Support\PackageBootstrap::class)) {
         if (is_admin() && current_user_can('activate_plugins')) {
             add_action('admin_notices', static function (): void {
@@ -53,4 +54,4 @@ add_action('admin_init', static function (): void {
         'zavyn-content-builder',
         false
     );
-}, 20);
+}, 0);

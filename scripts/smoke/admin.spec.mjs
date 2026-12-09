@@ -259,6 +259,18 @@ test('a11y: Content Builder with the layout library in the editor (Pro)', async 
     await expectAccessible(page, '.acf-fc-popup');
 });
 
+test('Content Builder on the site: base styles load and a FAQ answer opens on click', async () => {
+    await page.goto('/?pagename=layout-library');
+    await expect(page.locator('link#zavyn-content-builder-css')).toBeAttached();
+    const answer = page.locator('.l-faq .l-accordion__panel', { hasText: 'Smoke answer.' });
+    await expect(answer).toBeHidden();
+    expect((await page.locator('.l-faq input[type=checkbox]').first().boundingBox())?.width ?? 0).toBeLessThanOrEqual(1); // no bare checkbox (visually hidden)
+    await page.locator('.l-faq label', { hasText: 'Smoke question?' }).click();
+    await expect(answer).toBeVisible();
+    await page.locator('.l-faq label', { hasText: 'Smoke question?' }).click();
+    await expect(answer).toBeHidden();
+});
+
 test('licence box deactivates and Pro features close again', async () => {
     await page.goto(TOOLS);
     await page.locator('.z-license').getByRole('button', { name: 'Deactivate' }).click();

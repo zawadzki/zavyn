@@ -6,6 +6,7 @@ namespace Zavyn\ContentBuilder\Shortcode;
 use Zavyn\ContentBuilder\Package as ContentBuilderPackage;
 use Zavyn\ContentBuilder\Admin\Views;
 use Zavyn\ContentBuilder\Admin\Settings\ContentBuilderOptions;
+use Zavyn\ContentBuilder\Support\Assets;
 use Zavyn\Core\Support\Hooks;
 
 final class ContentBuilderShortcode
@@ -33,6 +34,8 @@ final class ContentBuilderShortcode
         if ($pt !== '' && !ContentBuilderOptions::isEnabledForPostType($pt)) {
             return '';
         }
+
+        self::enqueueFront();
 
         // Cache key
         $modified = (string) get_post_modified_time('U', true, $id);
@@ -67,5 +70,19 @@ final class ContentBuilderShortcode
 
         wp_cache_set($cacheKey, $html, $cacheGrp, HOUR_IN_SECONDS);
         return $html;
+    }
+
+    /**
+     * Base styles and the accordion and slider script, only on pages that render the builder (printed in the footer,
+     * since the shortcode runs inside the content). A theme with its own styles for these blocks returns false from
+     * zavyn/content_builder/front_assets.
+     */
+    private static function enqueueFront(): void
+    {
+        if (!apply_filters('zavyn/content_builder/front_assets', true)) {
+            return;
+        }
+        Assets::enqueueStyle('zavyn-content-builder', 'assets/dist/css/content-builder.css');
+        Assets::enqueueScript('zavyn-content-builder', 'assets/dist/js/content-builder.js');
     }
 }
