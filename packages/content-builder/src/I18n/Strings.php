@@ -37,6 +37,8 @@ final class Strings
         __('Accordion', ContentBuilderPackage::TD);
         __('Title', ContentBuilderPackage::TD);
         __('Signature', ContentBuilderPackage::TD);
+        __('Quote text', ContentBuilderPackage::TD); // Quote field help
+        __('Author or source', ContentBuilderPackage::TD);
 
         // Layout library (Pro)
         __('FAQ', ContentBuilderPackage::TD);

@@ -17,7 +17,8 @@ check('Composer autoloader from wp-content/vendor serves all four packages from 
 check('WordPress is the pinned version (7.2)', ($v = wp('echo get_bloginfo("version");')) === '7.2', $v);
 
 // --- Login (also an audit event) ----------------------------------------------------------------------------
-http('/wp-login.php');
+$form = http('/wp-login.php')['body'];
+check('login form asks for a username while email login is off', str_contains($form, '>Username</label>') && !str_contains($form, 'Username or Email Address'));
 $login = http('/wp-login.php', ['log' => 'admin', 'pwd' => 'password', 'testcookie' => '1', 'redirect_to' => SITE . '/wp-admin/']);
 check('admin can log in', $login['code'] === 302 && str_contains($login['location'], '/wp-admin/'), "HTTP {$login['code']}");
 

@@ -435,3 +435,11 @@ msgstr "Wymagany jest Zavyn Core."
 
 #~ msgid "Zavyn Content Builder requires Zavyn Core to be active."
 #~ msgstr "Zavyn Content Builder wymaga aktywnego Zavyn Core."
+
+#: src/I18n/Strings.php:40
+msgid "Quote text"
+msgstr "Treść cytatu"
+
+#: src/I18n/Strings.php:41
+msgid "Author or source"
+msgstr "Autor lub źródło"

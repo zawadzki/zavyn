@@ -18,6 +18,7 @@ The 0.1.x versions are the first releases of the current code (Milestones 1 to 4
 
 ### Fixed
 
+- Small fixes: the Quote layout field help is English ("Quote text", "Author or source") with a Polish translation; the network handover lists each site by title and address; the login form asks for "Username" while email login is off (M7).
 - Content Builder: blocks look finished on any theme. A small stylesheet and script load on pages that show the builder: accordion and FAQ answers open on click (before they could not be opened without theme code), pricing cards, the call to action box, slider arrows and image grids. Themes win over these styles, and `zavyn/content_builder/front_assets` turns them off. Content Builder now sets its plugin URL on every request, not only in wp-admin, so its files load on the site too (M7).
 - Plugin updates from the Zavyn store show in Dashboard → Updates right after a licence is activated, instead of up to 12 hours later; deactivating removes them at once (M7).
 - Settings page: the licence box, export and import, handover profile, saved profiles, report emails and diagnostics are on their own "Licence and tools" tab (address hash #tools), shown once and spaced like the other tabs, instead of under every module tab (M7).

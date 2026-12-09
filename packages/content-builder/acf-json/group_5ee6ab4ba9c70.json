@@ -143,7 +143,7 @@
                             "name": "content__quote__text",
                             "aria-label": "",
                             "type": "textarea",
-                            "instructions": "Treść",
+                            "instructions": "Quote text",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -164,7 +164,7 @@
                             "name": "content__quote__sign",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Podpis",
+                            "instructions": "Author or source",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {

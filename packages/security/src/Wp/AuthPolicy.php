@@ -14,6 +14,16 @@ final class AuthPolicy
     {
         $hooks->action(SecurityPackage::ID, 'init', [self::class, 'maybeDisableEmailAuth'], 20, 0);
         $hooks->filter(SecurityPackage::ID, 'authenticate', [self::class, 'maybeBlockEmailLogin'], 20, 3);
+        $hooks->action(SecurityPackage::ID, 'login_init', [self::class, 'usernameOnlyLabel'], 10, 0);
+    }
+
+    /** The login form asks for "Username", not "Username or Email Address", while email login is off. */
+    public static function usernameOnlyLabel(): void
+    {
+        if (!Features::enabled('disable_email_login')) {
+            return;
+        }
+        add_filter('gettext', static fn(string $translation, string $text, string $domain): string => $domain === 'default' && $text === 'Username or Email Address' ? __('Username') : $translation, 10, 3);
     }
 
     public static function maybeDisableEmailAuth(): void

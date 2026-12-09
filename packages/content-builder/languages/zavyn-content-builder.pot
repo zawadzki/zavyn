@@ -388,3 +388,11 @@ msgstr ""
 #: zavyn-content-builder.php:25
 msgid "Zavyn Core is required."
 msgstr ""
+
+#: src/I18n/Strings.php:40
+msgid "Quote text"
+msgstr ""
+
+#: src/I18n/Strings.php:41
+msgid "Author or source"
+msgstr ""

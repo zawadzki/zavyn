@@ -82,6 +82,7 @@ check('multisite: Pro client licence active, free client and main site without o
 
 $page = http('/wp-admin/network/settings.php?page=zavyn-network-handover');
 check('multisite: Network Admin → Settings → Handover profile lists the live sites, not the archived one', $page['code'] === 200 && str_contains($page['body'], 'name="sites[]" value="' . $ids[0] . '"') && str_contains($page['body'], 'name="sites[]" value="' . $ids[1] . '"') && !str_contains($page['body'], 'clientold'), "HTTP {$page['code']}");
+check('multisite: the site list shows each site title with its address', str_contains($page['body'], 'ClientFree (localhost:8890/clientfree/)'));
 preg_match('/name="_wpnonce" value="([^"]+)"/', $page['body'], $m);
 
 $file = __DIR__ . '/.network-handover.json';
@@ -133,7 +134,7 @@ $r = http('/wp-admin/network/edit.php?action=zavyn_network_handover', [
 ], ['Referer: ' . SITE . '/wp-admin/network/settings.php?page=zavyn-network-handover']);
 @unlink($file);
 $notice = http($r['location'])['body'];
-check('multisite: a section whose plugin is not network-activated is reported as skipped for that site', str_contains($notice, 'Partly applied') && (bool) preg_match('#clientpro/ \(Zavyn Admin Theme\)#', $notice), $r['location']);
+check('multisite: a section whose plugin is not network-activated is reported as skipped for that site', str_contains($notice, 'Partly applied') && str_contains($notice, 'ClientPro (localhost:8890/clientpro/) (Zavyn Admin Theme)'), $r['location']);
 check('multisite: a partly applied site is not counted as applied', str_contains($notice, 'Handover profile applied to 0 sites.'));
 $p = wp("\$e = Zavyn\\Security\\Audit\\AuditLog::recent(1)[0]; echo get_option('zavyn_admin_theme')['default_admin_footer'], '|', \$e['type'], '|', \$e['meta']['options'] ?? '', '|', \$e['meta']['skipped'] ?? '';", $pro);
 check('multisite: skipped section left as it was, audit event names it', $p === 'Client own footer|handover_applied|zavyn_security|zavyn_admin_theme', $p);

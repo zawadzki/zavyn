@@ -185,7 +185,7 @@ final class NetworkHandover
         echo '<fieldset><legend>' . esc_html__('Sites', Package::TD) . '</legend>';
         echo '<p><label><input type="checkbox" name="all_sites" value="1" /> ' . esc_html__('All sites', Package::TD) . '</label></p>';
         foreach (get_sites(['number' => self::MAX_SITES] + self::LIVE) as $site) {
-            $label = $site->domain . $site->path;
+            $label = self::siteLabel($site);
             echo '<p><label><input type="checkbox" name="sites[]" value="' . esc_attr((string) $site->blog_id) . '" /> ' . esc_html($label) . '</label></p>';
         }
         echo '</fieldset>';
@@ -217,8 +217,7 @@ final class NetworkHandover
             if ($partial !== []) {
                 $rows = [];
                 foreach ($partial as $id => $sections) {
-                    $site = get_site((int) $id);
-                    $rows[] = (string) ($site?->domain . $site?->path) . ' (' . HandoverProfile::pluginNames($sections) . ')';
+                    $rows[] = self::siteLabel(get_site((int) $id)) . ' (' . HandoverProfile::pluginNames($sections) . ')';
                 }
                 echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(
                     /* translators: %s: comma-separated list of sites, each with the plugins whose settings were skipped */
@@ -228,7 +227,7 @@ final class NetworkHandover
             }
             $skipped = array_map('intval', (array) ($result['skipped'] ?? []));
             if ($skipped !== []) {
-                $names = array_map(static fn(int $id): string => (string) (get_site($id)?->domain . get_site($id)?->path), $skipped);
+                $names = array_map(static fn(int $id): string => self::siteLabel(get_site($id)), $skipped);
                 echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(
                     /* translators: %s: comma-separated list of sites */
                     __('Skipped, no active Pro licence on the site: %s', Package::TD),
@@ -239,6 +238,17 @@ final class NetworkHandover
     }
 
     /** @return list<int> */
+    /** "Client A (example.com/client-a/)": the site title first, the address to tell same-named sites apart. */
+    private static function siteLabel(?\WP_Site $site): string
+    {
+        if ($site === null) {
+            return '';
+        }
+        $address = $site->domain . $site->path;
+        $name = trim((string) $site->blogname);
+        return $name === '' ? $address : $name . ' (' . $address . ')';
+    }
+
     private static function siteIds(): array
     {
         return array_map('intval', get_sites(['number' => self::MAX_SITES, 'fields' => 'ids'] + self::LIVE));
