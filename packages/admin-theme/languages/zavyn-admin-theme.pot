@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Zavyn Admin Theme plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Zavyn Admin Theme 1.0.0-rc.1\n"
+"Project-Id-Version: Zavyn Admin Theme 1.0.0-rc.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

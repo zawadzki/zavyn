@@ -19,7 +19,8 @@ client menu. In the plugins, these features check `License::allows('agency')`.
 
 Enter and activate an Agency licence key in the licence box, the same way as a Pro key. The licence store tells the site
 which licence it is, and the site keeps that answer with its licence state (`zavyn_license_state`), so the Agency
-features turn on as soon as the key is active. The daily licence check keeps the answer up to date: if the licence
+features turn on once the key is active and the licence store reports it as an Agency licence. If the licence box
+says the licence is active but the Agency features stay off, contact the store where you bought the licence. The daily licence check keeps the answer up to date: if the licence
 changes to another plan, or ends, the Agency features follow. Like Pro, the Agency licence counts per site, so activate it
 on each site where you want the Agency features.
 

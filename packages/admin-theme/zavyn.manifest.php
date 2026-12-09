@@ -8,7 +8,7 @@ return [
     'name'        => 'Zavyn Admin Theme',
     'description' => 'WP-Admin UI customization and styling.',
     'package'     => 'zavyn/admin-theme',
-    'version'     => '1.0.0-rc.1',
+    'version'     => '1.0.0-rc.2',
     'module'      => AdminThemeModule::class,
     'priority'    => 20,
     'requires'    => ['core'],

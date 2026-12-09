@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Zavyn Security plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Zavyn Security 1.0.0-rc.1\n"
+"Project-Id-Version: Zavyn Security 1.0.0-rc.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security\n"
-"POT-Creation-Date: 2026-12-08T19:52:43+00:00\n"
+"POT-Creation-Date: 2026-12-09T04:05:31+00:00\n"
 "PO-Revision-Date: 2025-12-21 18:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
-#: zavyn-security.php zavyn-security.php:28
+#: zavyn-security.php zavyn-security.php:45
 msgid "Zavyn Security"
 msgstr "Zavyn Security"
 
@@ -30,7 +30,7 @@ msgid "Zawdam"
 msgstr "Zawdam"
 
 #: src/Admin/AuditPage.php:27 src/Admin/AuditPage.php:28
-#: src/Admin/AuditPage.php:63 src/Admin/Settings/SecurityProvider.php:145
+#: src/Admin/AuditPage.php:64 src/Admin/Settings/SecurityProvider.php:145
 msgid "Audit log"
 msgstr "Dziennik audytu"
 
@@ -58,12 +58,16 @@ msgstr "Zastosowano profil przekazania"
 msgid "Diagnostics bundle downloaded"
 msgstr "Pobrano pakiet diagnostyczny"
 
-#: src/Admin/AuditPage.php:57 src/Audit/AuditAdminActions.php:19
+#: src/Admin/AuditPage.php:50
+msgid "Hardening report emailed"
+msgstr "Wysłano raport zabezpieczeń"
+
+#: src/Admin/AuditPage.php:58 src/Audit/AuditAdminActions.php:19
 msgid "You do not have permission to do this."
 msgstr "Nie masz uprawnień do wykonania tej operacji."
 
 #. translators: 1: number of events shown, 2: menu name, "Zavyn" or the agency's white-label name
-#: src/Admin/AuditPage.php:66
+#: src/Admin/AuditPage.php:67
 msgid ""
 "Showing the latest %1$d events. Change how many are kept under %2$s → "
 "Security."
@@ -72,35 +76,35 @@ msgstr ""
 "zmienisz w %2$s → Bezpieczeństwo."
 
 #. translators: 1: free maximum, 2: Pro maximum
-#: src/Admin/AuditPage.php:73
+#: src/Admin/AuditPage.php:74
 msgid "Free sites keep up to %1$d events; Zavyn Pro keeps up to %2$d."
 msgstr "Wersja darmowa przechowuje do %1$d zdarzeń; Zavyn Pro do %2$d."
 
-#: src/Admin/AuditPage.php:81
+#: src/Admin/AuditPage.php:82
 msgid "No audit events recorded."
 msgstr "Nie zarejestrowano żadnych zdarzeń."
 
-#: src/Admin/AuditPage.php:86
+#: src/Admin/AuditPage.php:87
 msgid "Time"
 msgstr "Czas"
 
-#: src/Admin/AuditPage.php:86
+#: src/Admin/AuditPage.php:87
 msgid "Event"
 msgstr "Zdarzenie"
 
-#: src/Admin/AuditPage.php:86
+#: src/Admin/AuditPage.php:87
 msgid "User"
 msgstr "Użytkownik"
 
-#: src/Admin/AuditPage.php:86
+#: src/Admin/AuditPage.php:87
 msgid "IP address"
 msgstr "Adres IP"
 
-#: src/Admin/AuditPage.php:86
+#: src/Admin/AuditPage.php:87
 msgid "Address"
 msgstr "Adres"
 
-#: src/Admin/AuditPage.php:86
+#: src/Admin/AuditPage.php:87
 msgid "Details"
 msgstr "Szczegóły"
 
@@ -255,7 +259,7 @@ msgstr "Zobacz dziennik audytu"
 msgid "Audit log size"
 msgstr "Rozmiar dziennika audytu"
 
-#: src/SecurityModule.php:44
+#: src/SecurityModule.php:45
 msgid ""
 "Apply turns on XML-RPC hardening and pingback blocking, login throttling, "
 "user enumeration protection, security headers, CSP reports and the audit "
@@ -310,7 +314,7 @@ msgid "XML-RPC multicall temporarily blocked. Try again later."
 msgstr ""
 "XML-RPC multicall zostało tymczasowo zablokowane. Spróbuj ponownie później."
 
-#: zavyn-security.php:29
+#: zavyn-security.php:46
 msgid "Zavyn Core is required."
 msgstr "Wymagany jest Zavyn Core."
 

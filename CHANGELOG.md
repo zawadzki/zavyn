@@ -8,9 +8,44 @@ The four plugins carry their own version numbers, so each release has its own he
 that section next to the zip as `dist/<plugin>-<version>-CHANGELOG.md`.
 
 The 0.1.x versions are the first releases of the current code (Milestones 1 to 4, started on 2026-12-08). The
-1.0.0-rc.1 versions are the release candidate from Milestone 5. The milestone of each entry is in brackets.
+1.0.0-rc.1 versions are the release candidate from Milestone 5, 1.0.0-rc.2 the one from Milestone 6. The milestone of each entry is in brackets.
 
 ## [Unreleased]
+
+## [zavyn-core 1.0.0-rc.2] - 2026-12-09
+
+### Added
+
+- Hardening report emails (Agency, off by default): a plain-text status report sent by WP-Cron weekly or monthly to up to three addresses the site owner types in, with the privacy note on the settings screen and in the docs. No licence key, IP address, username or account data. A lost schedule is recreated, and the screen warns when WP-Cron is off, the send is missing or it is more than two periods late (M6).
+- The network handover lists the main site's saved profile library (Agency on the main site) and applies a saved profile to the selected sites; each site's audit event names it (M6).
+- Polish translations for the new strings (M6).
+
+### Fixed
+
+- Applying a handover profile file or a saved profile on a single site says "partly applied" and names the skipped plugins, instead of "applied" (M6).
+- An earlier apply result no longer shows again after a later action in the other handover panel (M6).
+
+## [zavyn-security 1.0.0-rc.2] - 2026-12-09
+
+### Added
+
+- `report_sent` audit event ("Hardening report emailed") with the number of recipients, never their addresses (M6).
+
+### Changed
+
+- The site care hardening and activity rows are served on every request, so the scheduled report can read them from WP-Cron (M6).
+
+## [zavyn-admin-theme 1.0.0-rc.2] - 2026-12-09
+
+### Changed
+
+- Version bump with the other plugins; no code changes (M6).
+
+## [zavyn-content-builder 1.0.0-rc.2] - 2026-12-09
+
+### Changed
+
+- Version bump with the other plugins; no code changes (M6).
 
 ## [zavyn-core 1.0.0-rc.1] - 2026-12-09
 

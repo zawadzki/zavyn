@@ -4,7 +4,7 @@ Tags: admin theme, branding, white label, login logo, acf
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0-rc.1
+Stable tag: 1.0.0-rc.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,9 @@ Yes, with an active Pro licence, when it is installed in `wp-content/plugins`. A
 * Custom admin footer text, Pro white-label.
 
 == Upgrade Notice ==
+
+= 1.0.0-rc.2 =
+Second release candidate for 1.0.0. Test it on a staging site first.
 
 = 1.0.0-rc.1 =
 Release candidate for 1.0.0. Test it on a staging site first.
