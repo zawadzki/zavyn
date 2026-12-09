@@ -92,6 +92,13 @@
   width: 80px;
 }
 
+/* "On" / "Off" after a switch follows the checkbox (the server marks the starting one with hidden). */
+.z-checkbox__item .z-toggle-state span { width: auto; }
+.z-checkbox__item input:checked ~ .z-toggle-state .z-toggle-state__on,
+.z-checkbox__item input:not(:checked) ~ .z-toggle-state .z-toggle-state__off { display: inline; }
+.z-checkbox__item input:checked ~ .z-toggle-state .z-toggle-state__off,
+.z-checkbox__item input:not(:checked) ~ .z-toggle-state .z-toggle-state__on { display: none; }
+
 .z-checkbox__item input[type=checkbox]:checked + label{
   background: color-mix(in oklab, var(--latte-accent) 70%, black);
   border-color: color-mix(in oklab, var(--latte-accent) 85%, black);

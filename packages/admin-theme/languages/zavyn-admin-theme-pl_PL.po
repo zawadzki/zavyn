@@ -102,8 +102,8 @@ msgstr ""
 "włączone)."
 
 #: src/Admin/Settings/AdminThemeProvider.php:125
-msgid "Enabled"
-msgstr "Włączone"
+msgid "Use for every user"
+msgstr "Dla wszystkich użytkowników"
 
 #: src/Admin/Settings/AdminThemeProvider.php:135
 msgid "Admin footer text"

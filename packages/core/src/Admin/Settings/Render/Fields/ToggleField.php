@@ -8,6 +8,18 @@ use Zavyn\Core\Admin\Settings\Schema\DTO\SettingsMeta;
 
 final class ToggleField
 {
+    /**
+     * "On" or "Off" after a switch. The server marks the one that applies; the admin theme stylesheet then
+     * follows the checkbox (input:checked ~ .z-toggle-state) so the text changes with the click.
+     */
+    public static function state(bool $on): string
+    {
+        return '<span class="z-toggle-state" aria-hidden="true">'
+            . '<span class="z-toggle-state__on"' . ($on ? '' : ' hidden') . '>' . esc_html__('On', 'zavyn-core') . '</span>'
+            . '<span class="z-toggle-state__off"' . ($on ? ' hidden' : '') . '>' . esc_html__('Off', 'zavyn-core') . '</span>'
+            . '</span>';
+    }
+
     public static function render(SettingsMeta $meta, Field $f, mixed $value): void
     {
         $name = $meta->option . '[' . $f->id . ']';
@@ -21,8 +33,6 @@ final class ToggleField
         echo '<div class="z-checkbox__item">';
 
         echo '<input type="hidden" name="' . esc_attr($name) . '" value="0" />';
-        echo '<span>' . esc_html__('Enabled', 'zavyn-core') . '</span>';
-
         echo '<input type="checkbox"'
             . ' id="' . esc_attr($id) . '"'
             . ' name="' . esc_attr($name) . '"'
@@ -31,6 +41,7 @@ final class ToggleField
             . ' />';
 
         echo '<label for="' . esc_attr($id) . '"></label>';
+        echo self::state($on);
         echo '</div>';
 
         if (!empty($f->args['desc'])) {

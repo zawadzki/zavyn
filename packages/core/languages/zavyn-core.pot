@@ -186,11 +186,6 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Settings/Render/Fields/MediaImageField.php:82
-#: src/Admin/Settings/Render/Fields/ToggleField.php:24
-msgid "Enabled"
-msgstr ""
-
 #: src/Admin/Settings/Render/Fields/UserPickerField.php:39
 msgid "No users selected"
 msgstr ""

@@ -122,7 +122,7 @@ final class AdminThemeProvider implements SettingsProvider
                     'input_id'     => 'default_avatar_id',
                     'inline_toggle' => [
                         'id'    => 'default_avatar_force',
-                        'label' => esc_html__('Enabled', AdminThemePackage::TD),
+                        'label' => esc_html__('Use for every user', AdminThemePackage::TD),
                         'ui'    => 'sm',
                     ],
                 ],

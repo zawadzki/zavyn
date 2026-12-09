@@ -196,11 +196,6 @@ msgstr "Prześlij"
 msgid "Remove"
 msgstr "Usuń"
 
-#: src/Admin/Settings/Render/Fields/MediaImageField.php:82
-#: src/Admin/Settings/Render/Fields/ToggleField.php:24
-msgid "Enabled"
-msgstr "Włączone"
-
 #: src/Admin/Settings/Render/Fields/UserPickerField.php:39
 msgid "No users selected"
 msgstr "Nie wybrano żadnych użytkowników"

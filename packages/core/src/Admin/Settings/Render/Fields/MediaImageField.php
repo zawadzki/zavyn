@@ -79,7 +79,7 @@ final class MediaImageField
             return;
         }
 
-        $label = isset($cfg['label']) ? (string) $cfg['label'] : __('Enabled', 'zavyn-core');
+        $label = isset($cfg['label']) ? (string) $cfg['label'] : '';
 
         // value comes from current option state
         $raw = get_option($meta->option, []);
@@ -102,7 +102,9 @@ final class MediaImageField
         }
 
         echo '<div class="' . esc_attr($class) . '">';
-        echo '<span>' . esc_html($label) . '</span>';
+        if ($label !== '') {
+            echo '<span>' . esc_html($label) . '</span>';
+        }
 
         echo '<input type="checkbox"'
             . ' id="' . esc_attr($id) . '"'

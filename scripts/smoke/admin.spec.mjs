@@ -30,6 +30,7 @@ const headersToggle = () => page.locator('input[type=checkbox][name="zavyn_secur
 async function flipHeaders() {
     await page.locator('td label[for="headers"]').click(); // the th has a label for it too
 }
+const stateText = () => headersToggle().locator('xpath=..').locator('.z-toggle-state > span:visible');
 const saveSecurity = () => headersToggle().locator('xpath=ancestor::form').getByRole('button', { name: 'Save Changes' }).click();
 
 test.beforeAll(async ({ browser }) => {
@@ -92,6 +93,8 @@ test('security settings save a toggle and keep it after reload', async () => {
 
     await flipHeaders();
     expect(await headersToggle().isChecked()).toBe(!before);
+    // The text after the switch says its state and changes with the click (not "Enabled" whatever the value).
+    await expect(stateText()).toHaveText(before ? 'Off' : 'On');
     await saveSecurity();
     await expect(page.locator('#setting-error-settings_updated')).toContainText('Settings saved.');
     await page.goto(SETTINGS);

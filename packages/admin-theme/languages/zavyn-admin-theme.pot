@@ -100,7 +100,7 @@ msgid "Used when a user has no avatar (or forced for all users if enabled)."
 msgstr ""
 
 #: src/Admin/Settings/AdminThemeProvider.php:125
-msgid "Enabled"
+msgid "Use for every user"
 msgstr ""
 
 #: src/Admin/Settings/AdminThemeProvider.php:135
