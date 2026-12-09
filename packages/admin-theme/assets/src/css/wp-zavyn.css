@@ -483,6 +483,7 @@
 
 .z-tabs {
   display: flex;
+  flex-wrap: wrap; /* five tabs fit a phone without page scroll */
   border-bottom: 1px solid var(--latte-surface1);
   background: var(--latte-mantle);
   width: calc(100% - 3px);
