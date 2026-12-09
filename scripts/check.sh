@@ -52,14 +52,14 @@ first=$(scripts/release.sh)
 [[ "$(scripts/release.sh)" == "$first" ]] || { echo "FAIL release zips differ between two runs"; exit 1; }
 echo "ok"
 
-# --php81: php -l on every tracked PHP file and PHPUnit on PHP 8.1 (the lowest Requires PHP), in the php:8.1-cli image.
+# --php81: php -l on every tracked PHP file, the self-tests and PHPUnit on PHP 8.1 (the lowest Requires PHP), in the php:8.1-cli image.
 if [[ " $* " == *" --php81 "* ]]; then
   echo "== PHP 8.1 (docker php:8.1-cli)"
   if ! docker info >/dev/null 2>&1; then
     echo "skipped: Docker is not running"
   else
     git ls-files -z '*.php' | docker run --rm -i -v "$PWD":/app -w /app php:8.1-cli \
-      sh -c 'if ! xargs -0 -n1 php -l >/tmp/lint 2>&1; then grep -v "^No syntax errors" /tmp/lint; exit 1; fi; echo "ok   php -l"; if [ -x vendor/bin/phpunit ]; then vendor/bin/phpunit --no-progress --colors=never; else echo "phpunit: skipped (vendor/bin/phpunit missing)"; fi'
+      sh -c 'if ! xargs -0 -n1 php -l >/tmp/lint 2>&1; then grep -v "^No syntax errors" /tmp/lint; exit 1; fi; echo "ok   php -l"; for t in scripts/*-selftest.php; do php "$t" >/dev/null || { echo "FAIL $t"; php "$t"; exit 1; }; done; echo "ok   self-tests"; if [ -x vendor/bin/phpunit ]; then vendor/bin/phpunit --no-progress --colors=never; else echo "phpunit: skipped (vendor/bin/phpunit missing)"; fi'
   fi
 fi
 
