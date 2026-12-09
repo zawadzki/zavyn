@@ -37,6 +37,13 @@ events again. Import, handover apply, diagnostics and store updates stop until t
 All four, with an active licence, when they are installed in `wp-content/plugins`. Copies in `mu-plugins` get no
 updates, because WordPress never updates must-use plugins; update those with Composer or by copying the new version.
 
+### What does deleting a plugin remove?
+
+Deactivating keeps all settings. Deleting a plugin from **Plugins** removes its own data on every site of a network:
+Core removes the licence key and state, saved handover profiles, report settings and its scheduled checks; Security
+removes its settings and the audit log (with the IP addresses in it); Admin Theme and Content Builder remove their
+settings. Pages you built and images in the Media Library stay. Plugins in `mu-plugins` are never deleted this way.
+
 ### How do I move from must-use plugins to regular plugins?
 
 Settings stay, because they are stored in the database. Zavyn and its hardening are off between steps 1 and 3, so do it

@@ -12,6 +12,10 @@ The 0.1.x versions are the first releases of the current code (Milestones 1 to 4
 
 ## [Unreleased]
 
+### Added
+
+- Deleting a Zavyn plugin from the Plugins screen removes its data: settings, the licence key and state, saved handover profiles, report settings, the audit log (with its IP addresses), rate-limit transients and the Zavyn cron events, on every site of a network. Deactivating keeps everything. Pages built with Content Builder and images in the Media Library stay (M7).
+
 ## [zavyn-core 1.0.0-rc.2] - 2026-12-09
 
 ### Added
