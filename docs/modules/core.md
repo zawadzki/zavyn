@@ -43,8 +43,8 @@ while a licence store has activated its key for this site.
   once a day, until **Deactivate**, also while the key is expired or invalid.
 - **Offline grace:** when the store cannot be reached, Pro continues for 7 days after the last successful check. The
   licence box shows the end date.
-- **Agency tier:** `License::allows('agency')` is true on a Pro site whose store price (EDD `price_id`, kept in the
-  state) is listed by the `zavyn/license/agency_price_ids` filter. See [Agency handover](../agency-handover.md#agency-licence).
+- **Agency tier:** an Agency licence includes Pro and turns on the Agency features (`License::allows('agency')`) when
+  the key is active on the site. See [Agency handover](../agency-handover.md#agency-licence).
 - **Other licence services:** return a `LicenseProvider` from the `zavyn/license/provider` filter.
 - **Upgrade link:** when the `zavyn/pro/checkout_url` filter returns a URL and the site is not Pro, the licence box shows
   a **Get Zavyn Pro** button. No URL is built in.

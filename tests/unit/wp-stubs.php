@@ -331,3 +331,10 @@ if (!function_exists('wp_next_scheduled')) {
         return $GLOBALS['wp_test']['cron'][$hook][0] ?? false;
     }
 }
+
+if (!function_exists('wp_get_schedule')) {
+    function wp_get_schedule(string $hook): string|false
+    {
+        return $GLOBALS['wp_test']['cron'][$hook][1] ?? false;
+    }
+}

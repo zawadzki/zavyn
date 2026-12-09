@@ -13,19 +13,15 @@ network is activated separately. Every Pro feature checks `License::allows()` on
 
 ## Agency licence
 
-Some features are for agencies: the saved profile library and the simplified client menu
-(`License::allows('agency')`). A site is Agency when it is Pro and its licence was bought at one of the store prices you
-mark as Agency prices. The licence store reports that price as the EDD `price_id` on every activation and daily check,
-and the site keeps it with the licence state (`zavyn_license_state`).
+The Agency licence includes everything in Pro, plus the features for agencies that hand over client sites: the saved
+profile library, applying a saved profile to many sites of a network, hardening report emails and the simplified
+client menu. In the plugins, these features check `License::allows('agency')`.
 
-List your Agency price IDs with the `zavyn/license/agency_price_ids` filter, for example in a must-use plugin:
-
-```php
-add_filter('zavyn/license/agency_price_ids', static fn(): array => [3]); // EDD variable price ID of the Agency licence
-```
-
-With no IDs listed, no site is Agency. The price IDs are a store setting you choose when you create the prices in Easy
-Digital Downloads.
+Enter and activate an Agency licence key in the licence box, the same way as a Pro key. The licence store tells the site
+which licence it is, and the site keeps that answer with its licence state (`zavyn_license_state`), so the Agency
+features turn on as soon as the key is active. The daily licence check keeps the answer up to date: if the licence
+changes to another plan, or ends, the Agency features follow. Like Pro, the Agency licence counts per site, so activate it
+on each site where you want the Agency features.
 
 ## Settings export and import
 
@@ -55,8 +51,8 @@ profiles: save this site's current settings, or a profile file, under a name, th
 **Delete** any saved profile. Applying writes the same `handover_applied` audit event, with the profile name.
 
 The library is per site: it lives on the site where you saved the profiles. To use a saved profile on a client site,
-click **Download** and apply the file there with **Apply handover profile**, or to many sites with the network handover.
-The network handover does not read the library itself yet (planned for Milestone 6).
+click **Download** and apply the file there with **Apply handover profile**. On a multisite network, the network handover
+lists the main site's library, so you can apply a saved profile to many sites without a file (see [Multisite](#multisite)).
 
 ## Site-care dashboard widget (Pro)
 
@@ -126,8 +122,10 @@ On a network, the network admin can apply one profile to many sites at once.
    main site only, because the client sites would get settings without the plugins that use them.
 2. Open **Network Admin → Settings → Handover profile**. Export the main site's profile with the link on that screen,
    or use a profile from any site.
-3. Choose the profile file and the sites, or **All sites**, and click **Apply to the selected sites**. Archived, spam and
-   deleted sites are not listed.
+3. Choose the profile file, or with an Agency licence on the main site a **Saved profile (main site library)**, then
+   the sites, or **All sites**, and click **Apply to the selected sites**. Archived, spam and deleted sites are not
+   listed. A saved profile is named in each site's `handover_applied` audit event. Without an Agency licence on the main
+   site the library is not offered, and a profile deleted in the meantime applies nothing.
 
 Each chosen site is switched to in turn:
 

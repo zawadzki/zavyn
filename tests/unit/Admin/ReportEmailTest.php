@@ -102,6 +102,14 @@ final class ReportEmailTest extends TestCase
         self::assertSame('zavyn_monthly', $GLOBALS['wp_test']['cron'][ReportEmail::CRON][1] ?? null);
         self::assertGreaterThan(time() + 2500000, $GLOBALS['wp_test']['cron'][ReportEmail::CRON][0]);
 
+        $GLOBALS['wp_test']['cron'][ReportEmail::CRON][0] = 1000;
+        ReportEmail::schedule();
+        self::assertSame([1000, 'zavyn_monthly'], $GLOBALS['wp_test']['cron'][ReportEmail::CRON], 'same frequency: the current period is kept');
+
+        $this->option(ReportEmail::OPTION, ['enabled' => 1, 'frequency' => 'weekly', 'recipients' => ['a@x.test']]);
+        ReportEmail::schedule();
+        self::assertSame('weekly', $GLOBALS['wp_test']['cron'][ReportEmail::CRON][1], 'a new frequency starts a new period');
+
         $this->option(ReportEmail::OPTION, ['enabled' => 0, 'recipients' => ['a@x.test']]);
         ReportEmail::schedule();
         self::assertArrayNotHasKey(ReportEmail::CRON, $GLOBALS['wp_test']['cron'] ?? []);

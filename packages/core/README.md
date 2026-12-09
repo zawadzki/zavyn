@@ -74,6 +74,7 @@ Pro needs a licence that a licence server has activated for this site. The defau
 - **Calls:** `License::activate($key)`, `License::check()` and `License::deactivate()`. The last answer is kept in the `zavyn_license_state` option. Changing the key ends Pro until the new key is activated.
 - **Offline grace:** if the server cannot be reached, Pro continues for 7 days after the last successful check.
 - **Other providers:** return any `Zavyn\Core\Services\LicenseProvider` from the `zavyn/license/provider` filter.
+- **Agency tier (store setup):** `License::allows('agency')` is true on a Pro site whose store price (the EDD `price_id` of the licence, sent on every activation and daily check and kept in `zavyn_license_state`) is listed by the `zavyn/license/agency_price_ids` filter, for example `add_filter('zavyn/license/agency_price_ids', static fn(): array => [3]);` in a must-use plugin or the store build. With no IDs listed, no site is Agency. The IDs are the variable prices you create in Easy Digital Downloads.
 
 **Admin:** the **Zavyn Pro licence** box on the settings page has the key field, **Activate** and **Deactivate**, and a status line (active, grace period with its end date, expired, site limit reached, not activated). Admins with `manage_options` can use it. The stored key is never shown again; the field placeholder shows its last four characters. When the `zavyn/pro/checkout_url` filter returns a URL and the site is not Pro, the box also shows a **Get Zavyn Pro** button. No URL is built in.
 

@@ -111,14 +111,19 @@ final class ReportEmail
         ];
     }
 
-    /** One event for the chosen frequency while the report is on and has recipients; otherwise none. */
+    /** One event for the chosen frequency while the report is on and has recipients (kept when it already exists); otherwise none. */
     public static function schedule(): void
     {
-        wp_clear_scheduled_hook(self::CRON);
-        if (self::wanted()) {
-            [$recurrence, $seconds] = self::FREQUENCIES[self::settings()['frequency']];
-            wp_schedule_event(time() + $seconds, $recurrence, self::CRON);
+        if (!self::wanted()) {
+            wp_clear_scheduled_hook(self::CRON);
+            return;
         }
+        [$recurrence, $seconds] = self::FREQUENCIES[self::settings()['frequency']];
+        if (wp_get_schedule(self::CRON) === $recurrence) {
+            return; // same frequency: keep the current period, so saving again does not postpone the next report
+        }
+        wp_clear_scheduled_hook(self::CRON);
+        wp_schedule_event(time() + $seconds, $recurrence, self::CRON);
     }
 
     /** Sends the report when it is on, has recipients and the site is Agency. @return bool whether wp_mail() accepted it */
@@ -188,7 +193,7 @@ final class ReportEmail
         $problem = self::cronProblem();
         if ($problem !== '') {
             $why = [
-                'disabled' => __('WP-Cron is turned off on this site (DISABLE_WP_CRON), so the report is not sent by itself.', Package::TD),
+                'disabled' => __('WP-Cron does not run on page visits on this site (DISABLE_WP_CRON). Reports are sent only if a server cron job calls wp-cron.php.', Package::TD),
                 'missing'  => __('The report is not scheduled yet. It is scheduled again on the next page load; if this notice stays, WP-Cron is not running.', Package::TD),
                 'overdue'  => __('The report is overdue by more than two periods: WP-Cron has not run.', Package::TD),
             ][$problem];
