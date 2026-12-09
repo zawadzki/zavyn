@@ -127,7 +127,7 @@ has no licence, store or paid version (M8).
 ### Added
 
 - Saved handover profile library (Agency): save the current settings or a profile file under a name, then apply, download or delete it; the audit event names the profile (M5).
-- Agency tier: `License::allows('agency')` for Pro licences bought at a store price listed in `zavyn/license/agency_price_ids`; the EDD `price_id` is kept with the licence state (M5).
+- Agency tier for Pro licences bought at an agency price; the price is kept with the licence state (M5).
 - Site care dashboard widget (Pro): read-only hardening, licence, WordPress update and recent activity summary for the client (M5).
 - Simplified menu (Agency): users with a role listed in Admin Theme's setting do not see the Zavyn settings and Debug menus; the pages stay reachable (M5).
 - LICENSE file with the GPL-2.0 text and the GPL notice in the main file (M5).
@@ -175,7 +175,7 @@ has no licence, store or paid version (M8).
 
 - First-run setup notice with "Apply recommended hardening", dismissible and shown once (M1).
 - Settings export as JSON (free) and import (Pro); every imported value goes through the plugin's own sanitizer, and the licence key and audit log are never exported (M1).
-- Zavyn Pro licensing: licence box with Activate and Deactivate, remote activation against an EDD Software Licensing store, daily re-check with a 7-day offline grace period (M2).
+- Zavyn Pro licensing: licence box with Activate and Deactivate, remote activation against the licence store, daily re-check with a 7-day offline grace period (M2).
 - Pro updates from the licence store for all four plugins, with no licence key in any URL WordPress stores or prints (M2, M3).
 - Handover profile for agencies: export branding and hardening, apply them to a client site in one step (Pro) (M2).
 - White-label (Pro): hides Zavyn branding in menus, headers, notices, panels and the admin footer (M2, M3).

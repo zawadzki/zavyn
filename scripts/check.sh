@@ -47,6 +47,9 @@ scripts/wporg-check.sh | grep -E '^FAIL|^wporg check'
 echo "== docs check (scripts/docs-check.php)"
 php scripts/docs-check.php
 
+echo "== leak check of the committed tree (scripts/leak-check.sh)"
+scripts/leak-check.sh | grep -E '^FAIL|^leak check'
+
 echo "== release zips reproducible (two runs of scripts/release.sh)"
 first=$(scripts/release.sh)
 [[ "$(scripts/release.sh)" == "$first" ]] || { echo "FAIL release zips differ between two runs"; exit 1; }
