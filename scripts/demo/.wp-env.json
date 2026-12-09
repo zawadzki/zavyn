@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "phpVersion": "8.3",
+  "port": 8891,
+  "testsEnvironment": false,
+  "core": "https://wordpress.org/wordpress-7.2.zip",
+  "plugins": ["https://downloads.wordpress.org/plugin/secure-custom-fields.6.9.11.zip"],
+  "mappings": {
+    "wp-content/mu-plugins/00-demo.php": "./demo-mu.php",
+    "wp-content/zavyn-demo": ".",
+    "wp-content/zavyn-mail": "./mail"
+  },
+  "config": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "WP_DEBUG_DISPLAY": false,
+    "ZAVYN_LICENSE_SERVER": "http://host.docker.internal:8898/"
+  }
+}

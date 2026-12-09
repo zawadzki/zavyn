@@ -94,3 +94,9 @@ scripts/smoke/.network-handover.json
 scripts/smoke/site/
 scripts/smoke/.playwright/
 test-results/
+
+# Demo scratch files (scripts/demo.sh)
+scripts/demo/zips/
+scripts/demo/mail/
+scripts/demo/.stub.pid
+scripts/demo/.stub.log

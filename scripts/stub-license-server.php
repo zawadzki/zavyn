@@ -3,6 +3,7 @@
 // Answers by key: *EXPIRED* expired, *FULL* no activations left, *DISABLED* disabled, *DOWN* HTTP 503,
 // *MAINT* HTTP 200 JSON without a licence field,
 // a well-formed key (XXXX-XXXX-XXXX-XXXX) valid, anything else invalid. No state is kept.
+// price_id (EDD variable price) is 2 for a key containing AGCY, 1 otherwise.
 // get_version answers 9.9.0 for any slug, with a package URL on this host for a valid key only.
 // GET /package/<slug>.zip?license=<key> answers "ZAVYN-STUB-ZIP <slug>" for a valid key, HTTP 403 otherwise.
 declare(strict_types=1);
@@ -38,17 +39,19 @@ if (str_contains($key, 'MAINT')) { // 200 JSON that is not a licence answer, lik
     exit;
 }
 
+// The store price the licence was bought at: 2 for a key containing AGCY (the demo's Agency key), else 1.
+$price = str_contains($key, 'AGCY') ? '2' : '1';
 $expires = $verdict === 'expired' ? '2020-01-01 23:59:59' : '2099-01-01 23:59:59';
 
 $body = match ($action) {
     'activate_license' => $verdict === 'valid'
-        ? ['success' => true, 'license' => 'valid', 'expires' => $expires, 'license_limit' => 1, 'site_count' => 1, 'activations_left' => 0, 'price_id' => '1']
+        ? ['success' => true, 'license' => 'valid', 'expires' => $expires, 'license_limit' => 1, 'site_count' => 1, 'activations_left' => 0, 'price_id' => $price]
         : ['success' => false, 'license' => 'invalid', 'expires' => $expires, 'error' => [
             'expired' => 'expired', 'full' => 'no_activations_left', 'disabled' => 'disabled', 'invalid' => 'missing',
         ][$verdict]],
     'check_license' => ['success' => true, 'license' => [
         'valid' => 'valid', 'expired' => 'expired', 'full' => 'site_inactive', 'disabled' => 'disabled', 'invalid' => 'invalid',
-    ][$verdict], 'expires' => $expires, 'price_id' => '1'], // EDD sends the variable price the licence was bought at
+    ][$verdict], 'expires' => $expires, 'price_id' => $price], // EDD sends the variable price the licence was bought at
     // Every plugin is at 9.9.0; the package is only offered to a valid licence, as EDD does.
     'get_version' => ['new_version' => '9.9.0', 'name' => (string) ($_REQUEST['item_name'] ?? ''), 'slug' => (string) ($_REQUEST['slug'] ?? ''),
         'homepage' => 'https://zavyn.test/', 'package' => $verdict === 'valid'
