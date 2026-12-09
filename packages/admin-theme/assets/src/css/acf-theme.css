@@ -998,6 +998,12 @@ body:not(.block-editor-page) .acf-more-layout-actions li a:focus {
   padding: 0;
 }
 
+/* Visually hidden, not display:none: the inputs keep their accessible name. */
 .acf-clone-fields > .acf-field > .acf-label label {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
