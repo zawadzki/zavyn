@@ -156,7 +156,7 @@ final class HandoverLibrary
         }
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
-        wp_safe_redirect(add_query_arg(HandoverProfile::resultArgs('zavyn_library', $skipped ?? [], $result), remove_query_arg(HandoverProfile::SKIPPED_ARG, $back)));
+        wp_safe_redirect(add_query_arg(HandoverProfile::resultArgs('zavyn_library', $skipped ?? [], $result), remove_query_arg(HandoverProfile::STATUS_ARGS, $back)));
         exit;
     }
 

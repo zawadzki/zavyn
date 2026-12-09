@@ -21,6 +21,8 @@ final class HandoverProfile
     public const PLUGINS = ['zavyn_admin_theme' => 'Zavyn Admin Theme', 'zavyn_security' => 'Zavyn Security'];
     /** Query argument with the skipped sections after an apply (comma-separated OPTIONS). */
     public const SKIPPED_ARG = 'zavyn_skipped';
+    /** Result arguments of both panels (file apply and library), dropped from the referer so an old result never shows. */
+    public const STATUS_ARGS = ['zavyn_handover', 'zavyn_library', self::SKIPPED_ARG];
     private const EXPORT = 'zavyn_handover_export';
     private const APPLY = 'zavyn_handover_apply';
 
@@ -65,7 +67,7 @@ final class HandoverProfile
         }
 
         $back = wp_get_referer() ?: admin_url('admin.php?page=' . Package::PARENT_SLUG);
-        wp_safe_redirect(add_query_arg($args, remove_query_arg(self::SKIPPED_ARG, $back)));
+        wp_safe_redirect(add_query_arg($args, remove_query_arg(self::STATUS_ARGS, $back)));
         exit;
     }
 
